@@ -158,3 +158,11 @@ figure svg path.node.hot {fill:var(--tint);stroke:var(--accent)}
   [data-docs-search] span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:360px) {header .mark {display:none}header {padding-inline:6px}}
+
+[data-docs-toc] a.toc-h3 {padding-left:24px;font-size:.78rem}
+[data-docs-toc] a.toc-h3.active {border-left:2px solid var(--accent);padding-left:23px}
+.subsection h3 {scroll-margin-top:76px}
+.subsection {margin-block:1.5rem}
+.step-trace,.math-steps {padding-inline-start:2rem}
+.step-trace li,.math-steps li {margin-block:.45rem}
+.step-trace li::marker,.math-steps li::marker {color:var(--accent);font-weight:700}

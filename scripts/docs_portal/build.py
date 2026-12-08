@@ -1,5 +1,6 @@
 """Generate both portal editions from a Veridraft metrics-only build."""
 import argparse
+import itertools
 from html import escape
 import json
 from pathlib import Path
@@ -8,7 +9,8 @@ import re
 
 from veridraft.core.guide_site import PortalDocument
 from architecture import diagram
-from blocks import callout, code_panel
+from blocks import authored_sections, callout, code_panel, expand_text, table
+from manifest_v4 import LEGACY, PACKS, PAGES as MANIFEST
 from catalog import CHARTS
 from explorer import ROLES
 from scopes import scope
@@ -18,8 +20,6 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "docs"
 
 
-PACKS = [json.loads(Path(__file__).with_name(f"pack_{letter}.json").read_text()) for letter in "ab"]
-PAGES = {p["slug"]: p for pack in PACKS for p in pack["pages"]}
 GROUPS = {
     "getting-started": ("시작하기", "Getting started"), "concepts": ("핵심 개념", "Concepts"),
     "design": ("설계", "Design"), "hardware": ("하드웨어", "Hardware"),
@@ -35,13 +35,7 @@ def plain(fragment):
     return " ".join("".join(PortalDocument(fragment).body).split())
 
 
-def table(headers, rows, caption):
-    headings = "".join(f'<th scope="col">{h}</th>' for h in headers)
-    body = "".join("<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows)
-    return f'<div class="table-wrap" tabindex="0"><table><caption>{caption}</caption><thead><tr>{headings}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
-def render(slug, lang, spec, metrics, index):
+def render(slug, lang, spec, metrics, index, pages, roles, site):
     en = lang == "en"
     def t(ko, english):
         return english if en else ko
@@ -52,14 +46,12 @@ def render(slug, lang, spec, metrics, index):
     def href(other):
         return url(prefix + other + ".html")
     def link(other, label=None):
-        return f'<a href="{href(other)}">{label or escape(PAGES[other]["title"][lang])}</a>'
+        return f'<a href="{href(other)}">{label or escape(pages[other]["title"][lang])}</a>'
     def metric(name):
         return f'<span data-vd="{name}">{escape(metrics[name]["formatted"])}</span>'
     def expand(s):
-        text = escape(s)
-        text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
-        return re.sub(r"\[\[(VD\w+)\]\]", lambda m: metric(m[1]), text)
-    row = PAGES[slug]
+        return expand_text(s, metric)
+    row = pages[slug]
     name, lead = expand(row["title"][lang]), expand(row["lead"][lang])
     key = slug.split("/")[-1]
     group = GROUPS[row["group"]][en]
@@ -83,26 +75,14 @@ def render(slug, lang, spec, metrics, index):
             downloads.append(f'<a download href="{url(target)}">{label} · {ed.upper()}</a>')
     rail_links = f'<a href="{deck}">{t("웹 발표기", "Web presentation")} ↗</a>' + "".join(downloads[:2])
     refs = {r["id"]: r for r in spec["code_refs"]}
-    def paragraph(item):
-        value = expand(item[lang])
-        if "code_ref" in item:
-            ident = escape(item["code_ref"])
-            value += f' <a class="ref" data-code-ref="{ident}" href="{href("reference/evidence-explorer")}#{ident}">{ident}</a>'
-        return value
-
-    for i, part in enumerate(row["sections"]):
-        body = "".join(f"<p>{paragraph(item)}</p>" for item in part["paragraphs"])
-        if "bullets" in part:
-            body += "<ul>" + "".join(f"<li>{paragraph(item)}</li>" for item in part["bullets"]) + "</ul>"
-        if "math" in part:
-            math = part["math"]
-            body += (f'<figure class="math-block"><code>{expand(math["formula"])}</code>'
-                     f'<figcaption>{expand(math["caption"][lang])}</figcaption></figure>')
-        if "table" in part:
-            grid = part["table"]
-            body += table([expand(c) for c in grid["headers"][lang]],
-                          [[expand(c) for c in r[lang]] for r in grid["rows"]],
-                          expand(grid["caption"][lang]))
+    panels = itertools.count(len(row["sections"]))
+    for i, (anchor, title, body, children) in enumerate(authored_sections(
+            row, lang, expand, href("reference/evidence-explorer"), panels)):
+        child_links = []
+        for sub_id, sub_title, sub_body in children:
+            body += f'<div class="subsection"><h3 id="{sub_id}">{sub_title}</h3>{sub_body}</div>'
+            child_links.append(f'<a class="toc-h3" href="#{sub_id}">{sub_title}</a>')
+            entry(sub_id, sub_title, plain(sub_body))
         if i == 0:
             if row["diagram_id"]:
                 body += diagram(row["diagram_id"], en)
@@ -113,17 +93,18 @@ def render(slug, lang, spec, metrics, index):
             if key == "index":
                 cards = []
                 for group_key, labels in GROUPS.items():
-                    members = [k for k, page in PAGES.items() if page["group"] == group_key]
+                    members = [k for k, page in pages.items() if page["group"] == group_key]
                     examples = [k for k in members if k != "index"][:2]
                     topics = "".join(link(k) for k in examples)
                     count = f'{len(members)} {t("문서", "documents")}'
                     cards.append(f'<div class="directory-card"><strong>{labels[en]}</strong><small>{count}</small>{topics}</div>')
                 body += '<div class="directory-grid">' + "".join(cards) + '</div>'
         if i == len(row["sections"]) - 1:
-            body += "".join(callout(item, lang, expand) for item in row["callouts"])
-        section(part["id"], expand(part["title"][lang]), body)
-    if row["code_tabs"]:
-        section("examples", t("코드 예제", "Code examples"), code_panel(row["code_tabs"], len(sections), t("복사","Copy")))
+            body += "".join(callout(item, lang, expand) for item in row.get("callouts", []))
+        section(anchor, title, body)
+        toc.extend(child_links)
+    if row.get("code_tabs"):
+        section("examples", t("코드 예제", "Code examples"), code_panel(row["code_tabs"], next(panels), t("복사","Copy")))
     walk = row["walkthrough"]
     if walk:
         title, steps, headers, rows = WALKS[walk]
@@ -159,7 +140,7 @@ def render(slug, lang, spec, metrics, index):
             items = []
             for ident, record in (refs if code else bindings).items():
                 if code:
-                    role = expand(ROLES[ident][en])
+                    role = expand(roles[ident][en])
                     desc = f'<p>{role}</p><code>{escape(", ".join(record["symbols"]))}</code><p>{Path(record["repo"]).name} · {record["path"]}<br>{record["commit"]}</p>'
                 else:
                     source_path = record.get("pointer") or f'{record["op"]}({record["numerator"]}, {record["denominator"]})'
@@ -184,15 +165,15 @@ def render(slug, lang, spec, metrics, index):
     sidebar = []
     for group_id, labels in GROUPS.items():
         links = "".join(f'<a href="{href(k)}"' + (' aria-current="page"' if k == slug else '')
-                        + f'>{expand(p["title"][lang])}</a>' for k, p in PAGES.items() if p["group"] == group_id)
+                        + f'>{expand(p["title"][lang])}</a>' for k, p in pages.items() if p["group"] == group_id)
         sidebar.append(f'<details {"open" if group_id == row["group"] else ""}><summary>{labels[en]}</summary>{links}</details>')
-    order = list(PAGES)
+    order = list(pages)
     i = order.index(slug)
     neighbors = []
     for delta, marker, label in [(-1,"prev",t("← 이전","← Previous")), (1,"next",t("다음 →","Next →"))]:
         if 0 <= i+delta < len(order):
             other = order[i+delta]
-            neighbors.append(f'<a data-docs-{marker} href="{href(other)}"><small>{label}</small>{expand(PAGES[other]["title"][lang])}</a>')
+            neighbors.append(f'<a data-docs-{marker} href="{href(other)}"><small>{label}</small>{expand(pages[other]["title"][lang])}</a>')
     top = "".join(link(k, label) for k, label in [
         ("getting-started/overview", t("시작하기", "Guides")), ("design/vllm-oot-integration", t("설계", "Design")),
         ("hardware/hw-schema-overview", t("하드웨어", "Hardware")), ("kernels/folded-tiling-and-roofline", t("커널", "Kernels")),
@@ -210,7 +191,7 @@ def render(slug, lang, spec, metrics, index):
 <main id="article" data-zoom="{zoom}">{heading}{"".join(sections)}<nav class="neighbors">{"".join(neighbors)}</nav></main>
 <aside class="right"><div class="rail-title">{t("이 문서에서","On this page")}</div><nav data-docs-toc>{"".join(toc)}</nav><div class="related"><b>{t("관련 자료","Resources")}</b>{rail_links}</div></aside></div>
 <dialog aria-label="{t("문서 검색","Search documentation")}"><form method="dialog"><label for="query">{t("문서 검색","Search documentation")}</label><button aria-label="{t("닫기","Close")}">Esc</button></form><input id="query" type="search" autocomplete="off" placeholder="{t("문서, 지표, 코드 심볼 검색","Search documents, metrics or symbols")}"><div id="results" aria-live="polite"></div></dialog></body></html>"""
-    output = SITE / path
+    output = site / path
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(doc + "\n",encoding="utf-8")
 
@@ -218,15 +199,47 @@ def render(slug, lang, spec, metrics, index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("metrics", type=Path)
+    parser.add_argument("--spec", type=Path, default=ROOT / "guide-spec.json")
+    parser.add_argument("--site-dir", type=Path, default=SITE)
+    parser.add_argument("--shards-dir", type=Path)
     args = parser.parse_args()
     metrics = json.loads(args.metrics.read_text())
-    spec = json.loads((ROOT/"guide-spec.json").read_text())
-    assert set(ROLES) == {r["id"] for r in spec["code_refs"]}
+    spec = json.loads(args.spec.read_text())
+    directory = args.shards_dir or Path(__file__).with_name("shards")
+    files = [directory / f"shard_{n:02}.json" for n in range(1, 13)]
+    missing = [p.name for p in files if not p.is_file()]
+    if args.shards_dir and missing:
+        parser.error("missing " + ", ".join(missing))
+    pages, roles = LEGACY, dict(ROLES)
+    if not missing:
+        from validate_deep_shard import validate
+        from manifest_v4 import symbol_keys
+        pages = {}
+        seen_symbols = set()
+        registry = {r["id"]: r for r in spec["code_refs"]}
+        for number, path in enumerate(files, 1):
+            shard = json.loads(path.read_text())
+            validate(number, shard)
+            pages.update((p["slug"], p) for p in shard["pages"])
+            for r in shard["new_code_refs"]:
+                registered = registry.get(r["id"], {})
+                if (any(registered.get(k) != r[k] for k in ("path", "commit", "symbols"))
+                        or (args.spec.parent / registered["repo"]).resolve() != (ROOT / r["repo"]).resolve()):
+                    parser.error(f"spec binding mismatch: {r['id']}")
+                keys = symbol_keys(r)
+                if keys & seen_symbols:
+                    parser.error(f"duplicate cross-shard symbol: {r['id']}")
+                seen_symbols.update(keys)
+                roles[r["id"]] = (r["role"]["ko"], r["role"]["en"])
+        pages = {slug: pages[slug] for slug in MANIFEST}
+    if set(roles) != {r["id"] for r in spec["code_refs"]}:
+        parser.error("code reference roles differ from spec")
     index = []
     for ed in spec["editions"]:
-        for slug in PAGES:
-            render(slug, ed["id"], spec, metrics, index)
-    (SITE/"assets/search-index.json").write_text(json.dumps({"version":1,"entries":index},ensure_ascii=False,indent=2)+"\n")
+        for slug in pages:
+            render(slug, ed["id"], spec, metrics, index, pages, roles, args.site_dir)
+    (args.site_dir / "assets").mkdir(parents=True, exist_ok=True)
+    (args.site_dir / "assets/search-index.json").write_text(json.dumps({"version":1,"entries":index},ensure_ascii=False,indent=2)+"\n")
 
 
 if __name__ == "__main__":

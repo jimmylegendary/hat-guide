@@ -131,7 +131,7 @@ const observer = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting)
     toc.forEach(a => a.classList.toggle('active',a.hash === '#' + entry.target.id));
 }, {rootMargin:'-65px 0px -64% 0px'});
-all('main h2').forEach(h => observer.observe(h));
+all('main h2, main .subsection h3').forEach(h => observer.observe(h));
 
 const domainToggle = $('.domain-toggle');
 function closeDomains() {

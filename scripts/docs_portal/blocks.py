@@ -60,3 +60,66 @@ def callout(item, lang, expand):
     icon = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[kind]}"/></svg>'
     return (f'<aside class="note callout-{kind}">{icon}<div><b>{expand(item["title"][lang])}</b>'
             f'<p>{expand(item["body"][lang])}</p></div></aside>')
+
+
+def table(headers, rows, caption):
+    headings = "".join(f'<th scope="col">{h}</th>' for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows)
+    return f'<div class="table-wrap" tabindex="0"><table><caption>{caption}</caption><thead><tr>{headings}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def expand_text(value, metric):
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(value))
+    return re.sub(r"\[\[(VD\w+)\]\]", lambda m: metric(m[1]), text)
+
+
+def authored_sections(row, lang, expand, explorer, panels):
+    """Yield only author-supplied content. Generated page furniture is added by build."""
+    def annotated(item, text):
+        if "code_ref" in item:
+            ident = escape(item["code_ref"])
+            text += f' <a class="ref" data-code-ref="{ident}" href="{explorer}#{ident}">{ident}</a>'
+        return text
+
+    def prose(item):
+        return annotated(item, expand(item[lang]))
+
+    def body(part):
+        html = [f"<p>{prose(item)}</p>" for item in part.get("paragraphs", [])]
+        if "bullets" in part:
+            html.append("<ul>" + "".join(f"<li>{prose(i)}</li>" for i in part["bullets"]) + "</ul>")
+        if "steps" in part:
+            steps = []
+            for step in part["steps"]:
+                if "title" in step:
+                    text = f'<strong>{expand(step["title"][lang])}</strong> {expand(step["body"][lang])}'
+                    text = annotated(step, text)
+                else:
+                    text = prose(step)
+                steps.append(f"<li>{text}</li>")
+            html.append('<ol class="step-trace">' + "".join(steps) + "</ol>")
+        if "math" in part:
+            math = part["math"]
+            derivation = ""
+            if "derivation" in math:
+                items = "".join(f"<li>{prose(i)}</li>" for i in math["derivation"])
+                derivation = f'<ol class="math-steps">{items}</ol>'
+            html.append(f'<figure class="math-block"><code>{expand(math["formula"])}</code>'
+                        f'<figcaption>{expand(math["caption"][lang])}</figcaption>{derivation}</figure>')
+        if "table" in part:
+            grid = part["table"]
+            html.append(table([expand(c) for c in grid["headers"][lang]],
+                              [[expand(c) for c in r[lang]] for r in grid["rows"]],
+                              expand(grid["caption"][lang])))
+        for items in ([part["code_block"]] if "code_block" in part else [], part.get("code_tabs", [])):
+            if items:
+                html.append(code_panel(items, next(panels), "Copy" if lang == "en" else "복사"))
+        notes = ([part["callout"]] if "callout" in part else []) + part.get("callouts", [])
+        html.extend(callout(i, lang, expand) for i in notes)
+        return "".join(html)
+
+    def render(part):
+        return escape(part["id"]), expand(part["title"][lang]), body(part)
+
+    for section in row["sections"]:
+        yield (*render(section), [render(sub) for sub in section.get("subsections", [])])
