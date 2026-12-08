@@ -67,7 +67,8 @@ function search() {
   const rows = corpus.map(row => {
     const title = row.title.toLocaleLowerCase(), text = row.text.toLocaleLowerCase();
     const offset = text.indexOf(q);
-    const score = title === q ? 5 : title.includes(q) ? 4 : offset >= 0 ? 2 : 0;
+    const anchor = row.anchor.toLocaleLowerCase();
+    const score = title === q || anchor === q ? 5 : title.includes(q) ? 4 : offset >= 0 ? 2 : 0;
     return {row, offset, score};
   }).filter(x => q ? x.score : !x.row.anchor).sort((a,b) => b.score-a.score).slice(0,16);
   for (const {row, offset} of rows) {

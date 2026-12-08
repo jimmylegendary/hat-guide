@@ -148,7 +148,8 @@ def render(slug, lang, spec, metrics, index):
                             f'<dt>{t("코호트","Cohort")}</dt><dd>{escape(cohort)}</dd>'
                             f'<dt>{t("분모·단위","Denominator / basis")}</dt><dd>{escape(denominator)}</dd>'
                             f'<dt>{t("근거 등급","Evidence grade")}</dt><dd>{grade}</dd></dl><code>{escape(source_path)}</code>')
-                entry(ident,ident,plain(desc))
+                title = ", ".join(record["symbols"]) if code else ident
+                entry(ident,title,plain(desc))
                 attr = f' data-code-ref="{ident}"' if code else ""
                 items.append(f'<div class="record"{attr}><h3 id="{ident}">{ident}</h3>{desc}</div>')
             heading = t("구현 심볼","Implementation symbols") if code else t("원장 지표","Ledger metrics")

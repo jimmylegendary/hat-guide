@@ -1986,420 +1986,420 @@
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sys.canonical-contract",
-      "title": "sys.canonical-contract",
+      "title": "test_v50_contract_is_synchronized",
       "text": "버전별 실행 계약의 동기화를 검사한다. test_v50_contract_is_synchronized hat-system · tests/test_v50_canonical_contract_docs.py d6204be05dde90148b7cd223e7b02d2659d930bb"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.runtime-warm",
-      "title": "hattorch.runtime-warm",
+      "title": "warm_canonical_vllm_runtime",
       "text": "캡처 런타임을 준비한다. warm_canonical_vllm_runtime hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.capture-vllm",
-      "title": "hattorch.capture-vllm",
+      "title": "capture_vllm_execution_graph",
       "text": "vLLM이 선택한 호출열을 기록한다. capture_vllm_execution_graph hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.run-modeling",
-      "title": "hattorch.run-modeling",
+      "title": "run_canonical_vllm_modeling",
       "text": "캡처한 작업을 트윈에서 평가한다. run_canonical_vllm_modeling hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.run-job-files",
-      "title": "hattorch.run-job-files",
+      "title": "run_canonical_job_files",
       "text": "파일에 담긴 작업을 정준 실행기로 보낸다. run_canonical_job_files hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.connector-audit-fixture",
-      "title": "hattorch.connector-audit-fixture",
+      "title": "test_issue29_128gib_hbf_cxl_tiers_allocate_zero_bytes_on_init_and_roundtrip_bit_exact",
       "text": "티어 초기 할당과 블록 왕복을 검사한다. test_issue29_128gib_hbf_cxl_tiers_allocate_zero_bytes_on_init_and_roundtrip_bit_exact hattorch · tests/test_v5_p2_connector_and_watcher_audit.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.level",
-      "title": "schema.level",
+      "title": "Level",
       "text": "트윈 자원 한 계층의 필드를 정의한다. Level hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.level-graph",
-      "title": "schema.level-graph",
+      "title": "LevelGraph",
       "text": "자원 계층 사이의 연결을 표현한다. LevelGraph hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.level-stack",
-      "title": "schema.level-stack",
+      "title": "LevelStack",
       "text": "계층을 순서대로 보관한다. LevelStack hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.linearize-graph",
-      "title": "schema.linearize-graph",
+      "title": "linearize_graph",
       "text": "비용 계산에 쓸 계층 순서를 도출한다. linearize_graph hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.validate-twin",
-      "title": "schema.validate-twin",
+      "title": "validate_twin",
       "text": "하드웨어 선언의 일관성을 검사한다. validate_twin hat-schema · hat_schema/validate.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.resolve-board",
-      "title": "schema.resolve-board",
+      "title": "resolve_board_from_nvidia_smi_outputs",
       "text": "실행 대상 보드를 결정한다. resolve_board_from_nvidia_smi_outputs hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.resolve-board-assembly",
-      "title": "schema.resolve-board-assembly",
+      "title": "resolve_stage_b_board_assembly",
       "text": "호스트와 장치로 보드 구성을 조립한다. resolve_stage_b_board_assembly hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.finalize-board-link",
-      "title": "schema.finalize-board-link",
+      "title": "_finalize_resolution",
       "text": "보드 간 전송 링크 조건을 확정한다. _finalize_resolution hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.derive-multilevel",
-      "title": "hatir.derive-multilevel",
+      "title": "derive_multilevel",
       "text": "계층별 이동과 실행 비용을 합성한다. derive_multilevel hatir · impl/hatir/cost.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.mla-prefill",
-      "title": "hatir.mla-prefill",
+      "title": "k_mla_prefill_attn",
       "text": "MLA prefill 타일 작업을 구성한다. k_mla_prefill_attn hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.mla-decode-latent",
-      "title": "hatir.mla-decode-latent",
+      "title": "k_mla_decode_latent_attn",
       "text": "latent KV를 재사용하는 decode 작업을 구성한다. k_mla_decode_latent_attn hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.author-mla",
-      "title": "hatir.author-mla",
+      "title": "author_mla_kernel",
       "text": "MLA 호출의 타일 계획을 작성한다. author_mla_kernel hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.fused-moe",
-      "title": "hatir.fused-moe",
+      "title": "k_fused_moe",
       "text": "라우팅과 전문가별 연산을 단계로 구성한다. k_fused_moe hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.shared-moe",
-      "title": "hatir.shared-moe",
+      "title": "k_moe_forward_shared",
       "text": "공유 전문가의 연산을 구성한다. k_moe_forward_shared hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.derive-deepep-contract",
-      "title": "hatir.derive-deepep-contract",
+      "title": "derive_deep_ep_contract",
       "text": "dispatch와 combine의 페이로드 계약을 구한다. derive_deep_ep_contract hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.deep-ep-cost-boundary",
-      "title": "hatir.deep-ep-cost-boundary",
+      "title": "k_deep_ep",
       "text": "외부 전송 비용의 미지원 경계를 표시한다. k_deep_ep hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.deep-ep-factory",
-      "title": "hatir.deep-ep-factory",
+      "title": "deep_ep_factory",
       "text": "DeepEP 연산을 계약 검사로 연결한다. deep_ep_factory hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.pcie-spill-builder",
-      "title": "hatir.pcie-spill-builder",
+      "title": "build_pcie_host_dram_spill_prediction",
       "text": "호스트 전송 작업을 구성한다. build_pcie_host_dram_spill_prediction hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.pcie-spill-predictor",
-      "title": "hatir.pcie-spill-predictor",
+      "title": "predict_pcie_host_dram_kv_spill_restore",
       "text": "방향과 크기로 전송 비용을 예측한다. predict_pcie_host_dram_kv_spill_restore hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.derive-kv-pool",
-      "title": "rp.derive-kv-pool",
+      "title": "derive_vllm_kv_pool_budget",
       "text": "KV 풀의 가용 예산을 구한다. derive_vllm_kv_pool_budget hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.derive-hma-live-bytes",
-      "title": "rp.derive-hma-live-bytes",
+      "title": "derive_hma_dedup_live_kv_mamba_bytes",
       "text": "활성 HMA 상태 바이트를 합산한다. derive_hma_dedup_live_kv_mamba_bytes hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.compute-hbm-peak",
-      "title": "rp.compute-hbm-peak",
+      "title": "compute_hbm_peak_accounting",
       "text": "HBM 최대 점유를 계산한다. compute_hbm_peak_accounting hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.account-from-twin",
-      "title": "rp.account-from-twin",
+      "title": "account_from_twin",
       "text": "트윈 선언으로 자원 회계를 초기화한다. account_from_twin hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.hybrid-page-spec",
-      "title": "sequence.hybrid-page-spec",
+      "title": "derive_hybrid_page_spec",
       "text": "혼합 상태의 페이지 단위를 결정한다. derive_hybrid_page_spec hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.cache-put",
-      "title": "sequence.cache-put",
+      "title": "TieredSequenceCache.put",
       "text": "캐시 항목을 저장한다. TieredSequenceCache.put hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.cache-lookup",
-      "title": "sequence.cache-lookup",
+      "title": "TieredSequenceCache.lookup",
       "text": "재사용할 캐시 항목을 찾는다. TieredSequenceCache.lookup hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.multiturn-schedule",
-      "title": "sequence.multiturn-schedule",
+      "title": "run_multiturn_schedule",
       "text": "여러 턴의 세션 작업을 편성한다. run_multiturn_schedule hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.live-acquire",
-      "title": "sequence.live-acquire",
+      "title": "RefCountedLiveBlockTracker.acquire_or_update_sequence",
       "text": "활성 블록의 참조를 획득한다. RefCountedLiveBlockTracker.acquire_or_update_sequence hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.live-release",
-      "title": "sequence.live-release",
+      "title": "RefCountedLiveBlockTracker.release_sequence",
       "text": "활성 블록의 참조를 해제한다. RefCountedLiveBlockTracker.release_sequence hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.live-snapshot",
-      "title": "sequence.live-snapshot",
+      "title": "RefCountedLiveBlockTracker.snapshot",
       "text": "활성 블록 회계를 기록한다. RefCountedLiveBlockTracker.snapshot hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "validation.seal-source",
-      "title": "validation.seal-source",
+      "title": "require_clean_pushed_source",
       "text": "검증에 쓴 소스를 고정한다. require_clean_pushed_source hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "validation.evaluate-verdict",
-      "title": "validation.evaluate-verdict",
+      "title": "evaluate_sp03",
       "text": "증거를 대조해 검증 판정을 내린다. evaluate_sp03 hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "validation.schema-gate",
-      "title": "validation.schema-gate",
+      "title": "_validate_against_schema",
       "text": "검증 입력의 스키마를 검사한다. _validate_against_schema hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.build-matrix",
-      "title": "plane.build-matrix",
+      "title": "build_all_192_specs",
       "text": "비교할 설계점 행렬을 만든다. build_all_192_specs hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.extract-kpis",
-      "title": "plane.extract-kpis",
+      "title": "extract_kpis",
       "text": "실행 결과에서 지표를 읽는다. extract_kpis hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.physics-monotonicity",
-      "title": "plane.physics-monotonicity",
+      "title": "verify_physics_monotonicity",
       "text": "물리 조건 변화의 방향성을 검사한다. verify_physics_monotonicity hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.verify-reports",
-      "title": "plane.verify-reports",
+      "title": "verify_reports",
       "text": "설계점 보고서 집합을 대조한다. verify_reports hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.runtime-ports",
-      "title": "schema.runtime-ports",
+      "title": "register_runtime_ports, register_sequence_ports, DeviceRuntimePort, SequenceMaterializerPort",
       "text": "상태 구체화와 장치 실행 포트를 등록한다. register_runtime_ports, register_sequence_ports, DeviceRuntimePort, SequenceMaterializerPort hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sys.test-v50-keeps-hat-system-free-of-runtime-code",
-      "title": "sys.test-v50-keeps-hat-system-free-of-runtime-code",
+      "title": "test_v50_keeps_hat_system_free_of_runtime_code",
       "text": "실행 구현이 계약 저장소에 들어오는지 검사합니다. test_v50_keeps_hat_system_free_of_runtime_code hat-system · tests/test_v50_canonical_contract_docs.py d6204be05dde90148b7cd223e7b02d2659d930bb"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.isolated-capture",
-      "title": "hattorch.isolated-capture",
+      "title": "_isolated_capture",
       "text": "호출 캡처를 격리합니다. _isolated_capture hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hattorch.resolve-model-source",
-      "title": "hattorch.resolve-model-source",
+      "title": "_resolve_model_source",
       "text": "캡처할 모델의 소스를 결정합니다. _resolve_model_source hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.executiontarget",
-      "title": "schema.executiontarget",
+      "title": "ExecutionTarget",
       "text": "계층 그래프에서 선택할 실행 대상을 나타냅니다. ExecutionTarget hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "schema.derive-pcie-link-bandwidth-bps",
-      "title": "schema.derive-pcie-link-bandwidth-bps",
+      "title": "derive_pcie_link_bandwidth_bps",
       "text": "PCIe 세대와 폭으로 링크 대역폭을 구합니다. derive_pcie_link_bandwidth_bps hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.fit-mla-smem-tiles",
-      "title": "hatir.fit-mla-smem-tiles",
+      "title": "_fit_mla_smem_tiles",
       "text": "공유 메모리에 들어가는 MLA 타일을 고릅니다. _fit_mla_smem_tiles hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.routing-schedule",
-      "title": "hatir.routing-schedule",
+      "title": "_routing_schedule",
       "text": "전문가 라우팅에 필요한 작업을 편성합니다. _routing_schedule hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.deepepcontract",
-      "title": "hatir.deepepcontract",
+      "title": "DeepEPContract",
       "text": "전송 레이아웃과 복사 조건을 표현합니다. DeepEPContract hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "hatir.directiontransferestimate",
-      "title": "hatir.directiontransferestimate",
+      "title": "DirectionTransferEstimate",
       "text": "방향별 전송 추정치를 보관합니다. DirectionTransferEstimate hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.vllmkvpoolbudget",
-      "title": "rp.vllmkvpoolbudget",
+      "title": "VLLMKVPoolBudget",
       "text": "vLLM이 쓸 KV 풀 예산을 나타냅니다. VLLMKVPoolBudget hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "rp.derive-dynamic-cudagraph-pool-and-capture",
-      "title": "rp.derive-dynamic-cudagraph-pool-and-capture",
+      "title": "derive_dynamic_cudagraph_pool_and_capture",
       "text": "그래프 캡처가 점유할 풀을 계산합니다. derive_dynamic_cudagraph_pool_and_capture hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.pinnedprefixpolicy",
-      "title": "sequence.pinnedprefixpolicy",
+      "title": "PinnedPrefixPolicy",
       "text": "고정한 prefix의 퇴거 정책을 정의합니다. PinnedPrefixPolicy hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "sequence.transferevent",
-      "title": "sequence.transferevent",
+      "title": "TransferEvent",
       "text": "티어 사이의 상태 이동을 기록합니다. TransferEvent hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "validation.create-start-marker",
-      "title": "validation.create-start-marker",
+      "title": "create_start_marker",
       "text": "검증 시작 시점을 기록합니다. create_start_marker hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.compute-calibrated-pacing",
-      "title": "plane.compute-calibrated-pacing",
+      "title": "compute_calibrated_pacing",
       "text": "기준에 맞춰 요청 간격을 계산합니다. compute_calibrated_pacing hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "plane.ensure-hw-designs-verified",
-      "title": "plane.ensure-hw-designs-verified",
+      "title": "ensure_hw_designs_verified",
       "text": "실행할 하드웨어 설계의 검증 상태를 확인합니다. ensure_hw_designs_verified hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
@@ -4436,420 +4436,420 @@
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sys.canonical-contract",
-      "title": "sys.canonical-contract",
+      "title": "test_v50_contract_is_synchronized",
       "text": "Check synchronization of the versioned execution contract. test_v50_contract_is_synchronized hat-system · tests/test_v50_canonical_contract_docs.py d6204be05dde90148b7cd223e7b02d2659d930bb"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.runtime-warm",
-      "title": "hattorch.runtime-warm",
+      "title": "warm_canonical_vllm_runtime",
       "text": "Warm the capture runtime. warm_canonical_vllm_runtime hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.capture-vllm",
-      "title": "hattorch.capture-vllm",
+      "title": "capture_vllm_execution_graph",
       "text": "Capture vLLM's selected invocations. capture_vllm_execution_graph hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.run-modeling",
-      "title": "hattorch.run-modeling",
+      "title": "run_canonical_vllm_modeling",
       "text": "Evaluate captured work on the twin. run_canonical_vllm_modeling hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.run-job-files",
-      "title": "hattorch.run-job-files",
+      "title": "run_canonical_job_files",
       "text": "Run a file-backed job through the canonical engine. run_canonical_job_files hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.connector-audit-fixture",
-      "title": "hattorch.connector-audit-fixture",
+      "title": "test_issue29_128gib_hbf_cxl_tiers_allocate_zero_bytes_on_init_and_roundtrip_bit_exact",
       "text": "Check lazy initialization and block round trips. test_issue29_128gib_hbf_cxl_tiers_allocate_zero_bytes_on_init_and_roundtrip_bit_exact hattorch · tests/test_v5_p2_connector_and_watcher_audit.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.level",
-      "title": "schema.level",
+      "title": "Level",
       "text": "Describe one hardware resource level. Level hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.level-graph",
-      "title": "schema.level-graph",
+      "title": "LevelGraph",
       "text": "Represent edges between resource levels. LevelGraph hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.level-stack",
-      "title": "schema.level-stack",
+      "title": "LevelStack",
       "text": "Represent an ordered stack of levels. LevelStack hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.linearize-graph",
-      "title": "schema.linearize-graph",
+      "title": "linearize_graph",
       "text": "Linearize the resource graph for evaluation. linearize_graph hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.validate-twin",
-      "title": "schema.validate-twin",
+      "title": "validate_twin",
       "text": "Validate the hardware declaration. validate_twin hat-schema · hat_schema/validate.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.resolve-board",
-      "title": "schema.resolve-board",
+      "title": "resolve_board_from_nvidia_smi_outputs",
       "text": "Resolve the target board. resolve_board_from_nvidia_smi_outputs hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.resolve-board-assembly",
-      "title": "schema.resolve-board-assembly",
+      "title": "resolve_stage_b_board_assembly",
       "text": "Resolve the host and device assembly. resolve_stage_b_board_assembly hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.finalize-board-link",
-      "title": "schema.finalize-board-link",
+      "title": "_finalize_resolution",
       "text": "Finalize the board link contract. _finalize_resolution hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.derive-multilevel",
-      "title": "hatir.derive-multilevel",
+      "title": "derive_multilevel",
       "text": "Derive cost across the memory hierarchy. derive_multilevel hatir · impl/hatir/cost.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.mla-prefill",
-      "title": "hatir.mla-prefill",
+      "title": "k_mla_prefill_attn",
       "text": "Build MLA prefill work. k_mla_prefill_attn hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.mla-decode-latent",
-      "title": "hatir.mla-decode-latent",
+      "title": "k_mla_decode_latent_attn",
       "text": "Build decode work over latent KV. k_mla_decode_latent_attn hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.author-mla",
-      "title": "hatir.author-mla",
+      "title": "author_mla_kernel",
       "text": "Author the tile plan for MLA. author_mla_kernel hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.fused-moe",
-      "title": "hatir.fused-moe",
+      "title": "k_fused_moe",
       "text": "Build routed expert execution stages. k_fused_moe hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.shared-moe",
-      "title": "hatir.shared-moe",
+      "title": "k_moe_forward_shared",
       "text": "Build shared-expert work. k_moe_forward_shared hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.derive-deepep-contract",
-      "title": "hatir.derive-deepep-contract",
+      "title": "derive_deep_ep_contract",
       "text": "Derive dispatch and combine payload contracts. derive_deep_ep_contract hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.deep-ep-cost-boundary",
-      "title": "hatir.deep-ep-cost-boundary",
+      "title": "k_deep_ep",
       "text": "Mark the unsupported external transport cost. k_deep_ep hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.deep-ep-factory",
-      "title": "hatir.deep-ep-factory",
+      "title": "deep_ep_factory",
       "text": "Route DeepEP operations through the contract check. deep_ep_factory hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.pcie-spill-builder",
-      "title": "hatir.pcie-spill-builder",
+      "title": "build_pcie_host_dram_spill_prediction",
       "text": "Build host spill operations. build_pcie_host_dram_spill_prediction hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.pcie-spill-predictor",
-      "title": "hatir.pcie-spill-predictor",
+      "title": "predict_pcie_host_dram_kv_spill_restore",
       "text": "Predict transfer cost from direction and size. predict_pcie_host_dram_kv_spill_restore hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.derive-kv-pool",
-      "title": "rp.derive-kv-pool",
+      "title": "derive_vllm_kv_pool_budget",
       "text": "Derive the KV pool budget. derive_vllm_kv_pool_budget hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.derive-hma-live-bytes",
-      "title": "rp.derive-hma-live-bytes",
+      "title": "derive_hma_dedup_live_kv_mamba_bytes",
       "text": "Count live HMA state bytes. derive_hma_dedup_live_kv_mamba_bytes hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.compute-hbm-peak",
-      "title": "rp.compute-hbm-peak",
+      "title": "compute_hbm_peak_accounting",
       "text": "Compute peak HBM occupancy. compute_hbm_peak_accounting hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.account-from-twin",
-      "title": "rp.account-from-twin",
+      "title": "account_from_twin",
       "text": "Build resource accounts from the twin. account_from_twin hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.hybrid-page-spec",
-      "title": "sequence.hybrid-page-spec",
+      "title": "derive_hybrid_page_spec",
       "text": "Determine the hybrid state page layout. derive_hybrid_page_spec hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.cache-put",
-      "title": "sequence.cache-put",
+      "title": "TieredSequenceCache.put",
       "text": "Insert a cache entry. TieredSequenceCache.put hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.cache-lookup",
-      "title": "sequence.cache-lookup",
+      "title": "TieredSequenceCache.lookup",
       "text": "Look up reusable state. TieredSequenceCache.lookup hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.multiturn-schedule",
-      "title": "sequence.multiturn-schedule",
+      "title": "run_multiturn_schedule",
       "text": "Schedule work across conversation turns. run_multiturn_schedule hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.live-acquire",
-      "title": "sequence.live-acquire",
+      "title": "RefCountedLiveBlockTracker.acquire_or_update_sequence",
       "text": "Acquire a live block reference. RefCountedLiveBlockTracker.acquire_or_update_sequence hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.live-release",
-      "title": "sequence.live-release",
+      "title": "RefCountedLiveBlockTracker.release_sequence",
       "text": "Release a live block reference. RefCountedLiveBlockTracker.release_sequence hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.live-snapshot",
-      "title": "sequence.live-snapshot",
+      "title": "RefCountedLiveBlockTracker.snapshot",
       "text": "Snapshot live block accounting. RefCountedLiveBlockTracker.snapshot hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "validation.seal-source",
-      "title": "validation.seal-source",
+      "title": "require_clean_pushed_source",
       "text": "Seal the source used by the verdict. require_clean_pushed_source hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "validation.evaluate-verdict",
-      "title": "validation.evaluate-verdict",
+      "title": "evaluate_sp03",
       "text": "Evaluate the evidence verdict. evaluate_sp03 hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "validation.schema-gate",
-      "title": "validation.schema-gate",
+      "title": "_validate_against_schema",
       "text": "Check the validation input schema. _validate_against_schema hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.build-matrix",
-      "title": "plane.build-matrix",
+      "title": "build_all_192_specs",
       "text": "Construct the design-point matrix. build_all_192_specs hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.extract-kpis",
-      "title": "plane.extract-kpis",
+      "title": "extract_kpis",
       "text": "Extract KPIs from run results. extract_kpis hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.physics-monotonicity",
-      "title": "plane.physics-monotonicity",
+      "title": "verify_physics_monotonicity",
       "text": "Check monotonicity under hardware changes. verify_physics_monotonicity hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.verify-reports",
-      "title": "plane.verify-reports",
+      "title": "verify_reports",
       "text": "Verify design-point reports. verify_reports hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.runtime-ports",
-      "title": "schema.runtime-ports",
+      "title": "register_runtime_ports, register_sequence_ports, DeviceRuntimePort, SequenceMaterializerPort",
       "text": "Register state-materialization and device runtime ports. register_runtime_ports, register_sequence_ports, DeviceRuntimePort, SequenceMaterializerPort hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sys.test-v50-keeps-hat-system-free-of-runtime-code",
-      "title": "sys.test-v50-keeps-hat-system-free-of-runtime-code",
+      "title": "test_v50_keeps_hat_system_free_of_runtime_code",
       "text": "Checks the runtime boundary of the contract repository. test_v50_keeps_hat_system_free_of_runtime_code hat-system · tests/test_v50_canonical_contract_docs.py d6204be05dde90148b7cd223e7b02d2659d930bb"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.isolated-capture",
-      "title": "hattorch.isolated-capture",
+      "title": "_isolated_capture",
       "text": "Isolates the capture operation. _isolated_capture hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hattorch.resolve-model-source",
-      "title": "hattorch.resolve-model-source",
+      "title": "_resolve_model_source",
       "text": "Resolves the model source used by capture. _resolve_model_source hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.executiontarget",
-      "title": "schema.executiontarget",
+      "title": "ExecutionTarget",
       "text": "Identifies an execution target within the hierarchy. ExecutionTarget hat-schema · hat_schema/hw.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "schema.derive-pcie-link-bandwidth-bps",
-      "title": "schema.derive-pcie-link-bandwidth-bps",
+      "title": "derive_pcie_link_bandwidth_bps",
       "text": "Derives link bandwidth from PCIe generation and width. derive_pcie_link_bandwidth_bps hat-schema · hat_schema/board_resolver.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.fit-mla-smem-tiles",
-      "title": "hatir.fit-mla-smem-tiles",
+      "title": "_fit_mla_smem_tiles",
       "text": "Fits MLA tiles to shared-memory capacity. _fit_mla_smem_tiles hatir · impl/hatir/builders/mla.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.routing-schedule",
-      "title": "hatir.routing-schedule",
+      "title": "_routing_schedule",
       "text": "Constructs the expert routing schedule. _routing_schedule hatir · impl/hatir/builders/moe.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.deepepcontract",
-      "title": "hatir.deepepcontract",
+      "title": "DeepEPContract",
       "text": "Represents transport layout and copy requirements. DeepEPContract hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "hatir.directiontransferestimate",
-      "title": "hatir.directiontransferestimate",
+      "title": "DirectionTransferEstimate",
       "text": "Holds a direction-specific transfer estimate. DirectionTransferEstimate hatir · impl/hatir/pcie_host_dram_spill.py 9c399f0157476295e255d6767ed73ef0e4f325af"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.vllmkvpoolbudget",
-      "title": "rp.vllmkvpoolbudget",
+      "title": "VLLMKVPoolBudget",
       "text": "Represents the KV pool budget available to vLLM. VLLMKVPoolBudget hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "rp.derive-dynamic-cudagraph-pool-and-capture",
-      "title": "rp.derive-dynamic-cudagraph-pool-and-capture",
+      "title": "derive_dynamic_cudagraph_pool_and_capture",
       "text": "Computes the pool required for graph capture. derive_dynamic_cudagraph_pool_and_capture hat-rp · hatos/hbm_accounting.py 4f9c1569cc35c516161ce2431dbdeecff1738c66"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.pinnedprefixpolicy",
-      "title": "sequence.pinnedprefixpolicy",
+      "title": "PinnedPrefixPolicy",
       "text": "Defines eviction policy for pinned prefixes. PinnedPrefixPolicy hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "sequence.transferevent",
-      "title": "sequence.transferevent",
+      "title": "TransferEvent",
       "text": "Records state movement between tiers. TransferEvent hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "validation.create-start-marker",
-      "title": "validation.create-start-marker",
+      "title": "create_start_marker",
       "text": "Creates the marker for the start of validation. create_start_marker hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.compute-calibrated-pacing",
-      "title": "plane.compute-calibrated-pacing",
+      "title": "compute_calibrated_pacing",
       "text": "Computes calibrated request pacing. compute_calibrated_pacing hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "plane.ensure-hw-designs-verified",
-      "title": "plane.ensure-hw-designs-verified",
+      "title": "ensure_hw_designs_verified",
       "text": "Checks hardware design verification before execution. ensure_hw_designs_verified hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698"
     },
     {
