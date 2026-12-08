@@ -4,7 +4,7 @@ A bilingual field guide to the Hardware Abstraction Toolkit for LLM serving and 
 
 [한국어 기술 문서](https://jimmylegendary.github.io/hat-guide/) · [English documentation](https://jimmylegendary.github.io/hat-guide/en/) · [웹 프레젠터](https://jimmylegendary.github.io/hat-guide/deck/) · [English presentation](https://jimmylegendary.github.io/hat-guide/deck/en.html)
 
-The static site in `docs/` contains 25 documents in each language across nine sections, with a full-text index, code and metric references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
+The static site in `docs/` contains 41 documents in each language across nine sections, with a full-text index, code and metric references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
 
 ## Run the kernel example
 
@@ -18,7 +18,7 @@ python docs/examples/kernel_costs.py ../hat-schema/examples
 
 The public projection is in `data/hat-guide-ledger.json`. The Veridraft contract in `guide-spec.json` binds display values to JSON pointers and code references to fixed Git commits. Full48 and Window16 make up the 4×A100 physical error cohort. The canonical regression set and Stage B.1 transfer study have separate denominators.
 
-With Veridraft 0.6.0 and the pinned source repositories available as siblings, use the metrics-only build to regenerate both documentation editions. Commit the rendered site and inputs before the sealed build. Set BUILD_DIR to a writable directory outside the checkout.
+With Veridraft 0.6.0 and the pinned source repositories available as siblings, use the metrics-only build to regenerate both documentation editions from the tracked Pack A and Pack B files in `scripts/docs_portal/`. The two web decks are preserved during regeneration. Commit the rendered site and inputs before the sealed build. Set BUILD_DIR to a writable directory outside the checkout.
 
 ```sh
 python3 -m veridraft compile-guide guide-spec.json --data-dir "$BUILD_DIR/bootstrap" --worktree --emit-metrics-only

@@ -64,19 +64,28 @@ function search() {
   if (!corpus) return;
   const q = query.value.trim().toLocaleLowerCase();
   results.replaceChildren();
+  const seen = new Set();
   const rows = corpus.map(row => {
     const title = row.title.toLocaleLowerCase(), text = row.text.toLocaleLowerCase();
     const offset = text.indexOf(q);
     const anchor = row.anchor.toLocaleLowerCase();
     const score = title === q || anchor === q ? 5 : title.includes(q) ? 4 : offset >= 0 ? 2 : 0;
     return {row, offset, score};
-  }).filter(x => q ? x.score : !x.row.anchor).sort((a,b) => b.score-a.score).slice(0,16);
+  }).filter(x => q ? x.score : !x.row.anchor).sort((a,b) => b.score-a.score).filter(({row}) => {
+    const key = JSON.stringify([row.path, row.anchor]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0,16);
   for (const {row, offset} of rows) {
     const a = document.createElement('a'), snippet = document.createElement('small');
     const target = new URL(row.path, root);
     target.hash = row.anchor;
     a.href = target.href;
-    a.textContent = row.title;
+    const crumb = document.createElement('small');
+    crumb.className = 'result-crumb';
+    crumb.textContent = row.section_label + ' › ' + row.page_title;
+    a.append(crumb, document.createTextNode(row.title));
     snippet.textContent = row.text.slice(Math.max(0,offset-28),Math.max(0,offset)+110);
     a.append(snippet); results.append(a);
     a.addEventListener('click', () => dialog.close());

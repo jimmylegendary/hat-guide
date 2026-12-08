@@ -115,3 +115,26 @@ dialog input {width:100%;border:1px solid var(--line);border-radius:6px;padding:
 .record dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;font-size:.85rem}
 .record dt {color:var(--muted)}
 .record dd {margin:0}
+/* v3.1 code, callouts and section search */
+.tok-comment {color:#acc7bf;font-style:italic}
+.tok-string {color:#a6e8bb}
+.tok-keyword {color:#f9b6e1}
+.tok-number {color:#ffd591}
+.tok-key,.tok-punct {color:#97dcfa}
+.callout-warning {--accent:#7f4210;--tint:#fff3da}
+.callout-important {--accent:#653897;--tint:#f5effb}
+.callout-contract {--accent:#265585;--tint:#edf5fd}
+.callout-tip {--accent:#376417;--tint:#f0f7e7}
+[data-theme=dark] .callout-warning {--accent:#ffce8a;--tint:#30271c}
+[data-theme=dark] .callout-important {--accent:#dcbaff;--tint:#2a2333}
+[data-theme=dark] .callout-contract {--accent:#b1d5fe;--tint:#1c2938}
+[data-theme=dark] .callout-tip {--accent:#c7e6a7;--tint:#202d20}
+.math-block {padding:14px 18px;background:var(--base);border:1px solid var(--line);border-radius:6px}
+.math-block code {color:var(--accent);font-size:1rem}
+.math-block figcaption {margin-bottom:0}
+.code-tools [role=tablist] {display:flex;flex-wrap:wrap}
+.code-tools .copy {align-self:flex-start}
+#results .result-crumb {color:var(--accent);font-weight:600;margin-bottom:3px}
+
+figure svg path.node {fill:var(--paper);stroke:var(--line)}
+figure svg path.node.hot {fill:var(--tint);stroke:var(--accent)}
