@@ -2836,6 +2836,870 @@
       "symbols": [
         "ensure_base_sequence_ports"
       ]
+    },
+    {
+      "id": "s01.assets-asseterror",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "AssetError"
+      ]
+    },
+    {
+      "id": "s01.run-vllm-capture-build-tiny-model",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "examples/run_vllm_capture.py",
+      "symbols": [
+        "build_tiny_model"
+      ]
+    },
+    {
+      "id": "s01.appendix-flash-attention-kernel-flash-attention-kernel",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/appendix_flash_attention_kernel.py",
+      "symbols": [
+        "flash_attention_kernel"
+      ]
+    },
+    {
+      "id": "s01.fab-intercept-spike-fabricate",
+      "repo": "../hat-system",
+      "commit": "d6204be05dde90148b7cd223e7b02d2659d930bb",
+      "path": "products/saw-03-hattorch/design/spikes/fab_intercept_spike.py",
+      "symbols": [
+        "Fabricate"
+      ]
+    },
+    {
+      "id": "s01.assets-rule-for",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "rule_for"
+      ]
+    },
+    {
+      "id": "s01.run-vllm-capture-main",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "examples/run_vllm_capture.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s01.appendix-flash-attention-kernel-report",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/appendix_flash_attention_kernel.py",
+      "symbols": [
+        "report"
+      ]
+    },
+    {
+      "id": "s01.fullfake-sampler-spike-hook-sample",
+      "repo": "../hat-system",
+      "commit": "d6204be05dde90148b7cd223e7b02d2659d930bb",
+      "path": "products/saw-03-hattorch/design/spikes/fullfake_sampler_spike.py",
+      "symbols": [
+        "hook_sample"
+      ]
+    },
+    {
+      "id": "s02.armb-opstream-parse-args",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/armb_opstream.py",
+      "symbols": [
+        "parse_args"
+      ]
+    },
+    {
+      "id": "s02.-grant-revision-grantrevisionstate",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/_grant_revision.py",
+      "symbols": [
+        "GrantRevisionState"
+      ]
+    },
+    {
+      "id": "s02.api-capture-forward",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/api.py",
+      "symbols": [
+        "capture_forward"
+      ]
+    },
+    {
+      "id": "s02.appendix-flash-attention-kernel-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/appendix_flash_attention_kernel.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s02.assets-diagnostic",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "s02.armb-opstream-main",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/armb_opstream.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s02.-grant-revision-revisiondict",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/_grant_revision.py",
+      "symbols": [
+        "RevisionDict"
+      ]
+    },
+    {
+      "id": "s02.canonical-a100-eval-evaluate",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/canonical_a100_eval.py",
+      "symbols": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "s03.canonical-a100-eval-main",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/canonical_a100_eval.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s03.build-matrix-confirmations",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_matrix.py",
+      "symbols": [
+        "confirmations"
+      ]
+    },
+    {
+      "id": "s03.dispatch-hatcapture",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/dispatch.py",
+      "symbols": [
+        "HatCapture"
+      ]
+    },
+    {
+      "id": "s03.build-matrix-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_matrix.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s03.modulectx-modulescope",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "ModuleScope"
+      ]
+    },
+    {
+      "id": "s03.build-viz-r-napkin",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_napkin"
+      ]
+    },
+    {
+      "id": "s03.modulectx-current-module-scope",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "current_module_scope"
+      ]
+    },
+    {
+      "id": "s03.build-viz-r-timeloop",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_timeloop"
+      ]
+    },
+    {
+      "id": "s04.modulectx-current-runtime-scope",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "current_runtime_scope"
+      ]
+    },
+    {
+      "id": "s04.build-viz-r-calculon",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_calculon"
+      ]
+    },
+    {
+      "id": "s04.assets-validate-manifest-schema",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "validate_manifest_schema"
+      ]
+    },
+    {
+      "id": "s04.modulectx-runtime-context",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "runtime_context"
+      ]
+    },
+    {
+      "id": "s04.build-viz-r-llmcompass",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_llmcompass"
+      ]
+    },
+    {
+      "id": "s04.assets-sourcebundle",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "SourceBundle"
+      ]
+    },
+    {
+      "id": "s04.modulectx-modulestack",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "ModuleStack"
+      ]
+    },
+    {
+      "id": "s04.build-viz-r-vidur",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_vidur"
+      ]
+    },
+    {
+      "id": "s05.assets-assetsource",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "AssetSource"
+      ]
+    },
+    {
+      "id": "s05.build-viz-r-deepflow",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_deepflow"
+      ]
+    },
+    {
+      "id": "s05.assets-assetpreset",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "AssetPreset"
+      ]
+    },
+    {
+      "id": "s05.build-viz-r-astra",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_astra"
+      ]
+    },
+    {
+      "id": "s05.assets-hardwareasset",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "HardwareAsset"
+      ]
+    },
+    {
+      "id": "s05.build-viz-r-cycle",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_cycle"
+      ]
+    },
+    {
+      "id": "s05.assets-assetcatalog",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "AssetCatalog"
+      ]
+    },
+    {
+      "id": "s05.build-viz-r-silicon",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/capability_map/build_viz.py",
+      "symbols": [
+        "r_silicon"
+      ]
+    },
+    {
+      "id": "s06.-grant-revision-revisionlist",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/_grant_revision.py",
+      "symbols": [
+        "RevisionList"
+      ]
+    },
+    {
+      "id": "s06.assets-list-assets",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "list_assets"
+      ]
+    },
+    {
+      "id": "s06.blocks-blockledger",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/blocks.py",
+      "symbols": [
+        "BlockLedger"
+      ]
+    },
+    {
+      "id": "s06.assets-derive-occurrences",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "derive_occurrences"
+      ]
+    },
+    {
+      "id": "s06.client-hatosclient",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/client.py",
+      "symbols": [
+        "HatosClient"
+      ]
+    },
+    {
+      "id": "s06.assets-validate-asset",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "validate_asset"
+      ]
+    },
+    {
+      "id": "s06.dataplane-memrecord",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/dataplane.py",
+      "symbols": [
+        "MemRecord"
+      ]
+    },
+    {
+      "id": "s06.assets-validate-frame-assembly",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/assets.py",
+      "symbols": [
+        "validate_frame_assembly"
+      ]
+    },
+    {
+      "id": "s07.case-studies-dgx-h100-report",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/case_studies_dgx_h100.py",
+      "symbols": [
+        "report"
+      ]
+    },
+    {
+      "id": "s07.case-study-design-tradeoff-design",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/case_study_design_tradeoff.py",
+      "symbols": [
+        "design"
+      ]
+    },
+    {
+      "id": "s07.case-study-design-tradeoff-cost",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/case_study_design_tradeoff.py",
+      "symbols": [
+        "cost"
+      ]
+    },
+    {
+      "id": "s07.case-study-design-tradeoff-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/case_study_design_tradeoff.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s07.deepep-h100-multinode-load-h100-twin",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_h100_multinode.py",
+      "symbols": [
+        "load_h100_twin"
+      ]
+    },
+    {
+      "id": "s07.deepep-h100-multinode-h100-deepep-fabric",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_h100_multinode.py",
+      "symbols": [
+        "h100_deepep_fabric"
+      ]
+    },
+    {
+      "id": "s07.deepep-h100-multinode-deep-ep-all-to-all-kernel",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_h100_multinode.py",
+      "symbols": [
+        "deep_ep_all_to_all_kernel"
+      ]
+    },
+    {
+      "id": "s07.deepep-h100-multinode-show-kernel",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_h100_multinode.py",
+      "symbols": [
+        "show_kernel"
+      ]
+    },
+    {
+      "id": "s08.deepep-h100-multinode-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_h100_multinode.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s08.checkpoint-checkpointerror",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "CheckpointError"
+      ]
+    },
+    {
+      "id": "s08.deepep-moe-fabric",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_moe.py",
+      "symbols": [
+        "fabric"
+      ]
+    },
+    {
+      "id": "s08.checkpoint-normalize-state-dtype-alias-v1",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "normalize_state_dtype_alias_v1"
+      ]
+    },
+    {
+      "id": "s08.deepep-moe-moe-layer",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_moe.py",
+      "symbols": [
+        "moe_layer"
+      ]
+    },
+    {
+      "id": "s08.checkpoint-canonical-bytes",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "canonical_bytes"
+      ]
+    },
+    {
+      "id": "s08.deepep-moe-show",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_moe.py",
+      "symbols": [
+        "show"
+      ]
+    },
+    {
+      "id": "s08.checkpoint-snapshotbinding",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "SnapshotBinding"
+      ]
+    },
+    {
+      "id": "s09.checkpoint-memberkey",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "MemberKey"
+      ]
+    },
+    {
+      "id": "s09.build-data-js-main",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v4-192-dashboard/build_data_js.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s09.modulectx-module-context",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/modulectx.py",
+      "symbols": [
+        "module_context"
+      ]
+    },
+    {
+      "id": "s09.checkpoint-snapshotmember",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "SnapshotMember"
+      ]
+    },
+    {
+      "id": "s09.build-v5-dashboard-build-dashboard-payload",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_dashboard_payload"
+      ]
+    },
+    {
+      "id": "s09.tensor-registry-dtype-str",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/tensor_registry.py",
+      "symbols": [
+        "dtype_str"
+      ]
+    },
+    {
+      "id": "s09.checkpoint-encode-snapshot-parts-v2",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "encode_snapshot_parts_v2"
+      ]
+    },
+    {
+      "id": "s09.build-v5-dashboard-render-markdown-to-html",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "render_markdown_to_html"
+      ]
+    },
+    {
+      "id": "s10.compare-opstream-parse-args",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/compare_opstream.py",
+      "symbols": [
+        "parse_args"
+      ]
+    },
+    {
+      "id": "s10.build-v5-dashboard-build-report-html",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_report_html"
+      ]
+    },
+    {
+      "id": "s10.compare-opstream-load-ledger-symbol-counts",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/compare_opstream.py",
+      "symbols": [
+        "load_ledger_symbol_counts"
+      ]
+    },
+    {
+      "id": "s10.build-v5-dashboard-build-index-html",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_index_html"
+      ]
+    },
+    {
+      "id": "s10.compare-opstream-load-armb-symbol-counts",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/compare_opstream.py",
+      "symbols": [
+        "load_armb_symbol_counts"
+      ]
+    },
+    {
+      "id": "s10.build-v5-dashboard-build-all",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_all"
+      ]
+    },
+    {
+      "id": "s10.compare-opstream-compare",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/compare_opstream.py",
+      "symbols": [
+        "compare"
+      ]
+    },
+    {
+      "id": "s10.build-v5-dashboard-parse-args",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "parse_args"
+      ]
+    },
+    {
+      "id": "s11.attention-observation-nativeattentionfactserror",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/attention_observation.py",
+      "symbols": [
+        "NativeAttentionFactsError"
+      ]
+    },
+    {
+      "id": "s11.dataplane-readresult",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/dataplane.py",
+      "symbols": [
+        "ReadResult"
+      ]
+    },
+    {
+      "id": "s11.deepep-moe-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/deepep_moe.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s11.tensor-registry-tensorregistry",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/capture/tensor_registry.py",
+      "symbols": [
+        "TensorRegistry"
+      ]
+    },
+    {
+      "id": "s11.attention-observation-attentionobservation",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/attention_observation.py",
+      "symbols": [
+        "AttentionObservation"
+      ]
+    },
+    {
+      "id": "s11.dataplane-memstore",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/dataplane.py",
+      "symbols": [
+        "MemStore"
+      ]
+    },
+    {
+      "id": "s11.demo-author-matmul",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/demo.py",
+      "symbols": [
+        "author_matmul"
+      ]
+    },
+    {
+      "id": "s11.event-evidence-bind-modeled-event",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/cost/event_evidence.py",
+      "symbols": [
+        "bind_modeled_event"
+      ]
+    },
+    {
+      "id": "s12.checkpoint-encode-snapshot-parts-v3",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "encode_snapshot_parts_v3"
+      ]
+    },
+    {
+      "id": "s12.compare-opstream-main",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/compare_opstream.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s12.attention-observation-bind-attention-observation",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/attention_observation.py",
+      "symbols": [
+        "bind_attention_observation"
+      ]
+    },
+    {
+      "id": "s12.demo-author-attention",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/examples/demo.py",
+      "symbols": [
+        "author_attention"
+      ]
+    },
+    {
+      "id": "s12.event-evidence-modeledeventbatch",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/cost/event_evidence.py",
+      "symbols": [
+        "ModeledEventBatch"
+      ]
+    },
+    {
+      "id": "s12.build-v5-dashboard-main",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "s12.checkpoint-decode-snapshot-payload-v2",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/checkpoint.py",
+      "symbols": [
+        "decode_snapshot_payload_v2"
+      ]
+    },
+    {
+      "id": "s12.guard-bypass-probe-parse-args",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "a100-control/guard_bypass_probe.py",
+      "symbols": [
+        "parse_args"
+      ]
     }
   ],
   "editions": [
@@ -2855,33 +3719,45 @@
         "design/privateuse1-meta-capture.html",
         "design/ir-lowering-pipeline.html",
         "design/host-v1-cpu-model.html",
+        "design/cuda-graph-eager-and-cupti.html",
         "design/collectives-and-parallelism.html",
         "design/granularity-providers.html",
         "hardware/hw-schema-overview.html",
         "hardware/sm-alu-isa-fields.html",
         "hardware/hat-graph-and-composition.html",
+        "hardware/pcie-nvlink-fabric-negotiation.html",
         "hardware/l2-and-scratchpad-pools.html",
         "hardware/plausibility-committee.html",
         "hardware/catalog-and-custom-silicon.html",
         "resource-plane/architecture.html",
+        "resource-plane/two-number-invariants-and-oom-proof.html",
         "resource-plane/hbm-accounting-and-kv-sizing.html",
         "resource-plane/event-ledger-and-snapshots.html",
         "kernels/folded-tiling-and-roofline.html",
+        "kernels/zigzag-oracle-and-mac-proofs.html",
         "kernels/service-work-and-unfolded-trace.html",
         "kernels/dense-attention-and-gdn.html",
         "kernels/deepseek-mla.html",
         "kernels/moe-and-deepep.html",
         "kernels/custom-kernel-tutorial.html",
         "sequence/lineage-state-laws.html",
+        "sequence/hma-528-token-hybrid-derivation.html",
         "sequence/kv-manager-and-vllm26-connector.html",
         "sequence/agentic-multiturn-scheduling.html",
         "sequence/four-tier-memory-spill.html",
+        "sequence/pcie-24dir-spill-physics.html",
         "benchmarks/hat-plane-workbench.html",
         "benchmarks/hat-validation-harness.html",
         "benchmarks/v5-a100-corpus.html",
         "benchmarks/stage-b1-cross-generation.html",
+        "benchmarks/blind-lock-v51-to-v52-postmortem.html",
         "benchmarks/codesign-studies-and-roadmap.html",
         "reference/python-api.html",
+        "reference/api-hat-schema.html",
+        "reference/api-hat-rp-and-ports.html",
+        "reference/api-hatir.html",
+        "reference/api-hattorch.html",
+        "reference/api-hat-sequence-and-validation.html",
         "reference/schemas-and-configs.html",
         "reference/cli-and-operations.html",
         "reference/evidence-explorer.html",
@@ -2905,33 +3781,45 @@
         "en/design/privateuse1-meta-capture.html",
         "en/design/ir-lowering-pipeline.html",
         "en/design/host-v1-cpu-model.html",
+        "en/design/cuda-graph-eager-and-cupti.html",
         "en/design/collectives-and-parallelism.html",
         "en/design/granularity-providers.html",
         "en/hardware/hw-schema-overview.html",
         "en/hardware/sm-alu-isa-fields.html",
         "en/hardware/hat-graph-and-composition.html",
+        "en/hardware/pcie-nvlink-fabric-negotiation.html",
         "en/hardware/l2-and-scratchpad-pools.html",
         "en/hardware/plausibility-committee.html",
         "en/hardware/catalog-and-custom-silicon.html",
         "en/resource-plane/architecture.html",
+        "en/resource-plane/two-number-invariants-and-oom-proof.html",
         "en/resource-plane/hbm-accounting-and-kv-sizing.html",
         "en/resource-plane/event-ledger-and-snapshots.html",
         "en/kernels/folded-tiling-and-roofline.html",
+        "en/kernels/zigzag-oracle-and-mac-proofs.html",
         "en/kernels/service-work-and-unfolded-trace.html",
         "en/kernels/dense-attention-and-gdn.html",
         "en/kernels/deepseek-mla.html",
         "en/kernels/moe-and-deepep.html",
         "en/kernels/custom-kernel-tutorial.html",
         "en/sequence/lineage-state-laws.html",
+        "en/sequence/hma-528-token-hybrid-derivation.html",
         "en/sequence/kv-manager-and-vllm26-connector.html",
         "en/sequence/agentic-multiturn-scheduling.html",
         "en/sequence/four-tier-memory-spill.html",
+        "en/sequence/pcie-24dir-spill-physics.html",
         "en/benchmarks/hat-plane-workbench.html",
         "en/benchmarks/hat-validation-harness.html",
         "en/benchmarks/v5-a100-corpus.html",
         "en/benchmarks/stage-b1-cross-generation.html",
+        "en/benchmarks/blind-lock-v51-to-v52-postmortem.html",
         "en/benchmarks/codesign-studies-and-roadmap.html",
         "en/reference/python-api.html",
+        "en/reference/api-hat-schema.html",
+        "en/reference/api-hat-rp-and-ports.html",
+        "en/reference/api-hatir.html",
+        "en/reference/api-hattorch.html",
+        "en/reference/api-hat-sequence-and-validation.html",
         "en/reference/schemas-and-configs.html",
         "en/reference/cli-and-operations.html",
         "en/reference/evidence-explorer.html",
@@ -2984,7 +3872,7 @@
   ],
   "docs_portal": {
     "search_index": "assets/search-index.json",
-    "min_doc_pages_per_edition": 44,
+    "min_doc_pages_per_edition": 56,
     "exclude_from_portal_chrome": [
       "deck/index.html",
       "deck/en.html"
@@ -2992,6 +3880,35 @@
     "require_sidebar_nav": true,
     "require_toc_nav": true,
     "require_prev_next_chain": true,
-    "require_lang_switch_mirror": true
+    "require_lang_switch_mirror": true,
+    "depth_exempt_pages": [
+      "index.html",
+      "reference/evidence-explorer.html",
+      "reference/publications-and-downloads.html",
+      "en/index.html",
+      "en/reference/evidence-explorer.html",
+      "en/reference/publications-and-downloads.html"
+    ],
+    "min_body_chars_per_edition": {
+      "ko": 1004779,
+      "en": 1400000
+    },
+    "min_non_exempt_body_chars_per_edition": {
+      "ko": 900000,
+      "en": 1250000
+    },
+    "min_doc_body_chars": {
+      "ko": 16500,
+      "en": 23000
+    },
+    "min_doc_words": {
+      "ko": 2900,
+      "en": 3200
+    },
+    "min_h3_per_doc": 12,
+    "require_h3_toc": true,
+    "max_repeated_block_ratio": 0.03,
+    "max_repeated_ngram_ratio": 0.05,
+    "ngram_size": 8
   }
 }
