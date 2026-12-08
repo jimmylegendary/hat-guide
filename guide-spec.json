@@ -1200,6 +1200,226 @@
       "digits": 0,
       "scale": 1,
       "unit": "cases"
+    },
+    {
+      "result_id": "state",
+      "name": "DenseTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/dense_gqa/points/0/state_bytes_per_rank",
+      "macro": "VDDenseTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "DenseEightKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/dense_gqa/points/1/state_bytes_per_rank",
+      "macro": "VDDenseEightKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "DenseSixteenKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/dense_gqa/points/2/state_bytes_per_rank",
+      "macro": "VDDenseSixteenKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "DenseThirtyTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/dense_gqa/points/3/state_bytes_per_rank",
+      "macro": "VDDenseThirtyTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "DenseSixtyFourKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/dense_gqa/points/4/state_bytes_per_rank",
+      "macro": "VDDenseSixtyFourKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "HybridTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/points/0/state_bytes_per_rank",
+      "macro": "VDHybridTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "HybridEightKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/points/1/state_bytes_per_rank",
+      "macro": "VDHybridEightKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "HybridSixteenKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/points/2/state_bytes_per_rank",
+      "macro": "VDHybridSixteenKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "HybridThirtyTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/points/3/state_bytes_per_rank",
+      "macro": "VDHybridThirtyTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "HybridSixtyFourKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/points/4/state_bytes_per_rank",
+      "macro": "VDHybridSixtyFourKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "LatentTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank512/points/0/state_bytes_per_rank",
+      "macro": "VDLatentTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "LatentEightKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank512/points/1/state_bytes_per_rank",
+      "macro": "VDLatentEightKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "LatentSixteenKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank512/points/2/state_bytes_per_rank",
+      "macro": "VDLatentSixteenKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "LatentThirtyTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank512/points/3/state_bytes_per_rank",
+      "macro": "VDLatentThirtyTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "LatentSixtyFourKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank512/points/4/state_bytes_per_rank",
+      "macro": "VDLatentSixtyFourKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "NarrowTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank256/points/0/state_bytes_per_rank",
+      "macro": "VDNarrowTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "NarrowEightKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank256/points/1/state_bytes_per_rank",
+      "macro": "VDNarrowEightKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "NarrowSixteenKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank256/points/2/state_bytes_per_rank",
+      "macro": "VDNarrowSixteenKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "NarrowThirtyTwoKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank256/points/3/state_bytes_per_rank",
+      "macro": "VDNarrowThirtyTwoKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "state",
+      "name": "NarrowSixtyFourKiState",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/mla_rank256/points/4/state_bytes_per_rank",
+      "macro": "VDNarrowSixtyFourKiState",
+      "digits": 0,
+      "scale": 1,
+      "unit": "B"
+    },
+    {
+      "result_id": "transfer",
+      "name": "RepairHbmShift",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/delta_pct_point/live_hbm_mape_pct_point",
+      "macro": "VDRepairHbmShift",
+      "digits": 4,
+      "scale": 1,
+      "unit": "pp"
+    },
+    {
+      "result_id": "transfer",
+      "name": "RepairSpanShift",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/delta_pct_point/makespan_mape_pct_point",
+      "macro": "VDRepairSpanShift",
+      "digits": 4,
+      "scale": 1,
+      "unit": "pp"
     }
   ],
   "derived_metrics": [
@@ -1623,6 +1843,18 @@
       "symbols": [
         "verify_reports"
       ]
+    },
+    {
+      "id": "schema.runtime-ports",
+      "repo": "../hat-schema",
+      "path": "hat_schema/r2_runtime_ports.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "register_runtime_ports",
+        "register_sequence_ports",
+        "DeviceRuntimePort",
+        "SequenceMaterializerPort"
+      ]
     }
   ],
   "editions": [
@@ -1656,25 +1888,25 @@
       "id": "overview-ko",
       "path": "downloads/hat-overview-ko.pptx",
       "kind": "pptx",
-      "min_slides": 24
+      "min_slides": 42
     },
     {
       "id": "overview-en",
       "path": "downloads/hat-overview-en.pptx",
       "kind": "pptx",
-      "min_slides": 24
+      "min_slides": 42
     },
     {
       "id": "whitepaper-ko",
       "path": "downloads/hat-whitepaper-ko.pdf",
       "kind": "pdf",
-      "min_pages": 25
+      "min_pages": 32
     },
     {
       "id": "whitepaper-en",
       "path": "downloads/hat-whitepaper-en.pdf",
       "kind": "pdf",
-      "min_pages": 25
+      "min_pages": 32
     }
   ],
   "required_zoom_levels": [

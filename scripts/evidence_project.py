@@ -120,6 +120,13 @@ def main():
         "/stage_b1/audit/canonical_4xa100_72case_non_regression/full_file_exact_match",
         "/stage_b1/unobserved_cells",
     ]
+    for family in ("dense_gqa", "hybrid_gdn_moe", "mla_rank512", "mla_rank256"):
+        base = f"/state_scaling_laws/curves/{family}"
+        for field in ("tokens_per_page", "kv_bytes_per_token_per_rank", "aligned_page_bytes", "active_recurrent_bytes"):
+            extra_pointers.append(f"{base}/{field}")
+        for index, point in enumerate(get_pointer(source, base + "/points")):
+            for field in ("tokens", "pages"):
+                extra_pointers.append(f"{base}/points/{index}/{field}")
     for cohort_index in (6, 7, 14, 15):
         for field in ("execution_mode", "concurrency", "kv_key", "partition"):
             extra_pointers.append(f"/regime_breakdowns/cohorts/{cohort_index}/{field}")

@@ -66,8 +66,8 @@ for lang in en ko; do
 
   pdf="$out_dir/whitepaper-$lang.pdf"
   pages=$(pdfinfo "$pdf" | awk '$1 == "Pages:" {print $2}')
-  if [[ ! $pages =~ ^[0-9]+$ ]] || (( pages < 25 )); then
-    printf '%s has %s pages; at least 25 are required\n' "$pdf" "${pages:-unknown}" >&2
+  if [[ ! $pages =~ ^[0-9]+$ ]] || (( pages < 32 )); then
+    printf '%s has %s pages; at least 32 are required\n' "$pdf" "${pages:-unknown}" >&2
     exit 1
   fi
 

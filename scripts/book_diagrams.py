@@ -63,7 +63,11 @@ def diagrams(en):
     for i, ((name,detail),(x,y)) in enumerate(zip(repos,positions)):
         attrs=f'role="button" tabindex="0" aria-pressed="{str(i==0).lower()}" aria-label="{name}" data-repo="{name}" data-detail="{escape(detail, quote=True)}"'
         g+=box(x,y,150,43,name,attrs=attrs)
-    parts["repos"]=fig("repos",268,g,t("저장소를 선택하면 입력과 책임을 확인할 수 있다.","Select a repository to inspect its contract."),
+    g += wire("M83 114v140h105", "repos") + box(193,235,258,38,"SequenceMaterializerPort")
+    g += wire("M451 254h95", "repos") + box(551,235,159,38,"hat-sequence")
+    g += wire("M83 254v53h105", "repos") + box(193,288,258,38,"DeviceRuntimePort")
+    g += wire("M451 307h95", "repos") + box(551,288,159,38,"HATTorch")
+    parts["repos"]=fig("repos",340,g,t("저장소를 선택하면 입력과 책임을 확인할 수 있다.","Select a repository to inspect its contract."),
       t("화살표는 코어 계약의 공급자에서 소비자로 향한다. 하단은 거버넌스·잡 제출·검증 경계다.","Arrows lead from core contract provider to consumer. The lower row shows governance, submission and validation."),True)+f'<p class="graph-detail" aria-live="polite">{repos[0][0]} — {repos[0][1]}</p>'
 
     parts["tile"]=fig("tile",190,chain("tile",["HBM","L2","SMEM A/B","Registers","MMA"],[t("외부 용량","Capacity"),t("타일 재사용","Tile reuse"),t("두 버퍼 교대","Double buffer"),t("누산 조각","Fragments"),t("행렬 누산","Accumulate")])+box(160,135,395,35,"SIMT  ·  SFU exp2f  ·  softmax",True)+wire("M500 113v18","tile"),

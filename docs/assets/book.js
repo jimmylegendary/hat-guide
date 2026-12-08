@@ -37,3 +37,22 @@ themeButton?.addEventListener('click', () => {
   try {localStorage.setItem('hat-theme', next);} catch {}
 });
 preference.addEventListener('change', e => { if (!localStorage.getItem('hat-theme')) theme(e.matches ? 'dark' : 'light'); });
+
+const explorer = document.getElementById('explorer');
+if (explorer) {
+  const search = explorer.querySelector('input');
+  const kind = explorer.querySelector('select');
+  const rows = [...explorer.querySelectorAll('[data-kind]')];
+  function filterEvidence() {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    for (const row of rows) {
+      row.hidden = (kind.value !== 'all' && row.dataset.kind !== kind.value) ||
+        !row.textContent.toLowerCase().includes(query);
+      if (!row.hidden) matches++;
+    }
+    explorer.querySelector('output').value = String(matches);
+  }
+  search.addEventListener('input', filterEvidence);
+  kind.addEventListener('change', filterEvidence);
+}

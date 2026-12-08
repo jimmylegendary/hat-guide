@@ -35,7 +35,7 @@ CITES = {
 }
 
 def P(ko,en):
-    return {"ko":ko,"en":en}
+    return {"ko":re.sub(r"\s+\.", ".", ko),"en":en}
 
 def S(i,z,sec,title,claim,bullets,talk,boundary,nxt,visual="text",cite=("ledger",),figure=None):
     if isinstance(claim,list):
@@ -443,6 +443,30 @@ for number, (title, claim, note, boundary) in enumerate(PLATES, 1):
 SLIDES = SLIDES[:-3] + EVIDENCE_SLIDES + SLIDES[-3:]
 
 
+# The new panels reuse the same labelled cells in the editable and web editions.
+def panel_slide(key, title, bullets, talk, caution):
+    return S(key, "Z2", P("공동설계", "Co-design"), title, P("", ""), bullets,
+             talk, caution, P("", ""), "diagram:" + key, ("ledger",))
+
+position = panel_slide("position", P("설계 질문을 두 축으로 배치한다", "Locate the design question on two axes"),
+    [P("좌우는 고정 작업과 런타임 선택을 구분한다.", "Columns distinguish fixed work from runtime-selected work."),
+     P("상하는 실측 비용과 분석 비용을 구분한다.", "Rows distinguish measured from analytical costs.")],
+    P("오른쪽 아래에서는 같은 트레이스의 호출을 새 트윈으로 평가한다.", "In the lower right, evaluate trace-selected invocations on a new twin."),
+    P("각 칸은 질문의 종류를 표시한다.", "Each cell describes a question, with no accuracy ranking."))
+playbook = panel_slide("playbook", P("브리지와 SMEM의 기여를 분리한다", "Separate bridge and SMEM effects"),
+    [P("동일 코호트에서 기준점과 결합점을 비교한다.", "Compare baseline and joint cells in a matched cohort."),
+     P("12/02-A1의 결합 변화는 +[[VDPilotDelta]] ms다.", "12/02-A1 gives a joint change of +[[VDPilotDelta]] ms.")],
+    P("같은 입력으로 단일 변경 두 조건을 실행해야 주효과와 상호작용을 나눌 수 있다.", "Run both single changes on identical inputs before estimating main effects or their interaction."),
+    P("빈 단일 변경 셀은 향후 실험이다.", "The single-change cells are proposed experiments."))
+budget = panel_slide("page-budget", P("같은 토큰 수에도 상태 예산은 다르다", "Equal token counts give unequal state budgets"),
+    [P("2048 토큰에서 dense GQA는 [[VDDenseTwoKiState]] B/rank다.", "At 2048 tokens dense GQA needs [[VDDenseTwoKiState]] B per rank."),
+     P("Hybrid는 [[VDHybridTwoKiState]] B/rank다.", "Hybrid needs [[VDHybridTwoKiState]] B per rank.")],
+    P("페이지 수를 올림한 뒤 recurrent 상태를 한 번 더한다.", "Round the page count up, then add active recurrent state once."),
+    P("이는 논리 상태 예산이다.", "These are logical state budgets."))
+SLIDES.insert(3, position)
+SLIDES.insert(next(i for i, s in enumerate(SLIDES) if s["id"] == "dse") + 1, playbook)
+SLIDES.insert(next(i for i, s in enumerate(SLIDES) if s["id"] == "sequence-state") + 1, budget)
+
 TABLE_A = [
 [P("Accel-Sim","Accel-Sim"),P("GPU 명령","GPU instructions"),P("Warp scheduler","Warp scheduler"),P("사이클 시뮬레이션","Cycle simulation"),P("GPU pipeline","GPU pipeline")],
 [P("LLMCompass","LLMCompass"),P("LLM 연산자","LLM operators"),P("Mapping search","Mapping search"),P("Tile model","Tile model"),P("Hardware template","Hardware template")],
@@ -569,6 +593,33 @@ ASSETS = {"hero":"hero-digital-twin.png","funnel":"multi-fidelity-funnel.png","t
 ASSETS.update({"fig"+str(i):"fig"+str(i)+".png" for i in range(1,9)})
 PALETTE = {"ink":"#202E2C","mute":"#53625D","paper":"#FAF9F4","panel":"#FFFEFA","brand":"#185E50","green":"#4F8168","gold":"#9D6B31","red":"#9D462D","lav":"#6E6882","rule":"#B6C1BA","dark":"#182420","darkpanel":"#202E29","lightink":"#EFECE0","lightmute":"#BCC9C0","lightbrand":"#9BD6BC","lightaccent":"#F3AC89"}
 
+# For each grid, cells read across the first row, then across the second.
+PANELS = {
+    "position": [P("고정 · 실측 커널", "Fixed · measured kernel"), P("런타임 · 서비스 계측", "Runtime · serving trace"),
+                 P("고정 · 타일 비용", "Fixed · tile model"), P("런타임 · HAT 트윈", "Runtime · HAT twin")],
+    "playbook": [P("기준 · 관측", "Baseline · observed"), P("브리지만 · 필요", "Bridge only · needed"),
+                 P("SMEM만 · 필요", "SMEM only · needed"), P("결합 · 관측", "Joint · observed")],
+    "page-budget": [P("길이 → 페이지", "Length → pages"), P("페이지 올림", "Round up pages"),
+                    P("페이지 × 바이트", "Pages × bytes"), P("활성 상태 가산", "Add active state")],
+    "why": [P("도착", "Arrivals"), P("KV 상주", "KV residency"), P("배치 선택", "Batch choice"), P("임계 경로", "Critical path")],
+    "objectives": [P("호출 보존", "Capture calls"), P("자원 회계", "Account resources"), P("독립 검증", "Validate independently"), P("설계점 비교", "Compare designs")],
+    "mla": [P("latent KV", "Latent KV"), P("L2 타일", "L2 tile"), P("head 간 재사용", "Cross-head reuse"), P("decode 비용", "Decode cost")],
+    "moe": [P("top-k 라우팅", "Top-k routing"), P("expert 정렬", "Expert alignment"), P("GEMM · 활성화", "GEMM · activation"), P("routed sum", "Routed sum")],
+    "regression-scope": [P("L1 · 논리량", "L1 · logical bytes"), P("64 · 물리", "64 · physical"), P("72 · 회귀", "72 · regression"), P("28 · 전이", "28 · transfer")],
+    "limits": [P("1 · 동일 조건 비교", "1 · matched comparison"), P("2 · 단일 요인 분리", "2 · isolate each factor"), P("3 · 사건 재생", "3 · event replay")],
+    "closing": [P("호출", "Invocation"), P("트윈", "Twin"), P("독립 관측", "Observation"), P("판정", "Verdict")],
+}
+for slide in SLIDES:
+    key = slide["id"]
+    if key not in PANELS:
+        continue
+    if key == "objectives":
+        slide["bullets"].append(P("동일 코호트의 설계점을 비교한다.", "Compare design points within a matched cohort."))
+    slide["visual"] = "diagram:" + key
+    DIAGRAMS[key] = {"title":slide["title"], "desc":slide["talk"], "edges":[],
+                     "nodes":[(12 + (j % 2)*355, 14 + (j // 2)*108, 333, 88, label, "hot" if j == 0 else "store")
+                              for j, label in enumerate(PANELS[key])]}
+
 def macro(metrics,name,field="formatted"):
     entry=metrics.get(name)
     if not isinstance(entry,dict) or field not in entry:
@@ -641,8 +692,8 @@ def notes(slide,lang,metrics):
     talk=expand(slide["talk"][lang],metrics).strip()
     boundary=expand(slide["boundary"][lang],metrics).strip()
     transition=expand(slide["next"][lang],metrics).strip()
-    question=QUESTIONS[slide["id"]][lang]
-    lead=(title.rstrip(".")+". "+claim).strip() if claim else title
+    question=QUESTIONS.get(slide["id"], P("", ""))[lang]
+    lead=(title.rstrip(". ") + ". " + claim).strip() if claim else title
     evidence=" ".join(b for b in bullets if b)
     return "\n\n".join(part for part in (lead,evidence,talk,question,boundary,transition) if part)
 
@@ -697,8 +748,8 @@ def connector_obj(ident,x1,y1,x2,y2):
 def diagram_objects(key,slide_id,lang):
     cfg=DIAGRAMS[key]
     nodes=cfg["nodes"]
-    scale=1.16
-    ox,oy=64,184
+    scale=0.79
+    ox,oy=361,218
     objects=[]
     for j,(a,b) in enumerate(cfg["edges"]):
         x,y,w,h,_,_=nodes[a]
@@ -718,7 +769,7 @@ def diagram_objects(key,slide_id,lang):
         fill,ink=PALETTE["paper"],PALETTE["ink"]
         if role=="hot": fill,ink=PALETTE["brand"],PALETTE["paper"]
         elif role in ("input","store"): fill,ink="#E9EEE7",PALETTE["ink"]
-        objects.append(shape_obj(slide_id+"-node-"+str(j),label[lang],ox+x*scale,oy+y*scale,w*scale,h*scale,fill,ink,12))
+        objects.append(shape_obj(slide_id+"-node-"+str(j),label[lang],ox+x*scale,oy+y*scale,w*scale,h*scale,fill,ink,11))
     return objects
 
 def caption_text(slide,lang):
@@ -739,7 +790,7 @@ def make_objects(slide,lang,metrics,job):
         objs.append(text_obj(slide["id"]+"-claim",claim,48,106,864,56,20,PALETTE["brand"],True))
     if visual == "matrix:stage-b1":
         cells = transfer_matrix(lang, metrics)
-        objs.append({"id": "transfer-matrix", "kind": "table", "frame": {"x":48,"y":174,"w":864,"h":175},
+        objs.append({"id": "transfer-matrix", "kind": "table", "frame": {"x":359,"y":177,"w":570,"h":210},
                      "z":1,"rotation":0,"visible":True,"content":{"rows":4,"cols":4,"cells":cells},
                      "style":{"header":True,"size":14}})
     elif visual=="table:compare-a" or visual=="table:compare-b":
@@ -747,13 +798,13 @@ def make_objects(slide,lang,metrics,job):
         heads=TABLE_HEADERS[key][lang]
         rows=table_rows(key,lang,metrics)
         cells=[heads]+rows
-        objs.append({"id":slide["id"]+"-table","kind":"table","frame":{"x":48,"y":158,"w":864,"h":266},"z":1,"rotation":0,"visible":True,"content":{"rows":len(cells),"cols":len(heads),"cells":cells},"style":{"header":True,"size":11.5}})
+        objs.append({"id":slide["id"]+"-table","kind":"table","frame":{"x":333,"y":157,"w":602,"h":325},"z":1,"rotation":0,"visible":True,"content":{"rows":len(cells),"cols":len(heads),"cells":cells},"style":{"header":True,"size":9.5}})
     elif visual.startswith("image:"):
         key=visual.split(":")[1]
         filename=ASSETS[key]
         if key.startswith("fig"):
             n=int(key[3:]); alt=PUBLIC_CHART_TITLES[n][lang]
-            frame={"x":48,"y":154,"w":864,"h":298}
+            frame={"x":359,"y":176,"w":570,"h":307}
         else:
             alt={"hero":P("실물 가속기와 대응하는 디지털 트윈","Digital twin paired with a physical accelerator"),
                  "funnel":P("다중 충실도 퍼널 개념 삽화","Concept illustration of a multi-fidelity funnel"),
@@ -766,35 +817,26 @@ def make_objects(slide,lang,metrics,job):
                 frame={"x":500,"y":178,"w":382,"h":232}
         objs.append({"id":slide["id"]+"-image","kind":"image","frame":frame,"z":1,"rotation":0,"visible":True,"content":{"asset":filename,"fit":"contain","alt":alt},"style":{}})
     elif visual=="equation":
-        objs.append({"id":slide["id"]+"-equation","kind":"equation","frame":{"x":76,"y":194,"w":780,"h":72},"z":1,"rotation":0,"visible":True,
-                     "content":{"latex":"D=A\\times B+C","alt":"D equals A times B plus C"},"style":{"size":30,"color":PALETTE["ink"],"align":"center"}})
-        objs.append(text_obj(slide["id"]+"-l2","L2_free = max(0, C_L2 - N_SM × scheds × C_L1)",76,286,780,42,18,PALETTE["brand"],True,True))
+        objs.append({"id":slide["id"]+"-equation","kind":"equation","frame":{"x":369,"y":194,"w":540,"h":72},"z":1,"rotation":0,"visible":True,
+                     "content":{"latex":"96-55.46875=40.53125","alt":"AD102 residual L2 in MiB"},"style":{"size":30,"color":PALETTE["ink"],"align":"center"}})
+        objs.append(text_obj(slide["id"]+"-l2","L2_free = max(0, C_L2 - N_SM × scheds × C_L1)",369,286,540,64,15,PALETTE["brand"],True,True))
     elif visual.startswith("diagram:"):
         objs.extend(diagram_objects(visual.split(":")[1],slide["id"],lang))
     elif visual.startswith("chart:"):
         key=visual.split(":")[1]
         cfg,formatted,raw=chart_values(key,metrics,lang)
         series=[{"name":s["name"],"values":raw[i]} for i,s in enumerate(cfg["series"])]
-        objs.append({"id":slide["id"]+"-chart","kind":"chart","frame":{"x":56,"y":184,"w":530,"h":276},"z":1,"rotation":0,"visible":True,
+        objs.append({"id":slide["id"]+"-chart","kind":"chart","frame":{"x":359,"y":182,"w":566,"h":264},"z":1,"rotation":0,"visible":True,
                      "content":{"chart_type":"bar","categories":cfg["categories"],"series":series},"style":{}})
         summary=" · ".join(cfg["categories"][i]+": "+formatted[0][i] for i in range(len(cfg["categories"])))
-        objs.append(text_obj(slide["id"]+"-values",summary,604,180,300,66,13,PALETTE["brand"],True))
+        objs.append(text_obj(slide["id"]+"-values",summary,359,451,566,42,12,PALETTE["brand"],True))
     bullets=[expand(b[lang],metrics) for b in slide["bullets"]]
-    x, y, width, height, gap, size = 52, 415, 850, 28, 30, 13
-    if visual == "matrix:stage-b1":
-        y, height, gap = 366, 35, 39
-    elif visual.startswith("chart:"):
-        x, y, width, height, gap, size = 604, 254, 300, 74, 78, 13
-    elif visual.startswith("table:"):
-        y, height, gap, size = 432, 27, 29, 12
-    elif slide.get("public_figure"):
-        y, height, gap = 457, 40, 43
-    elif visual in ("image:funnel", "image:tier"):
-        x, y, width, height, gap, size = 52, 182, 406, 58, 70, 16
-    elif visual == "text":
-        y, height, gap, size = 170, 68, 80, 21
+    width = 248 if visual.startswith("table:") else 276
+    gap = 76 if len(bullets) == 4 else 93
     for i, bullet in enumerate(bullets):
-        objs.append(text_obj(slide["id"]+"-bullet-"+str(i), "•  "+bullet, x, y+i*gap, width, height, size, PALETTE["ink"]))
+        top = (324 + i * 62) if slide["id"] == "cover" else 176 + i * gap
+        objs.append(text_obj(slide["id"]+"-mark-"+str(i), "•", 47, top, 14, 25, 14, PALETTE["brand"]))
+        objs.append(text_obj(slide["id"]+"-bullet-"+str(i), bullet, 65, top, 390 if slide["id"] == "cover" else width, 58 if slide["id"] == "cover" else gap-3, 15, PALETTE["ink"]))
     cap=caption_text(slide,lang)
     if cap:
         label=("Public Figure "+str(slide["public_figure"])) if slide.get("public_figure") else ("Selected series "+str(slide["figure"]))
@@ -861,7 +903,7 @@ def html_visual(slide,lang,metrics):
         out.extend('<th scope="col">'+html.escape(h)+'</th>' for h in heads)
         out.append("</tr></thead><tbody>")
         for row in rows:
-            out.append("<tr>"+"".join("<td>"+html.escape(cell)+"</td>" for cell in row)+"</tr>")
+            out.append("<tr>"+"".join('<td data-label="'+html.escape(label,quote=True)+'">'+html.escape(cell)+"</td>" for label,cell in zip(heads,row))+"</tr>")
         out.append("</tbody></table></div>")
         return "".join(out)
     if visual.startswith("diagram:"):
@@ -881,7 +923,7 @@ def html_visual(slide,lang,metrics):
         cap=P("테스트 경계와 실물 사양을 구분한다.","Separates test boundaries from physical specifications.")[lang]
         return '<figure class="visual-image"><img src="../assets/illustrations/tiered-memory-hierarchy.png" alt="'+html.escape(P("메모리 티어","Memory tiers")[lang])+'"><figcaption>'+html.escape(cap)+'</figcaption></figure>'
     if visual=="equation":
-        return '<div class="equation-card"><strong>D = A × B + C</strong><code>L2_free = max(0, C_L2 − N_SM × scheds × C_L1)</code></div>'
+        return '<div class="equation-card"><strong>AD102 · 96 − 55.46875 = 40.53125 MiB</strong><code>L2_free = max(0, C_L2 − N_SM × scheds × C_L1)</code></div>'
     return ""
 
 def html_notes(slide,lang,metrics):
@@ -917,7 +959,7 @@ def build_html(lang,metrics):
         active=" active" if i==0 else ""
         claim_block='' '<p class="claim">'+claim+'</p>' if claim else ""
         visual_block=('<div class="visual">'+visual+caption+'</div>') if visual else caption
-        slides.append('<section class="slide '+s["visual"].split(":")[0]+active+'" id="slide-'+str(i+1)+'" data-title="'+html.escape(title,quote=True)+'" data-zoom="'+s["zoom"]+'" aria-label="'+html.escape(title,quote=True)+'">'
+        slides.append('<section class="slide '+s["visual"].split(":")[0]+active+'" id="slide-'+str(i+1)+'" data-slide-id="'+s["id"]+'" data-title="'+html.escape(title,quote=True)+'" data-zoom="'+s["zoom"]+'" aria-label="'+html.escape(title,quote=True)+'">'
           '<div class="slide-head"><p class="eyebrow">'+html.escape(section)+' <span class="zoom-tag">'+s["zoom"]+'</span></p><h1>'+html.escape(title)+'</h1>'+claim_block+'</div>'
           '<div class="slide-body"><ul class="points">'+bullets+'</ul>'+visual_block+'</div>'
           '<aside class="notes" hidden>'+html_notes(s,lang,metrics)+'</aside><p class="folio">'+str(i+1).zfill(2)+' / '+str(len(SLIDES))+'</p></section>')

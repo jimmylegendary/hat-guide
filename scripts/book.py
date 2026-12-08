@@ -4,12 +4,13 @@ import json
 from html import escape
 from pathlib import Path
 from book_diagrams import diagrams
+from explorer import explorer
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUGS = ["01-runtime","02-hardware","03-kernels","04-state","05-validation"]
 
 
-def edition(lang, metrics, references):
+def edition(lang, metrics, references, bindings):
     en = lang == "en"
     def t(ko, english):
         return english if en else ko
@@ -65,16 +66,7 @@ def edition(lang, metrics, references):
     z1 += figures["runtime"]+p("vLLM v0.26의 Platform은 장치 진입점을, AttentionBackend는 attention 경로를, CustomOp는 확장 연산을 연결한다. HatPolicySequenceKVConnector는 스케줄러와 워커가 같은 슬롯 크기로 상태 이동을 해석하게 한다. 설치 후 모듈 import 시점의 후킹과 PrivateUse1 디스패치로 HATTorch에 도달하면 Meta/hat:0에서 형상·자료형·호출을 기록한다. 이 캡처 경로의 물리 GPU 할당은 0 B다. 트윈에서 회계할 바이트는 따로 남는다.",
            "In vLLM v0.26, Platform provides the device entry, AttentionBackend routes attention and CustomOp connects extension operations. HatPolicySequenceKVConnector gives scheduler and worker a common slot size for state transfers. Post-install/import hooks and PrivateUse1 dispatch reach HATTorch, where Meta/hat:0 preserves shapes, dtypes and calls. Physical GPU allocation on this capture path is 0 B. The simulated state still consumes capacity in the twin.")
     z1 += h("누가 무엇을 소유하는가","Who owns each contract?")+figures["repos"]
-    z1 += '<details><summary>'+t("저장소별 고정 커밋과 소스 계약 펼치기","Inspect pinned revisions and source contracts")+'</summary>'
-    repo_names = sorted({Path(ref["repo"]).name for ref in references})
-    for repo in repo_names:
-        group = [ref for ref in references if Path(ref["repo"]).name == repo]
-        z1 += f'<h4>{escape(repo)}</h4><code>{escape(group[0]["commit"])}</code><ul>'
-        for ref in group:
-            symbols = ", ".join(ref["symbols"])
-            z1 += f'<li data-code-ref="{escape(ref["id"])}"><code>{escape(symbols)}</code><br><small>{escape(ref["path"])}</small></li>'
-        z1 += '</ul>'
-    z1 += '</details>'
+    z1 += '<p><a href="#explorer">'+t("포트와 소스 심볼 검색","Search ports and source symbols")+'</a></p>'
     z1 += check("새 모델이 기존 연산만 조합한다면 무엇을 바꿔야 할까? 같은 디스패치를 재사용하고 새 형상과 상태 표현이 계약을 통과하는지 검사한다.","A new model composes existing primitives. Reuse the dispatch path, then check that its shapes and state representation pass the contracts.")+step("#physics","트윈과 타일이 시간을 결정하는 과정","Follow the twin and tile into the timing model")
 
     z2=h("하드웨어 입력을 결정하는 두 경계","Two boundaries in the hardware description")+p("트윈의 .hw 파일은 대역폭과 용량, 스케줄러 수, 실행 장치의 처리율을 공급한다. strict_zero_fallback=True에서는 필요한 값이 빠지면 소스까지 돌아가야 한다. 영구적으로 재사용할 수 있는 L2 풀은 max(0, C_L2 − N_SM × scheds × C_L1)이다. 스트리밍에 배정한 몫은 두 번째 타일에 다시 줄 수 없다.",
@@ -149,6 +141,7 @@ def edition(lang, metrics, references):
 <main><div class="hero"><div><p class="series">Hardware Abstraction Toolkit</p><h1>{title}</h1><p class="sub">{t("vLLM 요청 하나를 따라가며 하드웨어 설계가 토큰 지연과 메모리 사용량을 바꾸는 과정을 살펴본다.","Follow a vLLM request through scheduling, kernel execution and memory residency to see where a hardware change alters token latency.")}</p><div class="hero-actions"><a href="#overview">{t("웹북 읽기","Read the book")} ↓</a><a href="#downloads">{t("백서와 슬라이드","Whitepaper & slides")}</a></div></div>
 <figure><img width="1672" height="941" src="{prefix}assets/illustrations/hero-digital-twin.png" alt="{t('실물 가속기 위에 겹쳐 그린 디지털 트윈','A wireframe twin above the physical accelerator')}"><figcaption>{t("물리 장치와 트윈의 대응을 표현한 개념 삽화","A physical accelerator and its model · concept illustration")}</figcaption></figure></div>
 <div class="layout"><nav class="rail" aria-label="{t('웹북 목차','Book contents')}"><strong>{t("목차","Contents")}</strong><ul>{toc}</ul><p>{t('읽기 깊이','Reading depth')}</p><div class="filter">{filters}</div></nav><article>{chapters}
+{explorer(lang, metrics, references, bindings)}
 <section id="downloads" class="downloads"><h2>{t("백서와 발표 자료","Whitepapers and presentations")}</h2><p>{t("인쇄용 PDF와 편집 가능한 PowerPoint를 내려받거나 브라우저에서 발표자 노트와 함께 읽을 수 있다.","Download the print edition or editable slides, or present in the browser with speaker notes.")}</p><a href="{deck}">{t("웹 프레젠터 열기","Open web presenter")} →</a><ul>{downloads}</ul></section><footer>HAT Guide · {t('한국어판','English edition')}</footer></article></div></main></body></html>'''
 
 
@@ -157,8 +150,10 @@ if __name__ == "__main__":
     parser.add_argument("metrics", type=Path)
     args = parser.parse_args()
     metrics = json.loads(args.metrics.read_text())
-    references = json.loads((ROOT / "guide-spec.json").read_text())["code_refs"]
+    spec = json.loads((ROOT / "guide-spec.json").read_text())
+    references = spec["code_refs"]
+    bindings = {row["macro"]: row for row in spec["metrics"] + spec["derived_metrics"]}
     for lang, rel in [("ko","docs/index.html"),("en","docs/en/index.html")]:
         output = ROOT / rel
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(edition(lang, metrics, references),encoding="utf-8")
+        output.write_text(edition(lang, metrics, references, bindings),encoding="utf-8")

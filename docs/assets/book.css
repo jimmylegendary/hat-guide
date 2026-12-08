@@ -6,3 +6,13 @@
 @media print{.mast nav,.rail,.hero-actions,.step,.skip{display:none}.layout,.hero{display:block}.chapter[hidden]{display:block}.bookfig svg,img{break-inside:avoid}}
 
 .diagram-scroll{overflow-x:auto;max-width:100%}@media(max-width:620px){.bookfig .diagram-scroll svg{width:620px;max-width:none}}
+
+#explorer {margin:3rem 0;min-width:0}
+#explorer label {display:inline-block;margin:0 1em .6em 0}
+#explorer input,#explorer select {font:inherit;max-width:100%}
+.evidence-rows {max-height:32rem;overflow:auto;list-style:none;padding:0}
+.evidence-rows li {padding:.7rem .4rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.evidence-rows code {white-space:normal;overflow-wrap:anywhere}
+.walkthrough {margin:2rem 0;padding:1.2rem;border-inline-start:3px solid var(--brand);overflow-wrap:anywhere}
+.walkthrough li {margin:.65em 0}
+.walkthrough table {font-variant-numeric:tabular-nums}

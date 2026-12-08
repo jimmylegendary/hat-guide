@@ -123,7 +123,134 @@
       "hybrid_gdn_moe": {
         "tokens_per_page": 528,
         "aligned_page_bytes": 21626880,
-        "active_recurrent_bytes": 16097280
+        "active_recurrent_bytes": 16097280,
+        "points": [
+          {
+            "state_bytes_per_rank": 102604800,
+            "tokens": 2048,
+            "pages": 4
+          },
+          {
+            "state_bytes_per_rank": 362127360,
+            "tokens": 8192,
+            "pages": 16
+          },
+          {
+            "state_bytes_per_rank": 708157440,
+            "tokens": 16384,
+            "pages": 32
+          },
+          {
+            "state_bytes_per_rank": 1378590720,
+            "tokens": 32768,
+            "pages": 63
+          },
+          {
+            "state_bytes_per_rank": 2719457280,
+            "tokens": 65536,
+            "pages": 125
+          }
+        ],
+        "kv_bytes_per_token_per_rank": 10240
+      },
+      "dense_gqa": {
+        "points": [
+          {
+            "state_bytes_per_rank": 67108864,
+            "tokens": 2048,
+            "pages": 128
+          },
+          {
+            "state_bytes_per_rank": 268435456,
+            "tokens": 8192,
+            "pages": 512
+          },
+          {
+            "state_bytes_per_rank": 536870912,
+            "tokens": 16384,
+            "pages": 1024
+          },
+          {
+            "state_bytes_per_rank": 1073741824,
+            "tokens": 32768,
+            "pages": 2048
+          },
+          {
+            "state_bytes_per_rank": 2147483648,
+            "tokens": 65536,
+            "pages": 4096
+          }
+        ],
+        "tokens_per_page": 16,
+        "kv_bytes_per_token_per_rank": 32768,
+        "aligned_page_bytes": 524288,
+        "active_recurrent_bytes": 0
+      },
+      "mla_rank512": {
+        "points": [
+          {
+            "state_bytes_per_rank": 63700992,
+            "tokens": 2048,
+            "pages": 128
+          },
+          {
+            "state_bytes_per_rank": 254803968,
+            "tokens": 8192,
+            "pages": 512
+          },
+          {
+            "state_bytes_per_rank": 509607936,
+            "tokens": 16384,
+            "pages": 1024
+          },
+          {
+            "state_bytes_per_rank": 1019215872,
+            "tokens": 32768,
+            "pages": 2048
+          },
+          {
+            "state_bytes_per_rank": 2038431744,
+            "tokens": 65536,
+            "pages": 4096
+          }
+        ],
+        "tokens_per_page": 16,
+        "kv_bytes_per_token_per_rank": 31104,
+        "aligned_page_bytes": 497664,
+        "active_recurrent_bytes": 0
+      },
+      "mla_rank256": {
+        "points": [
+          {
+            "state_bytes_per_rank": 35389440,
+            "tokens": 2048,
+            "pages": 128
+          },
+          {
+            "state_bytes_per_rank": 141557760,
+            "tokens": 8192,
+            "pages": 512
+          },
+          {
+            "state_bytes_per_rank": 283115520,
+            "tokens": 16384,
+            "pages": 1024
+          },
+          {
+            "state_bytes_per_rank": 566231040,
+            "tokens": 32768,
+            "pages": 2048
+          },
+          {
+            "state_bytes_per_rank": 1132462080,
+            "tokens": 65536,
+            "pages": 4096
+          }
+        ],
+        "tokens_per_page": 16,
+        "kv_bytes_per_token_per_rank": 17280,
+        "aligned_page_bytes": 276480,
+        "active_recurrent_bytes": 0
       }
     }
   },
@@ -158,6 +285,10 @@
         "sign_cancellation_count": {
           "v51": 5,
           "v52": 4
+        },
+        "delta_pct_point": {
+          "live_hbm_mape_pct_point": 0.0265,
+          "makespan_mape_pct_point": -387.4583
         }
       },
       "by_assembly_x_lineage": {
