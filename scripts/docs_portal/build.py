@@ -1,6 +1,6 @@
 """Generate both portal editions from a Veridraft metrics-only build."""
 import argparse
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import posixpath
@@ -13,6 +13,7 @@ from diagrams import diagrams
 from fields import FIELDS
 from examples import EXAMPLES
 from explorer import ROLES
+from scopes import scope
 from walkthroughs import EXAMPLES as WALKS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,7 +55,9 @@ def render(slug, lang, spec, metrics, index):
     def metric(name):
         return f'<span data-vd="{name}">{escape(metrics[name]["formatted"])}</span>'
     def expand(s):
-        return re.sub(r"\[\[(VD\w+)\]\]", lambda m: metric(m[1]), escape(s))
+        text = escape(unescape(s))
+        text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+        return re.sub(r"\[\[(VD\w+)\]\]", lambda m: metric(m[1]), text)
     row = PAGES[slug]
     name, lead = row[1 + en], row[3 + en]
     key = slug.split("/")[-1]
@@ -140,7 +143,11 @@ def render(slug, lang, spec, metrics, index):
                     desc = f'<p>{role}</p><code>{escape(", ".join(record["symbols"]))}</code><p>{Path(record["repo"]).name} · {record["path"]}<br>{record["commit"]}</p>'
                 else:
                     source_path = record.get("pointer") or f'{record["op"]}({record["numerator"]}, {record["denominator"]})'
-                    desc = f'<p>{record.get("result_id","derived")} · {metric(ident)} {metrics[ident]["unit"]}</p><code>{escape(source_path)}</code>'
+                    cohort, denominator, grade = scope(record,metrics,en)
+                    desc = (f'<p>{metric(ident)} {metrics[ident]["unit"]}</p><dl>'
+                            f'<dt>{t("코호트","Cohort")}</dt><dd>{escape(cohort)}</dd>'
+                            f'<dt>{t("분모·단위","Denominator / basis")}</dt><dd>{escape(denominator)}</dd>'
+                            f'<dt>{t("근거 등급","Evidence grade")}</dt><dd>{grade}</dd></dl><code>{escape(source_path)}</code>')
                 entry(ident,ident,plain(desc))
                 attr = f' data-code-ref="{ident}"' if code else ""
                 items.append(f'<div class="record"{attr}><h3 id="{ident}">{ident}</h3>{desc}</div>')

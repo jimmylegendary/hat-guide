@@ -285,7 +285,7 @@ GUIDES = {
                     "zoom": "Z3", "title": "MLA·MoE 예제와 DeepEP 경계",
                     "transition": "일반 tile 모델을 실제 빌더에 연결합니다. 마지막 체크포인트는 계산되는 비용과 거부되는 비용을 구분합니다.",
                     "body": [
-                        ("실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. <a href=\"../examples/kernel_costs.py\">예제 소스 열기</a> · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다.", "hatir.mla-decode-latent"),
+                        ("실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다.", "hatir.mla-decode-latent"),
                         ("MLA 빌더는 `[B,H,D_lat]` query와 단일 공유 latent KV head를 검사한 뒤 QK MMA, softmax SIMT/SFU, PV MMA, split-KV combine을 비용화합니다. MoE 빌더는 명시한 입력 shape와 top-k 계약을 검증해 fused stage DAG를 만듭니다.", "hatir.fused-moe"),
                         ("DeepEP은 in-tree wrapper가 제공하는 payload dtype, token-copy 범위, capacity slots, metadata, dispatch/combine topology까지만 도출합니다. RDMA/IB kernel body는 외부 라이브러리에 있고 fabric cost model이 그 hierarchy를 나타내지 못하므로 `k_deep_ep`는 `DeepEPUnsupportedBoundary`로 닫습니다.", "hatir.deep-ep-cost-boundary"),
                         ("유효한 입력은 `derive_deep_ep_contract`로 검사할 수 있습니다. 그 결과는 지원된 계약이지 외부 통신 비용이 아닙니다. 특히 EP>1은 inner NVLink와 필요한 outer RDMA/IB가 참여자 수를 정확히 닫아야 합니다.", "hatir.derive-deepep-contract"),
@@ -343,7 +343,7 @@ GUIDES = {
                     "zoom": "Z3", "title": "MLA, MoE, and the DeepEP boundary",
                     "transition": "Connect the general tile model to actual builders. The final checkpoint separates computed cost from rejected cost.",
                     "body": [
-                        ("The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency. <a href=\"../../examples/kernel_costs.py\">Open the example source</a>; pass the local twin-bundle directory when running it.", "hatir.mla-decode-latent"),
+                        ("The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency.; pass the local twin-bundle directory when running it.", "hatir.mla-decode-latent"),
                         ("The MLA builder checks `[B,H,D_lat]` queries and one shared latent KV head, then costs QK MMA, softmax SIMT/SFU, PV MMA, and split-KV combine. The MoE builder validates explicit input shapes and top-k contract before deriving the fused stage DAG.", "hatir.fused-moe"),
                         ("DeepEP derives only the payload dtype, token-copy bounds, capacity slots, metadata, and dispatch/combine topology exposed by its in-tree wrapper. The RDMA/IB kernel body is external, and the fabric model cannot represent that hierarchy, so `k_deep_ep` fails closed with `DeepEPUnsupportedBoundary`.", "hatir.deep-ep-cost-boundary"),
                         ("Valid inputs can be checked with `derive_deep_ep_contract`. That result is a supported contract, not an external communication cost. For EP>1, inner NVLink and required outer RDMA/IB levels must close the participant count exactly.", "hatir.derive-deepep-contract"),

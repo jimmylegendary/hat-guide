@@ -112,3 +112,6 @@ dialog input {width:100%;border:1px solid var(--line);border-radius:6px;padding:
   main{padding:24px 18px 40px}.routes,.neighbors{flex-direction:column}.art{max-height:190px}
   th,td{white-space:nowrap}.tools [data-docs-search]{font-size:.85rem}.note{padding:12px}
 }
+.record dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;font-size:.85rem}
+.record dt {color:var(--muted)}
+.record dd {margin:0}

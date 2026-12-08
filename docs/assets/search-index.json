@@ -97,7 +97,7 @@
       "path": "getting-started/quickstart.html",
       "anchor": "implementation",
       "title": "연산을 계층에 놓는다",
-      "text": "커널 빌더는 shape와 dtype에서 작업량을 구성하고, 트윈에서 memory/compute tier를 선택합니다. HATIR L2는 CUDA 실행을 수행하지 않고 분석 plan을 만듭니다. hatir.derive-multilevel 기본 행렬 연산은 `D = A × B + C`입니다. 타일은 전체 행렬을 작은 출력 블록과 축소 구간으로 나눠 중간 결과를 재사용 가능한 저장소에 유지합니다. hatir.mla-prefill shape는 계산 도메인을 정합니다. tile은 저장소 경계에서 한 번에 다루는 부분 문제입니다. 계산 수와 bytes는 서로 다른 비용 항목입니다."
+      "text": "커널 빌더는 shape와 dtype에서 작업량을 구성하고, 트윈에서 memory/compute tier를 선택합니다. HATIR L2는 CUDA 실행을 수행하지 않고 분석 plan을 만듭니다. hatir.derive-multilevel 기본 행렬 연산은 D = A × B + C입니다. 타일은 전체 행렬을 작은 출력 블록과 축소 구간으로 나눠 중간 결과를 재사용 가능한 저장소에 유지합니다. hatir.mla-prefill shape는 계산 도메인을 정합니다. tile은 저장소 경계에서 한 번에 다루는 부분 문제입니다. 계산 수와 bytes는 서로 다른 비용 항목입니다."
     },
     {
       "edition": "ko",
@@ -181,7 +181,7 @@
       "path": "concepts/multi-fidelity.html",
       "anchor": "implementation",
       "title": "후보와 증거를 구분한다",
-      "text": "HAT Plane은 `.hw` 트윈과 kernel 계획을 바꿔 비용·trade-off를 탐색하는 워크벤치입니다. `canonical_passthrough`는 비교 기준 경로를 그대로 전달하는 계약이므로, 새 모델이나 새 커널의 실측 성공을 대신하지 않습니다. plane.build-matrix HAT Validation은 독립 실행에서 증거 identity, 그래프·자원 산출물, gate verdict를 대조하고 봉인합니다. 한쪽의 Pareto 후보가 다른 쪽의 독립 검증을 통과했다는 뜻은 아닙니다. validation.evaluate-verdict DSE는 무엇을 비교할지 고릅니다. Validation은 선언·예측·측정 결과가 계약과 맞는지 검사합니다. 후보가 좋아 보이는 것과 검증된 것은 다른 상태입니다."
+      "text": "HAT Plane은 .hw 트윈과 kernel 계획을 바꿔 비용·trade-off를 탐색하는 워크벤치입니다. canonical_passthrough는 비교 기준 경로를 그대로 전달하는 계약이므로, 새 모델이나 새 커널의 실측 성공을 대신하지 않습니다. plane.build-matrix HAT Validation은 독립 실행에서 증거 identity, 그래프·자원 산출물, gate verdict를 대조하고 봉인합니다. 한쪽의 Pareto 후보가 다른 쪽의 독립 검증을 통과했다는 뜻은 아닙니다. validation.evaluate-verdict DSE는 무엇을 비교할지 고릅니다. Validation은 선언·예측·측정 결과가 계약과 맞는지 검사합니다. 후보가 좋아 보이는 것과 검증된 것은 다른 상태입니다."
     },
     {
       "edition": "ko",
@@ -293,7 +293,7 @@
       "path": "concepts/epistemic-hygiene.html",
       "anchor": "implementation",
       "title": "비교 가능한 cohort와 Pareto 보호",
-      "text": "Pareto 비교는 같은 모델 계보·하드웨어·실행 모드처럼 동질 조건을 유지한 cohort 안에서 해야 합니다. 다른 cohort의 points를 한 front에 섞으면 자원이나 정확도 차이가 최적화 효과처럼 보일 수 있습니다. plane.extract-kpis HAT Plane의 matrix builder는 입력 조건을 명시적으로 확장하고, physics monotonicity 검사로 단순한 용량·대역폭 변경이 반대 방향 결과를 내는 오류를 찾습니다. plane.physics-monotonicity 1:1 `canonical_passthrough`는 기준 경로의 identity를 보존합니다. cohort key는 비교 전에 고정합니다. Pareto front는 동일한 목적·제약 정의에서만 해석합니다."
+      "text": "Pareto 비교는 같은 모델 계보·하드웨어·실행 모드처럼 동질 조건을 유지한 cohort 안에서 해야 합니다. 다른 cohort의 points를 한 front에 섞으면 자원이나 정확도 차이가 최적화 효과처럼 보일 수 있습니다. plane.extract-kpis HAT Plane의 matrix builder는 입력 조건을 명시적으로 확장하고, physics monotonicity 검사로 단순한 용량·대역폭 변경이 반대 방향 결과를 내는 오류를 찾습니다. plane.physics-monotonicity 1:1 canonical_passthrough는 기준 경로의 identity를 보존합니다. cohort key는 비교 전에 고정합니다. Pareto front는 동일한 목적·제약 정의에서만 해석합니다."
     },
     {
       "edition": "ko",
@@ -454,7 +454,7 @@
       "path": "hardware/hw-schema-overview.html",
       "anchor": "implementation",
       "title": "그래프에서 대상 스택으로",
-      "text": "`LevelGraph`는 component tree와 여러 execution target을 유지합니다. 하나의 연산 비용을 계산할 때는 `stack(target)`처럼 선택한 대상의 외부 메모리부터 compute leaf까지 경로를 명시합니다. schema.level-graph `LevelStack`은 선택된 실행 경로의 순서형 투영입니다. `validate_twin`은 구조적 오류를 찾아내지만 누락된 물리 파라미터를 측정하거나 비용 모델로 채우지는 않습니다. schema.validate-twin 다중 대상 트윈은 대상 ID를 요구합니다. Memory capacity와 bandwidth는 선택된 stack에 속한 값만 씁니다. 잘못된 트윈과 불완전한 근거를 같은 상태로 취급하지 않습니다."
+      "text": "LevelGraph는 component tree와 여러 execution target을 유지합니다. 하나의 연산 비용을 계산할 때는 stack(target)처럼 선택한 대상의 외부 메모리부터 compute leaf까지 경로를 명시합니다. schema.level-graph LevelStack은 선택된 실행 경로의 순서형 투영입니다. validate_twin은 구조적 오류를 찾아내지만 누락된 물리 파라미터를 측정하거나 비용 모델로 채우지는 않습니다. schema.validate-twin 다중 대상 트윈은 대상 ID를 요구합니다. Memory capacity와 bandwidth는 선택된 stack에 속한 값만 씁니다. 잘못된 트윈과 불완전한 근거를 같은 상태로 취급하지 않습니다."
     },
     {
       "edition": "ko",
@@ -496,7 +496,7 @@
       "path": "hardware/l2-and-scratchpad-pools.html",
       "anchor": "implementation",
       "title": "기본값을 닫고 링크를 협상한다",
-      "text": "Strict twin에서는 `strict_zero_fallback=True`로 선언되지 않은 값의 조용한 대체를 막습니다. 값이 없으면 해당 경로는 unresolved 또는 실패로 남아야 합니다. 물리 필드의 의미와 역할 기본 residency는 `Level`에서 따로 정의됩니다. schema.level Persistent L2 working pool은 `max(0, C_L2 − N_SM × scheds × C_L1)`로 산정합니다. 이 식은 SM별 scheduler가 점유하는 L1 working set을 L2 총용량에서 먼저 빼는 보수적 잔여 용량입니다. 음수 잔여는 사용 가능 용량 0으로 닫습니다. hatir.derive-multilevel 보드 해석기는 카드 최대 PCIe 세대와 실제 협상 세대 중 작은 값을 사용합니다. `resolve_board_from_nvidia_smi_outputs`가 link 값을 읽고, `_finalize_resolution`이 effective link를 닫습니다. 폭도 같은 원칙으로 처리합니다. schema.finalize-board-link L2와 L1은 용량·재사용 경계가 다른 계층입니다. 카드 사양의 최대 링크와 실제 협상 링크는 혼용하지 않습니다. 누락 필드에 fallback을 넣기보다 계약을 실패시킵니다."
+      "text": "Strict twin에서는 strict_zero_fallback=True로 선언되지 않은 값의 조용한 대체를 막습니다. 값이 없으면 해당 경로는 unresolved 또는 실패로 남아야 합니다. 물리 필드의 의미와 역할 기본 residency는 Level에서 따로 정의됩니다. schema.level Persistent L2 working pool은 max(0, C_L2 − N_SM × scheds × C_L1)로 산정합니다. 이 식은 SM별 scheduler가 점유하는 L1 working set을 L2 총용량에서 먼저 빼는 보수적 잔여 용량입니다. 음수 잔여는 사용 가능 용량 0으로 닫습니다. hatir.derive-multilevel 보드 해석기는 카드 최대 PCIe 세대와 실제 협상 세대 중 작은 값을 사용합니다. resolve_board_from_nvidia_smi_outputs가 link 값을 읽고, _finalize_resolution이 effective link를 닫습니다. 폭도 같은 원칙으로 처리합니다. schema.finalize-board-link L2와 L1은 용량·재사용 경계가 다른 계층입니다. 카드 사양의 최대 링크와 실제 협상 링크는 혼용하지 않습니다. 누락 필드에 fallback을 넣기보다 계약을 실패시킵니다."
     },
     {
       "edition": "ko",
@@ -538,7 +538,7 @@
       "path": "hardware/catalog-and-custom-silicon.html",
       "anchor": "implementation",
       "title": "비용에 들어가는 물리 값",
-      "text": "`hatir.cost.derive_multilevel`은 선택한 stack의 boundary, 용량, bandwidth, tile, double-buffer 선언을 비용으로 접습니다. `residency`가 HATIR의 inter-kernel working-set 정책을 결정하지는 않습니다. `hw_cache`와 `sw_managed`의 의미는 스키마 역할에 따라 다릅니다. hatir.derive-multilevel 협상된 PCIe 세대가 제공되면 상한을 낮출 수는 있어도 높일 수는 없습니다. 협상 정보가 없을 때의 정책은 트윈의 strictness와 호출 계약에 따르며, 페이지가 관측값을 추정해 채우지 않습니다. schema.resolve-board-assembly 근거: 선택된 트윈과 명시적인 negotiated-link 입력. 상한: 구조 검증은 보드 실측이나 PPA sign-off가 아닙니다. 후속 비용: memory tier와 tile별 분석은 커널 가이드에서 다룹니다."
+      "text": "hatir.cost.derive_multilevel은 선택한 stack의 boundary, 용량, bandwidth, tile, double-buffer 선언을 비용으로 접습니다. residency가 HATIR의 inter-kernel working-set 정책을 결정하지는 않습니다. hw_cache와 sw_managed의 의미는 스키마 역할에 따라 다릅니다. hatir.derive-multilevel 협상된 PCIe 세대가 제공되면 상한을 낮출 수는 있어도 높일 수는 없습니다. 협상 정보가 없을 때의 정책은 트윈의 strictness와 호출 계약에 따르며, 페이지가 관측값을 추정해 채우지 않습니다. schema.resolve-board-assembly 근거: 선택된 트윈과 명시적인 negotiated-link 입력. 상한: 구조 검증은 보드 실측이나 PPA sign-off가 아닙니다. 후속 비용: memory tier와 tile별 분석은 커널 가이드에서 다룹니다."
     },
     {
       "edition": "ko",
@@ -643,7 +643,7 @@
       "path": "kernels/folded-tiling-and-roofline.html",
       "anchor": "implementation",
       "title": "HBM → L2 → 두 SMEM 버퍼 → 레지스터",
-      "text": "HBM은 tile이 처음 읽고 결과를 기록하는 backing tier입니다. L2는 여러 SM이 재사용할 수 있는 온칩 캐시 경계입니다. 두 개의 SMEM buffer는 한 tile을 계산하는 동안 다음 tile의 transfer를 겹치도록 스케줄링할 수 있습니다. hatir.derive-multilevel 레지스터 파일은 현재 thread가 직접 소비하는 값과 accumulator를 가깝게 유지합니다. Tensor Core는 MMA 같은 matrix 연산을, SIMT ALU는 scalar·비행렬 연산을, SFU는 `exp2f` 같은 특수 함수를 맡습니다. hatir.mla-decode-latent SMEM double buffer는 명시된 LevelTiling 결정입니다. 전송 중첩은 메모리 residency 역할과 독립적으로 모델링됩니다. 각 tier의 capacity와 bandwidth는 선택한 twin에서 가져옵니다."
+      "text": "HBM은 tile이 처음 읽고 결과를 기록하는 backing tier입니다. L2는 여러 SM이 재사용할 수 있는 온칩 캐시 경계입니다. 두 개의 SMEM buffer는 한 tile을 계산하는 동안 다음 tile의 transfer를 겹치도록 스케줄링할 수 있습니다. hatir.derive-multilevel 레지스터 파일은 현재 thread가 직접 소비하는 값과 accumulator를 가깝게 유지합니다. Tensor Core는 MMA 같은 matrix 연산을, SIMT ALU는 scalar·비행렬 연산을, SFU는 exp2f 같은 특수 함수를 맡습니다. hatir.mla-decode-latent SMEM double buffer는 명시된 LevelTiling 결정입니다. 전송 중첩은 메모리 residency 역할과 독립적으로 모델링됩니다. 각 tier의 capacity와 bandwidth는 선택한 twin에서 가져옵니다."
     },
     {
       "edition": "ko",
@@ -685,7 +685,7 @@
       "path": "kernels/deepseek-mla.html",
       "anchor": "implementation",
       "title": "MLA·MoE 예제와 DeepEP 경계",
-      "text": "실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. <a href=\"../examples/kernel_costs.py\">예제 소스 열기</a> · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다. hatir.mla-decode-latent MLA 빌더는 `[B,H,D_lat]` query와 단일 공유 latent KV head를 검사한 뒤 QK MMA, softmax SIMT/SFU, PV MMA, split-KV combine을 비용화합니다. MoE 빌더는 명시한 입력 shape와 top-k 계약을 검증해 fused stage DAG를 만듭니다. hatir.fused-moe DeepEP은 in-tree wrapper가 제공하는 payload dtype, token-copy 범위, capacity slots, metadata, dispatch/combine topology까지만 도출합니다. RDMA/IB kernel body는 외부 라이브러리에 있고 fabric cost model이 그 hierarchy를 나타내지 못하므로 `k_deep_ep`는 `DeepEPUnsupportedBoundary`로 닫습니다. hatir.deep-ep-cost-boundary 유효한 입력은 `derive_deep_ep_contract`로 검사할 수 있습니다. 그 결과는 지원된 계약이지 외부 통신 비용이 아닙니다. 특히 EP>1은 inner NVLink와 필요한 outer RDMA/IB가 참여자 수를 정확히 닫아야 합니다. hatir.derive-deepep-contract 실행 예제: `python docs/examples/kernel_costs.py &lt;hat-schema examples directory&gt;`. MLA·MoE plan은 실제 HATIR builder에서 도출합니다. DeepEP RDMA/IB 비용은 계산하지 않으며 수치 주장을 만들지 않습니다."
+      "text": "실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다. hatir.mla-decode-latent MLA 빌더는 [B,H,D_lat] query와 단일 공유 latent KV head를 검사한 뒤 QK MMA, softmax SIMT/SFU, PV MMA, split-KV combine을 비용화합니다. MoE 빌더는 명시한 입력 shape와 top-k 계약을 검증해 fused stage DAG를 만듭니다. hatir.fused-moe DeepEP은 in-tree wrapper가 제공하는 payload dtype, token-copy 범위, capacity slots, metadata, dispatch/combine topology까지만 도출합니다. RDMA/IB kernel body는 외부 라이브러리에 있고 fabric cost model이 그 hierarchy를 나타내지 못하므로 k_deep_ep는 DeepEPUnsupportedBoundary로 닫습니다. hatir.deep-ep-cost-boundary 유효한 입력은 derive_deep_ep_contract로 검사할 수 있습니다. 그 결과는 지원된 계약이지 외부 통신 비용이 아닙니다. 특히 EP>1은 inner NVLink와 필요한 outer RDMA/IB가 참여자 수를 정확히 닫아야 합니다. hatir.derive-deepep-contract 실행 예제: python docs/examples/kernel_costs.py <hat-schema examples directory>. MLA·MoE plan은 실제 HATIR builder에서 도출합니다. DeepEP RDMA/IB 비용은 계산하지 않으며 수치 주장을 만들지 않습니다."
     },
     {
       "edition": "ko",
@@ -727,7 +727,7 @@
       "path": "kernels/moe-and-deepep.html",
       "anchor": "implementation",
       "title": "MLA·MoE 예제와 DeepEP 경계",
-      "text": "실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. <a href=\"../examples/kernel_costs.py\">예제 소스 열기</a> · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다. hatir.mla-decode-latent MLA 빌더는 `[B,H,D_lat]` query와 단일 공유 latent KV head를 검사한 뒤 QK MMA, softmax SIMT/SFU, PV MMA, split-KV combine을 비용화합니다. MoE 빌더는 명시한 입력 shape와 top-k 계약을 검증해 fused stage DAG를 만듭니다. hatir.fused-moe DeepEP은 in-tree wrapper가 제공하는 payload dtype, token-copy 범위, capacity slots, metadata, dispatch/combine topology까지만 도출합니다. RDMA/IB kernel body는 외부 라이브러리에 있고 fabric cost model이 그 hierarchy를 나타내지 못하므로 `k_deep_ep`는 `DeepEPUnsupportedBoundary`로 닫습니다. hatir.deep-ep-cost-boundary 유효한 입력은 `derive_deep_ep_contract`로 검사할 수 있습니다. 그 결과는 지원된 계약이지 외부 통신 비용이 아닙니다. 특히 EP>1은 inner NVLink와 필요한 outer RDMA/IB가 참여자 수를 정확히 닫아야 합니다. hatir.derive-deepep-contract 실행 예제: `python docs/examples/kernel_costs.py &lt;hat-schema examples directory&gt;`. MLA·MoE plan은 실제 HATIR builder에서 도출합니다. DeepEP RDMA/IB 비용은 계산하지 않으며 수치 주장을 만들지 않습니다."
+      "text": "실행 예제는 고정 HATIR·hat-schema 의존성에서 A100 트윈을 읽고 MLA latent decode와 fused MoE의 분석 plan을 실행합니다. 예제 출력의 시간과 bytes는 분석 비용이며 GPU에서 측정한 지연이 아닙니다. · 예제 twin bundle 경로를 로컬에서 전달해 실행합니다. hatir.mla-decode-latent MLA 빌더는 [B,H,D_lat] query와 단일 공유 latent KV head를 검사한 뒤 QK MMA, softmax SIMT/SFU, PV MMA, split-KV combine을 비용화합니다. MoE 빌더는 명시한 입력 shape와 top-k 계약을 검증해 fused stage DAG를 만듭니다. hatir.fused-moe DeepEP은 in-tree wrapper가 제공하는 payload dtype, token-copy 범위, capacity slots, metadata, dispatch/combine topology까지만 도출합니다. RDMA/IB kernel body는 외부 라이브러리에 있고 fabric cost model이 그 hierarchy를 나타내지 못하므로 k_deep_ep는 DeepEPUnsupportedBoundary로 닫습니다. hatir.deep-ep-cost-boundary 유효한 입력은 derive_deep_ep_contract로 검사할 수 있습니다. 그 결과는 지원된 계약이지 외부 통신 비용이 아닙니다. 특히 EP>1은 inner NVLink와 필요한 outer RDMA/IB가 참여자 수를 정확히 닫아야 합니다. hatir.derive-deepep-contract 실행 예제: python docs/examples/kernel_costs.py <hat-schema examples directory>. MLA·MoE plan은 실제 HATIR builder에서 도출합니다. DeepEP RDMA/IB 비용은 계산하지 않으며 수치 주장을 만들지 않습니다."
     },
     {
       "edition": "ko",
@@ -804,7 +804,7 @@
       "path": "sequence/four-tier-memory-spill.html",
       "anchor": "implementation",
       "title": "PCIe 예측과 구현의 상한",
-      "text": "`pcie_host_dram_spill`은 pinned host_dram에 대한 D2H spill과 H2D restore를 방향별로 예측합니다. 협상 PCIe link와 twin의 tier physics가 입력이며 각 방향은 서로 다른 latency·bandwidth bottleneck을 가질 수 있습니다. hatir.pcie-spill-builder Stage B.1 spill 정합은 12 cases, 24 directions를 포함하고 Blind-Lock 30.06%에서 물리 폐쇄 15.13%로 바뀝니다. 이 값은 예측과 transfer evidence의 오차이며, 시뮬레이터가 실제 PCIe DMA를 수행했다는 증거가 아닙니다. hatir.pcie-spill-predictor 같은 transfer evidence의 D2H bandwidth는 28.51–28.65 GB/s, H2D restore는 27.69–27.87 GB/s 범위입니다. 방향을 합산하지 말고 각 링크가 어느 bottleneck에서 닫혔는지 봅니다. hatir.pcie-spill-builder `hat-sequence`의 policy engine은 cache-state, spill, preemption, multi-turn window를 시뮬레이션합니다. pinned source README는 실제 tensor 이동이나 live vLLM connector가 구현된 제품이라고 주장하지 않습니다. sequence.live-snapshot HAT RP는 트윈에서 tier capacity와 runtime occupancy를 읽어 HBM peak·secondary-tier ledger를 계산합니다. `account_from_twin`은 자원 근거를 트윈에 결속하므로 sequence simulation 결과를 실물 allocation으로 바꾸지 않습니다. rp.account-from-twin `derive_hma_dedup_live_kv_mamba_bytes`는 고유 shared KV와 GDN/Mamba state 점유를 분리합니다. 공유 블록을 요청별로 합산하는 naive total은 live resident bytes와 같지 않습니다. rp.derive-hma-live-bytes `compute_hbm_peak_accounting`은 reserved peak와 active live 사용량을 별도 지표로 기록합니다. 두 값은 다른 질문에 답하므로 한 숫자로 합치지 않습니다. rp.compute-hbm-peak 측정값: 별도 transfer evidence의 PCIe 방향별 결과. 예측값: twin과 negotiated link에서 유도한 분석 비용. 시뮬레이션: 상태 정책과 세션 간 contention의 모델 결과."
+      "text": "pcie_host_dram_spill은 pinned host_dram에 대한 D2H spill과 H2D restore를 방향별로 예측합니다. 협상 PCIe link와 twin의 tier physics가 입력이며 각 방향은 서로 다른 latency·bandwidth bottleneck을 가질 수 있습니다. hatir.pcie-spill-builder Stage B.1 spill 정합은 12 cases, 24 directions를 포함하고 Blind-Lock 30.06%에서 물리 폐쇄 15.13%로 바뀝니다. 이 값은 예측과 transfer evidence의 오차이며, 시뮬레이터가 실제 PCIe DMA를 수행했다는 증거가 아닙니다. hatir.pcie-spill-predictor 같은 transfer evidence의 D2H bandwidth는 28.51–28.65 GB/s, H2D restore는 27.69–27.87 GB/s 범위입니다. 방향을 합산하지 말고 각 링크가 어느 bottleneck에서 닫혔는지 봅니다. hatir.pcie-spill-builder hat-sequence의 policy engine은 cache-state, spill, preemption, multi-turn window를 시뮬레이션합니다. pinned source README는 실제 tensor 이동이나 live vLLM connector가 구현된 제품이라고 주장하지 않습니다. sequence.live-snapshot HAT RP는 트윈에서 tier capacity와 runtime occupancy를 읽어 HBM peak·secondary-tier ledger를 계산합니다. account_from_twin은 자원 근거를 트윈에 결속하므로 sequence simulation 결과를 실물 allocation으로 바꾸지 않습니다. rp.account-from-twin derive_hma_dedup_live_kv_mamba_bytes는 고유 shared KV와 GDN/Mamba state 점유를 분리합니다. 공유 블록을 요청별로 합산하는 naive total은 live resident bytes와 같지 않습니다. rp.derive-hma-live-bytes compute_hbm_peak_accounting은 reserved peak와 active live 사용량을 별도 지표로 기록합니다. 두 값은 다른 질문에 답하므로 한 숫자로 합치지 않습니다. rp.compute-hbm-peak 측정값: 별도 transfer evidence의 PCIe 방향별 결과. 예측값: twin과 negotiated link에서 유도한 분석 비용. 시뮬레이션: 상태 정책과 세션 간 contention의 모델 결과."
     },
     {
       "edition": "ko",
@@ -846,7 +846,7 @@
       "path": "benchmarks/v5-a100-corpus.html",
       "anchor": "implementation",
       "title": "정량 오차와 별도 회귀 집합",
-      "text": "Makespan MAPE는 VDCasesAll 64개(Full 48 + Window 16)를 분모로 계산한 2.04%입니다. Full 구간은 2.54%, Window 구간은 0.55%로 분리합니다. plane.extract-kpis 별도의 72-case canonical regression은 `zero_bit_sections`의 KPI/case 일치만 검사합니다. 이 회귀 집합은 Makespan MAPE의 분모가 아니며, 오차 통계에 섞지 않습니다. validation.evaluate-verdict Stage B.1의 Live HBM MAPE는 v5.1 Blind-Lock 6.6230%와 v5.2 physical closure 6.6495%를 각각 표시합니다. 이 두 값은 같은 필드의 서로 다른 단계 결과이며, total capacity나 실물 측정 보증을 뜻하지 않습니다. validation.evaluate-verdict Makespan 분모: 64개, Full 48 + Window 16. Canonical regression: 별도 72개, KPI/case zero-bit 일치만. Stage B.1 closure: 56 FIXED, 2 PARTIAL, 2 OPEN 중 미해결 항목도 보입니다."
+      "text": "Makespan MAPE는 VDCasesAll 64개(Full 48 + Window 16)를 분모로 계산한 2.04%입니다. Full 구간은 2.54%, Window 구간은 0.55%로 분리합니다. plane.extract-kpis 별도의 72-case canonical regression은 zero_bit_sections의 KPI/case 일치만 검사합니다. 이 회귀 집합은 Makespan MAPE의 분모가 아니며, 오차 통계에 섞지 않습니다. validation.evaluate-verdict Stage B.1의 Live HBM MAPE는 v5.1 Blind-Lock 6.6230%와 v5.2 physical closure 6.6495%를 각각 표시합니다. 이 두 값은 같은 필드의 서로 다른 단계 결과이며, total capacity나 실물 측정 보증을 뜻하지 않습니다. validation.evaluate-verdict Makespan 분모: 64개, Full 48 + Window 16. Canonical regression: 별도 72개, KPI/case zero-bit 일치만. Stage B.1 closure: 56 FIXED, 2 PARTIAL, 2 OPEN 중 미해결 항목도 보입니다."
     },
     {
       "edition": "ko",
@@ -916,7 +916,7 @@
       "path": "benchmarks/stage-b1-cross-generation.html",
       "anchor": "walkthrough",
       "title": "비교 대상을 고정하고 잔차를 읽기",
-      "text": "동일 도착·프롬프트·세션·장치 조건 안에서 예시 후보 A=(10 ms, 8 GiB), B=(12 ms, 9 GiB), C=(9 ms, 10 GiB)를 비교한다. 지연과 메모리가 모두 작을수록 좋다면 A는 B를 지배한다. A와 C는 하나씩 유리해 둘 다 frontier에 남는다. 12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10⁶으로 나누면 +105.38 ms다. 부호는 느려졌음을 뜻한다. 각 변경의 기여를 구하려면 브리지만 바꾼 경우와 SMEM만 바꾼 경우를 각각 비교해야 한다. L1 논리 바이트 보존 오차는 0.00%다. 4×A100 물리 64건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B.1은 같은 28건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다. Stage B.1 전체 28건의 공식 Live HBM 오차는 기동 시점의 점유량을 포함해 6.65%다. H100에서 고아 프로파일러의 초과 점유분만 빼면 전체 평균은 2.6052%(약 2.61%)다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 2.6046% (약 2.60%)다. H100 8건만 모으면 두 진단의 평균은 각각 2.3749%와 2.3727%다. 비교 대상을 고정하고 잔차를 읽기 모집단 Live HBM MAPE (%) Makespan MAPE (%) 4×A100 0.52 2.04 B.1 v5.1 6.6230 410.71 B.1 v5.2 6.6495 23.26"
+      "text": "동일 도착·프롬프트·세션·장치 조건 안에서 예시 후보 A=(10 ms, 8 GiB), B=(12 ms, 9 GiB), C=(9 ms, 10 GiB)를 비교한다. 지연과 메모리가 모두 작을수록 좋다면 A는 B를 지배한다. A와 C는 하나씩 유리해 둘 다 frontier에 남는다. 12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10⁶으로 나누면 +105.38 ms다. 부호는 느려졌음을 뜻한다. 각 변경의 기여를 구하려면 브리지만 바꾼 경우와 SMEM만 바꾼 경우를 각각 비교해야 한다. L1 논리 바이트 보존 오차는 0.00%다. 4×A100 물리 64건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B.1은 같은 28건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다. Stage B.1 전체 28건의 공식 Live HBM 오차는 기동 시점의 점유량을 포함해 6.65%다. H100에서 고아 프로파일러의 초과 점유분만 빼면 전체 평균은 2.6052%(약 2.61%)다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 2.6046% (약 2.60%)다. H100 8건만 모으면 두 진단의 평균은 각각 2.3749%와 2.3727%다. 비교 대상을 고정하고 잔차를 읽기 모집단 Live HBM MAPE (%) Makespan MAPE (%) 4×A100 · n=64 0.52 2.04 B.1 v5.1 · blind · n=28 6.6230 410.71 B.1 v5.2 · repair · n=28 6.6495 23.26"
     },
     {
       "edition": "ko",
@@ -965,1015 +965,1015 @@
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCasesAll",
       "title": "VDCasesAll",
-      "text": "physical · 64 count /summary/VDCasesAll"
+      "text": "64 count 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDCasesAll"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCasesFullFortyEight",
       "title": "VDCasesFullFortyEight",
-      "text": "physical · 48 count /summary/VDCasesFullFortyEight"
+      "text": "48 count 코호트 4×A100 분모·단위 Full48 근거 등급 실측 코퍼스 /summary/VDCasesFullFortyEight"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCasesWindowSixteen",
       "title": "VDCasesWindowSixteen",
-      "text": "physical · 16 count /summary/VDCasesWindowSixteen"
+      "text": "16 count 코호트 4×A100 분모·단위 Window16 근거 등급 실측 코퍼스 /summary/VDCasesWindowSixteen"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDirectOotCases",
       "title": "VDDirectOotCases",
-      "text": "physical · 36 count /summary/VDDirectOotCases"
+      "text": "36 count 코호트 4×A100 분모·단위 Full36 · direct OOT 근거 등급 실측 코퍼스 /summary/VDDirectOotCases"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHttpCases",
       "title": "VDHttpCases",
-      "text": "physical · 12 count /summary/VDHttpCases"
+      "text": "12 count 코호트 4×A100 분모·단위 HTTP12 근거 등급 실측 코퍼스 /summary/VDHttpCases"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDScaleFactor",
       "title": "VDScaleFactor",
-      "text": "physical · 1.0 dimensionless /summary/VDScaleFactor"
+      "text": "1.0 dimensionless 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDScaleFactor"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeAll",
       "title": "VDMakespanMapeAll",
-      "text": "physical · 2.04 percent /summary/VDMakespanMapeAll"
+      "text": "2.04 percent 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDMakespanMapeAll"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeFullFortyEight",
       "title": "VDMakespanMapeFullFortyEight",
-      "text": "physical · 2.54 percent /summary/VDMakespanMapeFullFortyEight"
+      "text": "2.54 percent 코호트 4×A100 분모·단위 Full48 근거 등급 실측 코퍼스 /summary/VDMakespanMapeFullFortyEight"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeWindowSixteen",
       "title": "VDMakespanMapeWindowSixteen",
-      "text": "physical · 0.55 percent /summary/VDMakespanMapeWindowSixteen"
+      "text": "0.55 percent 코호트 4×A100 분모·단위 Window16 근거 등급 실측 코퍼스 /summary/VDMakespanMapeWindowSixteen"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDTtftMapeAll",
       "title": "VDTtftMapeAll",
-      "text": "physical · 8.01 percent /summary/VDTtftMapeAll"
+      "text": "8.01 percent 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDTtftMapeAll"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDTpotMapeAll",
       "title": "VDTpotMapeAll",
-      "text": "physical · 2.84 percent /summary/VDTpotMapeAll"
+      "text": "2.84 percent 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDTpotMapeAll"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLiveHbmMape",
       "title": "VDLiveHbmMape",
-      "text": "physical · 0.52 percent /summary/VDLiveHbmMape"
+      "text": "0.52 percent 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDLiveHbmMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDReservedHbmMape",
       "title": "VDReservedHbmMape",
-      "text": "physical · 0.06 percent /summary/VDReservedHbmMape"
+      "text": "0.06 percent 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDReservedHbmMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLiveHbmWorstKvOn",
       "title": "VDLiveHbmWorstKvOn",
-      "text": "physical · 2.38 percent /summary/VDLiveHbmWorstKvOn"
+      "text": "2.38 percent 코호트 4×A100 분모·단위 KV 사용 조건의 최악 케이스 근거 등급 실측 코퍼스 /summary/VDLiveHbmWorstKvOn"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSpearmanRho",
       "title": "VDSpearmanRho",
-      "text": "physical · 0.9981 dimensionless /summary/VDSpearmanRho"
+      "text": "0.9981 dimensionless 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDSpearmanRho"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDAnchorPairs",
       "title": "VDAnchorPairs",
-      "text": "physical · 43 count /summary/VDAnchorPairs"
+      "text": "43 count 코호트 4×A100 분모·단위 장치별 프로파일러 관측 근거 등급 실측 코퍼스 /summary/VDAnchorPairs"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDevTwelvePmuWmape",
       "title": "VDDevTwelvePmuWmape",
-      "text": "physical · 14.39 percent /summary/VDDevTwelvePmuWmape"
+      "text": "14.39 percent 코호트 4×A100 분모·단위 장치별 프로파일러 관측 근거 등급 실측 코퍼스 /summary/VDDevTwelvePmuWmape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCuptiSpinIncludedWmape",
       "title": "VDCuptiSpinIncludedWmape",
-      "text": "physical · 168.27 percent /summary/VDCuptiSpinIncludedWmape"
+      "text": "168.27 percent 코호트 4×A100 분모·단위 장치별 프로파일러 관측 근거 등급 실측 코퍼스 /summary/VDCuptiSpinIncludedWmape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCuptiSpinExcludedWmape",
       "title": "VDCuptiSpinExcludedWmape",
-      "text": "physical · 13.53 percent /summary/VDCuptiSpinExcludedWmape"
+      "text": "13.53 percent 코호트 4×A100 분모·단위 장치별 프로파일러 관측 근거 등급 실측 코퍼스 /summary/VDCuptiSpinExcludedWmape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostWmapeWindowSixteen",
       "title": "VDHostWmapeWindowSixteen",
-      "text": "physical · 3.82 percent /summary/VDHostWmapeWindowSixteen"
+      "text": "3.82 percent 코호트 4×A100 분모·단위 Window16 근거 등급 실측 코퍼스 /summary/VDHostWmapeWindowSixteen"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostSchedulerWmapeWindowSixteen",
       "title": "VDHostSchedulerWmapeWindowSixteen",
-      "text": "physical · 84.12 percent /summary/VDHostSchedulerWmapeWindowSixteen"
+      "text": "84.12 percent 코호트 4×A100 분모·단위 Window16 근거 등급 실측 코퍼스 /summary/VDHostSchedulerWmapeWindowSixteen"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostSchedulerMapeWindowSixteen",
       "title": "VDHostSchedulerMapeWindowSixteen",
-      "text": "physical · 54.82 percent /summary/VDHostSchedulerMapeWindowSixteen"
+      "text": "54.82 percent 코호트 4×A100 분모·단위 Window16 근거 등급 실측 코퍼스 /summary/VDHostSchedulerMapeWindowSixteen"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostWmapeFullThirtySix",
       "title": "VDHostWmapeFullThirtySix",
-      "text": "physical · 14.99 percent /summary/VDHostWmapeFullThirtySix"
+      "text": "14.99 percent 코호트 4×A100 분모·단위 Full36 · direct OOT 근거 등급 실측 코퍼스 /summary/VDHostWmapeFullThirtySix"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostMapeFullThirtySix",
       "title": "VDHostMapeFullThirtySix",
-      "text": "physical · 410.95 percent /summary/VDHostMapeFullThirtySix"
+      "text": "410.95 percent 코호트 4×A100 분모·단위 Full36 · direct OOT 근거 등급 실측 코퍼스 /summary/VDHostMapeFullThirtySix"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostWmapeHttpTwelve",
       "title": "VDHostWmapeHttpTwelve",
-      "text": "physical · 96.08 percent /summary/VDHostWmapeHttpTwelve"
+      "text": "96.08 percent 코호트 4×A100 분모·단위 HTTP12 근거 등급 실측 코퍼스 /summary/VDHostWmapeHttpTwelve"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHttpNonlaunchWmape",
       "title": "VDHttpNonlaunchWmape",
-      "text": "physical · 77.03 percent /summary/VDHttpNonlaunchWmape"
+      "text": "77.03 percent 코호트 4×A100 분모·단위 HTTP12 근거 등급 실측 코퍼스 /summary/VDHttpNonlaunchWmape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostNonlaunchWmapeFullThirtySix",
       "title": "VDHostNonlaunchWmapeFullThirtySix",
-      "text": "physical · 58.08 percent /summary/VDHostNonlaunchWmapeFullThirtySix"
+      "text": "58.08 percent 코호트 4×A100 분모·단위 Full36 · direct OOT 근거 등급 실측 코퍼스 /summary/VDHostNonlaunchWmapeFullThirtySix"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaRankBase",
       "title": "VDMlaRankBase",
-      "text": "lineage · 512 count /summary/VDMlaRankBase"
+      "text": "512 count 코호트 MLA 분모·단위 동일 문맥에서 rank 폭 변경 근거 등급 상태 회계 /summary/VDMlaRankBase"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaRankVariant",
       "title": "VDMlaRankVariant",
-      "text": "lineage · 256 count /summary/VDMlaRankVariant"
+      "text": "256 count 코호트 MLA 분모·단위 동일 문맥에서 rank 폭 변경 근거 등급 상태 회계 /summary/VDMlaRankVariant"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaBytesBase",
       "title": "VDMlaBytesBase",
-      "text": "lineage · 31104 bytes/token/rank /summary/VDMlaBytesBase"
+      "text": "31104 bytes/token/rank 코호트 MLA 분모·단위 동일 문맥에서 rank 폭 변경 근거 등급 상태 회계 /summary/VDMlaBytesBase"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaBytesVariant",
       "title": "VDMlaBytesVariant",
-      "text": "lineage · 17280 bytes/token/rank /summary/VDMlaBytesVariant"
+      "text": "17280 bytes/token/rank 코호트 MLA 분모·단위 동일 문맥에서 rank 폭 변경 근거 등급 상태 회계 /summary/VDMlaBytesVariant"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDsePoints",
       "title": "VDDsePoints",
-      "text": "design · 192 count /summary/VDDsePoints"
+      "text": "192 count 코호트 HAT Plane DSE 분모·단위 비교 조건이 일치하는 설계점 집합 근거 등급 분석 탐색 /summary/VDDsePoints"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDseComparableGroups",
       "title": "VDDseComparableGroups",
-      "text": "design · 63 count /summary/VDDseComparableGroups"
+      "text": "63 count 코호트 HAT Plane DSE 분모·단위 비교 조건이 일치하는 설계점 집합 근거 등급 분석 탐색 /summary/VDDseComparableGroups"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLineageCases",
       "title": "VDLineageCases",
-      "text": "lineage · 48 count /summary/VDLineageCases"
+      "text": "48 count 코호트 정준 계보 실행 분모·단위 계보별 실행 집합 근거 등급 실행 집계 /summary/VDLineageCases"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLineageCount",
       "title": "VDLineageCount",
-      "text": "lineage · 3 count /summary/VDLineageCount"
+      "text": "3 count 코호트 정준 계보 실행 분모·단위 계보별 실행 집합 근거 등급 실행 집계 /summary/VDLineageCount"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPhysicalGpuCount",
       "title": "VDPhysicalGpuCount",
-      "text": "physical · 4 count /summary/VDPhysicalGpuCount"
+      "text": "4 count 코호트 4×A100 분모·단위 Full48 + Window16 근거 등급 실측 코퍼스 /summary/VDPhysicalGpuCount"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmPTtftMape",
       "title": "VDRllmPTtftMape",
-      "text": "literature · 20.35 percent /summary/VDRllmPTtftMape"
+      "text": "20.35 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmPTtftMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmPTpotMape",
       "title": "VDRllmPTpotMape",
-      "text": "literature · 21.94 percent /summary/VDRllmPTpotMape"
+      "text": "21.94 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmPTpotMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmPThroughputMape",
       "title": "VDRllmPThroughputMape",
-      "text": "literature · 10.16 percent /summary/VDRllmPThroughputMape"
+      "text": "10.16 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmPThroughputMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmAThroughputMape",
       "title": "VDRllmAThroughputMape",
-      "text": "literature · 36.01 percent /summary/VDRllmAThroughputMape"
+      "text": "36.01 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmAThroughputMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmMuThroughputMape",
       "title": "VDRllmMuThroughputMape",
-      "text": "literature · 22.85 percent /summary/VDRllmMuThroughputMape"
+      "text": "22.85 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmMuThroughputMape"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmAnalyticalLatencyMapeMin",
       "title": "VDRllmAnalyticalLatencyMapeMin",
-      "text": "literature · 27.68 percent /summary/VDRllmAnalyticalLatencyMapeMin"
+      "text": "27.68 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmAnalyticalLatencyMapeMin"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRllmAnalyticalLatencyMapeMax",
       "title": "VDRllmAnalyticalLatencyMapeMax",
-      "text": "literature · 40.65 percent /summary/VDRllmAnalyticalLatencyMapeMax"
+      "text": "40.65 percent 코호트 rLLM 분모·단위 인용 연구의 해당 실험 구성 근거 등급 문헌 보고값 /summary/VDRllmAnalyticalLatencyMapeMax"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPilotBase",
       "title": "VDPilotBase",
-      "text": "pilot · 1528.99 ms /codesign_a1_pilot/baseline_ns"
+      "text": "1528.99 ms 코호트 12/02-A1 분모·단위 기준·결합 설계 한 쌍 근거 등급 분석 설계점 /codesign_a1_pilot/baseline_ns"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPilotJoint",
       "title": "VDPilotJoint",
-      "text": "pilot · 1634.38 ms /codesign_a1_pilot/variant_ns"
+      "text": "1634.38 ms 코호트 12/02-A1 분모·단위 기준·결합 설계 한 쌍 근거 등급 분석 설계점 /codesign_a1_pilot/variant_ns"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPilotDelta",
       "title": "VDPilotDelta",
-      "text": "pilot · 105.38 ms /codesign_a1_pilot/delta_ms"
+      "text": "105.38 ms 코호트 12/02-A1 분모·단위 기준·결합 설계 한 쌍 근거 등급 분석 설계점 /codesign_a1_pilot/delta_ms"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPilotChange",
       "title": "VDPilotChange",
-      "text": "pilot · 6.89 % /codesign_a1_pilot/delta_pct"
+      "text": "6.89 % 코호트 12/02-A1 분모·단위 기준·결합 설계 한 쌍 근거 등급 분석 설계점 /codesign_a1_pilot/delta_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDPilotSmem",
       "title": "VDPilotSmem",
-      "text": "pilot · 49152 bytes /codesign_a1_pilot/staged_smem_bytes"
+      "text": "49152 bytes 코호트 12/02-A1 분모·단위 기준·결합 설계 한 쌍 근거 등급 분석 설계점 /codesign_a1_pilot/staged_smem_bytes"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDGraphOff",
       "title": "VDGraphOff",
-      "text": "physical · 5.42 % /regime_breakdowns/cohorts/6/metrics/makespan_ns/mape_pct"
+      "text": "5.42 % 코호트 4×A100 · cohorts 6 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/6/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDGraphOn",
       "title": "VDGraphOn",
-      "text": "physical · 1.85 % /regime_breakdowns/cohorts/7/metrics/makespan_ns/mape_pct"
+      "text": "1.85 % 코호트 4×A100 · cohorts 7 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/7/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDEagerOff",
       "title": "VDEagerOff",
-      "text": "physical · 1.82 % /regime_breakdowns/cohorts/14/metrics/makespan_ns/mape_pct"
+      "text": "1.82 % 코호트 4×A100 · cohorts 14 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/14/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDEagerOn",
       "title": "VDEagerOn",
-      "text": "physical · 1.92 % /regime_breakdowns/cohorts/15/metrics/makespan_ns/mape_pct"
+      "text": "1.92 % 코호트 4×A100 · cohorts 15 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/15/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridTokens",
       "title": "VDHybridTokens",
-      "text": "lineage · 528 tokens /state_scaling_laws/curves/hybrid_gdn_moe/tokens_per_page"
+      "text": "528 tokens 코호트 hybrid_gdn_moe 분모·단위 페이지 또는 활성 상태 1개 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/tokens_per_page"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridBlock",
       "title": "VDHybridBlock",
-      "text": "lineage · 21626880 bytes /state_scaling_laws/curves/hybrid_gdn_moe/aligned_page_bytes"
+      "text": "21626880 bytes 코호트 hybrid_gdn_moe 분모·단위 페이지 또는 활성 상태 1개 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/aligned_page_bytes"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridRecurrent",
       "title": "VDHybridRecurrent",
-      "text": "lineage · 16097280 bytes /state_scaling_laws/curves/hybrid_gdn_moe/active_recurrent_bytes"
+      "text": "16097280 bytes 코호트 hybrid_gdn_moe 분모·단위 페이지 또는 활성 상태 1개 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/active_recurrent_bytes"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCohortSize",
       "title": "VDCohortSize",
-      "text": "physical · 4 count /regime_breakdowns/cohorts/0/count"
+      "text": "4 count 코호트 4×A100 · cohorts 0 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/0/count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLowLimit",
       "title": "VDLowLimit",
-      "text": "physical · 1 count /regime_breakdowns/cohorts/8/concurrency"
+      "text": "1 count 코호트 4×A100 · cohorts 8 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/8/concurrency"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNextLimit",
       "title": "VDNextLimit",
-      "text": "physical · 4 count /regime_breakdowns/cohorts/10/concurrency"
+      "text": "4 count 코호트 4×A100 · cohorts 10 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/10/concurrency"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHighLimit",
       "title": "VDHighLimit",
-      "text": "physical · 64 count /regime_breakdowns/cohorts/6/concurrency"
+      "text": "64 count 코호트 4×A100 · cohorts 6 분모·단위 n = 4 근거 등급 실측 하위 집합 /regime_breakdowns/cohorts/6/concurrency"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDTransferCases",
       "title": "VDTransferCases",
-      "text": "transfer · 28 count /stage_b1/summary_slices/all_28/case_count"
+      "text": "28 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindSpan",
       "title": "VDBlindSpan",
-      "text": "transfer · 410.71 percent /stage_b1/summary_slices/all_28/makespan/v51_mape_pct"
+      "text": "410.71 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindDev",
       "title": "VDBlindDev",
-      "text": "transfer · 65.50 percent /stage_b1/summary_slices/all_28/dev12_wmape/v51_mean_wmape_pct"
+      "text": "65.50 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/dev12_wmape/v51_mean_wmape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindHost",
       "title": "VDBlindHost",
-      "text": "transfer · 39.58 percent /stage_b1/summary_slices/all_28/host_6stage_wmape/v51_pooled_pct"
+      "text": "39.58 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/host_6stage_wmape/v51_pooled_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindHbm",
       "title": "VDBlindHbm",
-      "text": "transfer · 6.6230 percent /stage_b1/summary_slices/all_28/live_hbm/v51_mape_pct"
+      "text": "6.6230 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/live_hbm/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindFirst",
       "title": "VDBlindFirst",
-      "text": "transfer · 788.66 percent /stage_b1/summary_slices/all_28/ttft/v51_mape_pct"
+      "text": "788.66 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/ttft/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindToken",
       "title": "VDBlindToken",
-      "text": "transfer · 431.98 percent /stage_b1/summary_slices/all_28/tpot/v51_mape_pct"
+      "text": "431.98 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/tpot/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindCancel",
       "title": "VDBlindCancel",
-      "text": "transfer · 5 count /stage_b1/summary_slices/all_28/sign_cancellation_count/v51"
+      "text": "5 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/sign_cancellation_count/v51"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairSpan",
       "title": "VDRepairSpan",
-      "text": "transfer · 23.26 percent /stage_b1/summary_slices/all_28/makespan/v52_mape_pct"
+      "text": "23.26 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairDev",
       "title": "VDRepairDev",
-      "text": "transfer · 40.72 percent /stage_b1/summary_slices/all_28/dev12_wmape/v52_mean_wmape_pct"
+      "text": "40.72 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/dev12_wmape/v52_mean_wmape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairHost",
       "title": "VDRepairHost",
-      "text": "transfer · 38.83 percent /stage_b1/summary_slices/all_28/host_6stage_wmape/v52_pooled_pct"
+      "text": "38.83 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/host_6stage_wmape/v52_pooled_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairHbm",
       "title": "VDRepairHbm",
-      "text": "transfer · 6.6495 percent /stage_b1/summary_slices/all_28/live_hbm/v52_mape_pct"
+      "text": "6.6495 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/live_hbm/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairFirst",
       "title": "VDRepairFirst",
-      "text": "transfer · 38.40 percent /stage_b1/summary_slices/all_28/ttft/v52_mape_pct"
+      "text": "38.40 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/ttft/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairToken",
       "title": "VDRepairToken",
-      "text": "transfer · 26.38 percent /stage_b1/summary_slices/all_28/tpot/v52_mape_pct"
+      "text": "26.38 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/tpot/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairCancel",
       "title": "VDRepairCancel",
-      "text": "transfer · 4 count /stage_b1/summary_slices/all_28/sign_cancellation_count/v52"
+      "text": "4 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/sign_cancellation_count/v52"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDAdaLlamaHost",
       "title": "VDAdaLlamaHost",
-      "text": "transfer · 104.03 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/host_6stage_wmape/v52_pooled_pct"
+      "text": "104.03 percent 코호트 l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/host_6stage_wmape/v52_pooled_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDOrphanAll",
       "title": "VDOrphanAll",
-      "text": "transfer · 2.6052 percent /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct"
+      "text": "2.6052 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 사후 진단 /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDOrphanHopper",
       "title": "VDOrphanHopper",
-      "text": "transfer · 2.3749 percent /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/orphan_ncu_excess_removed_mape_v52_pct"
+      "text": "2.3749 percent 코호트 H100 분모·단위 n = 8 근거 등급 사후 진단 /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/orphan_ncu_excess_removed_mape_v52_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDProcessAll",
       "title": "VDProcessAll",
-      "text": "transfer · 2.6046 percent /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_pure_vllm_live_hbm_mape_v52_pct"
+      "text": "2.6046 percent 코호트 Stage B.1 분모·단위 n = 28 근거 등급 사후 진단 /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_pure_vllm_live_hbm_mape_v52_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDProcessHopper",
       "title": "VDProcessHopper",
-      "text": "transfer · 2.3727 percent /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/pure_vllm_process_mape_v52_pct"
+      "text": "2.3727 percent 코호트 H100 분모·단위 n = 8 근거 등급 사후 진단 /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/pure_vllm_process_mape_v52_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBlindSpill",
       "title": "VDBlindSpill",
-      "text": "transfer · 30.06 percent /stage_b1/pcie_host_dram_spill/summary/v51_unnegotiated_combined_mape_pct"
+      "text": "30.06 percent 코호트 PCIe · D2H / H2D 분모·단위 12건 · 24방향 관측 근거 등급 실측 대조 /stage_b1/pcie_host_dram_spill/summary/v51_unnegotiated_combined_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairSpill",
       "title": "VDRepairSpill",
-      "text": "transfer · 15.13 percent /stage_b1/pcie_host_dram_spill/summary/v52_host_negotiated_combined_mape_pct"
+      "text": "15.13 percent 코호트 PCIe · D2H / H2D 분모·단위 12건 · 24방향 관측 근거 등급 실측 대조 /stage_b1/pcie_host_dram_spill/summary/v52_host_negotiated_combined_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSpillCases",
       "title": "VDSpillCases",
-      "text": "transfer · 12 count /stage_b1/pcie_host_dram_spill/summary/entry_count"
+      "text": "12 count 코호트 PCIe · D2H / H2D 분모·단위 12건 · 24방향 관측 근거 등급 실측 대조 /stage_b1/pcie_host_dram_spill/summary/entry_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSpillDirections",
       "title": "VDSpillDirections",
-      "text": "transfer · 24 count /stage_b1/pcie_host_dram_spill/summary/direction_count"
+      "text": "24 count 코호트 PCIe · D2H / H2D 분모·단위 12건 · 24방향 관측 근거 등급 실측 대조 /stage_b1/pcie_host_dram_spill/summary/direction_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLockLead",
       "title": "VDLockLead",
-      "text": "transfer · 3860.328 s /stage_b1/temporal_causality/prediction_precedes_vm_seconds"
+      "text": "3860.328 s 코호트 Stage B.1 분모·단위 예측 봉인과 관측 사이 근거 등급 시간 기록 /stage_b1/temporal_causality/prediction_precedes_vm_seconds"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSingleRuns",
       "title": "VDSingleRuns",
-      "text": "transfer · 7 count /stage_b1/concurrency_counts/1"
+      "text": "7 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 관측 집계 /stage_b1/concurrency_counts/1"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMiddleRuns",
       "title": "VDMiddleRuns",
-      "text": "transfer · 14 count /stage_b1/concurrency_counts/16"
+      "text": "14 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 관측 집계 /stage_b1/concurrency_counts/16"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDBurstRuns",
       "title": "VDBurstRuns",
-      "text": "transfer · 7 count /stage_b1/concurrency_counts/64"
+      "text": "7 count 코호트 Stage B.1 분모·단위 n = 28 근거 등급 관측 집계 /stage_b1/concurrency_counts/64"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDClosureFixed",
       "title": "VDClosureFixed",
-      "text": "transfer · 56 count /stage_b1/audit/tally_60_items/FIXED"
+      "text": "56 count 코호트 Stage B.1 분모·단위 감사 항목 60개 근거 등급 감사 집계 /stage_b1/audit/tally_60_items/FIXED"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDClosurePartial",
       "title": "VDClosurePartial",
-      "text": "transfer · 2 count /stage_b1/audit/tally_60_items/PARTIAL"
+      "text": "2 count 코호트 Stage B.1 분모·단위 감사 항목 60개 근거 등급 감사 집계 /stage_b1/audit/tally_60_items/PARTIAL"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDClosureOpen",
       "title": "VDClosureOpen",
-      "text": "transfer · 2 count /stage_b1/audit/tally_60_items/OPEN"
+      "text": "2 count 코호트 Stage B.1 분모·단위 감사 항목 60개 근거 등급 감사 집계 /stage_b1/audit/tally_60_items/OPEN"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSpillLow",
       "title": "VDSpillLow",
-      "text": "transfer · 28.51 GB/s /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_spill_gbps"
+      "text": "28.51 GB/s 코호트 H100 · PCIe 분모·단위 entries/4 근거 등급 단일 방향 실측 /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_spill_gbps"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDSpillHigh",
       "title": "VDSpillHigh",
-      "text": "transfer · 28.65 GB/s /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_spill_gbps"
+      "text": "28.65 GB/s 코호트 H100 · PCIe 분모·단위 entries/7 근거 등급 단일 방향 실측 /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_spill_gbps"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRestoreLow",
       "title": "VDRestoreLow",
-      "text": "transfer · 27.69 GB/s /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_restore_gbps"
+      "text": "27.69 GB/s 코호트 H100 · PCIe 분모·단위 entries/4 근거 등급 단일 방향 실측 /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_restore_gbps"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRestoreHigh",
       "title": "VDRestoreHigh",
-      "text": "transfer · 27.87 GB/s /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_restore_gbps"
+      "text": "27.87 GB/s 코호트 H100 · PCIe 분모·단위 entries/7 근거 등급 단일 방향 실측 /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_restore_gbps"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLineRate",
       "title": "VDLineRate",
-      "text": "transfer · 31.508 GB/s /stage_b1/pcie_gen4_x16_raw_line_bandwidth_gbps/gbps"
+      "text": "31.508 GB/s 코호트 PCIe Gen4 ×16 분모·단위 링크 한 방향 근거 등급 정격 상한 /stage_b1/pcie_gen4_x16_raw_line_bandwidth_gbps/gbps"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDriverBase",
       "title": "VDDriverBase",
-      "text": "transfer · 0.41 GiB /stage_b1/driver_baseline_gib"
+      "text": "0.41 GiB 코호트 Stage B.1 분모·단위 드라이버 기준 점유 근거 등급 진단 기준 /stage_b1/driver_baseline_gib"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStartupLow",
       "title": "VDStartupLow",
-      "text": "transfer · 5.16 GiB /stage_b1/h100_pre_startup_vram_diagnostic/cases/4/pre_startup_occupied_gib"
+      "text": "5.16 GiB 코호트 H100 분모·단위 cases/4 근거 등급 기동 점유 진단 /stage_b1/h100_pre_startup_vram_diagnostic/cases/4/pre_startup_occupied_gib"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStartupHigh",
       "title": "VDStartupHigh",
-      "text": "transfer · 5.17 GiB /stage_b1/h100_pre_startup_vram_diagnostic/cases/0/pre_startup_occupied_gib"
+      "text": "5.17 GiB 코호트 H100 분모·단위 cases/0 근거 등급 기동 점유 진단 /stage_b1/h100_pre_startup_vram_diagnostic/cases/0/pre_startup_occupied_gib"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekBlind",
       "title": "VDStageAOneDeepSeekBlind",
-      "text": "stage_b1_matrix · 1485.66 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "1485.66 percent 코호트 a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekRepair",
       "title": "VDStageAOneDeepSeekRepair",
-      "text": "stage_b1_matrix · 14.98 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "14.98 percent 코호트 a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekCases",
       "title": "VDStageAOneDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases 코호트 a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaBlind",
       "title": "VDStageAOneLlamaBlind",
-      "text": "stage_b1_matrix · 18.47 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "18.47 percent 코호트 a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaRepair",
       "title": "VDStageAOneLlamaRepair",
-      "text": "stage_b1_matrix · 18.47 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "18.47 percent 코호트 a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaCases",
       "title": "VDStageAOneLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases 코호트 a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekBlind",
       "title": "VDStageHOneDeepSeekBlind",
-      "text": "stage_b1_matrix · 751.45 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "751.45 percent 코호트 h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekRepair",
       "title": "VDStageHOneDeepSeekRepair",
-      "text": "stage_b1_matrix · 26.55 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "26.55 percent 코호트 h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekCases",
       "title": "VDStageHOneDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases 코호트 h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaBlind",
       "title": "VDStageHOneLlamaBlind",
-      "text": "stage_b1_matrix · 24.28 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "24.28 percent 코호트 h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaRepair",
       "title": "VDStageHOneLlamaRepair",
-      "text": "stage_b1_matrix · 24.28 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "24.28 percent 코호트 h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaCases",
       "title": "VDStageHOneLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases 코호트 h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekBlind",
       "title": "VDStageLFourDeepSeekBlind",
-      "text": "stage_b1_matrix · 529.19 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "529.19 percent 코호트 l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekRepair",
       "title": "VDStageLFourDeepSeekRepair",
-      "text": "stage_b1_matrix · 14.57 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "14.57 percent 코호트 l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekCases",
       "title": "VDStageLFourDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases 코호트 l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaBlind",
       "title": "VDStageLFourLlamaBlind",
-      "text": "stage_b1_matrix · 37.89 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "37.89 percent 코호트 l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaRepair",
       "title": "VDStageLFourLlamaRepair",
-      "text": "stage_b1_matrix · 36.54 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "36.54 percent 코호트 l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaCases",
       "title": "VDStageLFourLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases 코호트 l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenBlind",
       "title": "VDStageLFourQwenBlind",
-      "text": "stage_b1_matrix · 28.07 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v51_mape_pct"
+      "text": "28.07 percent 코호트 l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v51_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenRepair",
       "title": "VDStageLFourQwenRepair",
-      "text": "stage_b1_matrix · 27.40 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v52_mape_pct"
+      "text": "27.40 percent 코호트 l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v52_mape_pct"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenCases",
       "title": "VDStageLFourQwenCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/case_count"
+      "text": "4 cases 코호트 l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B 분모·단위 n = 4 근거 등급 실측 대조 /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/case_count"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDenseTwoKiState",
       "title": "VDDenseTwoKiState",
-      "text": "state · 67108864 B /state_scaling_laws/curves/dense_gqa/points/0/state_bytes_per_rank"
+      "text": "67108864 B 코호트 dense_gqa 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/dense_gqa/points/0/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDenseEightKiState",
       "title": "VDDenseEightKiState",
-      "text": "state · 268435456 B /state_scaling_laws/curves/dense_gqa/points/1/state_bytes_per_rank"
+      "text": "268435456 B 코호트 dense_gqa 분모·단위 8192 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/dense_gqa/points/1/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDenseSixteenKiState",
       "title": "VDDenseSixteenKiState",
-      "text": "state · 536870912 B /state_scaling_laws/curves/dense_gqa/points/2/state_bytes_per_rank"
+      "text": "536870912 B 코호트 dense_gqa 분모·단위 16384 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/dense_gqa/points/2/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDenseThirtyTwoKiState",
       "title": "VDDenseThirtyTwoKiState",
-      "text": "state · 1073741824 B /state_scaling_laws/curves/dense_gqa/points/3/state_bytes_per_rank"
+      "text": "1073741824 B 코호트 dense_gqa 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/dense_gqa/points/3/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDDenseSixtyFourKiState",
       "title": "VDDenseSixtyFourKiState",
-      "text": "state · 2147483648 B /state_scaling_laws/curves/dense_gqa/points/4/state_bytes_per_rank"
+      "text": "2147483648 B 코호트 dense_gqa 분모·단위 65536 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/dense_gqa/points/4/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridTwoKiState",
       "title": "VDHybridTwoKiState",
-      "text": "state · 102604800 B /state_scaling_laws/curves/hybrid_gdn_moe/points/0/state_bytes_per_rank"
+      "text": "102604800 B 코호트 hybrid_gdn_moe 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/points/0/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridEightKiState",
       "title": "VDHybridEightKiState",
-      "text": "state · 362127360 B /state_scaling_laws/curves/hybrid_gdn_moe/points/1/state_bytes_per_rank"
+      "text": "362127360 B 코호트 hybrid_gdn_moe 분모·단위 8192 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/points/1/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridSixteenKiState",
       "title": "VDHybridSixteenKiState",
-      "text": "state · 708157440 B /state_scaling_laws/curves/hybrid_gdn_moe/points/2/state_bytes_per_rank"
+      "text": "708157440 B 코호트 hybrid_gdn_moe 분모·단위 16384 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/points/2/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridThirtyTwoKiState",
       "title": "VDHybridThirtyTwoKiState",
-      "text": "state · 1378590720 B /state_scaling_laws/curves/hybrid_gdn_moe/points/3/state_bytes_per_rank"
+      "text": "1378590720 B 코호트 hybrid_gdn_moe 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/points/3/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHybridSixtyFourKiState",
       "title": "VDHybridSixtyFourKiState",
-      "text": "state · 2719457280 B /state_scaling_laws/curves/hybrid_gdn_moe/points/4/state_bytes_per_rank"
+      "text": "2719457280 B 코호트 hybrid_gdn_moe 분모·단위 65536 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/hybrid_gdn_moe/points/4/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLatentTwoKiState",
       "title": "VDLatentTwoKiState",
-      "text": "state · 63700992 B /state_scaling_laws/curves/mla_rank512/points/0/state_bytes_per_rank"
+      "text": "63700992 B 코호트 mla_rank512 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank512/points/0/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLatentEightKiState",
       "title": "VDLatentEightKiState",
-      "text": "state · 254803968 B /state_scaling_laws/curves/mla_rank512/points/1/state_bytes_per_rank"
+      "text": "254803968 B 코호트 mla_rank512 분모·단위 8192 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank512/points/1/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLatentSixteenKiState",
       "title": "VDLatentSixteenKiState",
-      "text": "state · 509607936 B /state_scaling_laws/curves/mla_rank512/points/2/state_bytes_per_rank"
+      "text": "509607936 B 코호트 mla_rank512 분모·단위 16384 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank512/points/2/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLatentThirtyTwoKiState",
       "title": "VDLatentThirtyTwoKiState",
-      "text": "state · 1019215872 B /state_scaling_laws/curves/mla_rank512/points/3/state_bytes_per_rank"
+      "text": "1019215872 B 코호트 mla_rank512 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank512/points/3/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDLatentSixtyFourKiState",
       "title": "VDLatentSixtyFourKiState",
-      "text": "state · 2038431744 B /state_scaling_laws/curves/mla_rank512/points/4/state_bytes_per_rank"
+      "text": "2038431744 B 코호트 mla_rank512 분모·단위 65536 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank512/points/4/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNarrowTwoKiState",
       "title": "VDNarrowTwoKiState",
-      "text": "state · 35389440 B /state_scaling_laws/curves/mla_rank256/points/0/state_bytes_per_rank"
+      "text": "35389440 B 코호트 mla_rank256 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank256/points/0/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNarrowEightKiState",
       "title": "VDNarrowEightKiState",
-      "text": "state · 141557760 B /state_scaling_laws/curves/mla_rank256/points/1/state_bytes_per_rank"
+      "text": "141557760 B 코호트 mla_rank256 분모·단위 8192 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank256/points/1/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNarrowSixteenKiState",
       "title": "VDNarrowSixteenKiState",
-      "text": "state · 283115520 B /state_scaling_laws/curves/mla_rank256/points/2/state_bytes_per_rank"
+      "text": "283115520 B 코호트 mla_rank256 분모·단위 16384 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank256/points/2/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNarrowThirtyTwoKiState",
       "title": "VDNarrowThirtyTwoKiState",
-      "text": "state · 566231040 B /state_scaling_laws/curves/mla_rank256/points/3/state_bytes_per_rank"
+      "text": "566231040 B 코호트 mla_rank256 분모·단위 2048 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank256/points/3/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDNarrowSixtyFourKiState",
       "title": "VDNarrowSixtyFourKiState",
-      "text": "state · 1132462080 B /state_scaling_laws/curves/mla_rank256/points/4/state_bytes_per_rank"
+      "text": "1132462080 B 코호트 mla_rank256 분모·단위 65536 tokens / rank 근거 등급 상태 표현식 /state_scaling_laws/curves/mla_rank256/points/4/state_bytes_per_rank"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairHbmShift",
       "title": "VDRepairHbmShift",
-      "text": "transfer · 0.0265 pp /stage_b1/summary_slices/all_28/delta_pct_point/live_hbm_mape_pct_point"
+      "text": "0.0265 pp 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/delta_pct_point/live_hbm_mape_pct_point"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDRepairSpanShift",
       "title": "VDRepairSpanShift",
-      "text": "transfer · -387.4583 pp /stage_b1/summary_slices/all_28/delta_pct_point/makespan_mape_pct_point"
+      "text": "-387.4583 pp 코호트 Stage B.1 분모·단위 n = 28 근거 등급 공식 실측 대조 /stage_b1/summary_slices/all_28/delta_pct_point/makespan_mape_pct_point"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaBytesSaved",
       "title": "VDMlaBytesSaved",
-      "text": "derived · 13824 diff(VDMlaBytesBase, VDMlaBytesVariant)"
+      "text": "13824 코호트 VDMlaBytesBase / VDMlaBytesVariant 분모·단위 diff 근거 등급 파생 계산 diff(VDMlaBytesBase, VDMlaBytesVariant)"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDMlaBytesReduction",
       "title": "VDMlaBytesReduction",
-      "text": "derived · 44.44 pct_reduction(VDMlaBytesBase, VDMlaBytesVariant)"
+      "text": "44.44 코호트 VDMlaBytesBase / VDMlaBytesVariant 분모·단위 pct_reduction 근거 등급 파생 계산 pct_reduction(VDMlaBytesBase, VDMlaBytesVariant)"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDHostProtocolGap",
       "title": "VDHostProtocolGap",
-      "text": "derived · 11.17 diff(VDHostWmapeFullThirtySix, VDHostWmapeWindowSixteen)"
+      "text": "11.17 코호트 VDHostWmapeFullThirtySix / VDHostWmapeWindowSixteen 분모·단위 diff 근거 등급 파생 계산 diff(VDHostWmapeFullThirtySix, VDHostWmapeWindowSixteen)"
     },
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
       "anchor": "VDCohortCount",
       "title": "VDCohortCount",
-      "text": "derived · 16 count ratio(VDCasesAll, VDCohortSize)"
+      "text": "16 count 코호트 VDCasesAll / VDCohortSize 분모·단위 ratio 근거 등급 파생 계산 ratio(VDCasesAll, VDCohortSize)"
     },
     {
       "edition": "ko",
@@ -2547,7 +2547,7 @@
       "path": "en/getting-started/quickstart.html",
       "anchor": "implementation",
       "title": "Place the operation in the hierarchy",
-      "text": "A kernel builder derives work from shapes and dtype, then selects memory and compute tiers from the twin. HATIR L2 constructs an analytical plan; it does not execute CUDA. hatir.derive-multilevel The base matrix operation is `D = A × B + C`. Tiling partitions the full matrix into smaller output blocks and reduction ranges so intermediate values can stay in reusable storage. hatir.mla-prefill Shapes define the computation domain. A tile is the subproblem handled at a storage boundary. Operation count and bytes are separate cost terms."
+      "text": "A kernel builder derives work from shapes and dtype, then selects memory and compute tiers from the twin. HATIR L2 constructs an analytical plan; it does not execute CUDA. hatir.derive-multilevel The base matrix operation is D = A × B + C. Tiling partitions the full matrix into smaller output blocks and reduction ranges so intermediate values can stay in reusable storage. hatir.mla-prefill Shapes define the computation domain. A tile is the subproblem handled at a storage boundary. Operation count and bytes are separate cost terms."
     },
     {
       "edition": "en",
@@ -2631,7 +2631,7 @@
       "path": "en/concepts/multi-fidelity.html",
       "anchor": "implementation",
       "title": "Separate candidates from evidence",
-      "text": "HAT Plane is a workbench for exploring cost and trade-offs by changing `.hw` twins and kernel plans. `canonical_passthrough` preserves the baseline path for comparison; it does not substitute for measured success on a new model or kernel. plane.build-matrix HAT Validation compares evidence identity, graph/resource artifacts, and gate verdicts in an independent run, then seals the result. A Pareto candidate on one side has not thereby passed independent validation on the other. validation.evaluate-verdict DSE selects what to compare. Validation checks whether declared, predicted, and measured results match their contracts. A promising candidate and a validated candidate are different states."
+      "text": "HAT Plane is a workbench for exploring cost and trade-offs by changing .hw twins and kernel plans. canonical_passthrough preserves the baseline path for comparison; it does not substitute for measured success on a new model or kernel. plane.build-matrix HAT Validation compares evidence identity, graph/resource artifacts, and gate verdicts in an independent run, then seals the result. A Pareto candidate on one side has not thereby passed independent validation on the other. validation.evaluate-verdict DSE selects what to compare. Validation checks whether declared, predicted, and measured results match their contracts. A promising candidate and a validated candidate are different states."
     },
     {
       "edition": "en",
@@ -2743,7 +2743,7 @@
       "path": "en/concepts/epistemic-hygiene.html",
       "anchor": "implementation",
       "title": "Comparable cohorts and Pareto protection",
-      "text": "Pareto comparisons must stay within a homogeneous cohort, such as one model lineage, hardware, and execution mode. Combining points from different cohorts can make a resource or accuracy difference look like an optimization effect. plane.extract-kpis The HAT Plane matrix builder expands explicit input conditions, while its physics-monotonicity check catches contradictions where a simple capacity or bandwidth change produces an opposite-direction result. plane.physics-monotonicity 1:1 `canonical_passthrough` preserves the baseline path’s identity. Fix the cohort key before comparing points. Interpret a Pareto front only with the same objective and constraints."
+      "text": "Pareto comparisons must stay within a homogeneous cohort, such as one model lineage, hardware, and execution mode. Combining points from different cohorts can make a resource or accuracy difference look like an optimization effect. plane.extract-kpis The HAT Plane matrix builder expands explicit input conditions, while its physics-monotonicity check catches contradictions where a simple capacity or bandwidth change produces an opposite-direction result. plane.physics-monotonicity 1:1 canonical_passthrough preserves the baseline path’s identity. Fix the cohort key before comparing points. Interpret a Pareto front only with the same objective and constraints."
     },
     {
       "edition": "en",
@@ -2904,7 +2904,7 @@
       "path": "en/hardware/hw-schema-overview.html",
       "anchor": "implementation",
       "title": "From graph to selected stack",
-      "text": "`LevelGraph` retains the component tree and multiple execution targets. To cost one operator, select its path explicitly, for example with `stack(target)`, from backing memory through the compute leaf. schema.level-graph `LevelStack` is the ordered projection of that selected path. `validate_twin` detects structural errors; it does not measure missing physical parameters or fill them with a cost model. schema.validate-twin A multi-target twin requires a target ID. Only values in the selected stack enter its memory-capacity and bandwidth path. Invalid topology and incomplete evidence are distinct states."
+      "text": "LevelGraph retains the component tree and multiple execution targets. To cost one operator, select its path explicitly, for example with stack(target), from backing memory through the compute leaf. schema.level-graph LevelStack is the ordered projection of that selected path. validate_twin detects structural errors; it does not measure missing physical parameters or fill them with a cost model. schema.validate-twin A multi-target twin requires a target ID. Only values in the selected stack enter its memory-capacity and bandwidth path. Invalid topology and incomplete evidence are distinct states."
     },
     {
       "edition": "en",
@@ -2946,7 +2946,7 @@
       "path": "en/hardware/l2-and-scratchpad-pools.html",
       "anchor": "implementation",
       "title": "Close defaults and resolve the link",
-      "text": "A strict twin sets `strict_zero_fallback=True` so undeclared values cannot be replaced silently. Missing values remain unresolved or fail the path. `Level` separately defines physical-field meaning and role-based residency defaults. schema.level The persistent L2 working pool is `max(0, C_L2 − N_SM × scheds × C_L1)`. It subtracts the per-SM scheduler L1 working set from total L2 capacity first; negative remainder closes to zero usable capacity. hatir.derive-multilevel Board resolution takes the smaller of the card’s PCIe maximum and the negotiated generation. `resolve_board_from_nvidia_smi_outputs` reads link facts and `_finalize_resolution` closes the effective link. Width follows the same rule. schema.finalize-board-link L2 and L1 have different capacity and reuse boundaries. Do not conflate the card’s link maximum with its negotiated link. Fail the contract when a required field is absent instead of adding a fallback."
+      "text": "A strict twin sets strict_zero_fallback=True so undeclared values cannot be replaced silently. Missing values remain unresolved or fail the path. Level separately defines physical-field meaning and role-based residency defaults. schema.level The persistent L2 working pool is max(0, C_L2 − N_SM × scheds × C_L1). It subtracts the per-SM scheduler L1 working set from total L2 capacity first; negative remainder closes to zero usable capacity. hatir.derive-multilevel Board resolution takes the smaller of the card’s PCIe maximum and the negotiated generation. resolve_board_from_nvidia_smi_outputs reads link facts and _finalize_resolution closes the effective link. Width follows the same rule. schema.finalize-board-link L2 and L1 have different capacity and reuse boundaries. Do not conflate the card’s link maximum with its negotiated link. Fail the contract when a required field is absent instead of adding a fallback."
     },
     {
       "edition": "en",
@@ -2988,7 +2988,7 @@
       "path": "en/hardware/catalog-and-custom-silicon.html",
       "anchor": "implementation",
       "title": "Physical inputs that enter cost",
-      "text": "`hatir.cost.derive_multilevel` folds the selected stack’s boundaries, capacities, bandwidths, tiles, and double-buffer declarations into cost. `residency` does not define HATIR’s inter-kernel working-set policy; `hw_cache` and `sw_managed` have separate schema meanings. hatir.derive-multilevel Negotiated PCIe data can lower a link ceiling but cannot raise it. When negotiation is absent, policy follows the twin’s strictness and call contract; the guide does not invent an observed value. schema.resolve-board-assembly Evidence: the selected twin and explicit negotiated-link input. Limit: structural validation is not board measurement or PPA sign-off. Next: the kernel guide follows memory tiers and tiles into operator cost."
+      "text": "hatir.cost.derive_multilevel folds the selected stack’s boundaries, capacities, bandwidths, tiles, and double-buffer declarations into cost. residency does not define HATIR’s inter-kernel working-set policy; hw_cache and sw_managed have separate schema meanings. hatir.derive-multilevel Negotiated PCIe data can lower a link ceiling but cannot raise it. When negotiation is absent, policy follows the twin’s strictness and call contract; the guide does not invent an observed value. schema.resolve-board-assembly Evidence: the selected twin and explicit negotiated-link input. Limit: structural validation is not board measurement or PPA sign-off. Next: the kernel guide follows memory tiers and tiles into operator cost."
     },
     {
       "edition": "en",
@@ -3093,7 +3093,7 @@
       "path": "en/kernels/folded-tiling-and-roofline.html",
       "anchor": "implementation",
       "title": "HBM → L2 → two SMEM buffers → registers",
-      "text": "HBM is the backing tier that first supplies a tile and receives its result. L2 is the on-chip cache boundary that can serve reuse across SMs. Two SMEM buffers can schedule the next tile’s transfer while the current tile is computed. hatir.derive-multilevel The register file keeps values and accumulators close to the consuming thread. Tensor Cores handle matrix operations such as MMA; SIMT ALUs handle scalar and non-matrix work; SFUs handle special functions such as `exp2f`. hatir.mla-decode-latent SMEM double buffering is an explicit LevelTiling decision. Transfer overlap is modeled independently from memory-residency roles. Tier capacities and bandwidths come from the selected twin."
+      "text": "HBM is the backing tier that first supplies a tile and receives its result. L2 is the on-chip cache boundary that can serve reuse across SMs. Two SMEM buffers can schedule the next tile’s transfer while the current tile is computed. hatir.derive-multilevel The register file keeps values and accumulators close to the consuming thread. Tensor Cores handle matrix operations such as MMA; SIMT ALUs handle scalar and non-matrix work; SFUs handle special functions such as exp2f. hatir.mla-decode-latent SMEM double buffering is an explicit LevelTiling decision. Transfer overlap is modeled independently from memory-residency roles. Tier capacities and bandwidths come from the selected twin."
     },
     {
       "edition": "en",
@@ -3135,7 +3135,7 @@
       "path": "en/kernels/deepseek-mla.html",
       "anchor": "implementation",
       "title": "MLA, MoE, and the DeepEP boundary",
-      "text": "The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency. <a href=\"../../examples/kernel_costs.py\">Open the example source</a>; pass the local twin-bundle directory when running it. hatir.mla-decode-latent The MLA builder checks `[B,H,D_lat]` queries and one shared latent KV head, then costs QK MMA, softmax SIMT/SFU, PV MMA, and split-KV combine. The MoE builder validates explicit input shapes and top-k contract before deriving the fused stage DAG. hatir.fused-moe DeepEP derives only the payload dtype, token-copy bounds, capacity slots, metadata, and dispatch/combine topology exposed by its in-tree wrapper. The RDMA/IB kernel body is external, and the fabric model cannot represent that hierarchy, so `k_deep_ep` fails closed with `DeepEPUnsupportedBoundary`. hatir.deep-ep-cost-boundary Valid inputs can be checked with `derive_deep_ep_contract`. That result is a supported contract, not an external communication cost. For EP>1, inner NVLink and required outer RDMA/IB levels must close the participant count exactly. hatir.derive-deepep-contract Run with `python docs/examples/kernel_costs.py &lt;hat-schema examples directory&gt;`. MLA and MoE plans come from the actual HATIR builders. RDMA/IB cost is not computed; the guide makes no numeric claim for it."
+      "text": "The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency.; pass the local twin-bundle directory when running it. hatir.mla-decode-latent The MLA builder checks [B,H,D_lat] queries and one shared latent KV head, then costs QK MMA, softmax SIMT/SFU, PV MMA, and split-KV combine. The MoE builder validates explicit input shapes and top-k contract before deriving the fused stage DAG. hatir.fused-moe DeepEP derives only the payload dtype, token-copy bounds, capacity slots, metadata, and dispatch/combine topology exposed by its in-tree wrapper. The RDMA/IB kernel body is external, and the fabric model cannot represent that hierarchy, so k_deep_ep fails closed with DeepEPUnsupportedBoundary. hatir.deep-ep-cost-boundary Valid inputs can be checked with derive_deep_ep_contract. That result is a supported contract, not an external communication cost. For EP>1, inner NVLink and required outer RDMA/IB levels must close the participant count exactly. hatir.derive-deepep-contract Run with python docs/examples/kernel_costs.py <hat-schema examples directory>. MLA and MoE plans come from the actual HATIR builders. RDMA/IB cost is not computed; the guide makes no numeric claim for it."
     },
     {
       "edition": "en",
@@ -3177,7 +3177,7 @@
       "path": "en/kernels/moe-and-deepep.html",
       "anchor": "implementation",
       "title": "MLA, MoE, and the DeepEP boundary",
-      "text": "The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency. <a href=\"../../examples/kernel_costs.py\">Open the example source</a>; pass the local twin-bundle directory when running it. hatir.mla-decode-latent The MLA builder checks `[B,H,D_lat]` queries and one shared latent KV head, then costs QK MMA, softmax SIMT/SFU, PV MMA, and split-KV combine. The MoE builder validates explicit input shapes and top-k contract before deriving the fused stage DAG. hatir.fused-moe DeepEP derives only the payload dtype, token-copy bounds, capacity slots, metadata, and dispatch/combine topology exposed by its in-tree wrapper. The RDMA/IB kernel body is external, and the fabric model cannot represent that hierarchy, so `k_deep_ep` fails closed with `DeepEPUnsupportedBoundary`. hatir.deep-ep-cost-boundary Valid inputs can be checked with `derive_deep_ep_contract`. That result is a supported contract, not an external communication cost. For EP>1, inner NVLink and required outer RDMA/IB levels must close the participant count exactly. hatir.derive-deepep-contract Run with `python docs/examples/kernel_costs.py &lt;hat-schema examples directory&gt;`. MLA and MoE plans come from the actual HATIR builders. RDMA/IB cost is not computed; the guide makes no numeric claim for it."
+      "text": "The runnable example loads an A100 twin from a supplied pinned HATIR and hat-schema environment, then runs MLA latent decode and fused-MoE analytical plans. Printed time and bytes are analytical cost, not GPU-measured latency.; pass the local twin-bundle directory when running it. hatir.mla-decode-latent The MLA builder checks [B,H,D_lat] queries and one shared latent KV head, then costs QK MMA, softmax SIMT/SFU, PV MMA, and split-KV combine. The MoE builder validates explicit input shapes and top-k contract before deriving the fused stage DAG. hatir.fused-moe DeepEP derives only the payload dtype, token-copy bounds, capacity slots, metadata, and dispatch/combine topology exposed by its in-tree wrapper. The RDMA/IB kernel body is external, and the fabric model cannot represent that hierarchy, so k_deep_ep fails closed with DeepEPUnsupportedBoundary. hatir.deep-ep-cost-boundary Valid inputs can be checked with derive_deep_ep_contract. That result is a supported contract, not an external communication cost. For EP>1, inner NVLink and required outer RDMA/IB levels must close the participant count exactly. hatir.derive-deepep-contract Run with python docs/examples/kernel_costs.py <hat-schema examples directory>. MLA and MoE plans come from the actual HATIR builders. RDMA/IB cost is not computed; the guide makes no numeric claim for it."
     },
     {
       "edition": "en",
@@ -3254,7 +3254,7 @@
       "path": "en/sequence/four-tier-memory-spill.html",
       "anchor": "implementation",
       "title": "PCIe prediction and implementation limits",
-      "text": "`pcie_host_dram_spill` predicts D2H spill and H2D restore to pinned host_dram separately. Inputs include the negotiated PCIe link and tier physics from the twin; each direction can have a different latency and bandwidth bottleneck. hatir.pcie-spill-builder Stage B.1 spill alignment covers 12 cases and 24 directions. Error moves from Blind-Lock 30.06% to physical closure 15.13%. This is prediction error against transfer evidence; it does not show that the simulator performed PCIe DMA. hatir.pcie-spill-predictor For the same transfer evidence, D2H bandwidth spans 28.51–28.65 GB/s and H2D restore spans 27.69–27.87 GB/s. Keep directions separate and identify which bottleneck closes each link. hatir.pcie-spill-builder The `hat-sequence` policy engine simulates cache state, spill, preemption, and multi-turn windows. Its pinned source README does not claim that physical tensors move or that a live vLLM connector is implemented. sequence.live-snapshot HAT RP reads tier capacity and runtime occupancy from the twin to build HBM-peak and secondary-tier ledgers. `account_from_twin` binds resource evidence to the twin; it does not turn a sequence simulation result into a physical allocation. rp.account-from-twin `derive_hma_dedup_live_kv_mamba_bytes` separates occupancy for unique shared KV and GDN/Mamba state. A naive per-request sum is not the same as live resident bytes. rp.derive-hma-live-bytes `compute_hbm_peak_accounting` records reserved peak and active live use as separate measures. They answer different questions and must not be collapsed into one number. rp.compute-hbm-peak Measurement: separate transfer evidence for each PCIe direction. Prediction: analytical cost derived from the twin and negotiated link. Simulation: modeled state policy and cross-session contention."
+      "text": "pcie_host_dram_spill predicts D2H spill and H2D restore to pinned host_dram separately. Inputs include the negotiated PCIe link and tier physics from the twin; each direction can have a different latency and bandwidth bottleneck. hatir.pcie-spill-builder Stage B.1 spill alignment covers 12 cases and 24 directions. Error moves from Blind-Lock 30.06% to physical closure 15.13%. This is prediction error against transfer evidence; it does not show that the simulator performed PCIe DMA. hatir.pcie-spill-predictor For the same transfer evidence, D2H bandwidth spans 28.51–28.65 GB/s and H2D restore spans 27.69–27.87 GB/s. Keep directions separate and identify which bottleneck closes each link. hatir.pcie-spill-builder The hat-sequence policy engine simulates cache state, spill, preemption, and multi-turn windows. Its pinned source README does not claim that physical tensors move or that a live vLLM connector is implemented. sequence.live-snapshot HAT RP reads tier capacity and runtime occupancy from the twin to build HBM-peak and secondary-tier ledgers. account_from_twin binds resource evidence to the twin; it does not turn a sequence simulation result into a physical allocation. rp.account-from-twin derive_hma_dedup_live_kv_mamba_bytes separates occupancy for unique shared KV and GDN/Mamba state. A naive per-request sum is not the same as live resident bytes. rp.derive-hma-live-bytes compute_hbm_peak_accounting records reserved peak and active live use as separate measures. They answer different questions and must not be collapsed into one number. rp.compute-hbm-peak Measurement: separate transfer evidence for each PCIe direction. Prediction: analytical cost derived from the twin and negotiated link. Simulation: modeled state policy and cross-session contention."
     },
     {
       "edition": "en",
@@ -3296,7 +3296,7 @@
       "path": "en/benchmarks/v5-a100-corpus.html",
       "anchor": "implementation",
       "title": "Quantitative error and separate regression set",
-      "text": "Makespan MAPE is 2.04% over VDCasesAll 64 cases (Full 48 + Window 16). The Full and Window segments are 2.54% and 0.55%, respectively. plane.extract-kpis A separate 72-case canonical regression checks only KPI/case equality in `zero_bit_sections`. It is not the Makespan MAPE denominator and must not be mixed into the error statistic. validation.evaluate-verdict Stage B.1 Live HBM MAPE is shown separately for v5.1 Blind-Lock at 6.6230% and v5.2 physical closure at 6.6495%. These are two stage results for the same field; they do not mean total capacity or a physical measurement guarantee. validation.evaluate-verdict Makespan denominator: 64 cases, Full 48 + Window 16. Canonical regression: a separate 72 cases, KPI/case zero-bit equality only. Stage B.1 closure retains unresolved items: 56 FIXED, 2 PARTIAL, and 2 OPEN."
+      "text": "Makespan MAPE is 2.04% over VDCasesAll 64 cases (Full 48 + Window 16). The Full and Window segments are 2.54% and 0.55%, respectively. plane.extract-kpis A separate 72-case canonical regression checks only KPI/case equality in zero_bit_sections. It is not the Makespan MAPE denominator and must not be mixed into the error statistic. validation.evaluate-verdict Stage B.1 Live HBM MAPE is shown separately for v5.1 Blind-Lock at 6.6230% and v5.2 physical closure at 6.6495%. These are two stage results for the same field; they do not mean total capacity or a physical measurement guarantee. validation.evaluate-verdict Makespan denominator: 64 cases, Full 48 + Window 16. Canonical regression: a separate 72 cases, KPI/case zero-bit equality only. Stage B.1 closure retains unresolved items: 56 FIXED, 2 PARTIAL, and 2 OPEN."
     },
     {
       "edition": "en",
@@ -3366,7 +3366,7 @@
       "path": "en/benchmarks/stage-b1-cross-generation.html",
       "anchor": "walkthrough",
       "title": "Freeze a cohort and interpret its residuals",
-      "text": "Within identical arrivals, prompts, sessions and device conditions, take illustrative candidates A=(10 ms, 8 GiB), B=(12 ms, 9 GiB) and C=(9 ms, 10 GiB). Minimizing both quantities eliminates B because A dominates it. A and C each win one axis and both survive. The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10⁶ to obtain +105.38 ms. The positive sign means the simulated run took longer. To separate the effects, repeat the comparison once with only the bridge change and once with only the SMEM change. L1 logical byte conservation has 0.00% error. Physical MAPE on 64 cases on 4×A100 averages per-case absolute percentage errors. A separate 72-case regression checks zero-bit differences in KPI and cases sections. Stage B.1 compares v5.1 blind prediction and v5.2 post-observation repair on the same 28 cases. Across all 28 Stage B.1 cases, official Live HBM MAPE is 6.65% with startup occupancy included. Removing excess orphan-profiler occupancy on H100 gives 2.6052% (about 2.61%) across those same cases. Replacing H100 observations with vLLM process memory and averaging across all cases gives 2.6046% (about 2.60%). Restricted to the eight H100 cases, the same diagnostics give 2.3749% and 2.3727%, respectively. Freeze a cohort and interpret its residuals Population Live HBM MAPE (%) Makespan MAPE (%) 4×A100 0.52 2.04 B.1 v5.1 6.6230 410.71 B.1 v5.2 6.6495 23.26"
+      "text": "Within identical arrivals, prompts, sessions and device conditions, take illustrative candidates A=(10 ms, 8 GiB), B=(12 ms, 9 GiB) and C=(9 ms, 10 GiB). Minimizing both quantities eliminates B because A dominates it. A and C each win one axis and both survive. The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10⁶ to obtain +105.38 ms. The positive sign means the simulated run took longer. To separate the effects, repeat the comparison once with only the bridge change and once with only the SMEM change. L1 logical byte conservation has 0.00% error. Physical MAPE on 64 cases on 4×A100 averages per-case absolute percentage errors. A separate 72-case regression checks zero-bit differences in KPI and cases sections. Stage B.1 compares v5.1 blind prediction and v5.2 post-observation repair on the same 28 cases. Across all 28 Stage B.1 cases, official Live HBM MAPE is 6.65% with startup occupancy included. Removing excess orphan-profiler occupancy on H100 gives 2.6052% (about 2.61%) across those same cases. Replacing H100 observations with vLLM process memory and averaging across all cases gives 2.6046% (about 2.60%). Restricted to the eight H100 cases, the same diagnostics give 2.3749% and 2.3727%, respectively. Freeze a cohort and interpret its residuals Population Live HBM MAPE (%) Makespan MAPE (%) 4×A100 · n=64 0.52 2.04 B.1 v5.1 · blind · n=28 6.6230 410.71 B.1 v5.2 · repair · n=28 6.6495 23.26"
     },
     {
       "edition": "en",
@@ -3415,1015 +3415,1015 @@
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCasesAll",
       "title": "VDCasesAll",
-      "text": "physical · 64 count /summary/VDCasesAll"
+      "text": "64 count Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDCasesAll"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCasesFullFortyEight",
       "title": "VDCasesFullFortyEight",
-      "text": "physical · 48 count /summary/VDCasesFullFortyEight"
+      "text": "48 count Cohort 4×A100 Denominator / basis Full48 Evidence grade Physical corpus /summary/VDCasesFullFortyEight"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCasesWindowSixteen",
       "title": "VDCasesWindowSixteen",
-      "text": "physical · 16 count /summary/VDCasesWindowSixteen"
+      "text": "16 count Cohort 4×A100 Denominator / basis Window16 Evidence grade Physical corpus /summary/VDCasesWindowSixteen"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDirectOotCases",
       "title": "VDDirectOotCases",
-      "text": "physical · 36 count /summary/VDDirectOotCases"
+      "text": "36 count Cohort 4×A100 Denominator / basis Full36 · direct OOT Evidence grade Physical corpus /summary/VDDirectOotCases"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHttpCases",
       "title": "VDHttpCases",
-      "text": "physical · 12 count /summary/VDHttpCases"
+      "text": "12 count Cohort 4×A100 Denominator / basis HTTP12 Evidence grade Physical corpus /summary/VDHttpCases"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDScaleFactor",
       "title": "VDScaleFactor",
-      "text": "physical · 1.0 dimensionless /summary/VDScaleFactor"
+      "text": "1.0 dimensionless Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDScaleFactor"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeAll",
       "title": "VDMakespanMapeAll",
-      "text": "physical · 2.04 percent /summary/VDMakespanMapeAll"
+      "text": "2.04 percent Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDMakespanMapeAll"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeFullFortyEight",
       "title": "VDMakespanMapeFullFortyEight",
-      "text": "physical · 2.54 percent /summary/VDMakespanMapeFullFortyEight"
+      "text": "2.54 percent Cohort 4×A100 Denominator / basis Full48 Evidence grade Physical corpus /summary/VDMakespanMapeFullFortyEight"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMakespanMapeWindowSixteen",
       "title": "VDMakespanMapeWindowSixteen",
-      "text": "physical · 0.55 percent /summary/VDMakespanMapeWindowSixteen"
+      "text": "0.55 percent Cohort 4×A100 Denominator / basis Window16 Evidence grade Physical corpus /summary/VDMakespanMapeWindowSixteen"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDTtftMapeAll",
       "title": "VDTtftMapeAll",
-      "text": "physical · 8.01 percent /summary/VDTtftMapeAll"
+      "text": "8.01 percent Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDTtftMapeAll"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDTpotMapeAll",
       "title": "VDTpotMapeAll",
-      "text": "physical · 2.84 percent /summary/VDTpotMapeAll"
+      "text": "2.84 percent Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDTpotMapeAll"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLiveHbmMape",
       "title": "VDLiveHbmMape",
-      "text": "physical · 0.52 percent /summary/VDLiveHbmMape"
+      "text": "0.52 percent Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDLiveHbmMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDReservedHbmMape",
       "title": "VDReservedHbmMape",
-      "text": "physical · 0.06 percent /summary/VDReservedHbmMape"
+      "text": "0.06 percent Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDReservedHbmMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLiveHbmWorstKvOn",
       "title": "VDLiveHbmWorstKvOn",
-      "text": "physical · 2.38 percent /summary/VDLiveHbmWorstKvOn"
+      "text": "2.38 percent Cohort 4×A100 Denominator / basis Worst case with KV enabled Evidence grade Physical corpus /summary/VDLiveHbmWorstKvOn"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSpearmanRho",
       "title": "VDSpearmanRho",
-      "text": "physical · 0.9981 dimensionless /summary/VDSpearmanRho"
+      "text": "0.9981 dimensionless Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDSpearmanRho"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDAnchorPairs",
       "title": "VDAnchorPairs",
-      "text": "physical · 43 count /summary/VDAnchorPairs"
+      "text": "43 count Cohort 4×A100 Denominator / basis Device profiler observations Evidence grade Physical corpus /summary/VDAnchorPairs"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDevTwelvePmuWmape",
       "title": "VDDevTwelvePmuWmape",
-      "text": "physical · 14.39 percent /summary/VDDevTwelvePmuWmape"
+      "text": "14.39 percent Cohort 4×A100 Denominator / basis Device profiler observations Evidence grade Physical corpus /summary/VDDevTwelvePmuWmape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCuptiSpinIncludedWmape",
       "title": "VDCuptiSpinIncludedWmape",
-      "text": "physical · 168.27 percent /summary/VDCuptiSpinIncludedWmape"
+      "text": "168.27 percent Cohort 4×A100 Denominator / basis Device profiler observations Evidence grade Physical corpus /summary/VDCuptiSpinIncludedWmape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCuptiSpinExcludedWmape",
       "title": "VDCuptiSpinExcludedWmape",
-      "text": "physical · 13.53 percent /summary/VDCuptiSpinExcludedWmape"
+      "text": "13.53 percent Cohort 4×A100 Denominator / basis Device profiler observations Evidence grade Physical corpus /summary/VDCuptiSpinExcludedWmape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostWmapeWindowSixteen",
       "title": "VDHostWmapeWindowSixteen",
-      "text": "physical · 3.82 percent /summary/VDHostWmapeWindowSixteen"
+      "text": "3.82 percent Cohort 4×A100 Denominator / basis Window16 Evidence grade Physical corpus /summary/VDHostWmapeWindowSixteen"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostSchedulerWmapeWindowSixteen",
       "title": "VDHostSchedulerWmapeWindowSixteen",
-      "text": "physical · 84.12 percent /summary/VDHostSchedulerWmapeWindowSixteen"
+      "text": "84.12 percent Cohort 4×A100 Denominator / basis Window16 Evidence grade Physical corpus /summary/VDHostSchedulerWmapeWindowSixteen"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostSchedulerMapeWindowSixteen",
       "title": "VDHostSchedulerMapeWindowSixteen",
-      "text": "physical · 54.82 percent /summary/VDHostSchedulerMapeWindowSixteen"
+      "text": "54.82 percent Cohort 4×A100 Denominator / basis Window16 Evidence grade Physical corpus /summary/VDHostSchedulerMapeWindowSixteen"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostWmapeFullThirtySix",
       "title": "VDHostWmapeFullThirtySix",
-      "text": "physical · 14.99 percent /summary/VDHostWmapeFullThirtySix"
+      "text": "14.99 percent Cohort 4×A100 Denominator / basis Full36 · direct OOT Evidence grade Physical corpus /summary/VDHostWmapeFullThirtySix"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostMapeFullThirtySix",
       "title": "VDHostMapeFullThirtySix",
-      "text": "physical · 410.95 percent /summary/VDHostMapeFullThirtySix"
+      "text": "410.95 percent Cohort 4×A100 Denominator / basis Full36 · direct OOT Evidence grade Physical corpus /summary/VDHostMapeFullThirtySix"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostWmapeHttpTwelve",
       "title": "VDHostWmapeHttpTwelve",
-      "text": "physical · 96.08 percent /summary/VDHostWmapeHttpTwelve"
+      "text": "96.08 percent Cohort 4×A100 Denominator / basis HTTP12 Evidence grade Physical corpus /summary/VDHostWmapeHttpTwelve"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHttpNonlaunchWmape",
       "title": "VDHttpNonlaunchWmape",
-      "text": "physical · 77.03 percent /summary/VDHttpNonlaunchWmape"
+      "text": "77.03 percent Cohort 4×A100 Denominator / basis HTTP12 Evidence grade Physical corpus /summary/VDHttpNonlaunchWmape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostNonlaunchWmapeFullThirtySix",
       "title": "VDHostNonlaunchWmapeFullThirtySix",
-      "text": "physical · 58.08 percent /summary/VDHostNonlaunchWmapeFullThirtySix"
+      "text": "58.08 percent Cohort 4×A100 Denominator / basis Full36 · direct OOT Evidence grade Physical corpus /summary/VDHostNonlaunchWmapeFullThirtySix"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaRankBase",
       "title": "VDMlaRankBase",
-      "text": "lineage · 512 count /summary/VDMlaRankBase"
+      "text": "512 count Cohort MLA Denominator / basis Fixed context, varied latent width Evidence grade State accounting /summary/VDMlaRankBase"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaRankVariant",
       "title": "VDMlaRankVariant",
-      "text": "lineage · 256 count /summary/VDMlaRankVariant"
+      "text": "256 count Cohort MLA Denominator / basis Fixed context, varied latent width Evidence grade State accounting /summary/VDMlaRankVariant"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaBytesBase",
       "title": "VDMlaBytesBase",
-      "text": "lineage · 31104 bytes/token/rank /summary/VDMlaBytesBase"
+      "text": "31104 bytes/token/rank Cohort MLA Denominator / basis Fixed context, varied latent width Evidence grade State accounting /summary/VDMlaBytesBase"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaBytesVariant",
       "title": "VDMlaBytesVariant",
-      "text": "lineage · 17280 bytes/token/rank /summary/VDMlaBytesVariant"
+      "text": "17280 bytes/token/rank Cohort MLA Denominator / basis Fixed context, varied latent width Evidence grade State accounting /summary/VDMlaBytesVariant"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDsePoints",
       "title": "VDDsePoints",
-      "text": "design · 192 count /summary/VDDsePoints"
+      "text": "192 count Cohort HAT Plane DSE Denominator / basis Matched design-point groups Evidence grade Analytical exploration /summary/VDDsePoints"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDseComparableGroups",
       "title": "VDDseComparableGroups",
-      "text": "design · 63 count /summary/VDDseComparableGroups"
+      "text": "63 count Cohort HAT Plane DSE Denominator / basis Matched design-point groups Evidence grade Analytical exploration /summary/VDDseComparableGroups"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLineageCases",
       "title": "VDLineageCases",
-      "text": "lineage · 48 count /summary/VDLineageCases"
+      "text": "48 count Cohort Canonical lineage runs Denominator / basis Per-lineage execution set Evidence grade Execution count /summary/VDLineageCases"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLineageCount",
       "title": "VDLineageCount",
-      "text": "lineage · 3 count /summary/VDLineageCount"
+      "text": "3 count Cohort Canonical lineage runs Denominator / basis Per-lineage execution set Evidence grade Execution count /summary/VDLineageCount"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPhysicalGpuCount",
       "title": "VDPhysicalGpuCount",
-      "text": "physical · 4 count /summary/VDPhysicalGpuCount"
+      "text": "4 count Cohort 4×A100 Denominator / basis Full48 + Window16 Evidence grade Physical corpus /summary/VDPhysicalGpuCount"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmPTtftMape",
       "title": "VDRllmPTtftMape",
-      "text": "literature · 20.35 percent /summary/VDRllmPTtftMape"
+      "text": "20.35 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmPTtftMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmPTpotMape",
       "title": "VDRllmPTpotMape",
-      "text": "literature · 21.94 percent /summary/VDRllmPTpotMape"
+      "text": "21.94 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmPTpotMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmPThroughputMape",
       "title": "VDRllmPThroughputMape",
-      "text": "literature · 10.16 percent /summary/VDRllmPThroughputMape"
+      "text": "10.16 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmPThroughputMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmAThroughputMape",
       "title": "VDRllmAThroughputMape",
-      "text": "literature · 36.01 percent /summary/VDRllmAThroughputMape"
+      "text": "36.01 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmAThroughputMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmMuThroughputMape",
       "title": "VDRllmMuThroughputMape",
-      "text": "literature · 22.85 percent /summary/VDRllmMuThroughputMape"
+      "text": "22.85 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmMuThroughputMape"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmAnalyticalLatencyMapeMin",
       "title": "VDRllmAnalyticalLatencyMapeMin",
-      "text": "literature · 27.68 percent /summary/VDRllmAnalyticalLatencyMapeMin"
+      "text": "27.68 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmAnalyticalLatencyMapeMin"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRllmAnalyticalLatencyMapeMax",
       "title": "VDRllmAnalyticalLatencyMapeMax",
-      "text": "literature · 40.65 percent /summary/VDRllmAnalyticalLatencyMapeMax"
+      "text": "40.65 percent Cohort rLLM Denominator / basis Cited study’s own experimental setting Evidence grade Literature /summary/VDRllmAnalyticalLatencyMapeMax"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPilotBase",
       "title": "VDPilotBase",
-      "text": "pilot · 1528.99 ms /codesign_a1_pilot/baseline_ns"
+      "text": "1528.99 ms Cohort 12/02-A1 Denominator / basis One baseline/joint design pair Evidence grade Analytical design point /codesign_a1_pilot/baseline_ns"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPilotJoint",
       "title": "VDPilotJoint",
-      "text": "pilot · 1634.38 ms /codesign_a1_pilot/variant_ns"
+      "text": "1634.38 ms Cohort 12/02-A1 Denominator / basis One baseline/joint design pair Evidence grade Analytical design point /codesign_a1_pilot/variant_ns"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPilotDelta",
       "title": "VDPilotDelta",
-      "text": "pilot · 105.38 ms /codesign_a1_pilot/delta_ms"
+      "text": "105.38 ms Cohort 12/02-A1 Denominator / basis One baseline/joint design pair Evidence grade Analytical design point /codesign_a1_pilot/delta_ms"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPilotChange",
       "title": "VDPilotChange",
-      "text": "pilot · 6.89 % /codesign_a1_pilot/delta_pct"
+      "text": "6.89 % Cohort 12/02-A1 Denominator / basis One baseline/joint design pair Evidence grade Analytical design point /codesign_a1_pilot/delta_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDPilotSmem",
       "title": "VDPilotSmem",
-      "text": "pilot · 49152 bytes /codesign_a1_pilot/staged_smem_bytes"
+      "text": "49152 bytes Cohort 12/02-A1 Denominator / basis One baseline/joint design pair Evidence grade Analytical design point /codesign_a1_pilot/staged_smem_bytes"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDGraphOff",
       "title": "VDGraphOff",
-      "text": "physical · 5.42 % /regime_breakdowns/cohorts/6/metrics/makespan_ns/mape_pct"
+      "text": "5.42 % Cohort 4×A100 · cohorts 6 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/6/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDGraphOn",
       "title": "VDGraphOn",
-      "text": "physical · 1.85 % /regime_breakdowns/cohorts/7/metrics/makespan_ns/mape_pct"
+      "text": "1.85 % Cohort 4×A100 · cohorts 7 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/7/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDEagerOff",
       "title": "VDEagerOff",
-      "text": "physical · 1.82 % /regime_breakdowns/cohorts/14/metrics/makespan_ns/mape_pct"
+      "text": "1.82 % Cohort 4×A100 · cohorts 14 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/14/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDEagerOn",
       "title": "VDEagerOn",
-      "text": "physical · 1.92 % /regime_breakdowns/cohorts/15/metrics/makespan_ns/mape_pct"
+      "text": "1.92 % Cohort 4×A100 · cohorts 15 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/15/metrics/makespan_ns/mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridTokens",
       "title": "VDHybridTokens",
-      "text": "lineage · 528 tokens /state_scaling_laws/curves/hybrid_gdn_moe/tokens_per_page"
+      "text": "528 tokens Cohort hybrid_gdn_moe Denominator / basis One page or active state Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/tokens_per_page"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridBlock",
       "title": "VDHybridBlock",
-      "text": "lineage · 21626880 bytes /state_scaling_laws/curves/hybrid_gdn_moe/aligned_page_bytes"
+      "text": "21626880 bytes Cohort hybrid_gdn_moe Denominator / basis One page or active state Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/aligned_page_bytes"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridRecurrent",
       "title": "VDHybridRecurrent",
-      "text": "lineage · 16097280 bytes /state_scaling_laws/curves/hybrid_gdn_moe/active_recurrent_bytes"
+      "text": "16097280 bytes Cohort hybrid_gdn_moe Denominator / basis One page or active state Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/active_recurrent_bytes"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCohortSize",
       "title": "VDCohortSize",
-      "text": "physical · 4 count /regime_breakdowns/cohorts/0/count"
+      "text": "4 count Cohort 4×A100 · cohorts 0 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/0/count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLowLimit",
       "title": "VDLowLimit",
-      "text": "physical · 1 count /regime_breakdowns/cohorts/8/concurrency"
+      "text": "1 count Cohort 4×A100 · cohorts 8 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/8/concurrency"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNextLimit",
       "title": "VDNextLimit",
-      "text": "physical · 4 count /regime_breakdowns/cohorts/10/concurrency"
+      "text": "4 count Cohort 4×A100 · cohorts 10 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/10/concurrency"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHighLimit",
       "title": "VDHighLimit",
-      "text": "physical · 64 count /regime_breakdowns/cohorts/6/concurrency"
+      "text": "64 count Cohort 4×A100 · cohorts 6 Denominator / basis n = 4 Evidence grade Physical slice /regime_breakdowns/cohorts/6/concurrency"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDTransferCases",
       "title": "VDTransferCases",
-      "text": "transfer · 28 count /stage_b1/summary_slices/all_28/case_count"
+      "text": "28 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindSpan",
       "title": "VDBlindSpan",
-      "text": "transfer · 410.71 percent /stage_b1/summary_slices/all_28/makespan/v51_mape_pct"
+      "text": "410.71 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindDev",
       "title": "VDBlindDev",
-      "text": "transfer · 65.50 percent /stage_b1/summary_slices/all_28/dev12_wmape/v51_mean_wmape_pct"
+      "text": "65.50 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/dev12_wmape/v51_mean_wmape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindHost",
       "title": "VDBlindHost",
-      "text": "transfer · 39.58 percent /stage_b1/summary_slices/all_28/host_6stage_wmape/v51_pooled_pct"
+      "text": "39.58 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/host_6stage_wmape/v51_pooled_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindHbm",
       "title": "VDBlindHbm",
-      "text": "transfer · 6.6230 percent /stage_b1/summary_slices/all_28/live_hbm/v51_mape_pct"
+      "text": "6.6230 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/live_hbm/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindFirst",
       "title": "VDBlindFirst",
-      "text": "transfer · 788.66 percent /stage_b1/summary_slices/all_28/ttft/v51_mape_pct"
+      "text": "788.66 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/ttft/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindToken",
       "title": "VDBlindToken",
-      "text": "transfer · 431.98 percent /stage_b1/summary_slices/all_28/tpot/v51_mape_pct"
+      "text": "431.98 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/tpot/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindCancel",
       "title": "VDBlindCancel",
-      "text": "transfer · 5 count /stage_b1/summary_slices/all_28/sign_cancellation_count/v51"
+      "text": "5 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/sign_cancellation_count/v51"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairSpan",
       "title": "VDRepairSpan",
-      "text": "transfer · 23.26 percent /stage_b1/summary_slices/all_28/makespan/v52_mape_pct"
+      "text": "23.26 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairDev",
       "title": "VDRepairDev",
-      "text": "transfer · 40.72 percent /stage_b1/summary_slices/all_28/dev12_wmape/v52_mean_wmape_pct"
+      "text": "40.72 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/dev12_wmape/v52_mean_wmape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairHost",
       "title": "VDRepairHost",
-      "text": "transfer · 38.83 percent /stage_b1/summary_slices/all_28/host_6stage_wmape/v52_pooled_pct"
+      "text": "38.83 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/host_6stage_wmape/v52_pooled_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairHbm",
       "title": "VDRepairHbm",
-      "text": "transfer · 6.6495 percent /stage_b1/summary_slices/all_28/live_hbm/v52_mape_pct"
+      "text": "6.6495 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/live_hbm/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairFirst",
       "title": "VDRepairFirst",
-      "text": "transfer · 38.40 percent /stage_b1/summary_slices/all_28/ttft/v52_mape_pct"
+      "text": "38.40 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/ttft/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairToken",
       "title": "VDRepairToken",
-      "text": "transfer · 26.38 percent /stage_b1/summary_slices/all_28/tpot/v52_mape_pct"
+      "text": "26.38 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/tpot/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairCancel",
       "title": "VDRepairCancel",
-      "text": "transfer · 4 count /stage_b1/summary_slices/all_28/sign_cancellation_count/v52"
+      "text": "4 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/sign_cancellation_count/v52"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDAdaLlamaHost",
       "title": "VDAdaLlamaHost",
-      "text": "transfer · 104.03 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/host_6stage_wmape/v52_pooled_pct"
+      "text": "104.03 percent Cohort l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/host_6stage_wmape/v52_pooled_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDOrphanAll",
       "title": "VDOrphanAll",
-      "text": "transfer · 2.6052 percent /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct"
+      "text": "2.6052 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDOrphanHopper",
       "title": "VDOrphanHopper",
-      "text": "transfer · 2.3749 percent /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/orphan_ncu_excess_removed_mape_v52_pct"
+      "text": "2.3749 percent Cohort H100 Denominator / basis n = 8 Evidence grade Diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/orphan_ncu_excess_removed_mape_v52_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDProcessAll",
       "title": "VDProcessAll",
-      "text": "transfer · 2.6046 percent /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_pure_vllm_live_hbm_mape_v52_pct"
+      "text": "2.6046 percent Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_pure_vllm_live_hbm_mape_v52_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDProcessHopper",
       "title": "VDProcessHopper",
-      "text": "transfer · 2.3727 percent /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/pure_vllm_process_mape_v52_pct"
+      "text": "2.3727 percent Cohort H100 Denominator / basis n = 8 Evidence grade Diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/pure_vllm_process_mape_v52_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBlindSpill",
       "title": "VDBlindSpill",
-      "text": "transfer · 30.06 percent /stage_b1/pcie_host_dram_spill/summary/v51_unnegotiated_combined_mape_pct"
+      "text": "30.06 percent Cohort PCIe · D2H / H2D Denominator / basis 12 cases · 24 directional observations Evidence grade Physical comparison /stage_b1/pcie_host_dram_spill/summary/v51_unnegotiated_combined_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairSpill",
       "title": "VDRepairSpill",
-      "text": "transfer · 15.13 percent /stage_b1/pcie_host_dram_spill/summary/v52_host_negotiated_combined_mape_pct"
+      "text": "15.13 percent Cohort PCIe · D2H / H2D Denominator / basis 12 cases · 24 directional observations Evidence grade Physical comparison /stage_b1/pcie_host_dram_spill/summary/v52_host_negotiated_combined_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSpillCases",
       "title": "VDSpillCases",
-      "text": "transfer · 12 count /stage_b1/pcie_host_dram_spill/summary/entry_count"
+      "text": "12 count Cohort PCIe · D2H / H2D Denominator / basis 12 cases · 24 directional observations Evidence grade Physical comparison /stage_b1/pcie_host_dram_spill/summary/entry_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSpillDirections",
       "title": "VDSpillDirections",
-      "text": "transfer · 24 count /stage_b1/pcie_host_dram_spill/summary/direction_count"
+      "text": "24 count Cohort PCIe · D2H / H2D Denominator / basis 12 cases · 24 directional observations Evidence grade Physical comparison /stage_b1/pcie_host_dram_spill/summary/direction_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLockLead",
       "title": "VDLockLead",
-      "text": "transfer · 3860.328 s /stage_b1/temporal_causality/prediction_precedes_vm_seconds"
+      "text": "3860.328 s Cohort Stage B.1 Denominator / basis Seal-to-observation interval Evidence grade Timestamp evidence /stage_b1/temporal_causality/prediction_precedes_vm_seconds"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSingleRuns",
       "title": "VDSingleRuns",
-      "text": "transfer · 7 count /stage_b1/concurrency_counts/1"
+      "text": "7 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Observed count /stage_b1/concurrency_counts/1"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMiddleRuns",
       "title": "VDMiddleRuns",
-      "text": "transfer · 14 count /stage_b1/concurrency_counts/16"
+      "text": "14 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Observed count /stage_b1/concurrency_counts/16"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDBurstRuns",
       "title": "VDBurstRuns",
-      "text": "transfer · 7 count /stage_b1/concurrency_counts/64"
+      "text": "7 count Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Observed count /stage_b1/concurrency_counts/64"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDClosureFixed",
       "title": "VDClosureFixed",
-      "text": "transfer · 56 count /stage_b1/audit/tally_60_items/FIXED"
+      "text": "56 count Cohort Stage B.1 Denominator / basis 60 audit items Evidence grade Audit count /stage_b1/audit/tally_60_items/FIXED"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDClosurePartial",
       "title": "VDClosurePartial",
-      "text": "transfer · 2 count /stage_b1/audit/tally_60_items/PARTIAL"
+      "text": "2 count Cohort Stage B.1 Denominator / basis 60 audit items Evidence grade Audit count /stage_b1/audit/tally_60_items/PARTIAL"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDClosureOpen",
       "title": "VDClosureOpen",
-      "text": "transfer · 2 count /stage_b1/audit/tally_60_items/OPEN"
+      "text": "2 count Cohort Stage B.1 Denominator / basis 60 audit items Evidence grade Audit count /stage_b1/audit/tally_60_items/OPEN"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSpillLow",
       "title": "VDSpillLow",
-      "text": "transfer · 28.51 GB/s /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_spill_gbps"
+      "text": "28.51 GB/s Cohort H100 · PCIe Denominator / basis entries/4 Evidence grade One directional observation /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_spill_gbps"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDSpillHigh",
       "title": "VDSpillHigh",
-      "text": "transfer · 28.65 GB/s /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_spill_gbps"
+      "text": "28.65 GB/s Cohort H100 · PCIe Denominator / basis entries/7 Evidence grade One directional observation /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_spill_gbps"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRestoreLow",
       "title": "VDRestoreLow",
-      "text": "transfer · 27.69 GB/s /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_restore_gbps"
+      "text": "27.69 GB/s Cohort H100 · PCIe Denominator / basis entries/4 Evidence grade One directional observation /stage_b1/pcie_host_dram_spill/entries/4/observed/observed_restore_gbps"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRestoreHigh",
       "title": "VDRestoreHigh",
-      "text": "transfer · 27.87 GB/s /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_restore_gbps"
+      "text": "27.87 GB/s Cohort H100 · PCIe Denominator / basis entries/7 Evidence grade One directional observation /stage_b1/pcie_host_dram_spill/entries/7/observed/observed_restore_gbps"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLineRate",
       "title": "VDLineRate",
-      "text": "transfer · 31.508 GB/s /stage_b1/pcie_gen4_x16_raw_line_bandwidth_gbps/gbps"
+      "text": "31.508 GB/s Cohort PCIe Gen4 ×16 Denominator / basis One link direction Evidence grade Specification ceiling /stage_b1/pcie_gen4_x16_raw_line_bandwidth_gbps/gbps"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDriverBase",
       "title": "VDDriverBase",
-      "text": "transfer · 0.41 GiB /stage_b1/driver_baseline_gib"
+      "text": "0.41 GiB Cohort Stage B.1 Denominator / basis Driver baseline occupancy Evidence grade Diagnostic baseline /stage_b1/driver_baseline_gib"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStartupLow",
       "title": "VDStartupLow",
-      "text": "transfer · 5.16 GiB /stage_b1/h100_pre_startup_vram_diagnostic/cases/4/pre_startup_occupied_gib"
+      "text": "5.16 GiB Cohort H100 Denominator / basis cases/4 Evidence grade Startup diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/cases/4/pre_startup_occupied_gib"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStartupHigh",
       "title": "VDStartupHigh",
-      "text": "transfer · 5.17 GiB /stage_b1/h100_pre_startup_vram_diagnostic/cases/0/pre_startup_occupied_gib"
+      "text": "5.17 GiB Cohort H100 Denominator / basis cases/0 Evidence grade Startup diagnostic /stage_b1/h100_pre_startup_vram_diagnostic/cases/0/pre_startup_occupied_gib"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekBlind",
       "title": "VDStageAOneDeepSeekBlind",
-      "text": "stage_b1_matrix · 1485.66 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "1485.66 percent Cohort a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekRepair",
       "title": "VDStageAOneDeepSeekRepair",
-      "text": "stage_b1_matrix · 14.98 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "14.98 percent Cohort a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneDeepSeekCases",
       "title": "VDStageAOneDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases Cohort a100-sxm4-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaBlind",
       "title": "VDStageAOneLlamaBlind",
-      "text": "stage_b1_matrix · 18.47 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "18.47 percent Cohort a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaRepair",
       "title": "VDStageAOneLlamaRepair",
-      "text": "stage_b1_matrix · 18.47 percent /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "18.47 percent Cohort a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageAOneLlamaCases",
       "title": "VDStageAOneLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases Cohort a100-sxm4-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekBlind",
       "title": "VDStageHOneDeepSeekBlind",
-      "text": "stage_b1_matrix · 751.45 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "751.45 percent Cohort h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekRepair",
       "title": "VDStageHOneDeepSeekRepair",
-      "text": "stage_b1_matrix · 26.55 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "26.55 percent Cohort h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneDeepSeekCases",
       "title": "VDStageHOneDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases Cohort h100-pcie-80gb-1gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaBlind",
       "title": "VDStageHOneLlamaBlind",
-      "text": "stage_b1_matrix · 24.28 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "24.28 percent Cohort h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaRepair",
       "title": "VDStageHOneLlamaRepair",
-      "text": "stage_b1_matrix · 24.28 percent /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "24.28 percent Cohort h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageHOneLlamaCases",
       "title": "VDStageHOneLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases Cohort h100-pcie-80gb-1gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekBlind",
       "title": "VDStageLFourDeepSeekBlind",
-      "text": "stage_b1_matrix · 529.19 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
+      "text": "529.19 percent Cohort l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekRepair",
       "title": "VDStageLFourDeepSeekRepair",
-      "text": "stage_b1_matrix · 14.57 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
+      "text": "14.57 percent Cohort l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourDeepSeekCases",
       "title": "VDStageLFourDeepSeekCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/case_count"
+      "text": "4 cases Cohort l40s-pcie-4gpu-v5 · DeepSeek-V2-Lite Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaBlind",
       "title": "VDStageLFourLlamaBlind",
-      "text": "stage_b1_matrix · 37.89 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
+      "text": "37.89 percent Cohort l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaRepair",
       "title": "VDStageLFourLlamaRepair",
-      "text": "stage_b1_matrix · 36.54 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
+      "text": "36.54 percent Cohort l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourLlamaCases",
       "title": "VDStageLFourLlamaCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
+      "text": "4 cases Cohort l40s-pcie-4gpu-v5 · Meta-Llama-3.1-8B-Instruct Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenBlind",
       "title": "VDStageLFourQwenBlind",
-      "text": "stage_b1_matrix · 28.07 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v51_mape_pct"
+      "text": "28.07 percent Cohort l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v51_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenRepair",
       "title": "VDStageLFourQwenRepair",
-      "text": "stage_b1_matrix · 27.40 percent /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v52_mape_pct"
+      "text": "27.40 percent Cohort l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v52_mape_pct"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDStageLFourQwenCases",
       "title": "VDStageLFourQwenCases",
-      "text": "stage_b1_matrix · 4 cases /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/case_count"
+      "text": "4 cases Cohort l40s-pcie-4gpu-v5 · Qwen3.6-35B-A3B Denominator / basis n = 4 Evidence grade Physical comparison /stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/case_count"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDenseTwoKiState",
       "title": "VDDenseTwoKiState",
-      "text": "state · 67108864 B /state_scaling_laws/curves/dense_gqa/points/0/state_bytes_per_rank"
+      "text": "67108864 B Cohort dense_gqa Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/dense_gqa/points/0/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDenseEightKiState",
       "title": "VDDenseEightKiState",
-      "text": "state · 268435456 B /state_scaling_laws/curves/dense_gqa/points/1/state_bytes_per_rank"
+      "text": "268435456 B Cohort dense_gqa Denominator / basis 8192 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/dense_gqa/points/1/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDenseSixteenKiState",
       "title": "VDDenseSixteenKiState",
-      "text": "state · 536870912 B /state_scaling_laws/curves/dense_gqa/points/2/state_bytes_per_rank"
+      "text": "536870912 B Cohort dense_gqa Denominator / basis 16384 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/dense_gqa/points/2/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDenseThirtyTwoKiState",
       "title": "VDDenseThirtyTwoKiState",
-      "text": "state · 1073741824 B /state_scaling_laws/curves/dense_gqa/points/3/state_bytes_per_rank"
+      "text": "1073741824 B Cohort dense_gqa Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/dense_gqa/points/3/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDDenseSixtyFourKiState",
       "title": "VDDenseSixtyFourKiState",
-      "text": "state · 2147483648 B /state_scaling_laws/curves/dense_gqa/points/4/state_bytes_per_rank"
+      "text": "2147483648 B Cohort dense_gqa Denominator / basis 65536 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/dense_gqa/points/4/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridTwoKiState",
       "title": "VDHybridTwoKiState",
-      "text": "state · 102604800 B /state_scaling_laws/curves/hybrid_gdn_moe/points/0/state_bytes_per_rank"
+      "text": "102604800 B Cohort hybrid_gdn_moe Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/points/0/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridEightKiState",
       "title": "VDHybridEightKiState",
-      "text": "state · 362127360 B /state_scaling_laws/curves/hybrid_gdn_moe/points/1/state_bytes_per_rank"
+      "text": "362127360 B Cohort hybrid_gdn_moe Denominator / basis 8192 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/points/1/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridSixteenKiState",
       "title": "VDHybridSixteenKiState",
-      "text": "state · 708157440 B /state_scaling_laws/curves/hybrid_gdn_moe/points/2/state_bytes_per_rank"
+      "text": "708157440 B Cohort hybrid_gdn_moe Denominator / basis 16384 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/points/2/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridThirtyTwoKiState",
       "title": "VDHybridThirtyTwoKiState",
-      "text": "state · 1378590720 B /state_scaling_laws/curves/hybrid_gdn_moe/points/3/state_bytes_per_rank"
+      "text": "1378590720 B Cohort hybrid_gdn_moe Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/points/3/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHybridSixtyFourKiState",
       "title": "VDHybridSixtyFourKiState",
-      "text": "state · 2719457280 B /state_scaling_laws/curves/hybrid_gdn_moe/points/4/state_bytes_per_rank"
+      "text": "2719457280 B Cohort hybrid_gdn_moe Denominator / basis 65536 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/hybrid_gdn_moe/points/4/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLatentTwoKiState",
       "title": "VDLatentTwoKiState",
-      "text": "state · 63700992 B /state_scaling_laws/curves/mla_rank512/points/0/state_bytes_per_rank"
+      "text": "63700992 B Cohort mla_rank512 Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank512/points/0/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLatentEightKiState",
       "title": "VDLatentEightKiState",
-      "text": "state · 254803968 B /state_scaling_laws/curves/mla_rank512/points/1/state_bytes_per_rank"
+      "text": "254803968 B Cohort mla_rank512 Denominator / basis 8192 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank512/points/1/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLatentSixteenKiState",
       "title": "VDLatentSixteenKiState",
-      "text": "state · 509607936 B /state_scaling_laws/curves/mla_rank512/points/2/state_bytes_per_rank"
+      "text": "509607936 B Cohort mla_rank512 Denominator / basis 16384 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank512/points/2/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLatentThirtyTwoKiState",
       "title": "VDLatentThirtyTwoKiState",
-      "text": "state · 1019215872 B /state_scaling_laws/curves/mla_rank512/points/3/state_bytes_per_rank"
+      "text": "1019215872 B Cohort mla_rank512 Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank512/points/3/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDLatentSixtyFourKiState",
       "title": "VDLatentSixtyFourKiState",
-      "text": "state · 2038431744 B /state_scaling_laws/curves/mla_rank512/points/4/state_bytes_per_rank"
+      "text": "2038431744 B Cohort mla_rank512 Denominator / basis 65536 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank512/points/4/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNarrowTwoKiState",
       "title": "VDNarrowTwoKiState",
-      "text": "state · 35389440 B /state_scaling_laws/curves/mla_rank256/points/0/state_bytes_per_rank"
+      "text": "35389440 B Cohort mla_rank256 Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank256/points/0/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNarrowEightKiState",
       "title": "VDNarrowEightKiState",
-      "text": "state · 141557760 B /state_scaling_laws/curves/mla_rank256/points/1/state_bytes_per_rank"
+      "text": "141557760 B Cohort mla_rank256 Denominator / basis 8192 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank256/points/1/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNarrowSixteenKiState",
       "title": "VDNarrowSixteenKiState",
-      "text": "state · 283115520 B /state_scaling_laws/curves/mla_rank256/points/2/state_bytes_per_rank"
+      "text": "283115520 B Cohort mla_rank256 Denominator / basis 16384 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank256/points/2/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNarrowThirtyTwoKiState",
       "title": "VDNarrowThirtyTwoKiState",
-      "text": "state · 566231040 B /state_scaling_laws/curves/mla_rank256/points/3/state_bytes_per_rank"
+      "text": "566231040 B Cohort mla_rank256 Denominator / basis 2048 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank256/points/3/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDNarrowSixtyFourKiState",
       "title": "VDNarrowSixtyFourKiState",
-      "text": "state · 1132462080 B /state_scaling_laws/curves/mla_rank256/points/4/state_bytes_per_rank"
+      "text": "1132462080 B Cohort mla_rank256 Denominator / basis 65536 tokens / rank Evidence grade State accounting /state_scaling_laws/curves/mla_rank256/points/4/state_bytes_per_rank"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairHbmShift",
       "title": "VDRepairHbmShift",
-      "text": "transfer · 0.0265 pp /stage_b1/summary_slices/all_28/delta_pct_point/live_hbm_mape_pct_point"
+      "text": "0.0265 pp Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/delta_pct_point/live_hbm_mape_pct_point"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDRepairSpanShift",
       "title": "VDRepairSpanShift",
-      "text": "transfer · -387.4583 pp /stage_b1/summary_slices/all_28/delta_pct_point/makespan_mape_pct_point"
+      "text": "-387.4583 pp Cohort Stage B.1 Denominator / basis n = 28 Evidence grade Official physical comparison /stage_b1/summary_slices/all_28/delta_pct_point/makespan_mape_pct_point"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaBytesSaved",
       "title": "VDMlaBytesSaved",
-      "text": "derived · 13824 diff(VDMlaBytesBase, VDMlaBytesVariant)"
+      "text": "13824 Cohort VDMlaBytesBase / VDMlaBytesVariant Denominator / basis diff Evidence grade Derived diff(VDMlaBytesBase, VDMlaBytesVariant)"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDMlaBytesReduction",
       "title": "VDMlaBytesReduction",
-      "text": "derived · 44.44 pct_reduction(VDMlaBytesBase, VDMlaBytesVariant)"
+      "text": "44.44 Cohort VDMlaBytesBase / VDMlaBytesVariant Denominator / basis pct_reduction Evidence grade Derived pct_reduction(VDMlaBytesBase, VDMlaBytesVariant)"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDHostProtocolGap",
       "title": "VDHostProtocolGap",
-      "text": "derived · 11.17 diff(VDHostWmapeFullThirtySix, VDHostWmapeWindowSixteen)"
+      "text": "11.17 Cohort VDHostWmapeFullThirtySix / VDHostWmapeWindowSixteen Denominator / basis diff Evidence grade Derived diff(VDHostWmapeFullThirtySix, VDHostWmapeWindowSixteen)"
     },
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
       "anchor": "VDCohortCount",
       "title": "VDCohortCount",
-      "text": "derived · 16 count ratio(VDCasesAll, VDCohortSize)"
+      "text": "16 count Cohort VDCasesAll / VDCohortSize Denominator / basis ratio Evidence grade Derived ratio(VDCasesAll, VDCohortSize)"
     },
     {
       "edition": "en",
