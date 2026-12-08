@@ -300,7 +300,7 @@ Phase 3(12월 7일)은 \VDVal{VDHistoricalAuditItems}건 중 \VDVal{VDPhaseThree
 \end{takeaway}
 \checkpoint{기대 출력과 정확히 같아도 물리 측정 대비 예측 오차는 0이 아닐 수 있다.}
 
-\wpflowsection{Z3}{집계 오차가 감추는 단계별 편향}
+\wpsection{Z3}{집계 오차가 감추는 단계별 편향}
 전체 makespan 오차가 작아도 각 단계 예측은 틀릴 수 있다. Host 단계 과대 예측이 device 단계 과소 예측을 상쇄할 수 있다. HAT는 최적화가 적용될 단계에서 정확한지 확인하도록 단계별 absolute error를 보고하고 host와 device를 구분한다. 전체 합계도 유용하지만 정책 진단에는 충분하지 않다.
 
 Workload 계열별 비교는 같은 source revision, 시나리오, 측정 구간을 유지해야 한다. 각 단계의 예측과 관측, 절대 편차, weighted aggregate를 보고한다. 부호 상쇄 횟수와 오차가 큰 하위 집단도 표시한다. 그러면 좋은 평균이 약한 lineage나 assembly를 가리지 않는다. 서로 다른 accelerator assembly는 host staging, interconnect, residency가 다를 수 있다. 한 assembly에 맞는 모델이 다른 assembly에 실패할 수 있으므로 계층화는 표현 선택이 아니라 모델 검증이다.

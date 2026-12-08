@@ -220,7 +220,7 @@ S("fig6-intervention","Z3",P("Figure 6 · MLA rank과 intervention","Figure 6 ·
   P("+[[VDPilotDelta]] ms를 SMEM alone에 귀속하지 않는다.","Do not attribute +[[VDPilotDelta]] ms to SMEM alone."),
   P("Figure 7은 Stage B.1 repair와 regression gate를 분리한다.","Figure 7 separates Stage B.1 repair from the regression gate."),
   "chart:intervention",("ledger","plane"),6),
-S("fig7-stage","Z3",P("Figure 7 · Stage B.1","Figure 7 · Stage B.1"),P("세 assembly × 세 lineage의 observed/unobserved cell을 함께 남긴다.","Show observed/unobserved cells across three assemblies and three lineages."),
+S("fig7-stage","Z3",P("Figure 7 · Stage B Complete","Figure 7 · Stage B Complete"),P("세 assembly × 세 lineage의 observed/unobserved cell을 함께 남긴다.","Show observed/unobserved cells across three assemblies and three lineages."),
   [P("3×3 matrix의 7 observed cells는 n=4이며, A100/H100 single-device Qwen은 unobserved.","The 3×3 matrix has seven observed cells at n=4; single-device A100/H100 Qwen is unobserved."),P("all_28 aggregate makespan MAPE: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]%.","all_28 aggregate makespan MAPE: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]%."),P("별도 audit tally: [[VDClosureFixed]] FIXED / [[VDClosurePartial]] PARTIAL / [[VDClosureOpen]] OPEN.","Separate audit tally: [[VDClosureFixed]] FIXED / [[VDClosurePartial]] PARTIAL / [[VDClosureOpen]] OPEN.")],
   P("행은 1×A100, 1×H100, 4×L40S assembly이고 열은 DeepSeek, Llama, Qwen lineage다. 7 observed cell에 각각 4 case가 들어가며 A100/H100 single-device Qwen cell은 unobserved다. v5.1은 preregistered blind lock이고 v5.2는 physical observation 뒤의 repair다. 56/2/2는 60개 audit item tally다.","Rows are 1×A100, 1×H100 and 4×L40S assemblies; columns are DeepSeek, Llama and Qwen lineages. Each of seven observed cells has four cases; A100/H100 single-device Qwen cells are unobserved. v5.1 is the preregistered blind lock; v5.2 is a post-observation physical repair. 56/2/2 is a separate tally of 60 audit items."),
   P("Post-hoc repair is not independent holdout accuracy. HBM diagnostics use separate denominators.","Post-hoc repair is not independent holdout accuracy. HBM diagnostics use separate denominators."),
@@ -592,7 +592,11 @@ CHARTS = {
  "regimes":{"title":P("Selected series · graph/eager makespan MAPE","Selected series · graph/eager makespan MAPE"),"categories":[P("Graph off","Graph off"),P("Graph on","Graph on"),P("Eager off","Eager off"),P("Eager on","Eager on")],"series":[{"name":P("Cohort MAPE","Cohort MAPE"),"macros":["VDGraphOff","VDGraphOn","VDEagerOff","VDEagerOn"]}],"unit":"%"},
  "intervention":{"title":P("Selected series · MLA rank","Selected series · MLA rank"),"categories":[P("Rank base","Rank base"),P("Rank variant","Rank variant")],"series":[{"name":P("MLA rank","MLA rank"),"macros":["VDMlaRankBase","VDMlaRankVariant"]}],"unit":"rank"},
  "stage-b1":{"title":P("Selected series · Stage B.1 all_28 makespan MAPE","Selected series · Stage B.1 all_28 makespan MAPE"),"categories":[P("v5.1 blind-lock","v5.1 blind-lock"),P("v5.2 physics repair","v5.2 physics repair")],"series":[{"name":P("[[VDTransferCases]] transfer cases","[[VDTransferCases]] transfer cases"),"macros":["VDBlindSpan","VDRepairSpan"]}],"unit":"%"},
- "pcie":{"title":P("Selected series · pooled PCIe spill MAPE","Selected series · pooled PCIe spill MAPE"),"categories":[P("v5.1 blind-lock","v5.1 blind-lock"),P("v5.2 physics repair","v5.2 physics repair")],"series":[{"name":P("[[VDSpillCases]] cases / [[VDSpillDirections]] directions","[[VDSpillCases]] cases / [[VDSpillDirections]] directions"),"macros":["VDBlindSpill","VDRepairSpill"]}],"unit":"%"},
+ "pcie":{"title":P("방향별 PCIe 전송 오차","Directional PCIe transfer error"),
+         "categories":[P("v5.1 통합","v5.1 combined"),P("v5.2 통합","v5.2 combined"),
+                       P("v5.3 스필","v5.3 spill"),P("v5.3 복원","v5.3 restore")],
+         "series":[{"name":P("평균 APE (%)","Mean APE (%)"),
+                    "macros":["VDBlindSpill","VDRepairSpill","VDFinalSpill","VDFinalRestore"]}],"unit":"%"},
 }
 
 ASSETS = {"hero":"hero-digital-twin.png","funnel":"multi-fidelity-funnel.png","tier":"tiered-memory-hierarchy.png"}

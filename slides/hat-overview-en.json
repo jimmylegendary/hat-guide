@@ -13169,9 +13169,9 @@
     },
     {
       "id": "fig7-stage",
-      "title": "Figure 7 · Stage B.1",
+      "title": "Figure 7 · Stage B Complete",
       "section": "Evidence figure",
-      "notes": "Figure 7 · Stage B.1. Stage B Complete compares three prediction versions on the same observations.\n\n28 cases: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE). v5.3 mean Dev12 WMAPE 33.31%, pooled Host6 WMAPE 34.75%. Residual sign cancellation: 3/28 cases.\n\nThe matrix shows v5.1 and v5.2 on the observed cells. v5.1 was blind. v5.2 and v5.3 revised the physics after observation. The audit advanced from 53/60 in Phase 3 to 56/60 in Stage B.1. Pre-Stage-C records 56 historical fixes and 10 new findings. The target of 68 out of 70 awaits PSC-A1 verification.\n\nWhich assembly/lineage cells remain unobserved?\n\nThe matrix preserves v5.1 and v5.2 cell-level errors.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
+      "notes": "Figure 7 · Stage B Complete. Stage B Complete compares three prediction versions on the same observations.\n\n28 cases: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE). v5.3 mean Dev12 WMAPE 33.31%, pooled Host6 WMAPE 34.75%. Residual sign cancellation: 3/28 cases.\n\nThe matrix shows v5.1 and v5.2 on the observed cells. v5.1 was blind. v5.2 and v5.3 revised the physics after observation. The audit advanced from 53/60 in Phase 3 to 56/60 in Stage B.1. Pre-Stage-C records 56 historical fixes and 10 new findings. The target of 68 out of 70 awaits PSC-A1 verification.\n\nWhich assembly/lineage cells remain unobserved?\n\nThe matrix preserves v5.1 and v5.2 cell-level errors.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
       "citations": [
         {
           "id": "ledger",
@@ -13236,7 +13236,7 @@
           "content": {
             "runs": [
               {
-                "text": "Figure 7 · Stage B.1",
+                "text": "Figure 7 · Stage B Complete",
                 "size": 30,
                 "bold": true,
                 "italic": false,
@@ -13714,15 +13714,19 @@
           "content": {
             "chart_type": "bar",
             "categories": [
-              "v5.1 blind-lock",
-              "v5.2 physics repair"
+              "v5.1 combined",
+              "v5.2 combined",
+              "v5.3 spill",
+              "v5.3 restore"
             ],
             "series": [
               {
-                "name": "12 cases / 24 directions",
+                "name": "Mean APE (%)",
                 "values": [
                   30.0604,
-                  15.1336
+                  15.1336,
+                  15.989399706119725,
+                  14.277874629466359
                 ]
               }
             ]
@@ -13744,7 +13748,7 @@
           "content": {
             "runs": [
               {
-                "text": "v5.1 blind-lock: 30.06 · v5.2 physics repair: 15.13",
+                "text": "v5.1 combined: 30.06 · v5.2 combined: 15.13 · v5.3 spill: 15.99 · v5.3 restore: 14.28",
                 "size": 12,
                 "bold": true,
                 "italic": false,

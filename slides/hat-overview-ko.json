@@ -13169,9 +13169,9 @@
     },
     {
       "id": "fig7-stage",
-      "title": "Figure 7 · Stage B.1",
+      "title": "Figure 7 · Stage B Complete",
       "section": "증거 그림",
-      "notes": "Figure 7 · Stage B.1. Stage B Complete는 동일 실측에서 세 예측 버전의 오차를 비교한다.\n\n28건: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE). v5.3 Dev12 평균 WMAPE 33.31%, Host6 통합 WMAPE 34.75%. 잔여 부호 상쇄 3/28건.\n\n표는 동일한 관측 셀에서 v5.1과 v5.2를 비교한다. v5.1만 블라인드 예측이며 v5.2 및 v5.3은 실측 후 물리 수리다. Phase 3 감사 53/60에서 Stage B.1 56/60로 바뀌었다. Pre-Stage-C는 기존 해결 56건과 신규 10건을 구분한다. 총 70건 중 68건 해결은 PSC-A1 확인을 기다리는 수리 목표다.\n\n어떤 assembly/lineage cell은 아직 관측되지 않았는가?\n\n표는 v5.1과 v5.2의 셀별 오차를 보존한다.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
+      "notes": "Figure 7 · Stage B Complete. Stage B Complete는 동일 실측에서 세 예측 버전의 오차를 비교한다.\n\n28건: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE). v5.3 Dev12 평균 WMAPE 33.31%, Host6 통합 WMAPE 34.75%. 잔여 부호 상쇄 3/28건.\n\n표는 동일한 관측 셀에서 v5.1과 v5.2를 비교한다. v5.1만 블라인드 예측이며 v5.2 및 v5.3은 실측 후 물리 수리다. Phase 3 감사 53/60에서 Stage B.1 56/60로 바뀌었다. Pre-Stage-C는 기존 해결 56건과 신규 10건을 구분한다. 총 70건 중 68건 해결은 PSC-A1 확인을 기다리는 수리 목표다.\n\n어떤 assembly/lineage cell은 아직 관측되지 않았는가?\n\n표는 v5.1과 v5.2의 셀별 오차를 보존한다.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
       "citations": [
         {
           "id": "ledger",
@@ -13236,7 +13236,7 @@
           "content": {
             "runs": [
               {
-                "text": "Figure 7 · Stage B.1",
+                "text": "Figure 7 · Stage B Complete",
                 "size": 30,
                 "bold": true,
                 "italic": false,
@@ -13714,15 +13714,19 @@
           "content": {
             "chart_type": "bar",
             "categories": [
-              "v5.1 blind-lock",
-              "v5.2 physics repair"
+              "v5.1 통합",
+              "v5.2 통합",
+              "v5.3 스필",
+              "v5.3 복원"
             ],
             "series": [
               {
-                "name": "12 cases / 24 directions",
+                "name": "평균 APE (%)",
                 "values": [
                   30.0604,
-                  15.1336
+                  15.1336,
+                  15.989399706119725,
+                  14.277874629466359
                 ]
               }
             ]
@@ -13744,7 +13748,7 @@
           "content": {
             "runs": [
               {
-                "text": "v5.1 blind-lock: 30.06 · v5.2 physics repair: 15.13",
+                "text": "v5.1 통합: 30.06 · v5.2 통합: 15.13 · v5.3 스필: 15.99 · v5.3 복원: 14.28",
                 "size": 12,
                 "bold": true,
                 "italic": false,
