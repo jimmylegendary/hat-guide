@@ -433,5 +433,90 @@
         "status": "unobserved"
       }
     ]
+  },
+  "stage_b_complete": {
+    "summary_slices": {
+      "all_28": {
+        "v53": {
+          "makespan_mape_pct": 21.936466369371505,
+          "ttft_mape_pct": 32.665161919322735,
+          "tpot_mape_pct": 25.11117464336848,
+          "live_hbm_mape_pct": 6.635645252335551,
+          "host_6stage_pooled_wmape_pct": 34.7500872202274,
+          "dev12_mean_wmape_pct": 33.31215042857143
+        }
+      }
+    },
+    "sign_cancellation": {
+      "v53": 3
+    },
+    "pcie": {
+      "summary": {
+        "v53": {
+          "spill_mape_pct": 15.989399706119725,
+          "restore_mape_pct": 14.277874629466359
+        }
+      }
+    },
+    "provenance": {
+      "measurement": {
+        "identity_type": "git_blob",
+        "repo": "hat-plane-rp2",
+        "commit": "933625d135244d0d5e35adcd33a40efc96e59e49",
+        "path": "benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
+        "git_blob_oid": "0ff39bdcd4fc1b8fd8b4cd050b82170fe07541cc",
+        "sha256": "908a523672c8576a5fa18a9a65e1c0d4a7c8229129b508200a675f64fa93cb55"
+      },
+      "publication": {
+        "identity_type": "git_blob",
+        "repo": "hat-plane-rp2",
+        "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+        "path": "benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
+        "git_blob_oid": "0ff39bdcd4fc1b8fd8b4cd050b82170fe07541cc",
+        "sha256": "908a523672c8576a5fa18a9a65e1c0d4a7c8229129b508200a675f64fa93cb55"
+      }
+    }
+  },
+  "dse_evidence": {
+    "tier_counts": {
+      "measured_silicon": 0,
+      "modeled_on_measured_silicon_twin": 64,
+      "analytical_dse_hypothesis": 128
+    },
+    "sources": {
+      "matrix": {
+        "identity_type": "git_blob",
+        "repo": "hat-plane-rp2",
+        "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+        "path": "benchmarks/v5-canonical-3lineage-and-192-dse/v5-192-dse-matrix.json",
+        "git_blob_oid": "0e6b20eed163151bd6502bc8a0128670a73876ef",
+        "sha256": "582d6f55fa1d912f9bcd722093b35bc8a79177b9ff13abe49a55589ea8da132b"
+      },
+      "tiers": {
+        "identity_type": "git_blob",
+        "repo": "hat-plane-rp2",
+        "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+        "path": "benchmarks/v5-canonical-3lineage-and-192-dse/v5-192-dse-evidence-tiers.json",
+        "git_blob_oid": "3d8850bc822e49d95b74fbcec8ab45af372c29f9",
+        "sha256": "7a4e0ea0e10289fa19dadad4efe7725301f9d0738800bb7f363d8d0da0ce2de8"
+      }
+    }
+  },
+  "audit_history": {
+    "phase3": {
+      "fixed": 53,
+      "total": 60
+    },
+    "pre_stage_c": {
+      "historical_fixed": 56,
+      "new_findings": 10,
+      "total": 70,
+      "remediation_target": {
+        "fixed": 68
+      }
+    }
+  },
+  "phase43": {
+    "registered_ops": 138
   }
 }

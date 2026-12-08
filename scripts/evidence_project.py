@@ -119,6 +119,10 @@ def main():
         "/stage_b1/audit/canonical_4xa100_72case_non_regression/zero_bit_sections/cases",
         "/stage_b1/audit/canonical_4xa100_72case_non_regression/full_file_exact_match",
         "/stage_b1/unobserved_cells",
+        "/stage_b_complete/provenance/measurement",
+        "/stage_b_complete/provenance/publication",
+        "/dse_evidence/sources/matrix",
+        "/dse_evidence/sources/tiers",
     ]
     for family in ("dense_gqa", "hybrid_gdn_moe", "mla_rank512", "mla_rank256"):
         base = f"/state_scaling_laws/curves/{family}"
