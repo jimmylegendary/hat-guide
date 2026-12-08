@@ -2,9 +2,9 @@
 
 A bilingual field guide to the Hardware Abstraction Toolkit for LLM serving and silicon co-design. Follow a vLLM request through the hardware twin, then inspect the kernel and state contracts behind the timing estimate.
 
-[한국어 웹북](https://jimmylegendary.github.io/hat-guide/) · [English webbook](https://jimmylegendary.github.io/hat-guide/en/) · [웹 프레젠터](https://jimmylegendary.github.io/hat-guide/deck/) · [English presentation](https://jimmylegendary.github.io/hat-guide/deck/en.html)
+[한국어 기술 문서](https://jimmylegendary.github.io/hat-guide/) · [English documentation](https://jimmylegendary.github.io/hat-guide/en/) · [웹 프레젠터](https://jimmylegendary.github.io/hat-guide/deck/) · [English presentation](https://jimmylegendary.github.io/hat-guide/deck/en.html)
 
-The static site in `docs/` includes five design guides, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
+The static site in `docs/` contains 25 documents in each language across nine sections, with a full-text index, code and metric references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
 
 ## Run the kernel example
 
@@ -18,13 +18,13 @@ python docs/examples/kernel_costs.py ../hat-schema/examples
 
 The public projection is in `data/hat-guide-ledger.json`. The Veridraft contract in `guide-spec.json` binds display values to JSON pointers and code references to fixed Git commits. Full48 and Window16 make up the 4×A100 physical error cohort. The canonical regression set and Stage B.1 transfer study have separate denominators.
 
-With Veridraft installed and the source repositories available as sibling directories, regenerate both webbook editions and verify the assembled editions with these commands.
+With Veridraft 0.6.0 and the pinned source repositories available as siblings, use the metrics-only build to regenerate both documentation editions. Commit the rendered site and inputs before the sealed build. Set BUILD_DIR to a writable directory outside the checkout.
 
 ```sh
-python3 -m veridraft compile-guide guide-spec.json --data-dir build/bootstrap --worktree --emit-metrics-only
-python3 scripts/book.py build/bootstrap/metrics.json
-python3 scripts/guides_build.py build/bootstrap/metrics.json guide-spec.json
-python3 -m veridraft compile-guide guide-spec.json --data-dir build/sealed
+python3 -m veridraft compile-guide guide-spec.json --data-dir "$BUILD_DIR/bootstrap" --worktree --emit-metrics-only
+python3 scripts/docs_portal/build.py "$BUILD_DIR/bootstrap/metrics.json"
+# Review and commit the generated site before sealing.
+python3 -m veridraft compile-guide guide-spec.json --data-dir "$BUILD_DIR/sealed"
 ```
 
 Run `python3 scripts/publication_check.py` to inspect decoded text, PNG metadata, PDF text and metadata, and Office XML including embedded workbooks. The scanner distinguishes the original illustration’s signed C2PA manifest and Office template fields from cloud instance identifiers. It checks the location of every permitted Office GUID.

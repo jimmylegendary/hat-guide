@@ -102,7 +102,7 @@ def main():
                 check_text(where,text,is_xml and "!" in where)
                 if suffix==".json":
                     check_text(where,json.dumps(json.loads(text),ensure_ascii=False))
-    tracked=subprocess.check_output(["git","-C",root,"ls-files","-co","--exclude-standard","-z"]).decode().strip("\0")
+    tracked=subprocess.check_output(["git","--no-optional-locks","-C",root,"ls-files","-co","--exclude-standard","-z"]).decode().strip("\0")
     for file in tracked.split("\0"):
         counts["files"] += 1
         check_text("path",file)

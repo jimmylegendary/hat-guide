@@ -1855,6 +1855,150 @@
         "DeviceRuntimePort",
         "SequenceMaterializerPort"
       ]
+    },
+    {
+      "id": "sys.test-v50-keeps-hat-system-free-of-runtime-code",
+      "repo": "../hat-system",
+      "path": "tests/test_v50_canonical_contract_docs.py",
+      "commit": "d6204be05dde90148b7cd223e7b02d2659d930bb",
+      "symbols": [
+        "test_v50_keeps_hat_system_free_of_runtime_code"
+      ]
+    },
+    {
+      "id": "hattorch.isolated-capture",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "_isolated_capture"
+      ]
+    },
+    {
+      "id": "hattorch.resolve-model-source",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "_resolve_model_source"
+      ]
+    },
+    {
+      "id": "schema.executiontarget",
+      "repo": "../hat-schema",
+      "path": "hat_schema/hw.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "ExecutionTarget"
+      ]
+    },
+    {
+      "id": "schema.derive-pcie-link-bandwidth-bps",
+      "repo": "../hat-schema",
+      "path": "hat_schema/board_resolver.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "derive_pcie_link_bandwidth_bps"
+      ]
+    },
+    {
+      "id": "hatir.fit-mla-smem-tiles",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/mla.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "_fit_mla_smem_tiles"
+      ]
+    },
+    {
+      "id": "hatir.routing-schedule",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/moe.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "_routing_schedule"
+      ]
+    },
+    {
+      "id": "hatir.deepepcontract",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/deepep.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "DeepEPContract"
+      ]
+    },
+    {
+      "id": "hatir.directiontransferestimate",
+      "repo": "../hatir",
+      "path": "impl/hatir/pcie_host_dram_spill.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "DirectionTransferEstimate"
+      ]
+    },
+    {
+      "id": "rp.vllmkvpoolbudget",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "VLLMKVPoolBudget"
+      ]
+    },
+    {
+      "id": "rp.derive-dynamic-cudagraph-pool-and-capture",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "derive_dynamic_cudagraph_pool_and_capture"
+      ]
+    },
+    {
+      "id": "sequence.pinnedprefixpolicy",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "PinnedPrefixPolicy"
+      ]
+    },
+    {
+      "id": "sequence.transferevent",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "TransferEvent"
+      ]
+    },
+    {
+      "id": "validation.create-start-marker",
+      "repo": "../hat-validation",
+      "path": "common/qwen36_sp03_verdict.py",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "symbols": [
+        "create_start_marker"
+      ]
+    },
+    {
+      "id": "plane.compute-calibrated-pacing",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "compute_calibrated_pacing"
+      ]
+    },
+    {
+      "id": "plane.ensure-hw-designs-verified",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "ensure_hw_designs_verified"
+      ]
     }
   ],
   "editions": [
@@ -1862,11 +2006,30 @@
       "id": "ko",
       "entry": "index.html",
       "pages": [
-        "guides/01-runtime.html",
-        "guides/02-hardware.html",
-        "guides/03-kernels.html",
-        "guides/04-state.html",
-        "guides/05-validation.html",
+        "getting-started/overview.html",
+        "getting-started/quickstart.html",
+        "getting-started/ecosystem-map.html",
+        "concepts/multi-fidelity.html",
+        "concepts/canonical-execution-path.html",
+        "concepts/two-number-resource-model.html",
+        "concepts/epistemic-hygiene.html",
+        "design/vllm-oot-integration.html",
+        "design/privateuse1-meta-capture.html",
+        "design/host-v1-cpu-model.html",
+        "hardware/hw-schema-overview.html",
+        "hardware/l2-and-scratchpad-pools.html",
+        "hardware/catalog-and-custom-silicon.html",
+        "resource-plane/architecture.html",
+        "resource-plane/hbm-accounting-and-kv-sizing.html",
+        "kernels/folded-tiling-and-roofline.html",
+        "kernels/deepseek-mla.html",
+        "kernels/moe-and-deepep.html",
+        "sequence/lineage-state-laws.html",
+        "sequence/four-tier-memory-spill.html",
+        "benchmarks/v5-a100-corpus.html",
+        "benchmarks/stage-b1-cross-generation.html",
+        "reference/evidence-explorer.html",
+        "reference/publications-and-downloads.html",
         "deck/index.html"
       ]
     },
@@ -1874,11 +2037,30 @@
       "id": "en",
       "entry": "en/index.html",
       "pages": [
-        "en/guides/01-runtime.html",
-        "en/guides/02-hardware.html",
-        "en/guides/03-kernels.html",
-        "en/guides/04-state.html",
-        "en/guides/05-validation.html",
+        "en/getting-started/overview.html",
+        "en/getting-started/quickstart.html",
+        "en/getting-started/ecosystem-map.html",
+        "en/concepts/multi-fidelity.html",
+        "en/concepts/canonical-execution-path.html",
+        "en/concepts/two-number-resource-model.html",
+        "en/concepts/epistemic-hygiene.html",
+        "en/design/vllm-oot-integration.html",
+        "en/design/privateuse1-meta-capture.html",
+        "en/design/host-v1-cpu-model.html",
+        "en/hardware/hw-schema-overview.html",
+        "en/hardware/l2-and-scratchpad-pools.html",
+        "en/hardware/catalog-and-custom-silicon.html",
+        "en/resource-plane/architecture.html",
+        "en/resource-plane/hbm-accounting-and-kv-sizing.html",
+        "en/kernels/folded-tiling-and-roofline.html",
+        "en/kernels/deepseek-mla.html",
+        "en/kernels/moe-and-deepep.html",
+        "en/sequence/lineage-state-laws.html",
+        "en/sequence/four-tier-memory-spill.html",
+        "en/benchmarks/v5-a100-corpus.html",
+        "en/benchmarks/stage-b1-cross-generation.html",
+        "en/reference/evidence-explorer.html",
+        "en/reference/publications-and-downloads.html",
         "deck/en.html"
       ]
     }
@@ -1922,6 +2104,19 @@
     "(?i)\\bs\\x72v_[a-z0-9_-]+",
     "(?i)(?<!urn:c2pa:)\\b(?!(?:0f89c1c7\\x2d3dcd\\x2d1040\\x2da9cf\\x2d14679d8b5ddd|5bcad085\\x2de8a6\\x2d8845\\x2dbd4e\\x2dcb4cca059fc4|5c22544a\\x2d7ee6\\x2d4342\\x2db048\\x2d85bdc9fd1c3a|5d1e9a70\\x2d51ce\\x2d4b24\\x2d9e2e\\x2d51d55e0fa511|bb5e49a5\\x2d4136\\x2d284d\\x2d997b\\x2d48e1d791ad67|bb962c8b\\x2db14f\\x2d4d97\\x2daf65\\x2df5344cb8ac3e|c1ff6da9\\x2d008f\\x2d8b48\\x2d92a6\\x2db652298478bf|d31a062a\\x2d798a\\x2d4329\\x2dabdd\\x2dbba856620510|e76ce94a\\x2d603c\\x2d4142\\x2db9eb\\x2d6d1370010a27)\\b)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\b",
     "(?i)(?<![^\\s<>\"'()=,:;\\[\\]{}])[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}\\b",
-    "(?i)(?:fonts\\x2egoogleapis\\x2ecom|fonts\\x2egstatic\\x2ecom|cdn\\x2e[a-z0-9.-]+)"
-  ]
+    "(?i)(?:fonts\\x2egoogleapis\\x2ecom|fonts\\x2egstatic\\x2ecom|cdn\\x2e[a-z0-9.-]+)",
+    "(?i)internal\\x2donly"
+  ],
+  "docs_portal": {
+    "search_index": "assets/search-index.json",
+    "min_doc_pages_per_edition": 25,
+    "exclude_from_portal_chrome": [
+      "deck/index.html",
+      "deck/en.html"
+    ],
+    "require_sidebar_nav": true,
+    "require_toc_nav": true,
+    "require_prev_next_chain": true,
+    "require_lang_switch_mirror": true
+  }
 }
