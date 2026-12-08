@@ -9663,6 +9663,11 @@
               "en": "Two alternative plans must see the same resource state if their costs are to be compared. A frozen view anchors queries to a keyframe. A transaction addresses a different problem by bounding the set of mutations that belong to a decision and can be rolled back on failure. Record which mechanism supplied a state when publishing a reproducible comparison."
             },
             {
+              "ko": "RPResourceState는 평가기에 제공되는 가용 SM, L2 여유, SM별 공유 메모리와 레지스터, 피연산자 계층과 링크 대역폭을 명시한다. 호출의 논리 바이트와 별도로 스케줄의 실현 가능성을 제한하는 입력이다.",
+              "en": "RPResourceState exposes available SMs, free L2, shared-memory and registers per SM, operand placement and link bandwidth. Its contents limit schedule feasibility alongside the logical bytes described by the invocation.",
+              "code_ref": "s11.rp-resource-state"
+            },
+            {
               "ko": "평가 순서 때문에 비용이 달라지는지 확인하려면 같은 frozen_view에서 두 계획의 조회를 반복한다. 살아 있는 인스턴스에 새 예약을 한 뒤에도 과거 뷰의 결과는 과거 절단점에 속한다. 반대로 최신 여유량을 보여 주는 도구가 오래된 뷰를 계속 사용하면 여유 공간이 고정된 것처럼 보인다. 두 독자의 시점 요구가 다르다.",
               "en": "To diagnose order dependence, repeat both plans' queries against the same frozen view. A new reservation on the live instance does not move the historical cut represented by that view. Conversely, a dashboard that keeps consulting an older cut can appear to report constant headroom. Decide whether the consumer needs a reproducible historical comparison or the latest allocation state."
             }
@@ -11961,6 +11966,11 @@
             {
               "ko": "행렬의 삼중 루프를 그대로 펼치면 계산해야 할 타일 수만큼 객체가 생긴다. 계획에는 축의 크기와 타일, 공간 분할을 따로 두어 같은 일을 압축해서 나타낸다. 피연산자마다 사용하는 축과 바이트 폭이 달라질 수 있다. 입력 정밀도와 누산 정밀도를 구분해야 내부 풋프린트에서 필요한 바이트가 보존된다.",
               "en": "Represent the loop domain, tile shape and spatial mapping separately to avoid allocating one object per tile. Operands can refer to different subsets of the axes and use distinct element widths. Preserve the accumulator width when computing the footprint within a level. A model that accounts for every input correctly can still underestimate on-chip storage by treating a partial sum as another input."
+            },
+            {
+              "ko": "Phase 4.3의 op_registry는 내장 연산 명세 [[VDRegisteredOps]]개를 내보낸다. iter_registered_ops가 세는 단위는 별칭이나 overload가 아닌 명세이며, 확장 커널은 @register_hatir_op으로 등록한다. 엄격 조회는 이름과 overload 제약을 함께 검사한다.",
+              "en": "The Phase 4.3 op_registry exposes [[VDRegisteredOps]] built-in specs. iter_registered_ops counts specs, with aliases and overloads represented inside each spec. Extensions use @register_hatir_op. Strict dispatch checks the name and allowed overload together.",
+              "code_ref": "s11.registered-op-specs"
             },
             {
               "ko": "OperandViewRef의 op_name과 operand_name은 합쳐서 하나의 뷰를 가리킨다. 결합된 두 연산에 같은 이름의 입력이 있어도 어느 쪽 입력인지 보존할 수 있다. 도메인 축 중 어떤 것이 해당 피연산자에 실제로 있는지 따져야 한다. 예를 들어 행렬곱의 왼쪽 입력은 M과 K에 따라 커지지만 N에 대해서는 같은 원소를 재사용할 수 있다.",
@@ -17139,6 +17149,10 @@
               "en": "A metadata-only tensor can still carry a data dependency from one recorded operation to the next. A Python object address may be reused after collection, so it is unsuitable as a durable graph identifier. Assign a monotonically increasing tensor ID on first observation. Identical shape and dtype are insufficient to infer that two views share storage or have the same writer."
             },
             {
+              "ko": "아래 device=meta 코드는 TensorRegistry의 참조 일관성을 검사하는 fixture다. 현행 서빙 캡처는 hat:0의 PrivateUse1에서 동작한다.",
+              "en": "The device=meta snippet is a TensorRegistry reference-consistency fixture. Current serving capture runs on PrivateUse1 hat:0."
+            },
+            {
               "ko": "같은 객체를 다시 관찰하면 이전에 배정한 tid를 얻고 새로운 텐서가 보이면 다음 번호를 소모한다. 저장소 바이트를 직접 구할 수 없을 때는 numel과 element_size를 곱한 값으로 돌아간다. 그러므로 여러 뷰의 nbytes를 더해 할당량으로 보고하려면 먼저 같은 저장소를 중복 집계했는지 밝혀야 한다.",
               "en": "Repeated observation of the same object retains its tid, while a newly encountered tensor consumes the next ID. When storage size cannot be obtained directly, the reference uses element count times element width. Summing nbytes across views is therefore insufficient for a claim about allocated storage. First determine which views refer to the same backing allocation."
             },
@@ -17891,7 +17905,7 @@
             }
           },
           "code_block": {
-            "label": "Python",
+            "label": "Python (metadata fixture)",
             "lang": "python",
             "code": "import torch\nfrom hattorch.capture.tensor_registry import TensorRegistry\n\nregistry = TensorRegistry()\nx = torch.empty((2, 3), device=\"meta\")\na = registry.ref(x)\nb = registry.ref(x)\nassert a.tid == b.tid"
           },
@@ -22420,6 +22434,36 @@
       "role": {
         "ko": "모델 사건에 입력 사실과 소스 문서를 묶고 스키마로 검증하는 경계",
         "en": "Binds and validates a modeled event against explicit source documents"
+      }
+    },
+    {
+      "id": "s11.registered-op-specs",
+      "repo": "../hatir",
+      "commit": "4de90eafcc584fd1919ee22050be239f2b818f90",
+      "path": "impl/hatir/op_registry.py",
+      "symbols": [
+        "register_hatir_op",
+        "iter_registered_ops",
+        "resolve_registered_op_strict"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "Phase 4.3의 op_registry는 내장 연산 명세 [[VDRegisteredOps]]개를 내보낸다. iter_registered_ops가 세는 단위는 별칭이나 overload가 아닌 명세이며, 확장 커널은 @register_hatir_op으로 등록한다. 엄격 조회는 이름과 overload 제약을 함께 검사한다.",
+        "en": "The Phase 4.3 op_registry exposes [[VDRegisteredOps]] built-in specs. iter_registered_ops counts specs, with aliases and overloads represented inside each spec. Extensions use @register_hatir_op. Strict dispatch checks the name and allowed overload together."
+      }
+    },
+    {
+      "id": "s11.rp-resource-state",
+      "repo": "../hat-rp",
+      "commit": "58788c360076bbdbbe4dac6d9ae02689761453de",
+      "path": "hatos/resource_state.py",
+      "symbols": [
+        "RPResourceState"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "RPResourceState는 평가기에 제공되는 가용 SM, L2 여유, SM별 공유 메모리와 레지스터, 피연산자 계층과 링크 대역폭을 명시한다. 호출의 논리 바이트와 별도로 스케줄의 실현 가능성을 제한하는 입력이다.",
+        "en": "RPResourceState exposes available SMs, free L2, shared-memory and registers per SM, operand placement and link bandwidth. Its contents limit schedule feasibility alongside the logical bytes described by the invocation."
       }
     }
   ]

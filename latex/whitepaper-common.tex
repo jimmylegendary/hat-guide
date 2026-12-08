@@ -111,7 +111,7 @@
   \node[box] (api) {API Server};
   \node[box,right=of api] (core) {EngineCore};
   \node[box,right=of core] (worker) {Workers};
-  \node[box,below=of core] (torch) {HATTorch\\PrivateUse1 + Meta};
+  \node[box,below=of core] (torch) {HATTorch\\PrivateUse1};
   \node[box,below=of worker] (hatir) {HATIR\\invocation cost};
   \node[box,left=of torch] (twin) {.hw twin\\and resource state};
   \draw[arr] (api)--(core); \draw[arr] (core)--(worker);

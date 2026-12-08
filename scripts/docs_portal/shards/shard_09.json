@@ -2312,8 +2312,8 @@
               },
               "paragraphs": [
                 {
-                  "ko": "같은 커넥터 시험의 마지막 가지에서는 meta 텐서를 사용해 데이터가 없는 경로를 확인한다. store가 발생한 논리 바이트와 tier pool에 실제로 물리화된 바이트를 별도의 단언으로 검사한다. 사용 슬롯 수가 양수인데 materialized_bytes가 영이면 이 경로에서는 모순이 아니다. 반대로 실제 바이트로 내용을 복원해야 하는 가지에서 같은 상태가 나타난다면 복사 자체가 빠졌을 가능성을 검토해야 한다. 실행 모드가 같아야 같은 assertion을 해석할 수 있다.",
-                  "en": "The final branch of the connector fixture uses meta tensors to exercise a path without materialized data. It checks logical store traffic separately from backing bytes in the tier pool. A positive occupied-slot count with zero materialized bytes is consistent there. Seeing the same combination on a path that promises a content round trip would call for investigating a missing copy. Interpret each assertion in the execution mode that gave rise to it."
+                  "ko": "같은 커넥터 시험의 마지막 가지에서는 meta 텐서를 사용해 데이터가 없는 경로를 확인한다. store가 발생한 논리 바이트와 tier pool에 실제로 물리화된 바이트를 별도의 단언으로 검사한다. 사용 슬롯 수가 양수인데 materialized_bytes가 영이면 이 경로에서는 모순이 아니다. 반대로 실제 바이트로 내용을 복원해야 하는 가지에서 같은 상태가 나타난다면 복사 자체가 빠졌을 가능성을 검토해야 한다. 실행 모드가 같아야 같은 assertion을 해석할 수 있다. 이 고정 예제는 커넥터 검증이며 현행 PrivateUse1 서빙 경로와 구분한다.",
+                  "en": "The final branch of the connector fixture uses meta tensors to exercise a path without materialized data. It checks logical store traffic separately from backing bytes in the tier pool. A positive occupied-slot count with zero materialized bytes is consistent there. Seeing the same combination on a path that promises a content round trip would call for investigating a missing copy. Interpret each assertion in the execution mode that gave rise to it. This pinned connector fixture is distinct from the current PrivateUse1 serving path."
                 }
               ],
               "code_tabs": [
@@ -3217,6 +3217,11 @@
               "ko": "`build_all_192_specs`는 benchmark, 동시성, KV 정책, 실행 모드, hardware를 조합합니다. 전체 [[VDDsePoints]]개는 분석 설계점 수입니다. 각 점에는 trace, hardware design, modeling image와 serving 옵션이 있어야 같은 작업을 다시 구성할 수 있습니다.",
               "en": "build_all_192_specs crosses benchmark, concurrency, KV policy, execution mode and hardware. The [[VDDsePoints]] points count analytical configurations. A reproducible point identifies its trace, hardware design, modeling image and serving options.",
               "code_ref": "plane.build-matrix"
+            },
+            {
+              "ko": "Phase 4.3 대시보드는 봉인 행렬의 case_key를 동반 매니페스트의 행에 일대일로 묶는다. DSE [[VDDsePoints]]건에서 실리콘 직접 실측은 [[VDDseMeasured]]건이다. [[VDDseModeled]]건은 실측으로 검증한 A100 트윈의 모델링이며, [[VDDseHypothesis]]건은 미출시 HBF/LPX의 분석 가설이다.",
+              "en": "The Phase 4.3 dashboard joins each sealed matrix case_key one-to-one with the companion evidence manifest. Of [[VDDsePoints]] DSE cases, [[VDDseMeasured]] are direct silicon measurements. [[VDDseModeled]] were modeled on the measurement-validated A100 twin and [[VDDseHypothesis]] represent hypotheses for unreleased HBF/LPX hardware.",
+              "code_ref": "s09.phase43-dse-tiers"
             }
           ],
           "table": {
@@ -3856,6 +3861,10 @@
               "ko": "`ensure_hw_designs_verified`로 사용하려는 hardware design의 준비 상태를 확인합니다. 각 설계점에서 max_num_seqs가 같아도 pacing·session pool·prompt가 다르면 hardware 효과만 분리할 수 없습니다. 재실행 전에는 두 점의 불변 필드를 먼저 비교합니다.",
               "en": "Use ensure_hw_designs_verified to check the hardware designs required by the run. Equal max_num_seqs does not fix pacing, session population or prompts. Compare the invariant fields of each pair before attributing an effect to hardware.",
               "code_ref": "plane.ensure-hw-designs-verified"
+            },
+            {
+              "ko": "Phase 4.3의 정준 사용자 콘솔은 :3147에서 서비스하며 과거 :3148 대시보드 서비스는 퇴역했다. 대시보드는 콘솔의 /v5-dashboard 경로로 들어간다.",
+              "en": "The Phase 4.3 user console serves on :3147. The former :3148 dashboard service is retired. The dashboard is available at /v5-dashboard on the console."
             }
           ],
           "callouts": [
@@ -4085,6 +4094,20 @@
       "role": {
         "ko": "render_markdown_to_html은 Markdown의 표와 문장을 브라우저용 표현으로 변환한다. 수치가 잘못 보이면 마크다운 입력, payload, 원장 행을 역순으로 읽는다. 렌더러가 성공한 사실과 코드의 물리 검사가 통과한 사실은 서로 다른 단계에 기록된다.",
         "en": "render_markdown_to_html transforms report text and tables into a browser representation. Trace a questionable value backwards through Markdown, payload and ledger row. Rendering success and passing a physical consistency check are recorded at different stages."
+      }
+    },
+    {
+      "id": "s09.phase43-dse-tiers",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_dashboard_payload"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "Phase 4.3 대시보드는 봉인 행렬의 case_key를 동반 매니페스트의 행에 일대일로 묶는다. DSE [[VDDsePoints]]건에서 실리콘 직접 실측은 [[VDDseMeasured]]건이다. [[VDDseModeled]]건은 실측으로 검증한 A100 트윈의 모델링이며, [[VDDseHypothesis]]건은 미출시 HBF/LPX의 분석 가설이다.",
+        "en": "The Phase 4.3 dashboard joins each sealed matrix case_key one-to-one with the companion evidence manifest. Of [[VDDsePoints]] DSE cases, [[VDDseMeasured]] are direct silicon measurements. [[VDDseModeled]] were modeled on the measurement-validated A100 twin and [[VDDseHypothesis]] represent hypotheses for unreleased HBF/LPX hardware."
       }
     }
   ]

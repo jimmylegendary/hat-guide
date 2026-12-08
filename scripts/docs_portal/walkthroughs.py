@@ -8,8 +8,8 @@ EXAMPLES = {
     "01-runtime": (
         ("호스트가 앞설 때와 장치가 앞설 때", "When the host or the device arrives first"),
         [
-            ("Platform에서 장치를 선택하고 AttentionBackend와 CustomOp로 연산을 연결한다. KVConnector는 스케줄러와 워커가 옮길 블록을 전달한다. Meta에서 BF16 형상 [2, 128]을 캡처하면 논리 크기는 2 × 128 × 2 = 512 B이고 물리 GPU 할당은 0 B다.",
-             "Platform selects the device. AttentionBackend and CustomOp route operations. KVConnector conveys block transfers between scheduler and worker. Capturing a BF16 [2, 128] shape on Meta records 2 × 128 × 2 = 512 logical bytes with 0 B allocated on the GPU."),
+            ("Platform에서 장치를 선택하고 AttentionBackend와 CustomOp로 연산을 연결한다. KVConnector는 스케줄러와 워커가 옮길 블록을 전달한다. PrivateUse1에서 BF16 형상 [2, 128]을 캡처하면 논리 크기는 2 × 128 × 2 = 512 B이고 물리 GPU 할당은 0 B다.",
+             "Platform selects the device. AttentionBackend and CustomOp route operations. KVConnector conveys block transfers between scheduler and worker. Capturing a BF16 [2, 128] shape on PrivateUse1 records 2 × 128 × 2 = 512 logical bytes with 0 B allocated on the GPU."),
             ("손계산에서 호스트가 8 µs에 준비되고 장치가 11 µs에 비며 커널이 5 µs 걸린다고 두자. 시작은 max(8, 11) = 11 µs, 종료는 16 µs다. 호스트 완료를 6 µs로 당겨도 종료는 16 µs다.",
              "For a worked trace, let the host be ready at 8 µs, the device free at 11 µs and the kernel cost 5 µs. Start at max(8, 11) = 11 µs and finish at 16 µs. Finishing host work at 6 µs still gives 16 µs."),
             ("두 번째 호출의 호스트 준비가 19 µs이고 장치 비용이 4 µs라면 max(19, 16) + 4 = 23 µs다. 장치는 3 µs 동안 비어 있다. 호스트 단계별 시간을 합산할 때는 이 대기 구간을 따로 표시한다.",
@@ -64,11 +64,11 @@ EXAMPLES = {
              "Within identical arrivals, prompts, sessions and device conditions, take illustrative candidates A=(10 ms, 8 GiB), B=(12 ms, 9 GiB) and C=(9 ms, 10 GiB). Minimizing both quantities eliminates B because A dominates it. A and C each win one axis and both survive."),
             ("12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10⁶으로 나누면 +[[VDPilotDelta]] ms다. 부호는 느려졌음을 뜻한다. 각 변경의 기여를 구하려면 브리지만 바꾼 경우와 SMEM만 바꾼 경우를 각각 비교해야 한다.",
              "The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10⁶ to obtain +[[VDPilotDelta]] ms. The positive sign means the simulated run took longer. To separate the effects, repeat the comparison once with only the bridge change and once with only the SMEM change."),
-            ("L1 논리 바이트 보존 오차는 0.00%다. 4×A100 물리 [[VDCasesAll]]건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B.1은 같은 [[VDTransferCases]]건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다.",
+            ("L1 논리 바이트 보존 오차는 0.00%다. 4×A100 물리 [[VDCasesAll]]건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B는 같은 [[VDTransferCases]]건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다.",
              "L1 logical byte conservation has 0.00% error. Physical MAPE on [[VDCasesAll]] cases on 4×A100 averages per-case absolute percentage errors. A separate 72-case regression checks zero-bit differences in KPI and cases sections. Stage B.1 compares v5.1 blind prediction and v5.2 post-observation repair on the same [[VDTransferCases]] cases."),
             ("Stage B.1 전체 28건의 공식 Live HBM 오차는 기동 시점의 점유량을 포함해 6.65%다. H100에서 고아 프로파일러의 초과 점유분만 빼면 전체 평균은 [[VDOrphanAll]]%(약 2.61%)다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 [[VDProcessAll]]% (약 2.60%)다. H100 8건만 모으면 두 진단의 평균은 각각 [[VDOrphanHopper]]%와 [[VDProcessHopper]]%다.",
              "Across all 28 Stage B.1 cases, official Live HBM MAPE is 6.65% with startup occupancy included. Removing excess orphan-profiler occupancy on H100 gives [[VDOrphanAll]]% (about 2.61%) across those same cases. Replacing H100 observations with vLLM process memory and averaging across all cases gives [[VDProcessAll]]% (about 2.60%). Restricted to the eight H100 cases, the same diagnostics give [[VDOrphanHopper]]% and [[VDProcessHopper]]%, respectively.")
         ],
         [("모집단","Population"),("Live HBM MAPE (%)","Live HBM MAPE (%)"),("Makespan MAPE (%)","Makespan MAPE (%)")],
-        [("4×A100 · n=[[VDCasesAll]]","[[VDLiveHbmMape]]","[[VDMakespanMapeAll]]"),("B.1 v5.1 · blind · n=[[VDTransferCases]]","[[VDBlindHbm]]","[[VDBlindSpan]]"),("B.1 v5.2 · repair · n=[[VDTransferCases]]","[[VDRepairHbm]]","[[VDRepairSpan]]")])
+        [("4×A100 · n=[[VDCasesAll]]","[[VDLiveHbmMape]]","[[VDMakespanMapeAll]]"),("B.1 v5.1 · blind · n=[[VDTransferCases]]","[[VDBlindHbm]]","[[VDBlindSpan]]"),("B.1 v5.2 · repair · n=[[VDTransferCases]]","[[VDRepairHbm]]","[[VDRepairSpan]]"),("B v5.3 · reevaluation · n=[[VDTransferCases]]","[[VDFinalHbm]]","[[VDFinalSpan]]")])
 }

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_LEDGER_SHA = hashlib.sha256((ROOT/"data"/"hat-guide-ledger.json").read_bytes()).hexdigest()
 
 CITES = {
-    "ledger": {"id":"ledger","text":"HAT public-safe ledger · SHA-256 " + PUBLIC_LEDGER_SHA,"source":"V5.0 public-safe evidence"},
+    "ledger": {"id":"ledger","text":"HAT public-safe ledger · SHA-256 " + PUBLIC_LEDGER_SHA,"source":"HAT public evidence through v5.3"},
     "system": {"id":"system","text":"hat-system@d6204be05dde90148b7cd223e7b02d2659d930bb · README.md","source":"hat-system"},
     "schema": {"id":"schema","text":"hat-schema@c89f1940eb86b6e4b281bea702f67c9dbe9a6e44 · README.md","source":"hat-schema"},
     "rp": {"id":"rp","text":"hat-rp@4f9c1569cc35c516161ce2431dbdeecff1738c66 · README.md","source":"hat-rp"},
@@ -23,6 +23,10 @@ CITES = {
     "hatir_deepep": {"id":"hatir_deepep","text":"hatir@9c399f0157476295e255d6767ed73ef0e4f325af · impl/hatir/builders/deepep.py","source":"hatir"},
     "hattorch": {"id":"hattorch","text":"hattorch@da64c6808aac72f629cd33fc8b298504b5f4192f · README.md","source":"hattorch"},
     "fixture": {"id":"fixture","text":"hattorch@da64c6808aac72f629cd33fc8b298504b5f4192f · tests/test_v5_p2_connector_and_watcher_audit.py","source":"hattorch"},
+    "capture_v53": {"id":"capture_v53","text":"hattorch@69d9c67bdbf07c830a434254b6ccfc558ff3d305 · hattorch/hatir_dispatch_bridge.py","source":"hattorch"},
+    "runtime_v53": {"id":"runtime_v53","text":"hat-system@cca191f8086ff0fcf482f5c0ce8908eeeeb0558d · docs/plans/current-executable-contract.json","source":"hat-system"},
+    "stage_v53": {"id":"stage_v53","text":"hat-plane-rp2@a8651d9ffa776dc7118548b5a579cf9c5eadffb6 · benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json","source":"hat-plane-rp2"},
+    "dse_tiers": {"id":"dse_tiers","text":"hat-plane-rp2@a8651d9ffa776dc7118548b5a579cf9c5eadffb6 · benchmarks/v5-canonical-3lineage-and-192-dse/v5-192-dse-evidence-tiers.json","source":"hat-plane-rp2"},
     "plane": {"id":"plane","text":"hat-plane-rp2@dc39a6381b74611234b6a64093dff6eb86f3e698 · Stage B.1 physics closure","source":"hat-plane-rp2"},
     "validation": {"id":"validation","text":"hat-validation@511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c · README.md","source":"hat-validation"},
     "timeloop": {"id":"timeloop","text":"Timeloop/Accelergy official overview","source":"Timeloop","url":"https://timeloop.csail.mit.edu/"},
@@ -108,12 +112,12 @@ S("oot","Z1",P("vLLM V1 경로","vLLM V1 path"),P("API Server → EngineCore →
   P("네 표면을 같은 플러그인 하나로 취급하지 않는다. 이는 pinned vLLM v0.26 경로 설명이다.","Do not collapse the four surfaces into one plugin type. This describes the pinned vLLM v0.26 path."),
   P("HATTorch는 GPU를 할당하지 않고 어떻게 호출을 포착하는지 본다.","Next, see how HATTorch captures calls without a GPU allocation."),
   "diagram:oot",("system","hattorch")),
-S("capture","Z1",P("무가중치 캡처","Weightless capture"),P("PrivateUse1과 Meta에서 호출을 보존하며 실제 GPU 할당은 0 B다.","PrivateUse1 and Meta preserve calls with 0 B of physical GPU allocation."),
-  [P("hat:0와 Meta dispatch가 형상·자료형·연산을 남긴다.","hat:0 and Meta dispatch retain shapes, dtypes and operations."),P("트윈 회계 바이트는 실제 VRAM과 별도다.","Twin-accounted bytes are separate from actual VRAM."),P("모델/커넥터 fixture의 검증 범위를 분리한다.","Separate model and connector fixture scope.")],
-  P("0 B는 캡처 프로세스가 물리 GPU 메모리를 할당하지 않는다는 뜻이다. 호출과 텐서 형상은 Meta에서 추적하고, 시뮬레이션 자원은 트윈과 RP 상태에서 따로 계산한다. 테스트의 상태 바이트는 검증 입력이지 실물 Qwen 메모리 측정이 아니다.","Zero bytes means the capture process allocates no physical GPU memory. Calls and tensor shapes are tracked on Meta; simulated resources are evaluated separately against the twin and RP state. Test-fixture bytes are validation inputs, not physical Qwen memory measurements."),
-  P("테스트 fixture의 3,264 B는 축소 검증 구성이고 실물 페이지 크기가 아니다.","The 3,264 B fixture is a reduced validation composition, not a physical page size."),
+S("capture","Z1",P("무가중치 캡처","Weightless capture"),P("PrivateUse1은 텐서 호출을 일대일로 포착한다.","PrivateUse1 captures tensor calls one-to-one."),
+  [P("hat:0의 _WeightlessStorage는 GPU 페이로드를 할당하지 않는다.","_WeightlessStorage on hat:0 allocates no GPU payload."),P("HATIR 레지스트리의 기본 명세는 [[VDRegisteredOps]]개다.","The HATIR registry contains [[VDRegisteredOps]] built-in specs."),P("타일링은 트윈과 RPResourceState의 가용 자원을 사용한다.","Tiling uses the twin and available resources in RPResourceState.")],
+  P("현행 경로는 PrivateUse1 위에서 shape, dtype과 뷰를 보존한다. DynamicTilingOptimizer가 자원 상태로 가능한 타일을 고르고, 사용자 커널은 @register_hatir_op으로 등록할 수 있다.","The current PrivateUse1 path preserves shape, dtype and views. DynamicTilingOptimizer selects feasible tiles from the resource state. Extensions register kernels through @register_hatir_op."),
+  P("이전 Meta 커넥터 fixture는 축소 검증으로 보존한다.","The earlier Meta connector fixture remains a reduced validation case."),
   P("하드웨어 트윈이 비용 계산의 경계를 정한다.","The hardware twin defines the cost boundary."),
-  "diagram:capture",("system","hattorch","fixture")),
+  "diagram:capture",("capture_v53","runtime_v53","fixture","ledger")),
 S("twin","Z2",P("하드웨어 트윈","Hardware twin"),P(".hw가 용량·이동·처리율을 주고 누락 값은 추정하지 않는다.","The .hw file declares capacity, movement and throughput; missing values are not guessed."),
   [P("strict_zero_fallback=True는 조용한 폴백을 막는다.","strict_zero_fallback=True blocks silent fallback."),P("PCIe 세대 = min(card_max, negotiated).","PCIe generation = min(card_max, negotiated)."),P("트윈 검증과 비용 모델은 별도 계약이다.","Twin validation and cost modeling are separate contracts.")],
   P("트윈은 메모리 계층과 이동 경로, 용량, 대역폭, 스케줄러 수를 명시한다. strict_zero_fallback=True이면 필요한 값이 없을 때 기본값으로 통과하지 않는다. 보드 리졸버는 카드 최대와 호스트 협상 세대 중 낮은 값을 고른다.","The twin declares memory hierarchy, movement paths, capacity, bandwidth and scheduler count. With strict_zero_fallback=True, missing required data does not pass on a default. The board resolver selects the lower of card maximum and host-negotiated generation."),
@@ -199,11 +203,11 @@ S("fig3-attribution","Z3",P("Figure 3 · attribution WMAPE","Figure 3 · attribu
   P("Figure 4는 lineage state와 DSE frontier를 연결한다.","Figure 4 connects lineage state and DSE frontiers."),
   "chart:attribution",("ledger",),3),
 S("fig4-lineage","Z3",P("Figure 4 · lineage와 DSE","Figure 4 · lineage and DSE"),P("상태 회계와 frontier는 workload lineage에 조건부다.","State accounting and frontiers are conditioned on workload lineage."),
-  [P("[[VDLineageCount]] lineage; [[VDDsePoints]] design points.","[[VDLineageCount]] lineages; [[VDDsePoints]] design points."),P("[[VDDseComparableGroups]] comparable groups로 Pareto 조건을 제한한다.","[[VDDseComparableGroups]] comparable groups bound Pareto comparisons."),P("상태 바이트와 점유 비용을 분리한다.","Separate state bytes from occupancy cost.")],
+  [P("[[VDLineageCount]] lineage; [[VDDsePoints]] design points.","[[VDLineageCount]] lineages; [[VDDsePoints]] design points."),P("[[VDDseComparableGroups]] comparable groups로 Pareto 조건을 제한한다.","[[VDDseComparableGroups]] comparable groups bound Pareto comparisons."),P("실측 [[VDDseMeasured]], A100 트윈 [[VDDseModeled]], HBF/LPX 가설 [[VDDseHypothesis]].","[[VDDseMeasured]] measured, [[VDDseModeled]] on the validated A100 twin, [[VDDseHypothesis]] HBF/LPX hypotheses.")],
   P("세 lineage의 상태 표현을 나누고 분석 DSE 점수와 비교 가능한 집단을 함께 표시한다. MLA rank/byte 같은 상태 변화와 하드웨어 선택은 별도의 축이다. Frontier는 같은 workload의 설계점 안에서만 해석한다.","Separate state representations across three lineages, then show analytical DSE points and comparable groups. State changes such as MLA rank/bytes and hardware choices are distinct axes. Interpret the frontier only within the same workload."),
   P("분석 frontier는 물리 성능 보증이 아니다.","An analytical frontier is not a physical performance guarantee."),
   P("Figure 5의 graph/eager pair를 본다.","Now inspect graph/eager pairs in Figure 5."),
-  "chart:lineage",("ledger","plane"),4),
+  "chart:lineage",("ledger","dse_tiers"),4),
 S("fig5-regimes","Z3",P("Figure 5 · graph와 eager","Figure 5 · graph and eager"),P("CUDAGraph와 eager는 각각 자기 cohort 안에서 비교한다.","Compare CUDAGraph and eager within their own cohorts."),
   [P("Graph off/on: [[VDGraphOff]]% / [[VDGraphOn]]%.","Graph off/on: [[VDGraphOff]]% / [[VDGraphOn]]%."),P("Eager off/on: [[VDEagerOff]]% / [[VDEagerOn]]%.","Eager off/on: [[VDEagerOff]]% / [[VDEagerOn]]%."),P("execution mode와 관측 창 label을 유지한다.","Keep execution-mode and observation-window labels.")],
   P("Graph pair는 Full48에서 concurrency C=[[VDHighLimit]]이고 eager C=[[VDLowLimit]]/[[VDNextLimit]]은 Window16에 속한다. execution mode와 관측 창을 분리해 읽고, 서로 다른 cohort의 오차를 한 효과로 합치지 않는다.","The graph pair uses Full48 at concurrency C=[[VDHighLimit]]; eager C=[[VDLowLimit]]/[[VDNextLimit]] belongs to Window16. Read execution mode and observation window separately; do not combine errors from different cohorts into one effect."),
@@ -267,17 +271,19 @@ SLIDE_OVERRIDES = {
   "talk":P("MLA 표의 바이트 수는 모델에서 선택한 rank에 따라 달라진다. 12/02-A1에서 비교한 값은 시뮬레이션 실행 시간이다. 브리지 블록 지연과 staged SMEM을 함께 바꿨으므로 기준 실행과의 차이에는 두 변경의 효과가 함께 들어 있다.","The MLA byte counts follow from the rank in the model. In the 12/02-A1 simulation, the bridge block latency and staged shared memory changed together. The difference in makespan from the baseline therefore measures their combined effect."),
  },
  "fig7-stage":{
-  "claim":P("Stage B.1는 assembly×lineage matrix와 all_28 aggregate를 분리해 보여준다.","Stage B.1 separates the assembly×lineage matrix from the all_28 aggregate."),
-  "bullets":[P("all_28 makespan MAPE: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]%.","all_28 makespan MAPE: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]%."),P("감사 tally: [[VDClosureFixed]] FIXED / [[VDClosurePartial]] PARTIAL / [[VDClosureOpen]] OPEN.","Audit tally: [[VDClosureFixed]] FIXED / [[VDClosurePartial]] PARTIAL / [[VDClosureOpen]] OPEN.")],
-  "talk":P("행은 1×A100, 1×H100, 4×L40S assemblies이고 열은 DeepSeek, Llama, Qwen lineages다. 각 observed cell의 n은 해당 cell metric으로 표시한다. A100/H100 single-device Qwen cells는 unobserved다. v5.1은 preregistered blind lock이고 v5.2는 관측 후 물리 비용을 고친 결과다.","Rows are 1×A100, 1×H100 and 4×L40S assemblies; columns are DeepSeek, Llama and Qwen lineages. The n for each observed cell is bound to its cell metric. A100/H100 single-device Qwen cells are unobserved. v5.1 is the preregistered blind lock; v5.2 repairs physical cost after observations."),
-  "boundary":P("all_28은 [[VDTransferCases]] cases이고 56/2/2는 별도의 60-item audit tally다.","all_28 contains [[VDTransferCases]] cases; 56/2/2 is a separate 60-item audit tally."),
+  "claim":P("Stage B Complete는 동일 실측에서 세 예측 버전의 오차를 비교한다.","Stage B Complete compares three prediction versions on the same observations."),
+  "bullets":[P("[[VDTransferCases]]건: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]% → v5.3 [[VDFinalSpan]]% (makespan MAPE).","[[VDTransferCases]] cases: v5.1 [[VDBlindSpan]]% → v5.2 [[VDRepairSpan]]% → v5.3 [[VDFinalSpan]]% (makespan MAPE)."),P("v5.3 Dev12 평균 WMAPE [[VDFinalDev]]%, Host6 통합 WMAPE [[VDFinalHost]]%.","v5.3 mean Dev12 WMAPE [[VDFinalDev]]%, pooled Host6 WMAPE [[VDFinalHost]]%."),P("잔여 부호 상쇄 [[VDFinalCancel]]/[[VDTransferCases]]건.","Residual sign cancellation: [[VDFinalCancel]]/[[VDTransferCases]] cases.")],
+  "talk":P("표는 동일한 관측 셀에서 v5.1과 v5.2를 비교한다. v5.1만 블라인드 예측이며 v5.2 및 v5.3은 실측 후 물리 수리다. Phase 3 감사 [[VDPhaseThreeFixed]]/[[VDHistoricalAuditItems]]에서 Stage B.1 [[VDClosureFixed]]/[[VDHistoricalAuditItems]]로 바뀌었다. Pre-Stage-C는 기존 해결 [[VDPreStageFixed]]건과 신규 [[VDPreStageNew]]건을 구분한다. 총 [[VDPreStageTotal]]건 중 [[VDPreStageTarget]]건 해결은 PSC-A1 확인을 기다리는 수리 목표다.","The matrix shows v5.1 and v5.2 on the observed cells. v5.1 was blind. v5.2 and v5.3 revised the physics after observation. The audit advanced from [[VDPhaseThreeFixed]]/[[VDHistoricalAuditItems]] in Phase 3 to [[VDClosureFixed]]/[[VDHistoricalAuditItems]] in Stage B.1. Pre-Stage-C records [[VDPreStageFixed]] historical fixes and [[VDPreStageNew]] new findings. The target of [[VDPreStageTarget]] out of [[VDPreStageTotal]] awaits PSC-A1 verification."),
+  "boundary":P("표는 v5.1과 v5.2의 셀별 오차를 보존한다.","The matrix preserves v5.1 and v5.2 cell-level errors."),
   "visual":"matrix:stage-b1",
+  "cite":["ledger","plane","stage_v53"],
  },
  "fig8-pcie":{
   "claim":P("spill 방향률과 official/diagnostic Live HBM은 별도 측정 정의다.","Directional spill rates and official/diagnostic Live HBM are separate measurement definitions."),
-  "bullets":[P("[[VDSpillCases]] cases / [[VDSpillDirections]] directions; MAPE [[VDBlindSpill]]%→[[VDRepairSpill]]%.","[[VDSpillCases]] cases / [[VDSpillDirections]] directions; MAPE [[VDBlindSpill]]%→[[VDRepairSpill]]%."),P("D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]].","D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]]."),P("Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.","Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.")],
+  "bullets":[P("v5.3, [[VDSpillCases]] cases: mean APE [[VDFinalSpill]]% spill / [[VDFinalRestore]]% restore.","v5.3, [[VDSpillCases]] cases: mean APE [[VDFinalSpill]]% spill / [[VDFinalRestore]]% restore."),P("D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]].","D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]]."),P("Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.","Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.")],
   "talk":P("스필 12건에서 전송 방향을 나누면 관측값은 24개다. 관측한 페이로드 처리량을 Gen4 x16의 선로 상한과 비교한다. 공식 Live HBM에는 기동 시점의 점유량도 들어간다. 두 진단에서는 H100의 관측값만 교체한 뒤 전체 오차를 다시 계산한다. 하나는 고아 프로파일러의 초과 점유분을 빼고 다른 하나는 vLLM 프로세스의 점유량만 센다.","Twelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling; they are not identical. Official Live HBM retains startup occupancy. Orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors."),
   "boundary":P("PCIe payload는 HBF latency를 보정하지 않는다.","PCIe payload does not calibrate HBF latency."),
+  "cite":["ledger","plane","stage_v53"],
  },
 }
 for _slide in SLIDES:
@@ -408,8 +414,8 @@ PLATES = [
    "Single-A100 and single-H100 Qwen3.6 cells are unobserved. Color encodes repaired error. The pair of printed values retains the blind prediction for comparison."
   ],
   [
-   "관측 후 수식을 고친 v5.2에는 블라인드 전이 등급을 붙이지 않는다.",
-   "v5.2 revises equations after observation. Only v5.1 tests blind transfer."
+   "v5.2와 v5.3은 관측 후 수리했다. v5.3의 집계는 그림 아래에 표시한다.",
+   "Only v5.1 tests blind transfer. The footer reports the v5.3 reevaluation."
   ]
  ],
  [
@@ -523,9 +529,9 @@ DIAGRAMS = {
   "edges":[(0,1),(1,2),(2,3)]},
  "capture":{
   "title":P("무가중치 캡처","Weightless capture"),
-  "desc":P("PrivateUse1과 Meta dispatch가 호출 형상을 HATIR로 전달한다.","PrivateUse1 and Meta dispatch carry invocation shapes to HATIR."),
+  "desc":P("PrivateUse1은 논리 텐서 호출을 HATIR로 일대일 전달한다.","PrivateUse1 passes logical tensor calls one-to-one to HATIR."),
   "nodes":[(18,56,156,56,P("vLLM OOT","vLLM OOT"),"input"),(200,56,156,56,P("PrivateUse1","PrivateUse1"),"hot"),
-   (382,56,156,56,P("Meta capture","Meta capture"),"backend"),(564,56,144,56,P("HATIR","HATIR"),"store")],
+   (382,56,156,56,P("Weightless storage","Weightless storage"),"backend"),(564,56,144,56,P("HATIR","HATIR"),"store")],
   "edges":[(0,1),(1,2),(2,3)]},
  "twin":{
   "title":P("트윈과 보드 계약","Twin and board contract"),

@@ -92,57 +92,57 @@
       "id": "fig1.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig1.png",
-      "sha256": "b7a9f1c899fcf86c4bd6692d5efcc1ddb714a5c73e0d21192a2a094032391ffa",
+      "sha256": "a53b49b8dc8f1ce7e71ea54810d8a24aa9b9c5e485cb0fca222f96b265a19986",
       "bytes": 145910
     },
     {
       "id": "fig2.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig2.png",
-      "sha256": "ee674edb460c90c6fd9c1ff2683ad498716ddc89e4d7ccb242f3c56c1e901569",
+      "sha256": "a159c8fb64c3781fd966ef377190288374559578d35dd9963c942f26cc49ec5b",
       "bytes": 141569
     },
     {
       "id": "fig3.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig3.png",
-      "sha256": "4a96cdc7bc0c67809df823ac027d03f0c2bd448300828399973e8f014f69ef99",
+      "sha256": "bc316af04827d655d699c8a42e52301eea5dcab0403e7ec481f90b63e86935f0",
       "bytes": 158169
     },
     {
       "id": "fig4.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig4.png",
-      "sha256": "8de9c9f9c7d85ad88fcb4bcfb975aa9d39e4eab85697dc5ed97cb0933e85578e",
-      "bytes": 140881
+      "sha256": "0bb69abd25786bd8aa1edd0b418dd7082ec010a667553add0e5307a511ecbf1a",
+      "bytes": 148951
     },
     {
       "id": "fig5.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig5.png",
-      "sha256": "d4fb055e5377c35b11cc36e5b9ef6356780c3b49ac97199ad678288d47826cbf",
+      "sha256": "4d8b6006489a0d6441d8b68f26bba5bf64c08303bc1061b072635146aec67bbb",
       "bytes": 119830
     },
     {
       "id": "fig6.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig6.png",
-      "sha256": "de5385cf8adc69232d5ef5530686ee59915d3ff3ed0aa1d7ec58d884d577be85",
+      "sha256": "4291465eeb0ac15b6424cc2601b7debecfa06a3e56ea0e7ff0848a555a58fbd6",
       "bytes": 159573
     },
     {
       "id": "fig7.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig7.png",
-      "sha256": "8476b9c809d3ed3700824fb7920d84ce1cf28e4ae81877d7d6effd6354b752ae",
-      "bytes": 198509
+      "sha256": "fdc19ed91f05af676a17861a977ca6d3f145c28c159e06e3f1fc86279a41989b",
+      "bytes": 213904
     },
     {
       "id": "fig8.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig8.png",
-      "sha256": "e053b6038d6baf0f694f28af8f1bb6d9dc7e03196dd24b1410db58d08399c3f2",
-      "bytes": 257438
+      "sha256": "67d3dbc638e87cd6389cfb0a53dfb63cd51f0e78fe5d5177ffa7812cd168ee7e",
+      "bytes": 269616
     }
   ],
   "pages": [
@@ -159,8 +159,8 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -449,8 +449,8 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -895,8 +895,8 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -1398,8 +1398,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -1777,8 +1777,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "accelsim",
@@ -2209,8 +2209,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "accelsim",
@@ -4428,24 +4428,29 @@
     },
     {
       "id": "capture",
-      "title": "PrivateUse1 and Meta preserve calls with 0 B of physical GPU allocation.",
+      "title": "PrivateUse1 captures tensor calls one-to-one.",
       "section": "Weightless capture",
-      "notes": "PrivateUse1 and Meta preserve calls with 0 B of physical GPU allocation.\n\nhat:0 and Meta dispatch retain shapes, dtypes and operations. Twin-accounted bytes are separate from actual VRAM. Separate model and connector fixture scope.\n\nZero bytes means the capture process allocates no physical GPU memory. Calls and tensor shapes are tracked on Meta; simulated resources are evaluated separately against the twin and RP state. Test-fixture bytes are validation inputs, not physical Qwen memory measurements.\n\nWhat does 0 B capture prove, and what still belongs in the twin?\n\nThe 3,264 B fixture is a reduced validation composition, not a physical page size.\n\nThe hardware twin defines the cost boundary.",
+      "notes": "PrivateUse1 captures tensor calls one-to-one.\n\n_WeightlessStorage on hat:0 allocates no GPU payload. The HATIR registry contains 138 built-in specs. Tiling uses the twin and available resources in RPResourceState.\n\nThe current PrivateUse1 path preserves shape, dtype and views. DynamicTilingOptimizer selects feasible tiles from the resource state. Extensions register kernels through @register_hatir_op.\n\nWhat does 0 B capture prove, and what still belongs in the twin?\n\nThe earlier Meta connector fixture remains a reduced validation case.\n\nThe hardware twin defines the cost boundary.",
       "citations": [
         {
-          "id": "system",
-          "text": "hat-system@d6204be05dde90148b7cd223e7b02d2659d930bb · README.md",
-          "source": "hat-system"
+          "id": "capture_v53",
+          "text": "hattorch@69d9c67bdbf07c830a434254b6ccfc558ff3d305 · hattorch/hatir_dispatch_bridge.py",
+          "source": "hattorch"
         },
         {
-          "id": "hattorch",
-          "text": "hattorch@da64c6808aac72f629cd33fc8b298504b5f4192f · README.md",
-          "source": "hattorch"
+          "id": "runtime_v53",
+          "text": "hat-system@cca191f8086ff0fcf482f5c0ce8908eeeeb0558d · docs/plans/current-executable-contract.json",
+          "source": "hat-system"
         },
         {
           "id": "fixture",
           "text": "hattorch@da64c6808aac72f629cd33fc8b298504b5f4192f · tests/test_v5_p2_connector_and_watcher_audit.py",
           "source": "hattorch"
+        },
+        {
+          "id": "ledger",
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -4495,7 +4500,7 @@
           "content": {
             "runs": [
               {
-                "text": "PrivateUse1 and Meta preserve calls with 0 B of physical GPU allocation.",
+                "text": "PrivateUse1 captures tensor calls one-to-one.",
                 "size": 30,
                 "bold": true,
                 "italic": false,
@@ -4671,7 +4676,7 @@
             "text": {
               "runs": [
                 {
-                  "text": "Meta capture",
+                  "text": "Weightless storage",
                   "size": 11,
                   "bold": true,
                   "italic": false,
@@ -4773,7 +4778,7 @@
           "content": {
             "runs": [
               {
-                "text": "hat:0 and Meta dispatch retain shapes, dtypes and operations.",
+                "text": "_WeightlessStorage on hat:0 allocates no GPU payload.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -4835,7 +4840,7 @@
           "content": {
             "runs": [
               {
-                "text": "Twin-accounted bytes are separate from actual VRAM.",
+                "text": "The HATIR registry contains 138 built-in specs.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -4897,7 +4902,7 @@
           "content": {
             "runs": [
               {
-                "text": "Separate model and connector fixture scope.",
+                "text": "Tiling uses the twin and available resources in RPResourceState.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -8701,8 +8706,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -9737,8 +9742,8 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -10250,8 +10255,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -10629,8 +10634,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "validation",
@@ -11054,8 +11059,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -11474,8 +11479,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -11892,16 +11897,16 @@
       "id": "fig4-lineage",
       "title": "Figure 4 · lineage and DSE",
       "section": "Evidence figure",
-      "notes": "Figure 4 · lineage and DSE. State accounting and frontiers are conditioned on workload lineage.\n\n3 lineages; 192 design points. 63 comparable groups bound Pareto comparisons. Separate state bytes from occupancy cost.\n\nSeparate state representations across three lineages, then show analytical DSE points and comparable groups. State changes such as MLA rank/bytes and hardware choices are distinct axes. Interpret the frontier only within the same workload.\n\nWhich state lineages belong in the current Pareto comparison?\n\nAn analytical frontier is not a physical performance guarantee.\n\nNow inspect graph/eager pairs in Figure 5.",
+      "notes": "Figure 4 · lineage and DSE. State accounting and frontiers are conditioned on workload lineage.\n\n3 lineages; 192 design points. 63 comparable groups bound Pareto comparisons. 0 measured, 64 on the validated A100 twin, 128 HBF/LPX hypotheses.\n\nSeparate state representations across three lineages, then show analytical DSE points and comparable groups. State changes such as MLA rank/bytes and hardware choices are distinct axes. Interpret the frontier only within the same workload.\n\nWhich state lineages belong in the current Pareto comparison?\n\nAn analytical frontier is not a physical performance guarantee.\n\nNow inspect graph/eager pairs in Figure 5.",
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
-          "id": "plane",
-          "text": "hat-plane-rp2@dc39a6381b74611234b6a64093dff6eb86f3e698 · Stage B.1 physics closure",
+          "id": "dse_tiers",
+          "text": "hat-plane-rp2@a8651d9ffa776dc7118548b5a579cf9c5eadffb6 · benchmarks/v5-canonical-3lineage-and-192-dse/v5-192-dse-evidence-tiers.json",
           "source": "hat-plane-rp2"
         }
       ],
@@ -12230,7 +12235,7 @@
           "content": {
             "runs": [
               {
-                "text": "Separate state bytes from occupancy cost.",
+                "text": "0 measured, 64 on the validated A100 twin, 128 HBF/LPX hypotheses.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -12321,8 +12326,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -12745,8 +12750,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "plane",
@@ -13166,12 +13171,12 @@
       "id": "fig7-stage",
       "title": "Figure 7 · Stage B.1",
       "section": "Evidence figure",
-      "notes": "Figure 7 · Stage B.1. Stage B.1 separates the assembly×lineage matrix from the all_28 aggregate.\n\nall_28 makespan MAPE: v5.1 410.71% → v5.2 23.26%. Audit tally: 56 FIXED / 2 PARTIAL / 2 OPEN.\n\nRows are 1×A100, 1×H100 and 4×L40S assemblies; columns are DeepSeek, Llama and Qwen lineages. The n for each observed cell is bound to its cell metric. A100/H100 single-device Qwen cells are unobserved. v5.1 is the preregistered blind lock; v5.2 repairs physical cost after observations.\n\nWhich assembly/lineage cells remain unobserved?\n\nall_28 contains 28 cases; 56/2/2 is a separate 60-item audit tally.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
+      "notes": "Figure 7 · Stage B.1. Stage B Complete compares three prediction versions on the same observations.\n\n28 cases: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE). v5.3 mean Dev12 WMAPE 33.31%, pooled Host6 WMAPE 34.75%. Residual sign cancellation: 3/28 cases.\n\nThe matrix shows v5.1 and v5.2 on the observed cells. v5.1 was blind. v5.2 and v5.3 revised the physics after observation. The audit advanced from 53/60 in Phase 3 to 56/60 in Stage B.1. Pre-Stage-C records 56 historical fixes and 10 new findings. The target of 68 out of 70 awaits PSC-A1 verification.\n\nWhich assembly/lineage cells remain unobserved?\n\nThe matrix preserves v5.1 and v5.2 cell-level errors.\n\nFigure 8 keeps PCIe spill separate from HBM diagnostics.",
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "plane",
@@ -13179,9 +13184,9 @@
           "source": "hat-plane-rp2"
         },
         {
-          "id": "validation",
-          "text": "hat-validation@511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c · README.md",
-          "source": "hat-validation"
+          "id": "stage_v53",
+          "text": "hat-plane-rp2@a8651d9ffa776dc7118548b5a579cf9c5eadffb6 · benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
+          "source": "hat-plane-rp2"
         }
       ],
       "objects": [
@@ -13262,7 +13267,7 @@
           "content": {
             "runs": [
               {
-                "text": "Stage B.1 separates the assembly×lineage matrix from the all_28 aggregate.",
+                "text": "Stage B Complete compares three prediction versions on the same observations.",
                 "size": 20,
                 "bold": true,
                 "italic": false,
@@ -13371,7 +13376,7 @@
           "content": {
             "runs": [
               {
-                "text": "all_28 makespan MAPE: v5.1 410.71% → v5.2 23.26%.",
+                "text": "28 cases: v5.1 410.71% → v5.2 23.26% → v5.3 21.94% (makespan MAPE).",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -13433,7 +13438,69 @@
           "content": {
             "runs": [
               {
-                "text": "Audit tally: 56 FIXED / 2 PARTIAL / 2 OPEN.",
+                "text": "v5.3 mean Dev12 WMAPE 33.31%, pooled Host6 WMAPE 34.75%.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "fig7-stage-mark-2",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 362,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "fig7-stage-bullet-2",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 362,
+            "w": 276,
+            "h": 90
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "Residual sign cancellation: 3/28 cases.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -13520,16 +13587,21 @@
       "id": "fig8-pcie",
       "title": "Figure 8 · PCIe and HBM",
       "section": "Evidence figure",
-      "notes": "Figure 8 · PCIe and HBM. Directional spill rates and official/diagnostic Live HBM are separate measurement definitions.\n\n12 cases / 24 directions; MAPE 30.06%→15.13%. D2H 28.51–28.65, H2D 27.69–27.87 GB/s; line ceiling 31.508. Official HBM 6.6230→6.6495%; diagnostics orphan 2.6052/2.3749, vLLM-only 2.6046/2.3727%.\n\nTwelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling; they are not identical. Official Live HBM retains startup occupancy. Orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors.\n\nWhich denominator does official HBM use, and which does each diagnostic use?\n\nPCIe payload does not calibrate HBF latency.\n\nFinally, summarize today’s claim ceiling and the next experiment.",
+      "notes": "Figure 8 · PCIe and HBM. Directional spill rates and official/diagnostic Live HBM are separate measurement definitions.\n\nv5.3, 12 cases: mean APE 15.99% spill / 14.28% restore. D2H 28.51–28.65, H2D 27.69–27.87 GB/s; line ceiling 31.508. Official HBM 6.6230→6.6495%; diagnostics orphan 2.6052/2.3749, vLLM-only 2.6046/2.3727%.\n\nTwelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling; they are not identical. Official Live HBM retains startup occupancy. Orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors.\n\nWhich denominator does official HBM use, and which does each diagnostic use?\n\nPCIe payload does not calibrate HBF latency.\n\nFinally, summarize today’s claim ceiling and the next experiment.",
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "plane",
           "text": "hat-plane-rp2@dc39a6381b74611234b6a64093dff6eb86f3e698 · Stage B.1 physics closure",
+          "source": "hat-plane-rp2"
+        },
+        {
+          "id": "stage_v53",
+          "text": "hat-plane-rp2@a8651d9ffa776dc7118548b5a579cf9c5eadffb6 · benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
           "source": "hat-plane-rp2"
         }
       ],
@@ -13734,7 +13806,7 @@
           "content": {
             "runs": [
               {
-                "text": "12 cases / 24 directions; MAPE 30.06%→15.13%.",
+                "text": "v5.3, 12 cases: mean APE 15.99% spill / 14.28% restore.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -13949,8 +14021,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -14203,8 +14275,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -14457,8 +14529,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -14711,8 +14783,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -14965,8 +15037,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -15219,8 +15291,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -15469,12 +15541,12 @@
       "id": "public-figure-7",
       "title": "Figure 7 · Transfer across assemblies and lineages",
       "section": "Public evidence",
-      "notes": "Figure 7 · Transfer across assemblies and lineages. Each cell compares v5.1 and v5.2 makespan MAPE on the same observed cases.\n\nv5.2 revises equations after observation. Only v5.1 tests blind transfer.\n\nSingle-A100 and single-H100 Qwen3.6 cells are unobserved. Color encodes repaired error. The pair of printed values retains the blind prediction for comparison.\n\nWhere are the seven observed cells and two unobserved Qwen cells?\n\nv5.2 revises equations after observation. Only v5.1 tests blind transfer.",
+      "notes": "Figure 7 · Transfer across assemblies and lineages. Each cell compares v5.1 and v5.2 makespan MAPE on the same observed cases.\n\nOnly v5.1 tests blind transfer. The footer reports the v5.3 reevaluation.\n\nSingle-A100 and single-H100 Qwen3.6 cells are unobserved. Color encodes repaired error. The pair of printed values retains the blind prediction for comparison.\n\nWhere are the seven observed cells and two unobserved Qwen cells?\n\nOnly v5.1 tests blind transfer. The footer reports the v5.3 reevaluation.",
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -15636,7 +15708,7 @@
           "content": {
             "runs": [
               {
-                "text": "v5.2 revises equations after observation. Only v5.1 tests blind transfer.",
+                "text": "Only v5.1 tests blind transfer. The footer reports the v5.3 reevaluation.",
                 "size": 15,
                 "bold": false,
                 "italic": false,
@@ -15727,8 +15799,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         }
       ],
       "objects": [
@@ -15981,8 +16053,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "validation",
@@ -16847,8 +16919,8 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 4d9424d555396c0e63c2458a413372aa00a9750eced351095cb28bfac1f930e2",
-          "source": "V5.0 public-safe evidence"
+          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "source": "HAT public evidence through v5.3"
         },
         {
           "id": "system",

@@ -2363,12 +2363,12 @@
       ],
       "walkthrough": "05-validation",
       "title": {
-        "ko": "Stage B.1 장치 전이와 HBM 진단",
-        "en": "Stage B.1 transfer and HBM diagnostics"
+        "ko": "Stage B Complete 전이 평가와 HBM 진단",
+        "en": "Stage B Complete transfer and HBM diagnostics"
       },
       "lead": {
-        "ko": "같은 물리 영수증에 blind와 repair 식을 적용한 뒤 H100의 관측 정의가 달라질 때 분모와 MAPE가 어떻게 바뀌는지 추적합니다.",
-        "en": "Pair blind and repaired predictions to identical physical receipts, then trace the denominator changes in the H100 diagnostics."
+        "ko": "v5.1 사전 예측과 v5.2·v5.3 사후 수리를 같은 실측에 대조하고, v5.2 H100 진단의 분모 변화를 추적한다.",
+        "en": "Compare the v5.1 blind prediction and v5.2/v5.3 revisions on the same receipts, then trace the v5.2 H100 diagnostic denominators."
       },
       "sections": [
         {
@@ -2382,6 +2382,11 @@
               "ko": "장치·모델·동시성별로 예측 freeze를 먼저 확인하고 뒤에 생성된 물리 영수증을 연결합니다. 예측이 관측보다 [[VDLockLead]]초 앞섰다는 기록과 source revision을 함께 보관합니다. v5.2 repair는 같은 자료를 본 뒤 수정한 식으로 평가합니다.",
               "en": "Match each device, model and concurrency to its frozen prediction and later receipt. Preserve the recorded [[VDLockLead]]-second lead and source revision. The v5.2 repair evaluates equations revised after those observations.",
               "code_ref": "validation.seal-source"
+            },
+            {
+              "ko": "v5.3은 A100 SXM4, H100 PCIe, L40S 네 장과 세 모델 계보의 실측 [[VDTransferCases]]건을 재평가했다. Makespan 평균 APE는 [[VDFinalSpan]]%, Dev12 평균 WMAPE는 [[VDFinalDev]]%, Host6 통합 WMAPE는 [[VDFinalHost]]%다. [[VDFinalCancel]]/[[VDTransferCases]]건에 부호 상쇄가 남았다. v5.2와 v5.3은 관측 후 제1원리 수리이며 v5.1의 사전등록 Blind-Lock이 독립 사전 예측을 제공한다.",
+              "en": "v5.3 reevaluated [[VDTransferCases]] measured cases across A100 SXM4, H100 PCIe and four L40S GPUs, covering three model lineages. Makespan mean APE is [[VDFinalSpan]]%, mean Dev12 WMAPE is [[VDFinalDev]]% and pooled Host6 WMAPE is [[VDFinalHost]]%. Sign cancellation remains in [[VDFinalCancel]]/[[VDTransferCases]] cases. v5.2 and v5.3 revise the physics after observing these runs. Only the preregistered v5.1 Blind-Lock is a blind prediction.",
+              "code_ref": "s10.v53-transfer-evidence"
             }
           ],
           "table": {
@@ -2739,6 +2744,10 @@
             {
               "ko": "공식 repair MAPE와 두 진단을 아래 표에서 분리했습니다. 진단마다 28건 전체 평균과 H100 8건 평균이 있습니다. 8건은 전체의 부분집합이므로 두 평균을 합치거나 36건으로 다시 가중하지 않습니다.",
               "en": "Each diagnostic has a mean over all 28 cases and another over the eight H100 cases. The latter are already included in the former. Combining the means as if they represented 36 cases would count those observations twice."
+            },
+            {
+              "ko": "v5.3 전송 시험 [[VDSpillCases]]건의 방향별 평균 APE는 스필 [[VDFinalSpill]]%, 복원 [[VDFinalRestore]]%다. 호스트 협상 링크의 전송 결과는 미출시 메모리의 실측 근거로 전용할 수 없다.",
+              "en": "Across [[VDSpillCases]] v5.3 PCIe transfer cases, directional mean APE is [[VDFinalSpill]]% for spill and [[VDFinalRestore]]% for restore. The negotiated host link measurements characterize those transfers."
             }
           ],
           "table": {
@@ -4474,7 +4483,12 @@
             "ko": "수리 후에도 남은 오차",
             "en": "Residuals after the repair"
           },
-          "paragraphs": [],
+          "paragraphs": [
+            {
+              "ko": "이 포스트모템은 v5.1과 v5.2 사이의 수정만 설명한다. 후속 v5.3은 동일 [[VDTransferCases]]건에서 makespan 평균 APE [[VDFinalSpan]]%를 기록했고 [[VDFinalCancel]]건의 부호 상쇄가 남았다.",
+              "en": "This postmortem follows the v5.1-to-v5.2 change. The later v5.3 reevaluation had a makespan mean APE of [[VDFinalSpan]]% across the same [[VDTransferCases]] cases, with [[VDFinalCancel]] cases of residual sign cancellation."
+            }
+          ],
           "subsections": [
             {
               "id": "identifiable",
@@ -5979,6 +5993,22 @@
       "role": {
         "ko": "대시보드의 parse_args는 --out-dir를 반복해서 받을 수 있고 --report-md로 표시할 원고를 선택한다. 출력 위치나 보고서 파일을 바꾸는 일은 실험 프로토콜의 변경과 독립적이다.",
         "en": "The dashboard parse_args accepts repeated --out-dir options and lets --report-md select the report text. Changing a destination or the displayed report does not constitute a new experimental run."
+      }
+    },
+    {
+      "id": "s10.v53-transfer-evidence",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
+      "symbols": [
+        "hat-v5-stage-bc-dynamic-rp-closure",
+        "host_6stage_pooled_wmape_pct",
+        "sign_cancellation_case_count"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "v5.3은 A100 SXM4, H100 PCIe, L40S 네 장과 세 모델 계보의 실측 [[VDTransferCases]]건을 재평가했다. Makespan 평균 APE는 [[VDFinalSpan]]%, Dev12 평균 WMAPE는 [[VDFinalDev]]%, Host6 통합 WMAPE는 [[VDFinalHost]]%다. [[VDFinalCancel]]/[[VDTransferCases]]건에 부호 상쇄가 남았다. v5.2와 v5.3은 관측 후 제1원리 수리이며 v5.1의 사전등록 Blind-Lock이 독립 사전 예측을 제공한다.",
+        "en": "v5.3 reevaluated [[VDTransferCases]] measured cases across A100 SXM4, H100 PCIe and four L40S GPUs, covering three model lineages. Makespan mean APE is [[VDFinalSpan]]%, mean Dev12 WMAPE is [[VDFinalDev]]% and pooled Host6 WMAPE is [[VDFinalHost]]%. Sign cancellation remains in [[VDFinalCancel]]/[[VDTransferCases]] cases. v5.2 and v5.3 revise the physics after observing these runs. Only the preregistered v5.1 Blind-Lock is a blind prediction."
       }
     }
   ]

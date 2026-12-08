@@ -11,6 +11,23 @@ def scope(record, metrics, en):
     if not pointer:
         operands = record["numerator"] + " / " + record["denominator"]
         return operands, record["op"], tr("파생 계산","Derived")
+    if pointer.startswith("/stage_b_complete/"):
+        if "/pcie/" in pointer:
+            return "v5.3 · PCIe", "n = "+value("SpillCases"), tr("방향별 실측 대조","Directional physical comparison")
+        return "Stage B · v5.3", "n = "+value("TransferCases"), tr("동일 실측 재평가","Same-receipt reevaluation")
+    if pointer.startswith("/audit_history/"):
+        epoch = {"phase3": "Phase 3 · 2026-12-07", "pre_stage_c": "Pre-Stage-C · 2026-12-09"}
+        cohort = epoch[pointer.split("/")[2]]
+        if "/remediation_target/" in pointer:
+            return cohort, "PSC-A1", tr("검증 대기 목표","Target awaiting verification")
+        basis = tr("기존 감사 항목", "Historical audit items")
+        if key in {"PreStageNew", "PreStageTotal"}:
+            basis = tr("확장된 감사 원장", "Expanded audit ledger")
+        return cohort, basis, tr("감사 집계","Audit count")
+    if pointer.startswith("/phase43/"):
+        return "Phase 4.3 · HATIR", "iter_registered_ops()", tr("내장 연산 명세","Built-in operation specs")
+    if pointer.startswith("/dse_evidence/"):
+        return "HAT Plane DSE", "n = "+value("DsePoints"), tr("하드웨어 근거 등급","Hardware evidence tier")
     if "/by_assembly_x_lineage/" in pointer:
         cell = pointer.split("/")[4]
         if key == "AdaLlamaHost":

@@ -844,12 +844,12 @@
       "charts": [],
       "walkthrough": "01-runtime",
       "title": {
-        "ko": "PrivateUse1과 Meta 캡처",
-        "en": "PrivateUse1 and Meta capture"
+        "ko": "PrivateUse1 무가중치 캡처",
+        "en": "PrivateUse1 weightless capture"
       },
       "lead": {
-        "ko": "가중치를 올리지 않고 호출 순서와 텐서 메타데이터를 기록합니다.",
-        "en": "Record call order and tensor metadata without loading checkpoint weights."
+        "ko": "현행 hat:0 경로는 텐서의 형상, dtype, 뷰와 호출 순서를 일대일로 기록한다. v5.2 Meta 브리지의 고정 예제는 구현 이력을 설명한다.",
+        "en": "The current hat:0 path records tensor shapes, dtypes, views and call order one-to-one. Pinned v5.2 Meta bridge examples explain the earlier implementation."
       },
       "sections": [
         {
@@ -862,6 +862,11 @@
             {
               "ko": "가중치가 호스트나 장치에 실체화되면 긴 모델을 캡처할 때 메모리가 고갈될 수 있습니다. 로드 시점과 forward 직후에 물리 가중치 할당을 각각 확인하세요. 형상과 자료형은 HATIR 입력으로 보존하고 수치 정확도는 별도 실행에서 검증합니다.",
               "en": "Materialized weights can exhaust memory during long-model capture. Check physical weight allocation after loading and again after forward. Preserve shapes and dtypes for HATIR and validate numerical results in a separate execution."
+            },
+            {
+              "ko": "Phase 4.3의 PrivateUse1 캡처는 hat:0 텐서를 일대일로 남긴다. _expose_storage는 HAT의 strided tensor에 _WeightlessStorage를 연결한다. data_ptr는 길이 0인 뷰에서 주소를 얻고, 논리 크기와 물리 GPU 할당을 구분한다.",
+              "en": "Phase 4.3 captures hat:0 tensors one-to-one under PrivateUse1. _expose_storage attaches _WeightlessStorage to strided HAT tensors. Its data_ptr method gets the address through a zero-length view, keeping logical storage size distinct from physical GPU allocation.",
+              "code_ref": "s03.weightless-storage"
             }
           ],
           "subsections": [
@@ -877,21 +882,21 @@
                   "en": "A Python addition on tensors does not translate directly to a GPU instruction. An operator overload is resolved first. The dispatcher then consults keys contributed by its arguments and the current thread's modes to select an implementation. A key describes an execution property, rather than a numerical accuracy or performance class. Two tensors with equal shape and dtype can select different kernels for the same operator on different devices. An operator name and result shape alone are therefore insufficient to identify where execution took place."
                 },
                 {
-                  "ko": "DispatchKeySet의 우선순위를 해석할 때 PrivateUse1이라는 이름이 언제나 가장 앞선다고 외우면 안 된다. 모드가 호출을 관측하고 redispatch한 뒤 현재 유효한 키의 순서에 따라 backend 구현에 도달한다. 같은 키로 같은 훅을 다시 부르면 재귀가 되므로 Meta를 호출하는 부분에서 dispatch 모드를 일시적으로 끄는 이유가 생긴다. 이를 확인하려면 바깥쪽 호출의 장치, 내부에서 새로 만든 메타 피연산자의 장치, 반환 시 설정한 대상 장치를 각각 적는다. 세 값이 한 로그에 섞이면 마치 CPU에서 GPU 값을 계산한 것처럼 보일 수 있다.",
-                  "en": "PrivateUse1 is an extensible backend key, not the unconditional first choice in every DispatchKeySet. A mode may observe the call and redispatch before backend selection can take effect. Re-entering the same dispatch hook indefinitely would cause recursion, which explains the guarded execution of a Meta operation. Track three devices separately when reading the adapter: the original argument device, the device on the temporary descriptors and the requested destination for the returned tensor. Collapsing them obscures the difference between evaluation of shapes and evaluation of values."
+                  "ko": "아래 v5.2 브리지의 예제에서는 이때 Meta redispatch를 사용했다. DispatchKeySet의 우선순위를 해석할 때 PrivateUse1이라는 이름이 언제나 가장 앞선다고 외우면 안 된다. 모드가 호출을 관측하고 redispatch한 뒤 현재 유효한 키의 순서에 따라 backend 구현에 도달한다. 같은 키로 같은 훅을 다시 부르면 재귀가 되므로 Meta를 호출하는 부분에서 dispatch 모드를 일시적으로 끄는 이유가 생긴다. 이를 확인하려면 바깥쪽 호출의 장치, 내부에서 새로 만든 메타 피연산자의 장치, 반환 시 설정한 대상 장치를 각각 적는다. 세 값이 한 로그에 섞이면 마치 CPU에서 GPU 값을 계산한 것처럼 보일 수 있다.",
+                  "en": "In the pinned v5.2 bridge, privateUse1 is an extensible backend key, not the unconditional first choice in every DispatchKeySet. A mode may observe the call and redispatch before backend selection can take effect. Re-entering the same dispatch hook indefinitely would cause recursion, which explains the guarded execution of a Meta operation. Track three devices separately when reading the adapter: the original argument device, the device on the temporary descriptors and the requested destination for the returned tensor. Collapsing them obscures the difference between evaluation of shapes and evaluation of values."
                 },
                 {
                   "ko": "디스패치 테이블을 읽는 연습으로 장치 factory와 두 텐서를 받는 연산을 나란히 놓아 보자. 전자는 기존 텐서가 없어도 device 인수나 기본 설정을 근거로 첫 텐서를 만들어야 한다. 후자는 이미 있는 텐서들의 장치와 overload가 경로를 결정하는 데 참여한다. 그러므로 후자만 감시해 성공해도 모델 생성 전체를 관찰했다고 할 수 없다. 명시적인 factory가 실제 장치 버퍼를 먼저 만들고 그 결과가 뒤의 연산에 전달되면 첫 로그가 찍히기 전에 이미 weightless 가정이 깨진다. 생성자 경로와 연산 경로에 서로 다른 관찰점이 필요한 이유다.",
                   "en": "Compare a device factory with an operator taking two existing tensors. The former can create the very first tensor according to a device argument or default. The latter already has tensor devices participating in dispatch. Monitoring only existing-operand calls therefore cannot cover construction. If an explicit factory creates physical weights first and subsequently passes them to a traced operator, the defining weightless assumption was broken before the first logged call. Use observation points in both construction and dispatch."
                 },
                 {
-                  "ko": "substrate.py의 factory_context에서 name이 hat이면 먼저 rename_privateuse1_backend에 해당하는 이름 등록을 확인하고, torch.hat 장치 모듈을 등록한 다음 weightless_backend.install을 호출한다. 그 뒤에 torch.device 컨텍스트에 들어간다. 장치 모듈이 제공하는 is_available, device_count, current_device는 lazy init에서 필요한 공개 질의다. 이 인터페이스가 반환하는 논리 디바이스 개수와 현재 호스트에 실제로 꽂힌 GPU 개수를 같은 자료라고 보면 트윈의 개수와 물리 인벤토리가 뒤섞인다. CLI에서 실행한 결과를 볼 때에는 선택한 substrate와 산출된 dispatch_key를 짝으로 읽는다.",
-                  "en": "In factory_context the hat branch installs the PrivateUse1 name, registers the torch.hat device module, loads the weightless backend and only then enters the torch.device context. The device module answers basic lazy-initialization queries such as availability, device count and current device. Its logical device count is a property of this backend, distinct from an inventory of the host's physical GPUs. When reading a run, pair the selected substrate with its reported dispatch key."
+                  "ko": "다음은 v5.2 substrate의 구현이다. substrate.py의 factory_context에서 name이 hat이면 먼저 rename_privateuse1_backend에 해당하는 이름 등록을 확인하고, torch.hat 장치 모듈을 등록한 다음 weightless_backend.install을 호출한다. 그 뒤에 torch.device 컨텍스트에 들어간다. 장치 모듈이 제공하는 is_available, device_count, current_device는 lazy init에서 필요한 공개 질의다. 이 인터페이스가 반환하는 논리 디바이스 개수와 현재 호스트에 실제로 꽂힌 GPU 개수를 같은 자료라고 보면 트윈의 개수와 물리 인벤토리가 뒤섞인다. CLI에서 실행한 결과를 볼 때에는 선택한 substrate와 산출된 dispatch_key를 짝으로 읽는다.",
+                  "en": "In the historical v5.2 substrate, in factory_context the hat branch installs the PrivateUse1 name, registers the torch.hat device module, loads the weightless backend and only then enters the torch.device context. The device module answers basic lazy-initialization queries such as availability, device count and current device. Its logical device count is a property of this backend, distinct from an inventory of the host's physical GPUs. When reading a run, pair the selected substrate with its reported dispatch key."
                 }
               ],
               "code_tabs": [
                 {
-                  "label": "substrate.py · factory_context · L133–153",
+                  "label": "substrate.py · factory_context · L133–153 (v5.2)",
                   "lang": "python",
                   "code": "def factory_context() -> Iterator[None]:\n    \"\"\"Create tensors on the selected weightless substrate.\"\"\"\n    name = substrate_name()\n    token = _FACTORY_ACTIVE.set(True)\n    try:\n        if name == \"meta\":\n            with torch.device(\"meta\"):\n                yield\n        elif name == \"fake-hat\":\n            with _fake_mode(), torch.device(\"hat:0\"):\n                yield\n        else:\n            _install_hat_name()\n            _install_hat_device_module()\n            from .weightless_backend import install\n\n            install()\n            with torch.device(\"hat:0\"):\n                yield\n    finally:\n        _FACTORY_ACTIVE.reset(token)"
                 }
@@ -939,8 +944,8 @@
         {
           "id": "inputs",
           "title": {
-            "ko": "가중치 생성과 Meta 왕복",
-            "en": "Weight construction and the Meta bridge"
+            "ko": "가중치 구성과 과거 v5.2 Meta 브리지",
+            "en": "Weight construction and the historical v5.2 Meta bridge"
           },
           "paragraphs": [
             {
@@ -950,8 +955,8 @@
           ],
           "table": {
             "caption": {
-              "ko": "PrivateUse1과 Meta 캡처의 입력 계약",
-              "en": "PrivateUse1 and Meta capture input contract"
+              "ko": "무가중치 구성과 v5.2 브리지 입력",
+              "en": "Weightless construction and v5.2 bridge inputs"
             },
             "headers": {
               "ko": [
@@ -1018,8 +1023,8 @@
             {
               "id": "meta-bridge",
               "title": {
-                "ko": "shape와 stride가 왕복하는 과정",
-                "en": "Round-tripping shapes and strides"
+                "ko": "v5.2에서 형상과 stride를 전달한 방식",
+                "en": "How v5.2 passed shapes and strides"
               },
               "paragraphs": [
                 {
@@ -1041,7 +1046,7 @@
               ],
               "code_tabs": [
                 {
-                  "label": "canonical_engine.py · _eval_hat_op_via_meta · L370–393",
+                  "label": "canonical_engine.py · _eval_hat_op_via_meta · L370–393 (v5.2)",
                   "lang": "python",
                   "code": "    arg0 = args[0] if args and isinstance(args[0], torch.Tensor) else None\n\n    def _to_meta(val: Any) -> Any:\n        if isinstance(val, torch.Tensor) and val.device.type in (\"hat\", \"privateuseone\", \"cuda\"):\n            return torch.empty_strided(val.shape, val.stride(), dtype=val.dtype, device=\"meta\")\n        if isinstance(val, torch.device) and val.type in (\"hat\", \"privateuseone\", \"cuda\"):\n            return torch.device(\"meta\")\n        return val\n\n    meta_args = tree_map(_to_meta, args)\n    meta_kwargs = tree_map(_to_meta, dict(kwargs))\n    meta_arg0 = meta_args[0] if meta_args and isinstance(meta_args[0], torch.Tensor) else None\n    with no_dispatch():\n        meta_out = func(*meta_args, **meta_kwargs)\n\n    def _from_meta(val: Any) -> Any:\n        if isinstance(val, torch.Tensor) and val.device.type == \"meta\":\n            if meta_arg0 is not None and val is meta_arg0 and arg0 is not None and arg0.shape == val.shape and arg0.dtype == val.dtype:\n                return arg0\n            return torch.empty_strided(val.shape, val.stride(), dtype=val.dtype, device=target_device)\n        return val\n\n    with no_dispatch():\n        return tree_map(_from_meta, meta_out)"
                 }
@@ -1433,8 +1438,8 @@
           },
           "paragraphs": [
             {
-              "ko": "`_eval_hat_op_via_meta` — hat 텐서를 받은 연산의 경로를 점검할 때는 native view와 factory 처리부터 구분하세요. Meta 처리에서 보존하는 값은 출력의 형상과 자료형입니다.",
-              "en": "`_eval_hat_op_via_meta` — When tracing an operation with a hat tensor, distinguish native view and factory paths. The Meta path preserves output shape and dtype information.",
+              "ko": "고정된 v5.2의 _eval_hat_op_via_meta는 네이티브 뷰와 factory 경로를 먼저 구분했다. 아래 예제는 당시 출력 형상과 dtype을 전달한 방식을 설명한다.",
+              "en": "The pinned v5.2 _eval_hat_op_via_meta distinguished native view and factory paths. The example explains how that revision propagated output shape and dtype.",
               "code_ref": "hattorch.cap-eval-hat-op-via-meta"
             },
             {
@@ -1443,8 +1448,8 @@
               "code_ref": "hattorch.cap-universal-weightless-construct-guard"
             },
             {
-              "ko": "HATTorch는 PrivateUse1의 hat:0 장치와 Meta 텐서를 사용해 모델을 구성하고 호출을 캡처합니다. --load-format dummy는 실제 체크포인트의 가중치를 올리지 않는 경로이며, post-install/import 디스패치 훅은 설치된 OOT 확장을 vLLM 로딩 경계에 연결합니다.",
-              "en": "HATTorch uses PrivateUse1 device hat:0 and Meta tensors to construct the model and capture calls. --load-format dummy avoids loading checkpoint weights; post-install/import dispatch hooks connect the installed OOT extensions at the vLLM loading boundary.",
+              "ko": "이 인용의 워밍업 예제는 v5.2 시점 PrivateUse1과 Meta 브리지의 기록이다. 아래 현행 경로에서는 dummy loader가 체크포인트 읽기를 생략하고 hat:0에 호출이 남는다.",
+              "en": "This pinned warmup example documents the v5.2 PrivateUse1 and Meta bridge. In the current path the dummy loader skips checkpoint reads and hat:0 retains calls.",
               "code_ref": "hattorch.runtime-warm"
             },
             {
@@ -3290,6 +3295,21 @@
       "role": {
         "ko": "r_timeloop은 시나리오 분류에서 출발해 타깃의 새로움과 요구 fidelity에 따라 도구의 적합도 점수를 제한한다. 이 분류를 통과했다는 전제로 실제 host stage의 잔차 검사를 생략할 수는 없다.",
         "en": "r_timeloop starts from a scenario class and caps a tool-suitability score using novelty and fidelity. Such a classification cannot substitute for checking observed residuals in host stages."
+      }
+    },
+    {
+      "id": "s03.weightless-storage",
+      "repo": "../hattorch",
+      "commit": "69d9c67bdbf07c830a434254b6ccfc558ff3d305",
+      "path": "hattorch/hatir_dispatch_bridge.py",
+      "symbols": [
+        "_WeightlessStorage",
+        "_expose_storage"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "Phase 4.3의 PrivateUse1 캡처는 hat:0 텐서를 일대일로 남긴다. _expose_storage는 HAT의 strided tensor에 _WeightlessStorage를 연결한다. data_ptr는 길이 0인 뷰에서 주소를 얻고, 논리 크기와 물리 GPU 할당을 구분한다.",
+        "en": "Phase 4.3 captures hat:0 tensors one-to-one under PrivateUse1. _expose_storage attaches _WeightlessStorage to strided HAT tensors. Its data_ptr method gets the address through a zero-length view, keeping logical storage size distinct from physical GPU allocation."
       }
     }
   ]

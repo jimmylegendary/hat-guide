@@ -1420,6 +1420,196 @@
       "digits": 4,
       "scale": 1,
       "unit": "pp"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalSpan",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/makespan_mape_pct",
+      "macro": "VDFinalSpan",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalFirst",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/ttft_mape_pct",
+      "macro": "VDFinalFirst",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalToken",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/tpot_mape_pct",
+      "macro": "VDFinalToken",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalHbm",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/live_hbm_mape_pct",
+      "macro": "VDFinalHbm",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalHost",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/host_6stage_pooled_wmape_pct",
+      "macro": "VDFinalHost",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalDev",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/summary_slices/all_28/v53/dev12_mean_wmape_pct",
+      "macro": "VDFinalDev",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalCancel",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/sign_cancellation/v53",
+      "macro": "VDFinalCancel",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalSpill",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/pcie/summary/v53/spill_mape_pct",
+      "macro": "VDFinalSpill",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "transfer",
+      "name": "FinalRestore",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b_complete/pcie/summary/v53/restore_mape_pct",
+      "macro": "VDFinalRestore",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "design",
+      "name": "DseMeasured",
+      "artifact": "v5_ledger",
+      "pointer": "/dse_evidence/tier_counts/measured_silicon",
+      "macro": "VDDseMeasured",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "design",
+      "name": "DseModeled",
+      "artifact": "v5_ledger",
+      "pointer": "/dse_evidence/tier_counts/modeled_on_measured_silicon_twin",
+      "macro": "VDDseModeled",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "design",
+      "name": "DseHypothesis",
+      "artifact": "v5_ledger",
+      "pointer": "/dse_evidence/tier_counts/analytical_dse_hypothesis",
+      "macro": "VDDseHypothesis",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "PhaseThreeFixed",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/phase3/fixed",
+      "macro": "VDPhaseThreeFixed",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "HistoricalAuditItems",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/phase3/total",
+      "macro": "VDHistoricalAuditItems",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "PreStageFixed",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/pre_stage_c/historical_fixed",
+      "macro": "VDPreStageFixed",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "PreStageNew",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/pre_stage_c/new_findings",
+      "macro": "VDPreStageNew",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "PreStageTotal",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/pre_stage_c/total",
+      "macro": "VDPreStageTotal",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "coverage",
+      "name": "PreStageTarget",
+      "artifact": "v5_ledger",
+      "pointer": "/audit_history/pre_stage_c/remediation_target/fixed",
+      "macro": "VDPreStageTarget",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "contracts",
+      "name": "RegisteredOps",
+      "artifact": "v5_ledger",
+      "pointer": "/phase43/registered_ops",
+      "macro": "VDRegisteredOps",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
     }
   ],
   "derived_metrics": [
@@ -3700,6 +3890,104 @@
       "symbols": [
         "parse_args"
       ]
+    },
+    {
+      "id": "s03.weightless-storage",
+      "repo": "../hattorch",
+      "commit": "69d9c67bdbf07c830a434254b6ccfc558ff3d305",
+      "path": "hattorch/hatir_dispatch_bridge.py",
+      "symbols": [
+        "_WeightlessStorage",
+        "_expose_storage"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s02.privateuse1-guard",
+      "repo": "../hattorch",
+      "commit": "69d9c67bdbf07c830a434254b6ccfc558ff3d305",
+      "path": "hattorch/hatir_dispatch_bridge.py",
+      "symbols": [
+        "HatPrivateUse1DispatchGuard",
+        "bind_registered_hatir_ops"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s02.dynamic-tiling",
+      "repo": "../hatir",
+      "commit": "4de90eafcc584fd1919ee22050be239f2b818f90",
+      "path": "impl/hatir/dynamic_optimizer.py",
+      "symbols": [
+        "DynamicTilingOptimizer"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s02.l3-availability",
+      "repo": "../hattorch",
+      "commit": "69d9c67bdbf07c830a434254b6ccfc558ff3d305",
+      "path": "hattorch/cost/levels.py",
+      "symbols": [
+        "CostLevel",
+        "StageCReplayBackendUnavailableError"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s11.registered-op-specs",
+      "repo": "../hatir",
+      "commit": "4de90eafcc584fd1919ee22050be239f2b818f90",
+      "path": "impl/hatir/op_registry.py",
+      "symbols": [
+        "register_hatir_op",
+        "iter_registered_ops",
+        "resolve_registered_op_strict"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s11.rp-resource-state",
+      "repo": "../hat-rp",
+      "commit": "58788c360076bbdbbe4dac6d9ae02689761453de",
+      "path": "hatos/resource_state.py",
+      "symbols": [
+        "RPResourceState"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s09.phase43-dse-tiers",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "benchmarks/v5-canonical-3lineage-and-192-dse/build_v5_dashboard.py",
+      "symbols": [
+        "build_dashboard_payload"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s10.v53-transfer-evidence",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "benchmarks/v5-stage-b-zero-shot-generalization/stage-bc-v53-dynamic-rp-closure.json",
+      "symbols": [
+        "hat-v5-stage-bc-dynamic-rp-closure",
+        "host_6stage_pooled_wmape_pct",
+        "sign_cancellation_case_count"
+      ],
+      "snapshot": "phase43"
+    },
+    {
+      "id": "s12.phase43-console-reference",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "caw01-workbench/HATPLANE-CLI.md",
+      "symbols": [
+        "3147",
+        "hat-plane-console"
+      ],
+      "snapshot": "phase43"
     }
   ],
   "editions": [
@@ -3852,6 +4140,18 @@
       "path": "downloads/hat-whitepaper-en.pdf",
       "kind": "pdf",
       "min_pages": 32
+    },
+    {
+      "id": "overview-pdf-ko",
+      "path": "downloads/hat-overview-ko.pdf",
+      "kind": "pdf",
+      "min_pages": 42
+    },
+    {
+      "id": "overview-pdf-en",
+      "path": "downloads/hat-overview-en.pdf",
+      "kind": "pdf",
+      "min_pages": 42
     }
   ],
   "required_zoom_levels": [

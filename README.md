@@ -4,7 +4,7 @@ A bilingual field guide to the Hardware Abstraction Toolkit for LLM serving and 
 
 [한국어 기술 문서](https://jimmylegendary.github.io/hat-guide/) · [English documentation](https://jimmylegendary.github.io/hat-guide/en/) · [웹 프레젠터](https://jimmylegendary.github.io/hat-guide/deck/) · [English presentation](https://jimmylegendary.github.io/hat-guide/deck/en.html)
 
-The static site in `docs/` contains 56 documents in each language (112 documents and two web presentations in total) across nine sections, with a full-text index, code and metric references, Python API, schema and CLI references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
+The v5.3 static site in `docs/` contains 56 documents in each language (112 documents and two web presentations in total) across nine sections, with a full-text index, code and metric references, Python API, schema and CLI references, editable PowerPoint slides, slide PDFs and whitepaper PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
 
 ## Run the kernel example
 
@@ -16,7 +16,7 @@ python docs/examples/kernel_costs.py ../hat-schema/examples
 
 ## Evidence
 
-The public projection is in `data/hat-guide-ledger.json`. The Veridraft contract in `guide-spec.json` binds display values to JSON pointers and code references to fixed Git commits. Full48 and Window16 make up the 4×A100 physical error cohort. The canonical regression set and Stage B.1 transfer study have separate denominators.
+The public projection is in `data/hat-guide-ledger.json`. The Veridraft contract in `guide-spec.json` binds display values to JSON pointers and code references to fixed Git commits. Full48 and Window16 make up the 4×A100 physical error cohort. The canonical regression set and Stage B transfer study have separate denominators. The v5.1 blind prediction and v5.2/v5.3 post-observation revisions use the same Stage B receipts.
 
 With Veridraft 0.7.0 and the pinned source repositories available as siblings, use the metrics-only build to regenerate both documentation editions from the twelve tracked chapter shards in `scripts/docs_portal/shards/`. The two web decks are preserved during regeneration. Commit the rendered site and inputs before the sealed build. Set BUILD_DIR to a writable directory outside the checkout.
 

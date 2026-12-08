@@ -70,10 +70,12 @@ def render(slug, lang, spec, metrics, index, pages, roles, site):
     deck = url("deck/en.html" if en else "deck/index.html")
     downloads = []
     for ed in (lang, t("en", "ko")):
-        for label, stem, ext in [("PDF", "whitepaper", "pdf"), ("PowerPoint", "overview", "pptx")]:
+        for label, stem, ext in [(t("백서 PDF", "Whitepaper PDF"), "whitepaper", "pdf"),
+                                 ("PowerPoint", "overview", "pptx"),
+                                 (t("슬라이드 PDF", "Slides PDF"), "overview", "pdf")]:
             target = f"downloads/hat-{stem}-{ed}.{ext}"
             downloads.append(f'<a download href="{url(target)}">{label} · {ed.upper()}</a>')
-    rail_links = f'<a href="{deck}">{t("웹 발표기", "Web presentation")} ↗</a>' + "".join(downloads[:2])
+    rail_links = f'<a href="{deck}">{t("웹 발표기", "Web presentation")} ↗</a>' + "".join(downloads[:3])
     refs = {r["id"]: r for r in spec["code_refs"]}
     panels = itertools.count(len(row["sections"]))
     for i, (anchor, title, body, children) in enumerate(authored_sections(
@@ -114,8 +116,13 @@ def render(slug, lang, spec, metrics, index, pages, roles, site):
         values = [
             ["4×A100 · Full48 + Window16", metric("VDCasesAll"), "MAPE · makespan", metric("VDMakespanMapeAll")+"%", t("물리 실측","Physical comparison")],
             [t("정준 경로 회귀","Canonical regression"), "72", "KPI / cases", t("비트 일치","Bit parity"), t("회귀","Regression")],
-            ["Stage B.1", metric("VDTransferCases"), "Live HBM", metric("VDRepairHbm")+"% (≈ 6.65%)", t("공식 · 기동 점유 포함","Official · includes startup")],
+            ["Stage B.1", metric("VDTransferCases"), "Live HBM", metric("VDRepairHbm")+"%", t("공식 · 기동 점유 포함","Official · includes startup")],
         ]
+        for label, macro in [(t("Makespan 평균 APE", "Makespan mean APE"), "VDFinalSpan"),
+                             (t("Dev12 평균 WMAPE", "Mean Dev12 WMAPE"), "VDFinalDev"),
+                             (t("Host6 통합 WMAPE", "Pooled Host6 WMAPE"), "VDFinalHost")]:
+            values.append(["Stage B · v5.3", metric("VDTransferCases"), label, metric(macro)+"%",
+                           t("동일 실측 재평가", "Same-receipt reevaluation")])
         for pop,n,keys in [("Stage B.1",metric("VDTransferCases"),("VDOrphanAll","VDProcessAll")),("H100","8",("VDOrphanHopper","VDProcessHopper"))]:
             for observable,m in zip((t("고아 프로파일러 초과분 제거","Orphan excess removed"),t("vLLM 프로세스만","vLLM process only")),keys):
                 values.append([pop,n,observable,metric(m)+"%",t("사후 진단","Post-observation diagnostic")])
@@ -186,7 +193,7 @@ def render(slug, lang, spec, metrics, index, pages, roles, site):
     doc = f"""<!doctype html>
 <html lang="{lang}" data-root="{url("assets/docs.js").removesuffix("assets/docs.js") or "./"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} · HAT Docs</title><link rel="stylesheet" href="{url("assets/docs.css")}"><script defer src="{url("assets/docs.js")}"></script></head>
 <body><a class="skip" href="#article">{t("본문으로 이동","Skip to content")}</a>
-<header><button id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="{t("문서 메뉴","Document menu")}">☰</button><a class="brand" href="{href("index")}"><span class="mark" aria-hidden="true">H</span> HAT Docs</a><span class="version">v5.2</span><button class="domain-toggle" aria-expanded="false" aria-controls="domains">{t("분야", "Topics")}</button><nav class="top" id="domains">{top}</nav><div class="tools"><button data-docs-search aria-haspopup="dialog">⌕ <span>{t("검색","Search")}</span> <kbd>Ctrl K</kbd></button><a data-docs-lang-switch href="{url(mirror+slug+".html")}">{t("EN","한국어")}</a><button id="theme" aria-label="{t("어두운 테마","Dark theme")}" aria-pressed="false">◐</button></div></header>
+<header><button id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="{t("문서 메뉴","Document menu")}">☰</button><a class="brand" href="{href("index")}"><span class="mark" aria-hidden="true">H</span> HAT Docs</a><span class="version">v5.3</span><button class="domain-toggle" aria-expanded="false" aria-controls="domains">{t("분야", "Topics")}</button><nav class="top" id="domains">{top}</nav><div class="tools"><button data-docs-search aria-haspopup="dialog">⌕ <span>{t("검색","Search")}</span> <kbd>Ctrl K</kbd></button><a data-docs-lang-switch href="{url(mirror+slug+".html")}">{t("EN","한국어")}</a><button id="theme" aria-label="{t("어두운 테마","Dark theme")}" aria-pressed="false">◐</button></div></header>
 <div class="layout"><button class="shade" hidden aria-label="{t("메뉴 닫기","Close menu")}"></button><aside id="sidebar"><div class="rail-title">{t("문서 탐색","Documentation")}</div><nav data-docs-sidebar>{"".join(sidebar)}</nav></aside>
 <main id="article" data-zoom="{zoom}">{heading}{"".join(sections)}<nav class="neighbors">{"".join(neighbors)}</nav></main>
 <aside class="right"><div class="rail-title">{t("이 문서에서","On this page")}</div><nav data-docs-toc>{"".join(toc)}</nav><div class="related"><b>{t("관련 자료","Resources")}</b>{rail_links}</div></aside></div>
@@ -223,7 +230,7 @@ def main():
             pages.update((p["slug"], p) for p in shard["pages"])
             for r in shard["new_code_refs"]:
                 registered = registry.get(r["id"], {})
-                if (any(registered.get(k) != r[k] for k in ("path", "commit", "symbols"))
+                if (any(registered.get(k) != r.get(k) for k in ("path", "commit", "symbols", "snapshot"))
                         or (args.spec.parent / registered["repo"]).resolve() != (ROOT / r["repo"]).resolve()):
                     parser.error(f"spec binding mismatch: {r['id']}")
                 keys = symbol_keys(r)

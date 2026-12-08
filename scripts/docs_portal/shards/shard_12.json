@@ -6861,6 +6861,11 @@
             {
               "ko": "python3 -m hattorch.canonical_engine은 작업 번들을 받거나 트윈과 개별 입력을 받습니다. 결과 파일을 지정하고 실패 시 먼저 입력 모드를 확인합니다.",
               "en": "python3 -m hattorch.canonical_engine accepts a job bundle or a twin with individual inputs. Name an output file and check the input mode first when parsing fails."
+            },
+            {
+              "ko": "정준 운영 사용자 콘솔은 :3147의 hat-plane-console이다. :3148은 퇴역했으므로 현재 경로의 예제에서는 사용하지 않는다. CLI의 로컬 파일 작업과 운영 서비스 포트의 소유권은 별도다.",
+              "en": "The canonical operations console is hat-plane-console on :3147. The :3148 service is retired. File-backed CLI jobs and the operations console have separate entry points.",
+              "code_ref": "s12.phase43-console-reference"
             }
           ],
           "table": {
@@ -9939,6 +9944,21 @@
       "role": {
         "ko": "A100 대조 실험의 라이브러리·심볼 선택과 결과 파일 인자를 해석합니다.",
         "en": "Parse the library, symbol and report destination of the A100 control probe."
+      }
+    },
+    {
+      "id": "s12.phase43-console-reference",
+      "repo": "../hat-plane-rp2",
+      "commit": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+      "path": "caw01-workbench/HATPLANE-CLI.md",
+      "symbols": [
+        "3147",
+        "hat-plane-console"
+      ],
+      "snapshot": "phase43",
+      "role": {
+        "ko": "정준 운영 사용자 콘솔은 :3147의 hat-plane-console이다. :3148은 퇴역했으므로 현재 경로의 예제에서는 사용하지 않는다. CLI의 로컬 파일 작업과 운영 서비스 포트의 소유권은 별도다.",
+        "en": "The canonical operations console is hat-plane-console on :3147. The :3148 service is retired. File-backed CLI jobs and the operations console have separate entry points."
       }
     }
   ]

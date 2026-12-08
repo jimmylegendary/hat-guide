@@ -83,6 +83,16 @@ PINNED_COMMITS = {
     "../hatir": "9c399f0157476295e255d6767ed73ef0e4f325af",
     "../hattorch": "da64c6808aac72f629cd33fc8b298504b5f4192f",
 }
+PHASE43_COMMITS = {
+    "../hat-plane-rp2": "a8651d9ffa776dc7118548b5a579cf9c5eadffb6",
+    "../hat-rp": "58788c360076bbdbbe4dac6d9ae02689761453de",
+    "../hat-schema": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+    "../hat-sequence": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+    "../hat-system": "cca191f8086ff0fcf482f5c0ce8908eeeeb0558d",
+    "../hat-validation": "1b534ed697d73810c43414af6e1dd499e4429590",
+    "../hatir": "4de90eafcc584fd1919ee22050be239f2b818f90",
+    "../hattorch": "69d9c67bdbf07c830a434254b6ccfc558ff3d305",
+}
 PREFIXES = {n: f"s{n:02}." for n in range(1, 13)}
 # Source packages assigned to each authoring shard. The Python API hub spans all eight.
 ALLOWED_REPOS = {

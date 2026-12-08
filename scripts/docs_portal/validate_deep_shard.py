@@ -16,7 +16,8 @@ from veridraft.core.guide_site import PortalDocument
 
 from blocks import authored_sections, expand_text
 from manifest_v4 import (ALLOWED_REPOS, BASE_REFS, BASE_SYMBOLS, MACROS, PAGES, PINNED_COMMITS,
-                         PREFIXES, ROOT, SPEC, TIER_LIMITS, existing_bindings, symbol_keys)
+                         PHASE43_COMMITS, PREFIXES, ROOT, SPEC, TIER_LIMITS, existing_bindings,
+                         symbol_keys)
 
 RESERVED = {"article", "menu", "sidebar", "domains", "theme", "query", "results", "examples",
             "walkthrough", "cohorts", "symbols", "metrics", "source", "files"}
@@ -47,8 +48,13 @@ def check_records(records, number):
         ident, repo = r["id"], r["repo"]
         require(re.fullmatch(re.escape(PREFIXES[number]) + r"[A-Za-z0-9_-][\w.-]*", ident)
                 and ident not in BASE_REFS and ident not in ids, "invalid or duplicate new reference ID")
-        require(repo in ALLOWED_REPOS[number] and r["commit"] == PINNED_COMMITS[repo]
-                and r["path"].endswith(".py"), f"{ident}: source outside pinned shard scope")
+        snapshot = r.get("snapshot", "historical")
+        commits, extensions = {
+            "historical": (PINNED_COMMITS, {".py"}),
+            "phase43": (PHASE43_COMMITS, {".py", ".json", ".md"}),
+        }[snapshot]
+        require(repo in ALLOWED_REPOS[number] and r["commit"] == commits[repo]
+                and Path(r["path"]).suffix in extensions, f"{ident}: source outside pinned shard scope")
         require(all(isinstance(r["role"][ed], str) and r["role"][ed].strip() for ed in ("ko", "en")),
                 f"{ident}: missing bilingual role")
         blob, _ = read_source(r, ROOT, False, {})

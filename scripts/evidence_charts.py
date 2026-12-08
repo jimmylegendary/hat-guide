@@ -166,7 +166,9 @@ def fig4(metrics):
     label_bars(axes[1], bars, right_values, decimals=0)
     fig.suptitle("Canonical execution coverage and design space", x=0.04, ha="left",
                  color=INK, fontsize=16, fontweight="bold")
-    fig.text(0.04, -0.01, "DSE points are analytical; LPX is simulated. They do not establish silicon, PPA, or contended L3 behavior.",
+    fig.text(0.04, -0.01, f"DSE results are simulated: {formatted(metrics, 'VDDseMeasured')} directly measured, "
+             f"{formatted(metrics, 'VDDseModeled')} on the validated A100 twin, "
+             f"{formatted(metrics, 'VDDseHypothesis')} HBF/LPX hypotheses.",
              color=MUTED, fontsize=8.5)
     return fig, "Lineage and design-space coverage"
 
@@ -303,10 +305,11 @@ def fig7(metrics, ledger):
     colorbar = fig.colorbar(image, ax=ax, pad=0.025, shrink=0.82)
     colorbar.set_label("v5.2 makespan MAPE (%)", color=MUTED)
     colorbar.ax.tick_params(colors=MUTED, labelsize=8)
-    audit = (f"Stage B.1 cases: {int(value(metrics, 'VDTransferCases'))} · "
-             f"audit tally: {int(value(metrics, 'VDClosureFixed'))} FIXED / "
-             f"{int(value(metrics, 'VDClosurePartial'))} PARTIAL / {int(value(metrics, 'VDClosureOpen'))} OPEN")
-    ax.text(0, -0.19, audit + "\nQwen3.6 on 1×A100 and 1×H100 is unobserved; these cells are not imputed.",
+    current = (f"v5.3 ({formatted(metrics, 'VDTransferCases')} cases): "
+               f"makespan MAPE {formatted(metrics, 'VDFinalSpan')}%, "
+               f"mean Dev12 WMAPE {formatted(metrics, 'VDFinalDev')}%, "
+               f"pooled Host6 WMAPE {formatted(metrics, 'VDFinalHost')}%.")
+    ax.text(0, -0.19, current + "\nQwen3.6 on 1×A100 and 1×H100 is unobserved.",
             transform=ax.transAxes, color=MUTED, fontsize=8.2)
     return fig, "Stage B.1 three-generation by three-lineage closure"
 
@@ -316,12 +319,13 @@ def fig8(metrics):
     for ax in axes:
         style_ax(ax)
 
-    spill = [value(metrics, "VDBlindSpill"), value(metrics, "VDRepairSpill")]
-    bars = axes[0].barh(["v5.1 · unnegotiated", "v5.2 · host-negotiated"], spill,
-                        color=[CORAL, TEAL], height=0.56)
+    spill = [value(metrics, key) for key in
+             ("VDBlindSpill", "VDRepairSpill", "VDFinalSpill", "VDFinalRestore")]
+    bars = axes[0].barh(["v5.1 · combined", "v5.2 · combined", "v5.3 · spill", "v5.3 · restore"],
+                        spill, color=[CORAL, TEAL, BLUE, GOLD], height=0.56)
     axes[0].invert_yaxis()
-    axes[0].set_title("PCIe spill error", loc="left", color=INK, fontsize=10, fontweight="bold")
-    axes[0].set_xlabel("Combined MAPE (%)")
+    axes[0].set_title("PCIe transfer error", loc="left", color=INK, fontsize=10, fontweight="bold")
+    axes[0].set_xlabel("Mean APE (%)")
     axes[0].set_xlim(0, max(spill) * 1.45)
     label_bars(axes[0], bars, spill, "%")
 

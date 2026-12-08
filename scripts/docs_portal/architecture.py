@@ -9,7 +9,7 @@ from diagrams import diagrams
 GRAPHS = {
     "capture_meta": (
         "물리 가중치와 논리 텐서|Physical backing and logical tensors",
-        ["Dummy loader|체크포인트 읽기 생략|Skip checkpoint reads", "Meta weights|형상 · dtype 보존|Retain shapes and dtypes", "Forward|연산 호출 기록|Record the op stream",
+        ["Dummy loader|체크포인트 읽기 생략|Skip checkpoint reads", "Weightless storage|형상 · dtype 보존|Retain shapes and dtypes", "Forward|연산 호출 기록|Record the op stream",
          "After load|할당 바이트 검사|Audit allocated bytes", "After forward|신규 backing 검사|Audit new backing", "HATIR|호출과 피연산자|Invocation and operands"],
         [(0,1),(1,2),(0,3),(2,4),(2,5)]),
     "ir_lowering": (
