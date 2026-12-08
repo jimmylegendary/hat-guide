@@ -1,0 +1,308 @@
+\documentclass[11pt,oneside]{article}
+\input{whitepaper-common.tex}
+
+\title{HAT: A Fidelity-Guided Hardware Abstraction Toolkit\\[0.4em]
+\large From a serving request to auditable hardware cost}
+\author{HAT}
+\date{December 2026}
+
+\begin{document}
+\installmetrics
+\maketitle
+\begin{abstract}
+Modern inference systems cross model code, accelerator interfaces, memory policy, and measurement infrastructure. HAT provides one twin-backed path for studying those interactions before a deployment is physically available. This whitepaper explains the product from a high-level design question through zero-byte capture, analytical resource costing, and the narrower claims that independent validation can support. It separates structural contracts from measured outcomes, and measured outcomes from replay capabilities that remain on the roadmap. The reader can follow the same system at four resolutions: Z0 explains the problem and decision, Z1 follows an unmodified vLLM request into the capture boundary, Z2 derives memory, compute, and sequence costs from explicit hardware and invocation contracts, and Z3 examines evidence, limits, and future event replay. Each transition states what additional facts become available and what remains simplified.
+\end{abstract}
+
+\tableofcontents
+
+\wpsection{Z0}{The design question HAT answers}
+An inference request is a chain of decisions. The model chooses operators and shapes; the serving engine batches and schedules work; the accelerator hierarchy determines where bytes move; and the runtime decides which requests remain resident. A conventional benchmark answers what happened on a particular machine under a particular run. A pre-silicon design question asks something different: if the hardware hierarchy or memory policy changed, which part of the serving path would become limiting, and which evidence supports that prediction?
+
+HAT is a hardware abstraction toolkit for that question. A declarative hardware twin describes memory levels, compute units, links, and the capacity and service properties exposed to the analysis. A source-locked capture path turns a real serving framework's operator calls into typed invocations. Analytical builders derive a cost structure from those invocations and the twin. Resource state and validation then constrain how far the result may be interpreted. HAT is not a substitute for a physical measurement. Its value is that a design can be compared before the device exists, with the assumptions visible and the unsupported regions kept explicit.
+
+\illustration{hero-digital-twin.png}{HAT's digital-twin view. This illustration is conceptual; it omits process scheduling, queueing, and per-link timing.}
+\checkpoint{Name the decision first: which hardware or serving change is being compared, and what observation would change the choice?}
+\transition{Z1 adds the execution path that turns a model request into typed operator invocations.}
+
+\wpsection{Z0}{One product, four resolutions}
+\FidelityDiagram
+Z0 frames the decision and names its alternatives. It intentionally avoids claiming operator-level accuracy. Z1 records the serving path and the invocation shapes, so the workload boundary is explicit. Z2 adds hardware-specific tiling, memory traffic, and capacity constraints. Z3 is the event and replay direction: it will represent dependencies, lifetimes, and time ordering with enough detail to test system-level policies. Each step keeps the previous user journey intact and adds detail around it; it does not replace the system with a disconnected component demo.
+
+The fidelity labels describe the current result class, not a ranking of product quality. A Z1 capture is useful for coverage and shape provenance, but does not provide an analytical device schedule. An L2 calculation can derive a structured cost from a twin, but does not imply that an external communication kernel was simulated. A future L3 replay must have a closed event contract and a validated ordering model before its output can be described as event-accurate. The public result should never sound stronger than the evidence that produced it.
+
+\begin{takeaway}{Simplification boundary}
+The staircase shows increasing detail, not a calibrated accuracy curve. It omits the hardware-specific error bars and per-workload coverage that must be read from the evidence ledger.
+\end{takeaway}
+\checkpoint{Can a reader tell which new input each zoom level adds, and what the level still does not model?}
+
+\wpsection{Z0}{Cost levels and authority boundaries}
+HAT separates three cost levels. L1 is a fast, broad estimate based on operation and data volume with a roofline-style device bound. It is useful for ranking large alternatives and finding obvious bottlenecks. L2 folds the invocation into hardware hierarchy, tile reuse, buffer capacity, and resource-state constraints. It can estimate how the same operation changes when cache capacity or memory service changes. L3 is the planned dependency-aware replay layer, associated with HAT Replay and the \code{hat-replay} direction. L3 is a roadmap claim until its runtime, event semantics, and independent gates close.
+
+These levels also separate authorities. HATIR derives the analytical operation plan. The hardware twin supplies declared structure. HAT RP owns allocation and residency state. Sequence policy reasons about live request state and block placement. Validation checks whether a result is reproducible and whether the declared evidence supports the stated claim. A source artifact, derived metric, and replay result are distinct objects. No consumer may promote one into another merely because the values look plausible.
+
+\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}p{0.22\linewidth}X X@{}}
+\toprule
+Level & Primary question & Inputs & Honest output class \\
+\midrule
+L1 & Is this path broadly compute- or bandwidth-limited? & Operation and byte counts, device ceilings & Coarse estimate \\
+L2 & How do tiles, capacities, and reuse change the cost? & Typed invocation, \code{.hw} hierarchy, resource state & Analytical cost plan \\
+L3 & How do dependencies and policy change end-to-end behavior? & Validated events and replay rules & Roadmap until closed \\
+\bottomrule
+\end{tabularx}
+\checkpoint{A level label is a claim boundary. Do not use an L2 plan as proof of L3 timing.}
+
+\wpsection{Z1}{The canonical serving path}
+\ServingDiagram
+The public integration path follows an unmodified vLLM serving structure: API Server, EngineCore, and Workers. HAT enters through out-of-tree integration points rather than a model-specific simulator. A platform plugin advertises the target; an attention backend selects the attention path; custom operations capture operations that do not fit a generic operator; and a sequence KV connector carries the serving system's cache policy boundary. HATTorch receives those calls on its \code{PrivateUse1} device and records the logical work without allocating a real device tensor.
+
+The path matters because work in inference is not a flat list of matrix multiplies. Engine processes coordinate request state; workers execute batches; KV state grows over a request; and plugins may alter which kernels are selected. Capturing the real framework path preserves those choices. HATIR then consumes structured invocations with the twin, schema memory model, programming model, and resource-plane state. This creates one traceable path from a request to cost inputs instead of a parallel Python loop that approximates a model by name.
+
+\begin{takeaway}{Diagram limit}
+The diagram is a system map, not a process timeline. It omits IPC, worker ranks, scheduler queues, and the detailed transfer edges between processes.
+\end{takeaway}
+\checkpoint{The framework stays the workload source; HAT changes the device contract presented to it.}
+
+\wpsection{Z1}{The four out-of-tree seams}
+The integration has four seams because each one owns a different decision: device identity, attention implementation selection, specialized-operation capture, and sequence-state policy. A seam is valuable only when it is source-locked and covered by a real request path; a table of plugin names is not proof of integration.
+
+The import boundary is deliberately explicit. The HATTorch package installs its \code{PrivateUse1} device registration before vLLM resolves the platform and imports plugin modules. The registration routes dispatch to the \code{hat:0} device and its Meta behavior. This ordering avoids a late monkey patch after the engine has already selected a CUDA backend. The public guide therefore needs to explain both the hook and its import timing, not merely state that a backend exists.
+
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}X X@{}}
+\toprule
+Seam & Owns & Captured contract \\
+\midrule
+Platform & Device identity and capability discovery & Target and execution characteristics \\
+\shortstack[l]{\code{Attention}\\\code{Backend}} & Attention implementation choice & Attention shapes, head geometry, and backend path \\
+CustomOp & Fused or specialized logical operation & Operation name, inputs, outputs, and typed attributes \\
+\shortstack[l]{\code{HatPolicySequence}\\\code{KVConnector}} & Cache policy and request state & Allocation, reuse, spill, restore, and lifetime events \\
+\bottomrule
+\end{tabularx}
+\checkpoint{A plugin contract names its owner, the point where it runs, and the data it can observe.}
+
+\wpsection{Z1}{Why capture uses zero physical bytes}
+Capture should describe a device without consuming the device being modeled. HATTorch uses a \code{PrivateUse1} device plus Meta tensors so the serving framework can exercise shape, dispatch, and model code while no real accelerator kernel runs. The captured physical allocation is therefore zero bytes. The hardware twin may still describe a large nominal device capacity; nominal capacity is a model input, not host memory that the capture process reserves.
+
+This distinction lets the capture path run on a CPU host and lets multiple hypothetical twins be evaluated without allocating their device memories. It also guards against a common category error: a 0-byte Meta capture does not prove that the analytical cost is zero, and a nominal 80 GB HBM declaration does not mean that 80 GB of host RAM was allocated. It proves only that the capture frontend did not materialize accelerator tensors. L2 cost remains a derived result, and physical throughput remains an external measurement.
+
+\checkpoint{Zero physical capture is a memory-safety property of the frontend, not an accuracy claim for the cost model.}
+
+\wpsection{Z1}{Typed invocations preserve provenance}
+A useful cost engine needs more than an operator label. An invocation carries the operation family, logical input and output shapes, data type width, attributes, and provenance. Those values let a builder derive bytes and operations from a call instead of selecting a preset by model name. The same builder can then handle multiple model families when their structural dimensions map to the same operation contract.
+
+The typed boundary also makes unsupported inputs visible. A missing attribute does not silently become a convenient default when the source path requires it. Shape contradictions, mismatched head counts, invalid dtypes, and unclosed topology can fail early. This is intentionally stricter than a demo that always produces a number. A rejected invocation tells the engineer which part of the source contract is not represented, while a successful invocation records what the analytical builder actually received.
+
+\begin{takeaway}{Review the boundary}
+For each cost claim, trace the path from model dimensions to invocation fields, then from invocation fields to the builder's derived terms. A model name alone is not a derivation.
+\end{takeaway}
+\checkpoint{A reproducible invocation can be replayed against another twin without changing the model identity.}
+
+\wpsection{Z2}{The hardware twin is a contract}
+The \code{.hw} twin describes a hierarchy rather than an opaque device label. It can represent HBM, L2, shared memory, registers, compute units, interconnect links, and the scopes that contain them. The schema validates structure and typed fields; the cost engine consumes the projection relevant to a particular builder. Hardware plausibility and execution-cost derivation are separate responsibilities. A structurally valid twin is not, by itself, proof that a real device implements it.
+
+\code{strict_zero_fallback=True} expresses a fail-closed rule: when an input needed for a cost or resource decision is missing, the system must not quietly substitute zero and present a complete-looking result. The engine should either derive the term from a declared source or leave it unresolved. This matters for pre-silicon work, where incomplete design data is normal. A false zero can make an incomplete design appear faster or smaller than it is.
+
+The twin is reusable across HAT components. HATTorch captures an invocation; HATIR maps it to operations and tiles; HAT RP accounts for nominal capacity, physical allocation, and residency; Sequence consumes the same hierarchy for KV policy. Shared inputs give the products a common contract while leaving each product responsible for its own state and claims.
+
+\illustration{tiered-memory-hierarchy.png}{A tiered memory hierarchy. The illustration simplifies bank layout, arbitration, and address translation.}
+\checkpoint{The twin describes declared structure. Hardware validation and workload cost still require their own evidence.}
+
+\wpsection{Z2}{Resource accounting and link negotiation}
+The resource plane keeps nominal and physical bytes distinct. Nominal bytes describe space in the modeled device and inform capacity planning. Physical bytes describe memory actually committed by the host process. A zero-byte capture can therefore hold a large nominal HBM budget without allocating it in host RAM. Resource accounting also tracks ownership and lifetime so that two requests do not count the same block as independently free.
+
+For persistent L2, the modeled pool begins with a residual-capacity equation: \code{max(0, C_L2 - N_SM * scheds * C_L1)}. Here \code{C_L2} is declared L2 capacity, \code{N_SM} is the number of compute units consuming local cache, \code{scheds} is the local scheduling multiplicity, and \code{C_L1} is the per-scheduler local allocation. The clamp prevents a negative pool. This equation is an explicit capacity policy; it does not infer a cache hit rate. Reuse and replacement need a separate model or observation.
+
+Host link bandwidth must reflect the negotiated connection, not the card's advertised maximum alone. The board resolver uses \code{min(card_max, negotiated)} so a PCIe endpoint cannot claim a generation or width that the host link did not establish. A declared theoretical line rate and a measured transfer throughput answer different questions. The former is a ceiling; the latter includes protocol, transfer size, and software path effects.
+
+\checkpoint{Capacity, nominal allocation, actual host allocation, and measured bandwidth are separate quantities.}
+
+\wpsection{Z2}{A tiled MAC is a path through memory}
+\MemoryDiagram
+For a matrix multiply-accumulate, the local arithmetic is \code{D = A x B + C}. A cost derivation begins with the output tile and asks which operand tiles must be present to update it. HBM supplies cold data; L2 retains lines reused by nearby work; shared memory stages a tile for a block; registers hold fragments and accumulators; Tensor Cores or SIMT units perform multiply-accumulate work. The SFU handles functions such as \code{exp2f} in attention's softmax path. These are different resources and should not be collapsed into one generic FLOP count.
+
+Double buffering lets one shared-memory tile be consumed while the next tile is loaded. It overlaps movement and compute only when the selected schedule and hardware permit it. The second buffer costs capacity, so tile selection must account for both bytes and reuse. Registers impose another bound: larger tiles can improve reuse while reducing occupancy or spilling. The HATIR plan records these levels so the engineer can see which capacity or throughput term sets the estimate.
+
+\begin{takeaway}{Diagram limit}
+The path is simplified to one representative tile. It omits bank conflicts, instruction scheduling, warp-specialization, and the implementation-specific timing of each pipeline stage.
+\end{takeaway}
+\checkpoint{A tile is not free because it fits algebraically; every level must fit the bytes and schedule it actually uses.}
+
+\wpsection{Z2}{From operation count to a cost plan}
+HATIR builders create a typed operation graph. Each operation names its dimensions, operands, data widths, and compute class. A tiling plan assigns per-level tile extents and spatial parallelism. A fused plan can then account for intermediate values that remain on-chip rather than charging each operator as if it wrote a full tensor to HBM. Composite plans preserve stage dependencies when operations cannot be fused into one kernel.
+
+The cost engine combines bytes and operations with the capacities and service rates declared by the twin. For a tile, the model tracks which values are loaded, retained, reused, or written. The number of useful MACs can be derived from extents, while padded or alignment work is reported as a separate term. If an input such as per-expert token counts is data dependent and unobserved, the builder emits a source-closed bound rather than inventing an exact runtime value.
+
+This structure supports diagnosis. An engineer can inspect whether the estimate is limited by the HBM stream, L2 reuse, shared-memory capacity, compute throughput, launch overhead, or a declared interconnect. A single total is not enough: stage-level terms must be compared so overestimates and underestimates do not cancel in the aggregate.
+
+\checkpoint{The plan is the explanation of the cost, not merely a way to reach a scalar.}
+
+\wpsection{Z2}{MLA: a latent cache with explicit reuse}
+The MLA builder starts from structural dimensions: \code{kv_lora_rank}, rotary head width, non-rotary query-key width, value width, and local query-head count. Prefill represents asymmetric query-key and value dimensions. Decode reads one compressed latent KV head shared across query heads, then costs the absorbed projections as batched matrix multiplies. This maps the source path into a small set of kernel families without a branch on the model's name.
+
+The memory distinction is important. The decode builder treats the latent KV input as one shared footprint and the value slice as a view of the already-loaded latent line. Query-head groups can request the same cache slice, but those requests are not automatically charged as separate HBM allocations. The L2 model filters repeat reads against the declared cache capacity. Attention scores and probabilities are ephemeral values that may be fused through the selected on-chip level rather than written back as full arrays.
+
+A practical walkthrough is: derive the latent shape; split the head dimension into local groups; choose split-KV only when the deterministic occupancy rule calls for it; fit the shared-memory tile to capacity; then derive QK, online-softmax, PV, and any combine stage. The output is an analytical plan with explicit assumptions, not a measured kernel time.
+\checkpoint{The MLA path uses structural dimensions and a shared latent-cache contract; it does not infer source behavior from a model label.}
+\chart{6}{MLA rank mutation and joint SMEM/bridge sensitivity from the public ledger. The panel compares named scenarios and is not a universal kernel ranking.}
+The lineage ledger reports the base and mutated MLA footprint in \code{bytes/token/rank} as \VDVal{VDMlaBytesBase} and \VDVal{VDMlaBytesVariant}, with a derived reduction of \VDVal{VDMlaBytesReduction}\%. A separate joint SMEM/bridge pilot reports a delta of \VDVal{VDPilotDelta} ms at the staged capacity of \VDVal{VDPilotSmem} bytes. These quantities answer different questions: one changes the latent-rank shape, while the other changes a hardware assumption. Neither is a physical-device guarantee for untested shapes.
+
+
+\wpflowsection{Z2}{Fused MoE: routing is part of the work}
+The fused MoE builder represents more than two GEMMs. Its stage graph includes router selection, expert alignment, routed GEMM one, activation, routed GEMM two, and reduction. The aligned expert-block schedule determines padded rows and therefore weight-block visits. When expert token counts are observed, alignment can be exact. When counts are absent, the builder derives the source upper bound and labels it as such. An upper bound must not be retold as the runtime's exact expert distribution.
+
+The cost terms separate useful MACs from traffic due to padded blocks. Router inputs, top-k outputs, token IDs, expert weights, activation intermediates, and final reductions have different lifetimes. The builder can preserve shared-expert stages and their dependency order as well. Stream overlap changes latency ordering when the source says it can occur, but tensor traffic may remain invariant. This is why a composite DAG is more informative than a single estimated weight read.
+
+For a workload with a known shape, a reproducible walkthrough supplies token count, hidden width, intermediate width, expert count, top-k, and dtype. The builder checks that all dimensions contract and that output shape matches the input contract. Any unsupported tensor-parallel or expert-parallel path is rejected instead of silently costing only the local portion.
+
+\checkpoint{Routing counts, alignment padding, and expert weights are distinct cost terms.}
+
+\wpsection{Z2}{DeepEP: the honest boundary}
+The DeepEP derivation closes the part represented by the pinned wrappers: path (\code{ht}, \code{ll}, or \code{v2}), direction, token shape, dtype, hidden alignment, top-k, expert-parallel size, copy-count bounds, capacity slots, metadata, and topology. It can distinguish dispatch from combine and can retain the metadata produced by dispatch for the later combine call. The contract also checks that a declared multi-rank topology closes the requested participants through the expected inner high-speed level and any required outer fabric levels.
+
+That contract is not a communication cost model. The kernel body lives in an external DeepEP library and the current fabric cost representation does not encode its RDMA/InfiniBand hierarchy. \code{k_deep_ep} therefore derives the in-tree contract and then raises \code{DeepEPUnsupportedBoundary} when asked to price the opaque body. The exception carries the source-derived contract so a caller can inspect what is known. This fail-closed behavior prevents a plausible but uncalibrated link cost from being printed as a result.
+
+The practical Z3 example is to derive a dispatch contract, inspect payload dtype and copy bounds, pass the dispatch handle and metadata to the combine contract, and then observe the explicit unsupported boundary. Future work needs a validated RDMA fabric model, source-closed transfer semantics, and independent measurements before the cost call can return an end-to-end number.
+
+\checkpoint{Contract derivation is supported; external RDMA/IB execution cost is not.}
+
+\wpsection{Z2}{Sequence state across model families}
+Sequence state changes the memory question from bytes per token to bytes that remain live, are shared, or are reclaimed. Dense GQA keeps key-value head sharing explicit. The Qwen3.6 hybrid path combines full attention and gated delta-network state; its reduced connector audit fixture combines two 1,024 B full-attention components with a 1,216 B GDN component for a 3,264 B test total. That is a test composition, not the size of a real 528-token Qwen page and not a physical memory measurement.
+
+DeepSeek MLA uses a 576-dimensional latent representation formed from a 512-dimensional compressed component and a 64-dimensional rotary component. That latent cache is replicated per tensor-parallel rank in the described path. A useful state model must make that replication explicit rather than dividing the cache by rank without evidence. The sequence ledger should also distinguish live references from storage identity: a \code{RefCountedLiveBlockTracker} can count aliases to a block so reclaiming one request does not free data still used by another.
+
+These model families are comparison cases for shared runtime contracts. The model name selects upstream structure, while cost builders consume dimensions and state. A new model that uses existing operation families should require no model-specific cost equation; a genuinely new operation should arrive as a small, auditable builder.
+
+The ledger's state-scaling projection sets the hybrid page geometry to \VDVal{VDHybridTokens} tokens and \VDVal{VDHybridBlock} bytes, with \VDVal{VDHybridRecurrent} bytes of active recurrent state. These are model-derived state values, not a physical-memory observation of a Qwen page.
+
+\checkpoint{The 3,264 B value belongs to a reduced connector test fixture, not a complete model page.}
+\chart{5}{Graph-capture and eager-mode prefix-caching MAPE comparisons. Each pair is scoped to its own serving mode and case set.}
+The graph and eager pairs are shown as separate measurements: graph mode compares \VDVal{VDGraphOff}\% and \VDVal{VDGraphOn}\% MAPE, while eager mode compares \VDVal{VDEagerOff}\% and \VDVal{VDEagerOn}\% MAPE. The figure does not claim that capture mode alone explains the difference; sequence state, launch behavior, and the scenario mix remain part of each comparison.
+
+\illustration{multi-fidelity-funnel.png}{A multi-fidelity sequence from capture to evidence. The drawing omits model-specific control flow and memory arbitration.}
+
+\wpsection{Z2}{Placement, preemption, and spill}
+Long-lived request state competes for fast memory. The sequence policy can keep hot blocks close to compute, move colder pinned blocks into host DRAM, and restore them when a request becomes active again. A reference-counted live-block view prevents aliasing from turning one physical state block into several freeable objects. Preemption uses LIFO ordering so the newest eligible request is selected first under the defined policy; that is a policy contract, not a universal serving optimum.
+
+Spill cost depends on the negotiated host link and the bytes that actually move. A PCIe pinned-memory path is useful because host pages can be transferred without an extra pageable staging step, but it does not make the transfer free. The model should expose directions separately: host-to-device restore and device-to-host spill can have different measured service rates. A link ceiling, a training fixture, and a measured transfer are separate kinds of evidence.
+
+The 256 GiB delayed-pool test fixture composes a 128 GiB HBF tier with a 128 GiB CXL tier. It exercises lazy accounting behavior; it is not evidence that a physical accelerator has that HBF capacity. A future admission policy must still define whether a block fits, what happens when a tier is full, and how concurrent placement changes the decision.
+
+\checkpoint{Placement needs lifetime, ownership, direction, and admission semantics, not only a tier list.}
+\chart{8}{PCIe pinned host-DRAM spill/restore throughput and HBM diagnostics. Link ceilings, transfer observations, and startup VRAM diagnostics are labeled separately.}
+The pinned transfer ledger contains \VDVal{VDSpillCases} cases across \VDVal{VDSpillDirections} directions. Observed spill throughput spans \VDVal{VDSpillLow} to \VDVal{VDSpillHigh} GB/s; restore spans \VDVal{VDRestoreLow} to \VDVal{VDRestoreHigh} GB/s. The raw Gen4 x16 line-rate ceiling is \VDVal{VDLineRate} GB/s and must not be substituted for either measured range. Stage B.1's official live-HBM MAPE is \VDVal{VDBlindHbm}\% in v5.1 and \VDVal{VDRepairHbm}\% in v5.2. The pre-startup orphan-NCU diagnostic (\VDVal{VDOrphanAll}\% overall; \VDVal{VDOrphanHopper}\% H100 subset) and pure-vLLM process diagnostic (\VDVal{VDProcessAll}\%; \VDVal{VDProcessHopper}\% H100 subset) are separate diagnostic views, not replacements for the official live-HBM metric.
+
+
+\wpflowsection{Z2}{Multi-turn tool calls are part of the request}
+Serving workloads increasingly include tool use: the model emits a call, waits for an external result, and resumes generation with an updated conversation. A single-turn token-throughput summary hides this control flow. The \code{tool_call_latency} path should identify which interval includes model generation, orchestration, external tool response, and resumed decode. If the external service is outside the model, its delay must remain a separate boundary unless it is observed and explicitly bound to the same request.
+
+Sequence state persists across the pause. Prefix reuse, KV residency, preemption, and restore may change whether the resumed turn reads from fast memory or reloads from a slower tier. The analytical result can describe those bytes and dependencies when their source contracts are present. It should not convert a tool's unpredictable network wait into accelerator time or assume that each resumed turn starts with an empty cache.
+
+A useful evaluation records a sequence of events with request identity, turn number, phase, and block ownership. It compares the same interaction under alternative memory policies and reports both aggregate completion time and the individual stages that produced it. The product can then answer a decision question such as whether keeping a prefix resident is worth the capacity pressure from other active requests.
+
+\checkpoint{Measure the full interaction, but attribute tool, serving, and accelerator intervals separately.}
+
+\wpsection{Z2}{HAT Plane as a design workbench}
+HAT Plane is the workbench for authoring twins, running declared analyses, comparing alternatives, and keeping a design decision connected to its inputs. A \code{canonical_passthrough} run is a 1:1 translation of the canonical request into its cost invocation; it should not change shapes, dtypes, or attributes while moving data between layers. This identity property protects the boundary between UI convenience and analytical meaning.
+
+Design-space exploration compares candidate twins or policies on a consistent workload. Pareto protection keeps a candidate from appearing dominant solely because it is compared against a different cohort. A useful chart states the cohort, objective, and constraints and shows whether one candidate improves one measure by worsening another. Sensitivity analysis probes a parameter such as shared-memory capacity or a host bridge. The \code{12/02-A1} sensitivity case belongs to that class: it illustrates how an SMEM/bridge assumption can move a model result, not how a production system necessarily performs.
+
+The interface is strongest when it exposes the experiment recipe beside the chart: selected twin, source revision, builder version, request shape, cost level, and unresolved terms. A result without that context is difficult to compare and easy to overstate.
+
+\checkpoint{A DSE chart is a comparison under named constraints, not an absolute scorecard.}
+\chart{4}{Lineage execution coverage and analytical design-space coverage. Execution cases and DSE points are different cohorts, and comparable points are grouped homogeneously.}
+The evidence map covers \VDVal{VDLineageCount} model lineages and \VDVal{VDLineageCases} execution cases. Separately, the analytical design-space study contains \VDVal{VDDsePoints} points organized into \VDVal{VDDseComparableGroups} homogeneous comparison groups. Coverage counts describe which cases or candidates were exercised; they do not imply that every point was physically measured.
+
+
+\wpflowsection{Z3}{Independent validation and the evidence chain}
+\EvidenceDiagram
+HAT validation is independent from the component that derives cost. A source lock fixes the code and data revisions; the run receipt binds the workload and environment; the metric extractor applies an explicit JSON pointer and formatting rule; and the verifier checks the published claim against that chain. Public charts are generated from an allowlisted projection of the evidence ledger so private identifiers and non-public fields do not flow into the guide.
+
+The evidence pipeline has distinct gates. Structural checks prove that an input conforms to a schema. Analytical checks prove that a builder emits the expected plan for a fixture. End-to-end checks exercise the actual serving interface. Calibration checks compare analytical predictions with observations on named cases. Regression checks prove that a known set of outputs remains bit-identical. None of these gates implies the others. In particular, a zero-bit regression suite does not establish zero error against physical timing.
+
+The append-only record should preserve raw measurements and derived metrics as separate layers. A metric carries its formula, units, denominator, source pointer, and scale factor. A dashboard should be able to trace a displayed value back to those fields without retyping the number in prose or in a chart script.
+
+\checkpoint{Every quantitative claim needs an explicit source, denominator, unit, and transformation.}
+
+\wpsection{Z3}{Read the validation cohorts separately}
+The V5.0 prediction comparison and the canonical regression suite answer different questions. The reported makespan MAPE uses \code{VDCasesAll}, with the denominator split into Full and Window cases. That is the prediction-error cohort. The separate 72-case canonical regression on \VDVal{VDPhysicalGpuCount} A100 GPUs checks only the case and KPI sections designated as \code{zero_bit_sections}; it establishes exact output parity for those fields under that regression set. It is not the MAPE denominator and does not show that all physical timings are exact.
+
+The all-case prediction value is \VDVal{VDMakespanMapeAll}\% over \VDVal{VDCasesAll} cases, split into \VDVal{VDCasesFullFortyEight} Full cases and \VDVal{VDCasesWindowSixteen} Window cases. The two cohort charts use the same allowlisted ledger and keep the denominator visible.
+\chart{1}{Observed case cohorts and denominators for the prediction comparison. The split makes the MAPE denominator auditable.}
+\chart{2}{V5.0 accuracy MAPE by metric and case scope. Percentages are ledger-derived and retain their own denominators.}
+The accuracy panel reports makespan MAPE at \VDVal{VDMakespanMapeAll}\%, TTFT MAPE at \VDVal{VDTtftMapeAll}\%, TPOT MAPE at \VDVal{VDTpotMapeAll}\%, live-HBM MAPE at \VDVal{VDLiveHbmMape}\%, and reserved-HBM MAPE at \VDVal{VDReservedHbmMape}\%. These errors are scoped to the allowlisted V5.0 comparison ledger.
+
+Stage B.1 adds a newer evidence layer. The v5.1 Blind-Lock comparison fixes the prediction before inspecting the later measurement. The v5.2 physical-closure pass updates the model from the validated physical evidence and reports the audit tally by status. Those are separate generations and should be shown as a before/after analysis, not merged into one score. Stage C with \code{CostLevel.L3 hat-replay} remains the roadmap for dependency-aware event replay. A pending stage is a result grade, not a blemish to hide.
+
+For Stage B.1, the all-slice makespan MAPE changes from \VDVal{VDBlindSpan}\% under the blinded v5.1 prediction to \VDVal{VDRepairSpan}\% after v5.2 physical closure. The audit tally is \VDVal{VDClosureFixed} FIXED, \VDVal{VDClosurePartial} PARTIAL, and \VDVal{VDClosureOpen} OPEN. These values summarize the named \VDVal{VDTransferCases}-case transfer slice and its audit tally; they are not the V5.0 \VDVal{VDCasesAll}-case denominator or the separate 72-case regression suite.
+
+Read the cohort chart first: it defines which serving paths and case families enter each denominator. The accuracy chart then compares error by metric, while the regression gate checks a separate output-stability contract. These views should be read side by side rather than collapsed into one score.
+
+\begin{takeaway}{Metric reading rule}
+The \VDVal{VDCasesAll}-case prediction cohort and the 72-case zero-bit regression cohort are separate. MAPE is an error statistic; bit parity is a regression property.
+\end{takeaway}
+\checkpoint{A regression can be exact against its expected output while prediction error against measurement remains nonzero.}
+
+\wpsection{Z3}{Errors that aggregate totals can hide}
+An aggregate makespan error can be small even when individual stages are poorly predicted. An overestimated host stage may cancel an underestimated device stage. HAT reports stage-level absolute error and separates host phases from device phases so that a reader can see whether the model is accurate at the level where an optimization would act. The global total remains useful, but it is not enough to diagnose a policy.
+
+For each workload family, the comparison should preserve the same source revision, scenario, and measurement window. The analysis then reports the prediction and observation for each stage, the absolute deviation, and a weighted aggregate. It also counts sign cancellations and names any subgroup where errors remain large. Those details prevent a favorable average from hiding a weak lineage or assembly. A chart caption should repeat the comparison scope and any notable outlier; an unexplained total can invite a false interpretation.
+
+This is especially important when comparing different accelerator assemblies. The same model can have different host staging, interconnect, or memory residency behavior. A model that fits one assembly can fail on another if the hardware twin omits a level or the source contract changes. Stratification by assembly and lineage is therefore a model-checking step, not only a presentation choice.
+
+The device-PMU WMAPE is \VDVal{VDDevTwelvePmuWmape}\% for its named measurement set, while the Window-16 host WMAPE is \VDVal{VDHostWmapeWindowSixteen}\%. They have different stages and denominators, so reading them as a direct head-to-head hardware comparison would be wrong.
+\checkpoint{Review stage-level absolute error before treating an aggregate score as a design guarantee.}
+\chart{3}{Host/device attribution WMAPE by stage and scope. The grouping exposes where aggregate cancellation could hide.}
+\chart{7}{Three-by-three accelerator-assembly by lineage makespan MAPE heatmap. Seven cells are observed; two are unobserved and remain blank rather than being treated as zero.}
+
+
+\wpsection{Z3}{Co-design reverses a hardware assumption}
+Traditional architecture studies often choose hardware first and optimize software around it. HAT supports the reverse question: which system architecture would make the required serving behavior feasible at a target cost? A twin can expose a candidate cache, compute unit, or link configuration; the same captured workload can be run against it; and the result can show which design assumption changes the bottleneck.
+
+This workflow does not mean that an optimizer can produce a buildable chip from an incomplete twin. PPA verification, physical feasibility, software support, and fabrication constraints remain separate gates. HAT is a comparison engine for declared candidates. A candidate is only as credible as its source values, physical validation, and workload coverage. The most useful output may be a sensitivity curve or a rejected candidate with a clear reason rather than a single “best” design.
+
+The loop is: define a workload requirement; vary one design factor; run the same source-locked invocation; compare resource and cost terms; validate the candidate's physical constraints; then choose the next measurement or design iteration. Keeping the loop auditable lets hardware, runtime, and model teams challenge the same assumptions instead of maintaining incompatible spreadsheets.
+
+\checkpoint{A modeled optimum is a candidate for physical validation, not a fabrication verdict.}
+\illustration{multi-fidelity-funnel.png}{A co-design loop from workload requirement to candidate hardware. It omits PPA and fabrication sign-off.}
+
+\wpflowsection{Z3}{Limits, confidence, and fail-closed behavior}
+The current public claims have hard boundaries. A Meta capture proves a zero-byte frontend path, not numerical output correctness on hardware. L2 builders derive costs from source-closed operations and twin values, but cannot price a communication body that the model cannot represent. A calibration set measures agreement for its cases, not for every prompt, model, batch, or accelerator. A hypothetical memory tier is a policy input, not a measured physical device.
+
+Unsupported operations must be named and carried or rejected. Data-dependent alignment should be labeled exact only when its inputs are observed. Missing link properties should remain unresolved. A physical 0 duration must not be used to mean “not evaluated.” Public docs should use the result grade that reflects these conditions: observed, derived, modeled, bounded, pending, or unsupported. A reader should be able to tell which grade applies without reading implementation code.
+
+Fail-closed behavior makes these limits useful. It prevents a missing capability from turning into a polished but fictitious number. The cost of a rejected plan is visible work to close the model; the cost of a hidden zero is a design decision made on false evidence.
+
+\checkpoint{If an input is absent or a cost body is outside the model, preserve that uncertainty in the output.}
+
+\wpsection{Z3}{Roadmap: deepen the same end-to-end product}
+The roadmap keeps the walking path intact while increasing its resolution. Z0 and Z1 provide a decision framing and real request capture. Z2 adds hardware-specific cost, resource state, and sequence policy. The next depth is to close more physical source fields, broaden validation across model and assembly cohorts, and improve the event contracts needed for L3 replay. Each phase should still let a user run the full flow from a request to a reviewable result.
+
+Stage C is the transition from cost plans to dependency-aware \code{hat-replay}. It requires a typed event vocabulary, ordering and lifetime rules, transfer semantics, and a batch gate that validates joins across events. The DeepEP boundary also needs a representable fabric hierarchy and independent transfer evidence before an RDMA cost can be reported. Sequence work needs admission and concurrency behavior that remains correct when blocks are shared, spilled, or restored.
+
+The final product is not a list of completed components. It is one traceable design loop whose guarantees grow as source authority, model coverage, and validation gates improve. A low-fidelity stage stays useful when its result grade is honest and its next step is clear.
+
+\transition{The glossary and reference map identify the terms and source boundaries used throughout this edition.}
+\checkpoint{Increase evidence and model depth together; do not widen the promise faster than the gate.}
+
+\wpsection{Z3}{Glossary and source map}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}
+\toprule
+Term & Meaning in this whitepaper \\
+\midrule
+Hardware twin & Declarative hierarchy of memory, compute, and links used by HAT consumers \\
+Invocation & Typed operation boundary with shapes, dtype, attributes, and provenance \\
+Nominal bytes & Capacity usage in the modeled device \\
+Physical bytes & Memory committed by the capture or runtime process \\
+Source-closed & Every derived term is determined by the pinned source contract and explicit inputs \\
+Fail-closed & An unsupported or missing term is surfaced instead of silently replaced by zero \\
+Pending experiment & A result grade for work not yet measured or validated \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Implementation source families}
+The public source map spans HAT's architecture, twin schema, capture frontend, analytical builders, resource and sequence state, design workbench, and independent validation. Relevant code references include the HATIR builder files \code{mla.py}, \code{moe.py}, and \code{deepep.py}, the board resolver, sequence connector and state fixtures, and the validation ledger. The guide specification records the pinned revisions and symbol-level references. This whitepaper summarizes their contracts; it does not redistribute source code or treat a source README as a validation report.
+
+\begin{takeaway}{Source and evidence are different}
+A source file establishes what a builder is written to derive. A measurement establishes what happened in a named run. A validation receipt establishes which checks passed. These are complementary, not interchangeable.
+\end{takeaway}
+
+\end{document}

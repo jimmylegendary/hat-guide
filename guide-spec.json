@@ -1,0 +1,1695 @@
+{
+  "schema": "guide-spec@1",
+  "site_root": "docs",
+  "metrics_tex": "metrics.tex",
+  "artifacts": [
+    {
+      "id": "v5_ledger",
+      "repo": ".",
+      "path": "data/hat-guide-ledger.json",
+      "commit": "HEAD"
+    }
+  ],
+  "metrics": [
+    {
+      "result_id": "physical",
+      "name": "CasesAll",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDCasesAll",
+      "macro": "VDCasesAll",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "CasesFullFortyEight",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDCasesFullFortyEight",
+      "macro": "VDCasesFullFortyEight",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "CasesWindowSixteen",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDCasesWindowSixteen",
+      "macro": "VDCasesWindowSixteen",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "DirectOotCases",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDDirectOotCases",
+      "macro": "VDDirectOotCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "HttpCases",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHttpCases",
+      "macro": "VDHttpCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "ScaleFactor",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDScaleFactor",
+      "macro": "VDScaleFactor",
+      "digits": 1,
+      "scale": 1,
+      "unit": "dimensionless"
+    },
+    {
+      "result_id": "physical",
+      "name": "MakespanMapeAll",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMakespanMapeAll",
+      "macro": "VDMakespanMapeAll",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "MakespanMapeFullFortyEight",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMakespanMapeFullFortyEight",
+      "macro": "VDMakespanMapeFullFortyEight",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "MakespanMapeWindowSixteen",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMakespanMapeWindowSixteen",
+      "macro": "VDMakespanMapeWindowSixteen",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "TtftMapeAll",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDTtftMapeAll",
+      "macro": "VDTtftMapeAll",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "TpotMapeAll",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDTpotMapeAll",
+      "macro": "VDTpotMapeAll",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "LiveHbmMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDLiveHbmMape",
+      "macro": "VDLiveHbmMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "ReservedHbmMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDReservedHbmMape",
+      "macro": "VDReservedHbmMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "LiveHbmWorstKvOn",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDLiveHbmWorstKvOn",
+      "macro": "VDLiveHbmWorstKvOn",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "SpearmanRho",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDSpearmanRho",
+      "macro": "VDSpearmanRho",
+      "digits": 4,
+      "scale": 1,
+      "unit": "dimensionless"
+    },
+    {
+      "result_id": "physical",
+      "name": "AnchorPairs",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDAnchorPairs",
+      "macro": "VDAnchorPairs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "DevTwelvePmuWmape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDDevTwelvePmuWmape",
+      "macro": "VDDevTwelvePmuWmape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "CuptiSpinIncludedWmape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDCuptiSpinIncludedWmape",
+      "macro": "VDCuptiSpinIncludedWmape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "CuptiSpinExcludedWmape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDCuptiSpinExcludedWmape",
+      "macro": "VDCuptiSpinExcludedWmape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostWmapeWindowSixteen",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostWmapeWindowSixteen",
+      "macro": "VDHostWmapeWindowSixteen",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostSchedulerWmapeWindowSixteen",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostSchedulerWmapeWindowSixteen",
+      "macro": "VDHostSchedulerWmapeWindowSixteen",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostSchedulerMapeWindowSixteen",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostSchedulerMapeWindowSixteen",
+      "macro": "VDHostSchedulerMapeWindowSixteen",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostWmapeFullThirtySix",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostWmapeFullThirtySix",
+      "macro": "VDHostWmapeFullThirtySix",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostMapeFullThirtySix",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostMapeFullThirtySix",
+      "macro": "VDHostMapeFullThirtySix",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostWmapeHttpTwelve",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostWmapeHttpTwelve",
+      "macro": "VDHostWmapeHttpTwelve",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HttpNonlaunchWmape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHttpNonlaunchWmape",
+      "macro": "VDHttpNonlaunchWmape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "physical",
+      "name": "HostNonlaunchWmapeFullThirtySix",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDHostNonlaunchWmapeFullThirtySix",
+      "macro": "VDHostNonlaunchWmapeFullThirtySix",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "lineage",
+      "name": "MlaRankBase",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMlaRankBase",
+      "macro": "VDMlaRankBase",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "lineage",
+      "name": "MlaRankVariant",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMlaRankVariant",
+      "macro": "VDMlaRankVariant",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "lineage",
+      "name": "MlaBytesBase",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMlaBytesBase",
+      "macro": "VDMlaBytesBase",
+      "digits": 0,
+      "scale": 1,
+      "unit": "bytes/token/rank"
+    },
+    {
+      "result_id": "lineage",
+      "name": "MlaBytesVariant",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDMlaBytesVariant",
+      "macro": "VDMlaBytesVariant",
+      "digits": 0,
+      "scale": 1,
+      "unit": "bytes/token/rank"
+    },
+    {
+      "result_id": "design",
+      "name": "DsePoints",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDDsePoints",
+      "macro": "VDDsePoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "design",
+      "name": "DseComparableGroups",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDDseComparableGroups",
+      "macro": "VDDseComparableGroups",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "lineage",
+      "name": "LineageCases",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDLineageCases",
+      "macro": "VDLineageCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "lineage",
+      "name": "LineageCount",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDLineageCount",
+      "macro": "VDLineageCount",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "physical",
+      "name": "PhysicalGpuCount",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDPhysicalGpuCount",
+      "macro": "VDPhysicalGpuCount",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmPTtftMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmPTtftMape",
+      "macro": "VDRllmPTtftMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmPTpotMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmPTpotMape",
+      "macro": "VDRllmPTpotMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmPThroughputMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmPThroughputMape",
+      "macro": "VDRllmPThroughputMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmAThroughputMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmAThroughputMape",
+      "macro": "VDRllmAThroughputMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmMuThroughputMape",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmMuThroughputMape",
+      "macro": "VDRllmMuThroughputMape",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmAnalyticalLatencyMapeMin",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmAnalyticalLatencyMapeMin",
+      "macro": "VDRllmAnalyticalLatencyMapeMin",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "literature",
+      "name": "RllmAnalyticalLatencyMapeMax",
+      "artifact": "v5_ledger",
+      "pointer": "/summary/VDRllmAnalyticalLatencyMapeMax",
+      "macro": "VDRllmAnalyticalLatencyMapeMax",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDPilotBase",
+      "result_id": "pilot",
+      "name": "PilotBase",
+      "artifact": "v5_ledger",
+      "pointer": "/codesign_a1_pilot/baseline_ns",
+      "unit": "ms",
+      "digits": 2,
+      "scale": 1e-06
+    },
+    {
+      "macro": "VDPilotJoint",
+      "result_id": "pilot",
+      "name": "PilotJoint",
+      "artifact": "v5_ledger",
+      "pointer": "/codesign_a1_pilot/variant_ns",
+      "unit": "ms",
+      "digits": 2,
+      "scale": 1e-06
+    },
+    {
+      "macro": "VDPilotDelta",
+      "result_id": "pilot",
+      "name": "PilotDelta",
+      "artifact": "v5_ledger",
+      "pointer": "/codesign_a1_pilot/delta_ms",
+      "unit": "ms",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDPilotChange",
+      "result_id": "pilot",
+      "name": "PilotChange",
+      "artifact": "v5_ledger",
+      "pointer": "/codesign_a1_pilot/delta_pct",
+      "unit": "%",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDPilotSmem",
+      "result_id": "pilot",
+      "name": "PilotSmem",
+      "artifact": "v5_ledger",
+      "pointer": "/codesign_a1_pilot/staged_smem_bytes",
+      "unit": "bytes",
+      "digits": 0,
+      "scale": 1
+    },
+    {
+      "macro": "VDGraphOff",
+      "result_id": "physical",
+      "name": "GraphOff",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/6/metrics/makespan_ns/mape_pct",
+      "unit": "%",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDGraphOn",
+      "result_id": "physical",
+      "name": "GraphOn",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/7/metrics/makespan_ns/mape_pct",
+      "unit": "%",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDEagerOff",
+      "result_id": "physical",
+      "name": "EagerOff",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/14/metrics/makespan_ns/mape_pct",
+      "unit": "%",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDEagerOn",
+      "result_id": "physical",
+      "name": "EagerOn",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/15/metrics/makespan_ns/mape_pct",
+      "unit": "%",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDHybridTokens",
+      "result_id": "lineage",
+      "name": "HybridTokens",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/tokens_per_page",
+      "unit": "tokens",
+      "digits": 0,
+      "scale": 1
+    },
+    {
+      "macro": "VDHybridBlock",
+      "result_id": "lineage",
+      "name": "HybridBlock",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/aligned_page_bytes",
+      "unit": "bytes",
+      "digits": 0,
+      "scale": 1
+    },
+    {
+      "macro": "VDHybridRecurrent",
+      "result_id": "lineage",
+      "name": "HybridRecurrent",
+      "artifact": "v5_ledger",
+      "pointer": "/state_scaling_laws/curves/hybrid_gdn_moe/active_recurrent_bytes",
+      "unit": "bytes",
+      "digits": 0,
+      "scale": 1
+    },
+    {
+      "macro": "VDCohortSize",
+      "name": "CohortSize",
+      "result_id": "physical",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/0/count",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDLowLimit",
+      "name": "LowLimit",
+      "result_id": "physical",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/8/concurrency",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDNextLimit",
+      "name": "NextLimit",
+      "result_id": "physical",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/10/concurrency",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDHighLimit",
+      "name": "HighLimit",
+      "result_id": "physical",
+      "artifact": "v5_ledger",
+      "pointer": "/regime_breakdowns/cohorts/6/concurrency",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDTransferCases",
+      "name": "TransferCases",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/case_count",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "macro": "VDBlindSpan",
+      "name": "BlindSpan",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/makespan/v51_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindDev",
+      "name": "BlindDev",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/dev12_wmape/v51_mean_wmape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindHost",
+      "name": "BlindHost",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/host_6stage_wmape/v51_pooled_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindHbm",
+      "name": "BlindHbm",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/live_hbm/v51_mape_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindFirst",
+      "name": "BlindFirst",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/ttft/v51_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindToken",
+      "name": "BlindToken",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/tpot/v51_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindCancel",
+      "name": "BlindCancel",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/sign_cancellation_count/v51",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "macro": "VDRepairSpan",
+      "name": "RepairSpan",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/makespan/v52_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairDev",
+      "name": "RepairDev",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/dev12_wmape/v52_mean_wmape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairHost",
+      "name": "RepairHost",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/host_6stage_wmape/v52_pooled_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairHbm",
+      "name": "RepairHbm",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/live_hbm/v52_mape_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairFirst",
+      "name": "RepairFirst",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/ttft/v52_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairToken",
+      "name": "RepairToken",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/tpot/v52_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairCancel",
+      "name": "RepairCancel",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/all_28/sign_cancellation_count/v52",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "macro": "VDAdaLlamaHost",
+      "name": "AdaLlamaHost",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/host_6stage_wmape/v52_pooled_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDOrphanAll",
+      "name": "OrphanAll",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDOrphanHopper",
+      "name": "OrphanHopper",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/orphan_ncu_excess_removed_mape_v52_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDProcessAll",
+      "name": "ProcessAll",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/all_28cases_reference_comparison/diagnostic_pure_vllm_live_hbm_mape_v52_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDProcessHopper",
+      "name": "ProcessHopper",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/h100_8cases_summary/pure_vllm_process_mape_v52_pct",
+      "digits": 4,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDBlindSpill",
+      "name": "BlindSpill",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/summary/v51_unnegotiated_combined_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDRepairSpill",
+      "name": "RepairSpill",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/summary/v52_host_negotiated_combined_mape_pct",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "macro": "VDSpillCases",
+      "name": "SpillCases",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/summary/entry_count",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "macro": "VDSpillDirections",
+      "name": "SpillDirections",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/summary/direction_count",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "macro": "VDLockLead",
+      "name": "LockLead",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/temporal_causality/prediction_precedes_vm_seconds",
+      "digits": 3,
+      "unit": "s",
+      "scale": 1
+    },
+    {
+      "macro": "VDSingleRuns",
+      "name": "SingleRuns",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/concurrency_counts/1",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDMiddleRuns",
+      "name": "MiddleRuns",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/concurrency_counts/16",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDBurstRuns",
+      "name": "BurstRuns",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/concurrency_counts/64",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDClosureFixed",
+      "name": "ClosureFixed",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/audit/tally_60_items/FIXED",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDClosurePartial",
+      "name": "ClosurePartial",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/audit/tally_60_items/PARTIAL",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "macro": "VDClosureOpen",
+      "name": "ClosureOpen",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/audit/tally_60_items/OPEN",
+      "digits": 0,
+      "unit": "count",
+      "scale": 1
+    },
+    {
+      "name": "SpillLow",
+      "macro": "VDSpillLow",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/entries/4/observed/observed_spill_gbps",
+      "unit": "GB/s",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "SpillHigh",
+      "macro": "VDSpillHigh",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/entries/7/observed/observed_spill_gbps",
+      "unit": "GB/s",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "RestoreLow",
+      "macro": "VDRestoreLow",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/entries/4/observed/observed_restore_gbps",
+      "unit": "GB/s",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "RestoreHigh",
+      "macro": "VDRestoreHigh",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_host_dram_spill/entries/7/observed/observed_restore_gbps",
+      "unit": "GB/s",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "LineRate",
+      "macro": "VDLineRate",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/pcie_gen4_x16_raw_line_bandwidth_gbps/gbps",
+      "unit": "GB/s",
+      "digits": 3,
+      "scale": 1
+    },
+    {
+      "name": "DriverBase",
+      "macro": "VDDriverBase",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/driver_baseline_gib",
+      "unit": "GiB",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "StartupLow",
+      "macro": "VDStartupLow",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/cases/4/pre_startup_occupied_gib",
+      "unit": "GiB",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "name": "StartupHigh",
+      "macro": "VDStartupHigh",
+      "result_id": "transfer",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/h100_pre_startup_vram_diagnostic/cases/0/pre_startup_occupied_gib",
+      "unit": "GiB",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneDeepSeekBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct",
+      "macro": "VDStageAOneDeepSeekBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneDeepSeekRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct",
+      "macro": "VDStageAOneDeepSeekRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneDeepSeekCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count",
+      "macro": "VDStageAOneDeepSeekCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneLlamaBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct",
+      "macro": "VDStageAOneLlamaBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneLlamaRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct",
+      "macro": "VDStageAOneLlamaRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "AOneLlamaCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count",
+      "macro": "VDStageAOneLlamaCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneDeepSeekBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct",
+      "macro": "VDStageHOneDeepSeekBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneDeepSeekRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct",
+      "macro": "VDStageHOneDeepSeekRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneDeepSeekCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite/case_count",
+      "macro": "VDStageHOneDeepSeekCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneLlamaBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct",
+      "macro": "VDStageHOneLlamaBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneLlamaRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct",
+      "macro": "VDStageHOneLlamaRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "HOneLlamaCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count",
+      "macro": "VDStageHOneLlamaCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourDeepSeekBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v51_mape_pct",
+      "macro": "VDStageLFourDeepSeekBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourDeepSeekRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/makespan/v52_mape_pct",
+      "macro": "VDStageLFourDeepSeekRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourDeepSeekCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__DeepSeek-V2-Lite/case_count",
+      "macro": "VDStageLFourDeepSeekCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourLlamaBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v51_mape_pct",
+      "macro": "VDStageLFourLlamaBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourLlamaRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/makespan/v52_mape_pct",
+      "macro": "VDStageLFourLlamaRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourLlamaCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct/case_count",
+      "macro": "VDStageLFourLlamaCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourQwenBlind",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v51_mape_pct",
+      "macro": "VDStageLFourQwenBlind",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourQwenRepair",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/makespan/v52_mape_pct",
+      "macro": "VDStageLFourQwenRepair",
+      "digits": 2,
+      "scale": 1,
+      "unit": "percent"
+    },
+    {
+      "result_id": "stage_b1_matrix",
+      "name": "LFourQwenCases",
+      "artifact": "v5_ledger",
+      "pointer": "/stage_b1/summary_slices/by_assembly_x_lineage/l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B/case_count",
+      "macro": "VDStageLFourQwenCases",
+      "digits": 0,
+      "scale": 1,
+      "unit": "cases"
+    }
+  ],
+  "derived_metrics": [
+    {
+      "macro": "VDMlaBytesSaved",
+      "op": "diff",
+      "numerator": "VDMlaBytesBase",
+      "denominator": "VDMlaBytesVariant",
+      "digits": 0,
+      "scale": 1
+    },
+    {
+      "macro": "VDMlaBytesReduction",
+      "op": "pct_reduction",
+      "numerator": "VDMlaBytesBase",
+      "denominator": "VDMlaBytesVariant",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDHostProtocolGap",
+      "op": "diff",
+      "numerator": "VDHostWmapeFullThirtySix",
+      "denominator": "VDHostWmapeWindowSixteen",
+      "digits": 2,
+      "scale": 1
+    },
+    {
+      "macro": "VDCohortCount",
+      "op": "ratio",
+      "numerator": "VDCasesAll",
+      "denominator": "VDCohortSize",
+      "digits": 0,
+      "unit": "count"
+    }
+  ],
+  "code_refs": [
+    {
+      "id": "sys.canonical-contract",
+      "repo": "../hat-system",
+      "path": "tests/test_v50_canonical_contract_docs.py",
+      "commit": "d6204be05dde90148b7cd223e7b02d2659d930bb",
+      "symbols": [
+        "test_v50_contract_is_synchronized"
+      ]
+    },
+    {
+      "id": "hattorch.runtime-warm",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "warm_canonical_vllm_runtime"
+      ]
+    },
+    {
+      "id": "hattorch.capture-vllm",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "capture_vllm_execution_graph"
+      ]
+    },
+    {
+      "id": "hattorch.run-modeling",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "run_canonical_vllm_modeling"
+      ]
+    },
+    {
+      "id": "hattorch.run-job-files",
+      "repo": "../hattorch",
+      "path": "hattorch/canonical_engine.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "run_canonical_job_files"
+      ]
+    },
+    {
+      "id": "hattorch.connector-audit-fixture",
+      "repo": "../hattorch",
+      "path": "tests/test_v5_p2_connector_and_watcher_audit.py",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "symbols": [
+        "test_issue29_128gib_hbf_cxl_tiers_allocate_zero_bytes_on_init_and_roundtrip_bit_exact"
+      ]
+    },
+    {
+      "id": "schema.level",
+      "repo": "../hat-schema",
+      "path": "hat_schema/hw.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "Level"
+      ]
+    },
+    {
+      "id": "schema.level-graph",
+      "repo": "../hat-schema",
+      "path": "hat_schema/hw.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "LevelGraph"
+      ]
+    },
+    {
+      "id": "schema.level-stack",
+      "repo": "../hat-schema",
+      "path": "hat_schema/hw.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "LevelStack"
+      ]
+    },
+    {
+      "id": "schema.linearize-graph",
+      "repo": "../hat-schema",
+      "path": "hat_schema/hw.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "linearize_graph"
+      ]
+    },
+    {
+      "id": "schema.validate-twin",
+      "repo": "../hat-schema",
+      "path": "hat_schema/validate.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "validate_twin"
+      ]
+    },
+    {
+      "id": "schema.resolve-board",
+      "repo": "../hat-schema",
+      "path": "hat_schema/board_resolver.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "resolve_board_from_nvidia_smi_outputs"
+      ]
+    },
+    {
+      "id": "schema.resolve-board-assembly",
+      "repo": "../hat-schema",
+      "path": "hat_schema/board_resolver.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "resolve_stage_b_board_assembly"
+      ]
+    },
+    {
+      "id": "schema.finalize-board-link",
+      "repo": "../hat-schema",
+      "path": "hat_schema/board_resolver.py",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "symbols": [
+        "_finalize_resolution"
+      ]
+    },
+    {
+      "id": "hatir.derive-multilevel",
+      "repo": "../hatir",
+      "path": "impl/hatir/cost.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "derive_multilevel"
+      ]
+    },
+    {
+      "id": "hatir.mla-prefill",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/mla.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "k_mla_prefill_attn"
+      ]
+    },
+    {
+      "id": "hatir.mla-decode-latent",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/mla.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "k_mla_decode_latent_attn"
+      ]
+    },
+    {
+      "id": "hatir.author-mla",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/mla.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "author_mla_kernel"
+      ]
+    },
+    {
+      "id": "hatir.fused-moe",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/moe.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "k_fused_moe"
+      ]
+    },
+    {
+      "id": "hatir.shared-moe",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/moe.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "k_moe_forward_shared"
+      ]
+    },
+    {
+      "id": "hatir.derive-deepep-contract",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/deepep.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "derive_deep_ep_contract"
+      ]
+    },
+    {
+      "id": "hatir.deep-ep-cost-boundary",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/deepep.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "k_deep_ep"
+      ]
+    },
+    {
+      "id": "hatir.deep-ep-factory",
+      "repo": "../hatir",
+      "path": "impl/hatir/builders/deepep.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "deep_ep_factory"
+      ]
+    },
+    {
+      "id": "hatir.pcie-spill-builder",
+      "repo": "../hatir",
+      "path": "impl/hatir/pcie_host_dram_spill.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "build_pcie_host_dram_spill_prediction"
+      ]
+    },
+    {
+      "id": "hatir.pcie-spill-predictor",
+      "repo": "../hatir",
+      "path": "impl/hatir/pcie_host_dram_spill.py",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "symbols": [
+        "predict_pcie_host_dram_kv_spill_restore"
+      ]
+    },
+    {
+      "id": "rp.derive-kv-pool",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "derive_vllm_kv_pool_budget"
+      ]
+    },
+    {
+      "id": "rp.derive-hma-live-bytes",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "derive_hma_dedup_live_kv_mamba_bytes"
+      ]
+    },
+    {
+      "id": "rp.compute-hbm-peak",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "compute_hbm_peak_accounting"
+      ]
+    },
+    {
+      "id": "rp.account-from-twin",
+      "repo": "../hat-rp",
+      "path": "hatos/hbm_accounting.py",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "symbols": [
+        "account_from_twin"
+      ]
+    },
+    {
+      "id": "sequence.hybrid-page-spec",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "derive_hybrid_page_spec"
+      ]
+    },
+    {
+      "id": "sequence.cache-put",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "TieredSequenceCache.put"
+      ]
+    },
+    {
+      "id": "sequence.cache-lookup",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "TieredSequenceCache.lookup"
+      ]
+    },
+    {
+      "id": "sequence.multiturn-schedule",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "run_multiturn_schedule"
+      ]
+    },
+    {
+      "id": "sequence.live-acquire",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "RefCountedLiveBlockTracker.acquire_or_update_sequence"
+      ]
+    },
+    {
+      "id": "sequence.live-release",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "RefCountedLiveBlockTracker.release_sequence"
+      ]
+    },
+    {
+      "id": "sequence.live-snapshot",
+      "repo": "../hat-sequence",
+      "path": "hat_sequence/policy_engine.py",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "symbols": [
+        "RefCountedLiveBlockTracker.snapshot"
+      ]
+    },
+    {
+      "id": "validation.seal-source",
+      "repo": "../hat-validation",
+      "path": "common/qwen36_sp03_verdict.py",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "symbols": [
+        "require_clean_pushed_source"
+      ]
+    },
+    {
+      "id": "validation.evaluate-verdict",
+      "repo": "../hat-validation",
+      "path": "common/qwen36_sp03_verdict.py",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "symbols": [
+        "evaluate_sp03"
+      ]
+    },
+    {
+      "id": "validation.schema-gate",
+      "repo": "../hat-validation",
+      "path": "common/qwen36_sp03_verdict.py",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "symbols": [
+        "_validate_against_schema"
+      ]
+    },
+    {
+      "id": "plane.build-matrix",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "build_all_192_specs"
+      ]
+    },
+    {
+      "id": "plane.extract-kpis",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "extract_kpis"
+      ]
+    },
+    {
+      "id": "plane.physics-monotonicity",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "verify_physics_monotonicity"
+      ]
+    },
+    {
+      "id": "plane.verify-reports",
+      "repo": "../hat-plane-rp2",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "symbols": [
+        "verify_reports"
+      ]
+    }
+  ],
+  "editions": [
+    {
+      "id": "ko",
+      "entry": "index.html",
+      "pages": [
+        "guides/01-runtime.html",
+        "guides/02-hardware.html",
+        "guides/03-kernels.html",
+        "guides/04-state.html",
+        "guides/05-validation.html",
+        "deck/index.html"
+      ]
+    },
+    {
+      "id": "en",
+      "entry": "en/index.html",
+      "pages": [
+        "en/guides/01-runtime.html",
+        "en/guides/02-hardware.html",
+        "en/guides/03-kernels.html",
+        "en/guides/04-state.html",
+        "en/guides/05-validation.html",
+        "deck/en.html"
+      ]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "overview-ko",
+      "path": "downloads/hat-overview-ko.pptx",
+      "kind": "pptx",
+      "min_slides": 24
+    },
+    {
+      "id": "overview-en",
+      "path": "downloads/hat-overview-en.pptx",
+      "kind": "pptx",
+      "min_slides": 24
+    },
+    {
+      "id": "whitepaper-ko",
+      "path": "downloads/hat-whitepaper-ko.pdf",
+      "kind": "pdf",
+      "min_pages": 25
+    },
+    {
+      "id": "whitepaper-en",
+      "path": "downloads/hat-whitepaper-en.pdf",
+      "kind": "pdf",
+      "min_pages": 25
+    }
+  ],
+  "required_zoom_levels": [
+    "Z0",
+    "Z1",
+    "Z2",
+    "Z3"
+  ],
+  "forbid_patterns": [
+    "(?i)/h\\x6fme/",
+    "100\\x2e103\\x2e147\\x2e31",
+    "(?i)\\bw\\x6b\\x73_[a-z0-9_-]+",
+    "(?i)\\bs\\x72v_[a-z0-9_-]+",
+    "(?i)(?<!urn:c2pa:)\\b(?!(?:0f89c1c7\\x2d3dcd\\x2d1040\\x2da9cf\\x2d14679d8b5ddd|5bcad085\\x2de8a6\\x2d8845\\x2dbd4e\\x2dcb4cca059fc4|5c22544a\\x2d7ee6\\x2d4342\\x2db048\\x2d85bdc9fd1c3a|5d1e9a70\\x2d51ce\\x2d4b24\\x2d9e2e\\x2d51d55e0fa511|bb5e49a5\\x2d4136\\x2d284d\\x2d997b\\x2d48e1d791ad67|bb962c8b\\x2db14f\\x2d4d97\\x2daf65\\x2df5344cb8ac3e|c1ff6da9\\x2d008f\\x2d8b48\\x2d92a6\\x2db652298478bf|d31a062a\\x2d798a\\x2d4329\\x2dabdd\\x2dbba856620510|e76ce94a\\x2d603c\\x2d4142\\x2db9eb\\x2d6d1370010a27)\\b)[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\\b",
+    "(?i)(?<![^\\s<>\"'()=,:;\\[\\]{}])[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}\\b",
+    "(?i)(?:fonts\\x2egoogleapis\\x2ecom|fonts\\x2egstatic\\x2ecom|cdn\\x2e[a-z0-9.-]+)"
+  ]
+}

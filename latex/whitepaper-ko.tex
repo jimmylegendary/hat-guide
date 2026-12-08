@@ -1,0 +1,364 @@
+\documentclass[11pt,oneside]{article}
+\usepackage{luatexko}
+\input{whitepaper-common.tex}
+\setmainhangulfont{Noto Serif CJK KR}
+\setsanshangulfont{Noto Sans CJK KR}
+\setmonohangulfont{Noto Sans Mono CJK KR}
+\hypersetup{pdftitle={HAT: Fidelity-Guided Hardware Abstraction Toolkit - Korean Edition},pdfauthor={HAT},pdfsubject={하드웨어 추상화, 분석 비용, 서빙 시스템 근거}}
+
+\renewcommand{\FidelityDiagram}{%
+\begin{center}
+\begin{tikzpicture}[node distance=7mm, every node/.style={font=\small\sffamily},
+  stage/.style={rounded corners=2mm,draw=Line,fill=Paper,minimum width=30mm,minimum height=12mm,align=center},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=Blue}]
+  \node[stage] (z0) {Z0\\패러다임};
+  \node[stage,right=of z0] (z1) {Z1\\캡처 경로};
+  \node[stage,right=of z1] (z2) {Z2\\비용과 상태};
+  \node[stage,right=of z2] (z3) {Z3\\검증 리플레이};
+  \draw[arr] (z0)--(z1); \draw[arr] (z1)--(z2); \draw[arr] (z2)--(z3);
+\end{tikzpicture}
+\end{center}}
+
+\renewcommand{\ServingDiagram}{%
+\begin{center}
+\begin{tikzpicture}[node distance=6mm and 9mm, every node/.style={font=\small\sffamily},
+  box/.style={rounded corners=2mm,draw=Line,fill=Paper,minimum width=27mm,minimum height=11mm,align=center},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=Blue}]
+  \node[box] (api) {API 서버};
+  \node[box,right=of api] (core) {EngineCore};
+  \node[box,right=of core] (worker) {Workers};
+  \node[box,below=of core] (torch) {HATTorch\\PrivateUse1 + Meta};
+  \node[box,below=of worker] (hatir) {HATIR\\invocation 비용};
+  \node[box,left=of torch] (twin) {.hw 트윈\\자원 상태};
+  \draw[arr] (api)--(core); \draw[arr] (core)--(worker);
+  \draw[arr] (worker)--(torch); \draw[arr] (torch)--(hatir);
+  \draw[arr] (twin)--(torch); \draw[arr] (twin)--(hatir);
+\end{tikzpicture}
+\end{center}}
+
+\renewcommand{\MemoryDiagram}{%
+\begin{center}
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small\sffamily},
+  box/.style={rounded corners=1.5mm,draw=Line,fill=Paper,minimum width=27mm,minimum height=10mm,align=center},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=Teal}]
+  \node[box] (hbm) {HBM};
+  \node[box,right=of hbm] (l2) {L2};
+  \node[box,right=of l2] (smem) {SMEM\\버퍼 A/B};
+  \node[box,right=of smem] (reg) {레지스터 파일};
+  \node[box,right=of reg] (tc) {Tensor Core\\SIMT / SFU};
+  \draw[arr] (hbm)--(l2); \draw[arr] (l2)--(smem);
+  \draw[arr] (smem)--(reg); \draw[arr] (reg)--(tc);
+\end{tikzpicture}
+\end{center}}
+
+\renewcommand{\EvidenceDiagram}{%
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 9mm, every node/.style={font=\small\sffamily},
+  box/.style={rounded corners=2mm,draw=Line,fill=Paper,minimum width=32mm,minimum height=11mm,align=center},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=Blue}]
+  \node[box] (source) {고정 소스\\raw 근거};
+  \node[box,right=of source] (derive) {allowlist +\\파생 metric};
+  \node[box,right=of derive] (render) {가이드, 덱,\\백서};
+  \node[box,below=of derive] (gate) {봉인 검사\\시각 검수};
+  \draw[arr] (source)--(derive); \draw[arr] (derive)--(render);
+  \draw[arr] (render)--(gate); \draw[arr] (source)|-(gate);
+\end{tikzpicture}
+\end{center}}
+
+\title{HAT: 해상도에 따라 깊어지는 하드웨어 추상화 툴킷\\[0.4em]
+\large 서빙 요청에서 검증 가능한 하드웨어 비용까지}
+\author{HAT}
+\date{2026년 12월}
+
+\begin{document}
+\installmetrics
+\maketitle
+\begin{abstract}
+추론 시스템은 모델 코드, 가속기 인터페이스, 메모리 정책, 측정 체계를 가로지른다. HAT는 아직 실물 배치가 어려운 하드웨어를 두고도 이 상호작용을 살펴볼 수 있도록 하드웨어 트윈을 중심으로 단일 실행 경로를 제공한다. 이 백서는 높은 수준의 설계 질문부터 0바이트 캡처, 분석적 자원 비용, 독립 검증이 뒷받침할 수 있는 주장 범위까지 설명한다. 구조 계약, 관측 결과, 향후 리플레이 기능을 서로 다른 근거 등급으로 구분한다. 독자는 같은 시스템을 네 가지 해상도로 따라갈 수 있다. Z0는 문제와 설계 결정을 설명하고, Z1은 수정하지 않은 vLLM 요청이 캡처 경계로 들어오는 과정을 보이며, Z2는 명시된 하드웨어와 호출 계약에서 메모리·연산·시퀀스 비용을 도출하고, Z3는 근거·한계·향후 이벤트 리플레이를 살핀다. 각 단계는 추가되는 정보와 여전히 단순화된 부분을 함께 밝힌다.
+\end{abstract}
+
+\tableofcontents
+
+\wpsection{Z0}{HAT가 답하려는 설계 질문}
+추론 요청은 여러 결정이 이어진 경로다. 모델은 연산자와 텐서 모양을 정하고, 서빙 엔진은 요청을 묶어 스케줄링하며, 가속기 계층은 바이트가 이동하는 위치를 정하고, 런타임은 어떤 요청 상태를 계속 보유할지 선택한다. 보통의 벤치마크는 특정 머신에서 특정 실행 중에 일어난 일을 답한다. 프리실리콘 설계 질문은 다르다. 하드웨어 계층이나 메모리 정책을 바꾸면 서빙 경로의 어느 부분이 병목이 되는가? 그 예측을 뒷받침하는 근거는 무엇인가?
+
+HAT는 이 질문에 쓰는 하드웨어 추상화 툴킷이다. 선언형 하드웨어 트윈은 메모리 계층, 연산 유닛, 링크, 용량, 분석에 필요한 서비스 특성을 표현한다. 소스가 고정된 캡처 경로는 실제 서빙 프레임워크의 연산 호출을 타입이 지정된 invocation으로 만든다. 분석 빌더는 호출과 트윈에서 비용 구조를 도출한다. 자원 상태와 검증은 그 결과를 어디까지 해석할 수 있는지 제한한다. HAT는 물리 측정을 대체하지 않는다. 장치가 없어도 설계 대안을 비교하고, 가정과 지원하지 않는 구간을 드러내는 것이 목적이다.
+
+\illustration{hero-digital-twin.png}{HAT의 디지털 트윈 관점. 이 그림은 개념도이며 프로세스 스케줄링, 큐잉, 링크별 타이밍은 생략했다.}
+\checkpoint{먼저 결정 질문을 적는다. 어떤 하드웨어나 서빙 변경을 비교하고, 어떤 관측이 선택을 바꿀 것인가?}
+\transition{Z1에서는 모델 요청을 타입이 지정된 연산 invocation으로 바꾸는 실행 경로를 따라간다.}
+
+\wpsection{Z0}{하나의 제품, 네 가지 해상도}
+\FidelityDiagram
+Z0는 결정을 정의하고 대안을 이름 붙인다. 연산자 단위의 정확도를 주장하지 않는다. Z1은 서빙 경로와 invocation 형태를 기록해 workload 경계를 명시한다. Z2는 하드웨어 계층, 타일 재사용, 메모리 트래픽, 용량 제약을 추가한다. Z3는 의존성, 수명, 시간 순서를 시스템 수준 정책으로 시험할 이벤트 리플레이 방향이다. 각 단계는 앞 단계의 사용자 여정을 유지하며 그 주변의 세부 정보를 늘린다. 마지막에 조립할 부품만 따로 만드는 구조가 아니다.
+
+해상도 표시는 제품 품질 순위가 아니라 결과 등급을 뜻한다. Z1 캡처는 경로와 shape provenance를 확인하는 데 유용하지만 분석적 장치 스케줄은 제공하지 않는다. L2는 트윈에서 구조화된 비용을 도출할 수 있지만 표현되지 않는 외부 통신 커널을 시뮬레이션했다는 뜻은 아니다. 향후 L3 리플레이는 이벤트 정확도라고 설명하기 전에 폐쇄된 이벤트 계약과 검증된 순서 모델을 갖춰야 한다. 공개 문구는 결과를 만든 근거보다 강해선 안 된다.
+
+\begin{takeaway}{단순화 경계}
+이 계단은 세부 정보의 증가를 나타내며 보정된 정확도 곡선은 아니다. 하드웨어별 오차 범위와 workload별 커버리지는 근거 원장에서 따로 확인해야 한다.
+\end{takeaway}
+\checkpoint{각 단계에 새로 들어오는 정보와 여전히 모델링하지 않는 부분이 분명한가?}
+
+\wpsection{Z0}{비용 단계와 권한 경계}
+HAT는 세 가지 비용 단계를 구분한다. L1은 연산량과 데이터량을 장치의 roofline 상한과 비교하는 빠르고 넓은 추정이다. 큰 대안의 우선순위를 정하거나 명백한 병목을 찾는 데 쓴다. L2는 invocation을 하드웨어 계층, 타일 재사용, 버퍼 용량, 자원 상태에 맞춰 계산한다. 같은 연산이 캐시 용량이나 메모리 서비스 조건에 따라 어떻게 달라지는지 살펴볼 수 있다. L3는 HAT Replay와 \code{hat-replay} 방향에서 계획 중인 의존성 기반 이벤트 리플레이 단계다. 런타임, 이벤트 의미, 독립 게이트가 닫히기 전에는 로드맵이다.
+
+각 단계는 권한도 구분한다. HATIR는 분석 연산 계획을 도출한다. 하드웨어 트윈은 선언된 구조를 제공한다. HAT RP는 할당과 상주 상태를 소유한다. Sequence 정책은 살아 있는 요청 상태와 블록 배치를 다룬다. Validation은 결과의 재현성과 주장에 필요한 근거가 있는지 확인한다. 소스 산출물, 파생 metric, 리플레이 결과는 서로 다른 객체다. 숫자가 그럴듯하다는 이유로 하나를 다른 것으로 승격할 수 없다.
+
+\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}p{0.22\linewidth}X X@{}}
+\toprule
+단계 & 주 질문 & 입력 & 정직한 결과 등급 \\
+\midrule
+L1 & 연산 또는 대역폭 중 어디가 대략적인 병목인가? & 연산·바이트 수, 장치 상한 & 거친 추정 \\
+L2 & 타일, 용량, 재사용이 비용을 어떻게 바꾸는가? & 타입 invocation, \code{.hw} 계층, 자원 상태 & 분석 비용 계획 \\
+L3 & 의존성과 정책이 종단 동작을 어떻게 바꾸는가? & 검증된 이벤트와 리플레이 규칙 & 계약을 닫기 전까지 로드맵 \\
+\bottomrule
+\end{tabularx}
+\checkpoint{단계 표시는 주장 경계다. L2 비용 계획을 L3 타이밍의 증거로 쓰지 않는다.}
+
+\wpsection{Z1}{정준 서빙 경로}
+\ServingDiagram
+공개 통합 경로는 수정하지 않은 vLLM 서빙 구조인 API Server, EngineCore, Workers를 따른다. HAT는 모델별 모의 루프 대신 out-of-tree 플러그인 경계로 연결된다. Platform 플러그인은 대상 장치 특성을 알리고, attention backend는 attention 경로를 고르며, custom operation은 일반 연산자로 표현되지 않는 작업을 캡처하고, sequence KV connector는 캐시 정책 경계를 전달한다. HATTorch는 \code{PrivateUse1} 장치에서 호출을 받아 실제 장치 텐서를 할당하지 않고 논리 작업을 기록한다.
+
+이 경로가 중요한 이유는 추론 작업이 평평한 GEMM 목록이 아니기 때문이다. 엔진 프로세스는 요청 상태를 조정하고, worker는 batch를 실행하며, KV 상태는 요청 진행과 함께 커지고, 플러그인은 선택되는 커널을 바꿀 수 있다. 실제 프레임워크 경로를 캡처하면 이 선택을 보존한다. 이어 HATIR는 트윈, schema memory model, programming model, resource-plane 상태와 함께 구조화된 invocation을 소비한다. 따라서 모델 이름으로 동작을 다시 꾸며내는 별도 Python 루프가 아니라 요청부터 비용 입력까지 추적할 수 있는 하나의 경로가 된다.
+
+\begin{takeaway}{도식 한계}
+이 그림은 시스템 관계도이지 프로세스 시간표가 아니다. IPC, worker rank, scheduler queue, 프로세스 사이의 세부 전송 edge는 생략했다.
+\end{takeaway}
+\checkpoint{프레임워크가 workload의 출처이고, HAT는 프레임워크에 보이는 장치 계약을 바꾼다.}
+
+\wpsection{Z1}{네 가지 out-of-tree 연결점}
+네 연결점은 각각 장치 정체성, attention 구현 선택, 특수 연산 캡처, sequence 상태 정책을 소유한다. 실제 요청 경로에서 소스 고정 검증을 거치지 않았다면 플러그인 이름 목록만으로 통합을 입증할 수 없다.
+
+import 경계도 명시적이다. HATTorch는 vLLM이 platform을 확인하고 플러그인 모듈을 import하기 전에 \code{PrivateUse1} 장치를 등록한다. 이 등록은 dispatch를 \code{hat:0}과 Meta 동작으로 보낸다. 엔진이 이미 CUDA backend를 고른 뒤에 수행하는 늦은 monkey patch를 피한다. 따라서 공개 가이드는 backend가 있다는 말뿐 아니라 hook과 import 순서를 함께 설명해야 한다.
+
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}X X@{}}
+\toprule
+경계 & 소유 역할 & 캡처 계약 \\
+\midrule
+Platform & 장치 정체성과 capability discovery & 대상과 실행 특성 \\
+\shortstack[l]{\code{Attention}\\\code{Backend}} & Attention 구현 선택 & attention shape, head geometry, backend 경로 \\
+CustomOp & fused 또는 특수 논리 연산 & 연산 이름, 입출력, 타입 속성 \\
+\shortstack[l]{\code{HatPolicySequence}\\\code{KVConnector}} & 캐시 정책과 요청 상태 & 할당, 재사용, spill, 복원, 수명 이벤트 \\
+\bottomrule
+\end{tabularx}
+\checkpoint{각 플러그인 계약은 소유자, 실행 위치, 관측 가능한 데이터를 이름 붙인다.}
+
+\wpsection{Z1}{캡처에서 실제 바이트를 0으로 두는 이유}
+캡처는 모델링 대상 장치를 사용하지 않고 장치의 동작을 설명해야 한다. HATTorch는 \code{PrivateUse1} 장치와 Meta tensor를 사용해 서빙 프레임워크가 shape, dispatch, 모델 코드를 실행하게 하되 실제 가속기 커널을 실행하지 않는다. 그러므로 캡처 중 물리 할당은 0 B다. 트윈에는 큰 nominal 장치 용량을 선언할 수 있지만, 이는 모델 입력이지 캡처 프로세스가 host 메모리로 예약한 양이 아니다.
+
+이 구분으로 CPU host에서 캡처를 실행하고, 장치 메모리를 할당하지 않은 채 여러 가상 트윈을 평가할 수 있다. Meta 캡처가 0 B라는 사실은 분석 비용도 0이라는 뜻이 아니다. HBM nominal 용량을 선언해도 host RAM이 그만큼 할당되는 것이 아니다. 이 속성은 캡처 frontend가 accelerator tensor를 실체화하지 않았다는 것만 증명한다. L2 비용은 파생 결과고, 물리 처리량은 외부 측정이다.
+
+\checkpoint{0 B 캡처는 frontend의 메모리 안전 속성이지 비용 모델 정확도 주장이 아니다.}
+
+\wpsection{Z1}{타입 invocation이 provenance를 보존한다}
+비용 엔진에는 연산자 이름 이상의 정보가 필요하다. Invocation은 연산 계열, 논리 입출력 shape, dtype 폭, 속성, provenance를 담는다. 빌더는 이 값으로 모델 이름별 preset 대신 실제 호출에서 바이트와 연산을 도출한다. 구조적 차원이 같은 계약으로 표현되면 한 빌더가 여러 모델 계열을 처리할 수 있다.
+
+타입 경계는 지원하지 않는 입력도 드러낸다. 소스 경로가 필수로 요구하는 속성이 빠졌다고 편리한 기본값을 조용히 넣지 않는다. shape 모순, 맞지 않는 head 수, 잘못된 dtype, 닫히지 않은 토폴로지는 일찍 실패할 수 있다. 항상 숫자를 내는 데모보다 엄격하지만, 거부 결과는 어떤 소스 계약이 표현되지 않는지 알려 준다. 성공한 invocation은 분석 빌더가 실제로 받은 값을 기록한다.
+
+\begin{takeaway}{경계 검토}
+각 비용 주장에 대해 모델 차원이 invocation 필드로 바뀌고, 해당 필드가 빌더의 파생 항으로 이어지는지 추적한다. 모델 이름만으로는 도출이 아니다.
+\end{takeaway}
+\checkpoint{재현 가능한 invocation은 모델 정체성을 바꾸지 않고 다른 트윈에서 다시 계산할 수 있다.}
+
+\wpsection{Z2}{하드웨어 트윈은 계약이다}
+\code{.hw} 트윈은 불투명한 장치 이름 대신 계층을 표현한다. HBM, L2, shared memory, register, compute unit, interconnect link와 이를 포함하는 물리 scope를 선언할 수 있다. Schema는 구조와 필드 타입을 검증하고, 비용 엔진은 각 빌더에 필요한 투영을 소비한다. 하드웨어 개연성 검증과 실행 비용 계산은 별도 책임이다. 구조가 유효한 트윈 하나만으로 실물 장치 구현이 입증되지는 않는다.
+
+\code{strict_zero_fallback=True}는 fail-closed 규칙이다. 비용이나 자원 결정에 필요한 입력이 빠졌다면 조용히 0으로 대체해 완결된 결과처럼 보이지 않는다. 선언된 출처에서 파생하거나 미해결로 남겨야 한다. 프리실리콘 설계에는 미완성 데이터가 흔하기 때문에 중요하다. 거짓 0은 불완전한 설계가 실제보다 빠르거나 작아 보이게 한다.
+
+트윈은 HAT 구성요소 사이에서 재사용된다. HATTorch는 invocation을 캡처하고, HATIR는 연산과 타일에 매핑하며, HAT RP는 nominal 용량·물리 할당·상주를 기록하고, Sequence는 같은 계층에서 KV 정책을 계산한다. 공통 입력 계약을 쓰면서 각 구성요소의 상태와 주장은 분리된다.
+
+\illustration{tiered-memory-hierarchy.png}{계층형 메모리. bank 배치, arbitration, 주소 변환은 단순화했다.}
+\checkpoint{트윈은 선언된 구조다. 하드웨어 검증과 workload 비용에는 각자 별도 근거가 필요하다.}
+
+\wpsection{Z2}{자원 회계와 링크 협상}
+자원 plane은 nominal과 physical byte를 구분한다. Nominal byte는 모델 장치의 용량 사용을 나타내고 capacity 계획에 쓰인다. Physical byte는 host 프로세스가 실제로 커밋한 메모리다. 따라서 0 B 캡처가 큰 nominal HBM budget을 모델링해도 host RAM을 그만큼 할당하지 않는다. 자원 회계는 요청이 같은 블록을 각각 별도로 free 상태라고 세지 않도록 소유권과 수명도 추적한다.
+
+지속 L2 풀은 남은 용량 식에서 시작한다: \code{max(0, C_L2 - N_SM * scheds * C_L1)}. \code{C_L2}는 선언된 L2 용량, \code{N_SM}은 local cache를 소비하는 compute unit 수, \code{scheds}는 스케줄러 단위 수, \code{C_L1}은 스케줄러당 local 할당이다. 0 하한은 음수 용량을 막는다. 이 식은 명시적 capacity 정책이지 cache hit rate의 추정이 아니다. 재사용과 교체는 별도 모델이나 관측이 필요하다.
+
+Host link 대역폭은 카드 최대값만이 아니라 실제 협상된 연결을 반영해야 한다. Board resolver는 \code{min(card_max, negotiated)}를 써서 host link가 확립하지 않은 세대나 폭을 PCIe endpoint가 주장하지 않게 한다. 이론 line rate와 관측된 전송 처리량도 답하는 질문이 다르다. 전자는 상한이고 후자는 protocol, 전송 크기, software path의 영향을 받는다.
+
+\checkpoint{용량, nominal 할당, 실제 host 할당, 측정 대역폭은 서로 다른 양이다.}
+
+\wpsection{Z2}{타일 MAC은 메모리를 통과하는 경로다}
+\MemoryDiagram
+행렬 곱 누산의 지역 연산은 \code{D = A x B + C}다. 비용 계산은 출력 타일에서 시작해 업데이트에 필요한 operand 타일을 찾는다. HBM은 차가운 데이터를 공급하고, L2는 주변 작업이 재사용하는 line을 보유하며, shared memory는 block이 쓸 타일을 준비하고, register는 fragment와 누산기를 유지한다. Tensor Core 또는 SIMT가 multiply-accumulate를 수행하고, SFU는 attention softmax의 \code{exp2f} 같은 함수를 처리한다. 서로 다른 자원을 하나의 FLOP 수로 합치면 병목 위치를 놓친다.
+
+이중 버퍼링은 한 shared-memory 타일을 소비하면서 다음 타일을 불러온다. 선택한 schedule과 장치가 허용할 때만 이동과 계산을 겹친다. 두 번째 버퍼는 용량을 사용하므로 타일 크기는 바이트와 재사용을 함께 고려해야 한다. Register도 한계다. 큰 타일은 재사용을 늘릴 수 있지만 occupancy를 낮추거나 spill을 일으킨다. HATIR 계획은 이 계층을 기록해 어떤 용량 또는 처리율 항이 추정치를 제한하는지 보여 준다.
+
+\begin{takeaway}{도식 한계}
+이 파이프라인은 대표 타일 하나로 단순화했다. bank conflict, instruction scheduling, warp specialization, 단계별 구현 타이밍은 생략했다.
+\end{takeaway}
+\checkpoint{대수식상 타일이 맞아도 모든 계층의 바이트와 schedule이 들어가는지 확인해야 한다.}
+
+\wpsection{Z2}{연산 수에서 비용 계획으로}
+HATIR 빌더는 타입이 지정된 연산 그래프를 만든다. 각 연산은 차원, operand, 데이터 폭, 계산 종류를 밝힌다. 타일 계획은 계층별 타일 크기와 공간 병렬성을 정한다. Fused plan은 중간값이 on-chip에 남을 때 모든 연산이 full tensor를 HBM에 기록한다고 과금하지 않는다. 하나로 fusion되지 않는 연산은 composite plan이 단계 의존성을 보존한다.
+
+비용 엔진은 바이트와 연산을 트윈에 선언된 용량 및 서비스율과 결합한다. 타일별로 어떤 값이 로드·유지·재사용·기록되는지 추적한다. 유효 MAC 수는 extent에서 도출하지만 padding이나 alignment 작업은 별도 항으로 보고한다. expert별 token 수처럼 데이터 의존 입력이 관측되지 않았다면, 빌더는 source-closed 상한을 내고 실행 중 정확한 분포라고 꾸며내지 않는다.
+
+이 구조는 진단에 유용하다. HBM 스트림, L2 재사용, shared-memory 용량, 연산 처리율, launch overhead, 선언된 interconnect 중 무엇이 비용을 제한하는지 확인할 수 있다. 전체 합계 하나로는 부족하다. 한 단계의 과대 추정과 다른 단계의 과소 추정이 상쇄될 수 있으므로 단계별 항을 비교해야 한다.
+
+\checkpoint{계획은 숫자에 도달하는 수단이 아니라 그 숫자를 설명하는 근거다.}
+
+\wpsection{Z2}{MLA: 재사용이 명시된 잠재 캐시}
+MLA 빌더는 \code{kv_lora_rank}, rotary head 폭, non-rotary query-key 폭, value 폭, local query-head 수에서 시작한다. Prefill은 query-key와 value의 비대칭 차원을 표현한다. Decode는 query head가 공유하는 압축 latent KV head 하나를 읽고, 흡수된 projection을 batched matrix multiply로 계산한다. 모델 이름 분기 없이 구조 차원으로 소스 경로를 몇 가지 커널 계열에 매핑한다.
+
+메모리 처리 차이가 중요하다. Decode 빌더는 latent KV 입력을 공유 footprint 하나로 다루고, value slice는 이미 읽은 latent line의 view로 본다. Query-head group이 같은 cache slice를 요청해도 각 요청을 별도 HBM 할당처럼 과금하지 않는다. L2 모델은 선언된 cache 용량에 맞춰 반복 읽기를 거른다. Attention score와 probability는 선택한 on-chip 계층에서 fusion될 수 있는 ephemeral 값이지 항상 배열 전체를 HBM에 기록하는 값이 아니다.
+
+실제 walkthrough는 latent shape 도출, head dimension의 local group 분할, 결정적 점유 규칙에 따른 split-KV 선택, shared-memory 용량에 맞춘 타일, QK·online-softmax·PV 및 필요한 combine 단계 순서로 진행한다. 출력은 가정이 드러난 분석 계획이지 측정 kernel 시간은 아니다.
+
+\checkpoint{MLA는 구조 차원과 공유 latent-cache 계약을 사용한다. 모델 이름으로 소스 동작을 추측하지 않는다.}
+\chart{6}{MLA rank 변경과 SMEM/bridge 공동 민감도. 표시된 시나리오를 비교하며 보편적인 kernel 순위가 아니다.}
+Lineage 원장의 base와 변경 MLA footprint는 \code{bytes/token/rank} 단위로 \VDVal{VDMlaBytesBase} 및 \VDVal{VDMlaBytesVariant}이고, 파생 감소율은 \VDVal{VDMlaBytesReduction}\%다. 별도 SMEM/bridge 공동 pilot은 staged 용량 \VDVal{VDPilotSmem} bytes에서 \VDVal{VDPilotDelta} ms 차이를 보고한다. 한 값은 latent rank를 바꾸고 다른 값은 하드웨어 가정을 바꾸므로 같은 실험이 아니다. 미검증 shape의 물리 장치 보장으로 해석하면 안 된다.
+
+\wpflowsection{Z2}{Fused MoE: routing도 계산량이다}
+Fused MoE 빌더는 GEMM 둘만 세지 않는다. Stage graph에는 router 선택, expert alignment, routed GEMM 1, activation, routed GEMM 2, reduction이 포함된다. Expert block 정렬은 padded row와 weight block 접근 횟수를 정한다. Expert token 수가 관측되면 정확한 alignment를 계산할 수 있다. 빠졌다면 source 상한을 도출해 상한으로 표시한다. 상한을 실행 중 정확한 분포라고 바꾸어 말하면 안 된다.
+
+비용 항은 유효 MAC과 padding에 따른 트래픽을 나눈다. Router input, top-k output, token ID, expert weight, activation 중간값, 최종 reduction은 서로 다른 수명을 갖는다. Shared expert와 의존성 순서도 보존할 수 있다. 소스가 허용하는 stream overlap은 latency 순서를 바꿔도 tensor 트래픽을 그대로 둘 수 있다. 따라서 composite DAG가 weight read 하나보다 더 많은 설명을 준다.
+
+재현 가능한 shape walkthrough에는 token 수, hidden 폭, intermediate 폭, expert 수, top-k, dtype를 넣는다. 빌더는 차원 곱이 맞고 output shape가 입력 계약과 맞는지 확인한다. 지원 범위가 닫히지 않은 tensor-parallel 또는 expert-parallel 경로는 local 부분만 조용히 비용에 넣지 않고 거부한다.
+
+\checkpoint{Routing 수, alignment padding, expert weight는 서로 다른 비용 항이다.}
+
+\wpsection{Z2}{DeepEP: 정직하게 멈추는 경계}
+DeepEP 도출은 고정된 wrapper가 표현하는 부분을 닫는다. path(\code{ht}, \code{ll}, \code{v2}), 방향, token shape, dtype, hidden alignment, top-k, expert-parallel 크기, copy-count 경계, capacity slot, metadata, topology가 여기에 포함된다. Dispatch와 combine을 구분하고 dispatch가 생성한 metadata를 후속 combine 계약에서 요구할 수 있다. 다중 rank topology가 요청한 참가자 수를 안쪽 고속 계층과 필요한 바깥 fabric 계층으로 닫는지도 검사한다.
+
+이 계약은 통신 비용 모델이 아니다. Kernel 본체는 외부 DeepEP 라이브러리에 있고 현재 fabric 비용 표현은 RDMA/InfiniBand 계층을 표현하지 못한다. 그래서 \code{k_deep_ep}는 인트리 계약을 도출한 다음 불투명한 본체의 비용을 요청받으면 \code{DeepEPUnsupportedBoundary}를 발생시킨다. 예외에 소스에서 도출한 계약을 담아 알려진 내용을 살펴볼 수 있게 한다. Fail-closed 동작은 그럴듯하지만 보정되지 않은 링크 비용이 결과로 표시되는 것을 막는다.
+
+Z3 walkthrough는 dispatch 계약을 도출하고 payload dtype과 copy 경계를 확인한 뒤 dispatch handle과 metadata를 combine 계약에 전달한다. 그 다음 명시적 unsupported 경계를 확인한다. RDMA 비용을 반환하려면 검증된 fabric 모델, source-closed 전송 의미, 독립 전송 근거가 먼저 필요하다.
+
+\checkpoint{계약 도출은 지원하지만 외부 RDMA/IB 실행 비용은 지원하지 않는다.}
+
+\wpsection{Z2}{모델 계열별 Sequence 상태}
+Sequence 상태는 메모리 질문을 token당 byte에서 살아 있는 상태, 공유된 상태, 회수된 상태의 문제로 바꾼다. Dense GQA는 key-value head 공유를 명시한다. Qwen3.6 hybrid는 full attention과 gated delta-network 상태를 결합한다. Connector 감사용 축소 fixture는 full-attention 성분 둘과 GDN 성분 하나로 회계를 시험한다. 여기서 \code{2 x 1024 B + 1216 B = 3264 B}는 fixture 합계다. 실제 528-token Qwen page의 총 크기나 물리 측정값이 아니다.
+
+DeepSeek MLA의 잠재 표현은 512차원 압축 성분과 64차원 rotary 성분으로 된 576차원이다. 설명된 경로에서는 이 latent cache를 tensor-parallel rank마다 복제한다. 근거 없이 rank 수로 나누지 않도록 복제를 상태 모델에 명시해야 한다. \code{RefCountedLiveBlockTracker}는 저장 정체성과 살아 있는 참조를 구분해 한 요청을 정리해도 다른 요청이 같은 block을 쓰면 데이터를 해제하지 않게 한다.
+
+원장에는 \code{tokens_per_page}가 \VDVal{VDHybridTokens}이고 모델에서 도출한 aligned page는 \VDVal{VDHybridBlock} bytes다. Active recurrent state는 \VDVal{VDHybridRecurrent} bytes로 별도 기록된다. 이는 ledger의 상태 scaling 결과이지 실물 Qwen 메모리 측정이 아니다. 새 모델이 기존 연산 계열을 쓰면 모델별 비용 식을 추가하지 않고, 새 연산이면 작고 감사 가능한 빌더를 추가하는 것을 목표로 한다.
+
+\checkpoint{3,264 B는 축소 connector fixture 값이며 전체 모델 페이지가 아니다.}
+\chart{5}{Graph 캡처와 eager mode의 prefix-cache MAPE 비교. 각 쌍은 고유 서빙 모드와 case set에 한정된다.}
+Graph 모드는 \VDVal{VDGraphOff}\%와 \VDVal{VDGraphOn}\% MAPE를 비교하고, eager 모드는 \VDVal{VDEagerOff}\%와 \VDVal{VDEagerOn}\%를 비교한다. 캡처 모드만이 차이를 설명한다는 뜻은 아니다. Sequence 상태, launch 동작, scenario 구성이 함께 영향을 준다.
+\illustration{multi-fidelity-funnel.png}{캡처에서 근거까지 이어지는 다중 해상도. 모델별 제어 흐름과 메모리 arbitration은 생략했다.}
+
+\wpflowsection{Z2}{배치, 선점, spill}
+오래 사는 요청 상태는 빠른 메모리와 경쟁한다. Sequence 정책은 자주 쓰는 block을 연산 가까이에 두고, 차가운 pinned block을 host DRAM으로 옮겼다가 요청이 다시 활성화될 때 복원할 수 있다. 참조 횟수로 살아 있는 block을 보면 alias를 여러 개의 free 가능 객체로 세지 않는다. 정책이 정한 LIFO 순서는 가장 최근의 eligible 요청을 고른다. 이는 정책 계약이지 모든 서빙 상황의 최적값은 아니다.
+
+Spill 비용은 실제 협상된 host link와 실제 이동 바이트에 좌우된다. PCIe pinned-memory 경로는 pageable 중간 staging 없이 host page를 전송할 수 있지만 전송 비용을 0으로 만들지는 않는다. 방향을 나눠야 한다. Host에서 장치로 복원하는 속도와 장치에서 host로 spill하는 속도는 다를 수 있다. 링크 상한, 학습용 fixture, 측정된 전송은 서로 다른 근거 등급이다.
+
+지연 할당 시험 fixture의 256 GiB 풀은 HBF 128 GiB와 CXL 128 GiB로 구성된다. 이는 lazy accounting 동작을 시험하는 설정이지 실물 가속기의 HBF 용량을 측정한 결과가 아니다. 향후 admission 정책은 block이 들어가는지, 계층이 찼을 때 어떤 동작을 하는지, 동시 배치가 결정에 어떻게 영향을 주는지 정해야 한다.
+
+\checkpoint{배치에는 tier 목록뿐 아니라 수명, 소유권, 방향, admission 의미가 필요하다.}
+\chart{8}{PCIe pinned host-DRAM spill/restore 처리량과 HBM 진단. 링크 상한, 전송 관측, startup VRAM 진단을 구분한다.}
+Pinned 전송 원장에는 \VDVal{VDSpillCases}개 case와 \VDVal{VDSpillDirections}개 방향이 있다. 관측 spill 처리량은 \VDVal{VDSpillLow}부터 \VDVal{VDSpillHigh} GB/s까지, restore는 \VDVal{VDRestoreLow}부터 \VDVal{VDRestoreHigh} GB/s까지다. Gen4 x16 raw line-rate 상한 \VDVal{VDLineRate} GB/s를 어느 관측 범위의 값으로 대체하면 안 된다. 공식 live-HBM MAPE는 v5.1 \VDVal{VDBlindHbm}\%, v5.2 \VDVal{VDRepairHbm}\%다. Startup 전 orphan-NCU 진단(전체 \VDVal{VDOrphanAll}\%, H100 하위집단 \VDVal{VDOrphanHopper}\%)과 pure-vLLM process 진단(\VDVal{VDProcessAll}\%, H100 \VDVal{VDProcessHopper}\%)은 공식 live-HBM metric을 대체하지 않는 별도 진단이다.
+
+\wpsection{Z2}{여러 차례의 tool call도 요청의 일부다}
+서빙 workload에는 점점 tool 사용이 포함된다. 모델이 호출을 내고 외부 결과를 기다린 다음 대화를 이어 생성한다. 단일 턴 처리량은 이 제어 흐름을 감춘다. \code{tool_call_latency}는 모델 생성, orchestration, 외부 도구 응답, 재개 decode 중 어느 구간을 포함하는지 정해야 한다. 외부 서비스 지연을 관측해 같은 요청에 명시적으로 묶지 않았다면 accelerator 시간으로 합치지 않는다.
+
+대기 중에도 sequence 상태는 유지된다. Prefix 재사용, KV 상주, 선점, 복원에 따라 재개된 턴이 빠른 메모리에서 읽을지 느린 계층에서 다시 가져올지가 달라진다. 소스 계약이 있을 때 분석 결과는 그 바이트와 의존성을 설명할 수 있다. 각 턴이 빈 cache에서 시작한다고 가정하거나 예측 불가능한 도구 네트워크 대기를 accelerator 비용으로 계산하면 안 된다.
+
+유용한 평가는 request identity, turn, phase, block 소유권이 있는 이벤트 순서를 기록한다. 같은 상호작용을 다른 메모리 정책에서 비교하고 종단 완료 시간과 각 단계 결과를 함께 보고한다. 그러면 prefix 상주가 다른 활성 요청의 용량 압박을 감수할 가치가 있는지 판단할 수 있다.
+
+\checkpoint{전체 상호작용을 측정하되 tool, serving, accelerator 구간은 따로 귀속한다.}
+
+\wpsection{Z2}{설계 워크벤치 HAT Plane}
+HAT Plane은 트윈을 만들고, 선언된 분석을 실행하고, 대안을 비교하며, 설계 결정을 입력 근거와 연결하는 워크벤치다. \code{canonical_passthrough} 실행은 정준 요청을 비용 invocation으로 1:1 전달한다. 계층 사이에서 shape, dtype, 속성을 바꾸지 않는다. 이 동일성은 화면 편의 기능과 분석 의미의 경계를 지킨다.
+
+DSE는 같은 workload에서 후보 트윈이나 정책을 비교한다. Pareto 보호는 비교 집단이 달라 후보가 우세해 보이는 상황을 막는다. 유용한 chart에는 cohort, objective, 제약이 표시되고 한 기준이 좋아지는 대신 다른 기준이 나빠지는지 보여야 한다. 민감도 분석은 shared-memory 용량이나 host bridge를 바꿔 본다. \code{12/02-A1}은 그 부류의 시험으로, SMEM/bridge 가정이 모델 결과를 움직이는 사례이지 모든 배치 시스템의 성능 주장이 아니다.
+
+인터페이스는 선택한 트윈, 소스 revision, builder 버전, 요청 shape, 비용 수준, 미해결 항목을 차트 옆에 보여줄 때 유용하다. 그 맥락이 없으면 결과를 비교하기 어렵고 과장하기 쉽다.
+
+\checkpoint{DSE 차트는 명시된 제약 안의 비교이지 절대 점수표가 아니다.}
+\chart{4}{Lineage 실행 커버리지와 분석 DSE 커버리지. 실행 case와 DSE point는 별도 cohort이며 비교 가능 point는 동질 집단으로 묶는다.}
+근거 지도는 \VDVal{VDLineageCount}개 모델 lineage, \VDVal{VDLineageCases}개 실행 case를 포함한다. 별도의 분석 DSE에는 \VDVal{VDDsePoints}개 point가 있고 \VDVal{VDDseComparableGroups}개 동질 비교 집단으로 나뉜다. 커버리지 수는 실행한 후보 범위를 말할 뿐 모든 point를 물리 측정했다는 뜻이 아니다.
+
+\wpflowsection{Z3}{독립 검증과 근거 연결}
+\EvidenceDiagram
+HAT validation은 비용을 계산하는 구성요소와 독립적이다. Source lock은 코드와 데이터 revision을 고정하고, run receipt는 workload와 환경을 묶는다. Metric 추출기는 명시된 JSON pointer와 formatting 규칙을 적용하고 verifier는 공개 주장을 이 연결에 대조한다. 공개 차트는 allowlist로 투영한 근거 원장에서 만들어 비공개 식별자나 허용되지 않은 필드가 가이드에 유입되지 않게 한다.
+
+근거 파이프라인에는 서로 다른 게이트가 있다. 구조 검사는 입력이 schema를 따르는지 본다. 분석 검사는 fixture에 대해 예상 plan이 나오는지 본다. 종단 검사는 실제 서빙 인터페이스를 실행한다. 보정 검사는 이름이 있는 case에서 분석 예측과 관측을 비교한다. Regression 검사는 정해진 출력이 bit 단위로 같은지 본다. 어느 한 게이트도 다른 게이트의 증명이 아니다. 특히 zero-bit regression은 물리 타이밍에 대한 오차가 0임을 보이지 않는다.
+
+Append-only 원장은 raw 측정과 파생 metric을 별도 계층으로 보존해야 한다. Metric에는 공식, 단위, 분모, source pointer, scale factor가 있다. 숫자를 prose나 chart script에 다시 입력하지 않고도 dashboard에서 원래 필드까지 추적할 수 있어야 한다.
+
+\checkpoint{모든 정량 주장에는 출처, 분모, 단위, 변환 규칙이 필요하다.}
+
+\wpsection{Z3}{검증 cohort를 분리해서 읽기}
+V5.0 예측 비교와 정준 regression은 다른 질문에 답한다. Makespan MAPE는 \code{VDCasesAll} 분모를 쓰며 Full과 Window case로 나뉜다. 이는 예측 오차 cohort다. 별도 72-case 정준 regression은 \VDVal{VDPhysicalGpuCount} x A100에서 지정된 \code{zero_bit_sections}의 case 및 KPI만 검사해 해당 regression 집합에서 정확한 출력 동일성을 확인한다. 이것은 MAPE의 분모가 아니며 물리 타이밍 전체가 정확하다는 뜻도 아니다. 72-case regression과 \VDVal{VDCasesAll}-case 예측 cohort를 혼합하지 않는다.
+
+전체 예측 makespan 값은 \VDVal{VDMakespanMapeAll}\%이며 분모 \VDVal{VDCasesAll}개는 Full \VDVal{VDCasesFullFortyEight}개와 Window \VDVal{VDCasesWindowSixteen}개로 나뉜다. 두 cohort 차트는 같은 allowlist 원장을 사용하며 분모를 드러낸다.
+\chart{1}{예측 비교의 관측 집단과 분모. MAPE 분모를 감사할 수 있도록 집단을 표시한다.}
+\chart{2}{V5.0 metric 및 범위별 accuracy MAPE. 백분율은 원장에서 가져오며 각자 분모를 유지한다.}
+Accuracy panel에는 makespan MAPE \VDVal{VDMakespanMapeAll}\%, TTFT MAPE \VDVal{VDTtftMapeAll}\%, TPOT MAPE \VDVal{VDTpotMapeAll}\%, live-HBM MAPE \VDVal{VDLiveHbmMape}\%, reserved-HBM MAPE \VDVal{VDReservedHbmMape}\%가 표시된다. 모두 allowlist로 제한된 V5.0 비교 원장 범위다.
+
+Stage B.1은 최신 근거 계층을 더한다. v5.1 Blind-Lock은 후속 측정 전에 예측을 고정한다. v5.2 physical closure는 검증된 물리 근거로 모델을 수정하고 감사 tally를 상태별로 보고한다. 서로 다른 세대이므로 한 점수로 합치지 않고 전후 분석으로 보여야 한다. \code{CostLevel.L3 hat-replay}의 Stage C는 의존성 기반 이벤트 리플레이 로드맵이다. 미완료 실험은 숨길 결함이 아니라 결과 등급이다.
+
+Stage B.1의 \VDVal{VDTransferCases}-case slice makespan MAPE는 v5.1 blind 예측 \VDVal{VDBlindSpan}\%에서 v5.2 physical closure \VDVal{VDRepairSpan}\%로 바뀐다. 감사 tally는 FIXED \VDVal{VDClosureFixed}, PARTIAL \VDVal{VDClosurePartial}, OPEN \VDVal{VDClosureOpen}으로 나뉜다. 이 값들은 V5.0의 \VDVal{VDCasesAll}-case 분모나 별도의 72-case regression이 아니다.
+
+먼저 cohort chart에서 각 분모에 들어가는 서빙 경로와 case 집단을 확인한다. Accuracy chart는 metric별 예측 오차를 보여주고 regression gate는 별도의 출력 안정성 계약을 확인한다. 이 관점들을 하나의 점수로 합치지 않고 나란히 읽어야 한다.
+
+\begin{takeaway}{Metric 해석 규칙}
+\VDVal{VDCasesAll}-case 예측 cohort와 72-case zero-bit regression cohort는 별개다. MAPE는 오차 통계이고 bit parity는 regression 속성이다.
+\end{takeaway}
+\checkpoint{기대 출력과 정확히 같아도 물리 측정 대비 예측 오차는 0이 아닐 수 있다.}
+
+\wpflowsection{Z3}{집계 오차가 감추는 단계별 편향}
+전체 makespan 오차가 작아도 각 단계 예측은 틀릴 수 있다. Host 단계 과대 예측이 device 단계 과소 예측을 상쇄할 수 있다. HAT는 최적화가 적용될 단계에서 정확한지 확인하도록 단계별 absolute error를 보고하고 host와 device를 구분한다. 전체 합계도 유용하지만 정책 진단에는 충분하지 않다.
+
+Workload 계열별 비교는 같은 source revision, 시나리오, 측정 구간을 유지해야 한다. 각 단계의 예측과 관측, 절대 편차, weighted aggregate를 보고한다. 부호 상쇄 횟수와 오차가 큰 하위 집단도 표시한다. 그러면 좋은 평균이 약한 lineage나 assembly를 가리지 않는다. 서로 다른 accelerator assembly는 host staging, interconnect, residency가 다를 수 있다. 한 assembly에 맞는 모델이 다른 assembly에 실패할 수 있으므로 계층화는 표현 선택이 아니라 모델 검증이다.
+
+현재 지정 측정 집합의 device PMU WMAPE는 \VDVal{VDDevTwelvePmuWmape}\%이고 Window-16 host WMAPE는 \VDVal{VDHostWmapeWindowSixteen}\%다. 단계와 분모가 다르므로 두 값을 장치를 직접 비교하는 지표로 보면 안 된다.
+\checkpoint{집계 점수를 설계 보장으로 해석하기 전에 단계별 절대 오차를 확인한다.}
+\chart{3}{단계 및 범위별 host/device 귀속 WMAPE. 집계 상쇄가 감추는 부분을 드러낸다.}
+\chart{7}{가속기 assembly와 lineage 조합의 3x3 makespan MAPE heatmap. 7개 셀은 관측값이며 2개 미관측 셀은 0으로 바꾸지 않고 비워 둔다.}
+
+\wpflowsection{Z3}{하드웨어 가정을 뒤집는 공동 설계}
+전통적 아키텍처 연구는 하드웨어를 먼저 정하고 그 위에서 소프트웨어를 최적화하는 경우가 많다. HAT는 반대 방향의 질문도 다룬다. 필요한 서빙 동작을 목표 비용 안에서 가능하게 하는 시스템 구조는 무엇인가? 트윈에서 cache, compute unit, link 후보를 바꾸고 같은 캡처 workload를 실행해 어느 가정이 병목을 바꾸는지 살펴볼 수 있다.
+
+이 작업이 불완전한 트윈만으로 제작 가능한 칩을 설계하는 optimizer가 된다는 뜻은 아니다. PPA 검증, 물리 타당성, software 지원, 제조 제약은 별도 게이트다. HAT는 선언된 후보를 비교한다. 후보의 신뢰도는 source value, 물리 검증, workload 커버리지에 달려 있다. 최선의 결과가 단일 “최적” 설계보다 민감도 곡선이나 이유가 명확한 탈락 후보일 수 있다.
+
+흐름은 workload 요구를 정의하고, 설계 변수 하나를 바꾸고, 같은 source-locked invocation을 실행하고, 자원과 비용 항을 비교하고, 후보의 물리 제약을 검증한 다음 다음 측정 또는 설계 반복을 선택하는 것이다. 이 순서를 감사 가능하게 유지하면 하드웨어·런타임·모델 팀이 서로 다른 spreadsheet 대신 같은 가정을 검토한다.
+
+\checkpoint{모델의 최적 후보는 물리 검증 대상으로 넘길 안이지 제조 판정이 아니다.}
+\illustration{multi-fidelity-funnel.png}{Workload 요구에서 하드웨어 후보까지의 공동 설계 흐름. PPA와 제조 승인 과정은 생략했다.}
+
+\wpflowsection{Z3}{한계, 신뢰도, fail-closed 동작}
+현재 공개 주장의 경계는 분명하다. Meta 캡처는 frontend가 0 B로 동작했다는 점을 증명하지만 실제 하드웨어의 수치 정확성을 증명하지 않는다. L2 빌더는 source-closed 연산과 트윈 값에서 비용을 도출하지만 표현하지 못하는 통신 본체의 비용을 계산할 수 없다. 보정 집합은 포함된 case에서의 일치도를 말할 뿐 모든 prompt·모델·batch·가속기에 일반화되지 않는다. 가상 메모리 계층은 정책 입력이지 물리 장치 측정이 아니다.
+
+지원하지 않는 연산은 이름을 밝히고 carry하거나 거부해야 한다. 데이터 의존 alignment는 입력을 관측한 경우에만 exact로 표시한다. Link 속성이 없으면 미해결로 남긴다. 물리 duration 0을 “미평가”의 뜻으로 쓰면 안 된다. 공개 문서는 observed, derived, modeled, bounded, pending, unsupported 등 실제 근거에 맞는 등급을 써야 한다. 구현을 읽지 않아도 독자가 등급을 구분할 수 있어야 한다.
+
+Fail-closed 동작은 한계를 유용하게 만든다. 빠진 기능이 완성된 듯한 허구의 숫자로 바뀌는 것을 막는다. 거부 결과는 모델을 확장할 명시적 작업을 남긴다. 숨은 0은 잘못된 근거로 설계 결정을 내리게 한다.
+
+\checkpoint{입력이 빠졌거나 비용 본체가 모델 범위 밖이면 불확실성을 결과에 남긴다.}
+
+\wpsection{Z3}{로드맵: 같은 종단 제품을 더 깊게}
+로드맵은 사용 경로를 유지하면서 해상도를 높인다. Z0와 Z1은 설계 결정과 실제 요청 캡처를 제공한다. Z2는 하드웨어별 비용, 자원 상태, sequence 정책을 더한다. 다음 심화는 물리 source field의 근거를 닫고, 모델·assembly cohort에서 검증을 넓히며, L3 리플레이에 필요한 이벤트 계약을 완성하는 것이다. 각 단계의 사용자는 요청에서 검토 가능한 결과까지 전체 흐름을 계속 실행할 수 있어야 한다.
+
+Stage C는 비용 계획에서 의존성 기반 \code{hat-replay}로 넘어간다. 타입 이벤트 어휘, 순서와 수명 규칙, 전송 의미, 이벤트 사이 join을 확인할 batch gate가 필요하다. DeepEP 경계에서 RDMA 비용을 내기 전에는 표현 가능한 fabric 계층과 독립 전송 근거가 필요하다. Sequence는 블록을 공유·spill·restore할 때도 맞는 admission과 동시성 동작을 닫아야 한다.
+
+최종 제품은 완성된 구성요소 목록이 아니다. source authority, 모델 커버리지, 검증 게이트가 늘수록 보장도 커지는 추적 가능한 설계 루프다. 낮은 fidelity도 결과 등급이 솔직하고 다음 단계가 명확하면 유용하다.
+
+\transition{용어집과 출처 지도에서 이 판에 쓰인 용어와 소스 경계를 확인한다.}
+\checkpoint{근거와 모델 깊이를 함께 늘린다. 게이트보다 약속을 먼저 넓히지 않는다.}
+
+\wpsection{Z3}{용어집과 출처 지도}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}
+\toprule
+용어 & 이 백서에서의 의미 \\
+\midrule
+Hardware twin & HAT 소비자가 쓰는 메모리·연산·링크의 선언 계층 \\
+Invocation & shape, dtype, 속성, provenance를 담은 타입 연산 경계 \\
+Nominal bytes & 모델 장치에서 쓰는 것으로 계산한 용량 \\
+Physical bytes & 캡처 또는 런타임 프로세스가 실제 커밋한 메모리 \\
+Source-closed & 고정된 소스 계약과 명시적 입력으로 모든 파생 항을 결정할 수 있음 \\
+Fail-closed & 미지원 또는 누락 항을 0으로 조용히 바꾸지 않고 드러냄 \\
+Pending experiment & 아직 측정 또는 검증되지 않은 작업의 결과 등급 \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{구현 소스 계열}
+공개 소스 지도는 HAT의 아키텍처, 트윈 schema, 캡처 frontend, 분석 빌더, 자원 및 sequence 상태, 설계 워크벤치, 독립 validation을 포괄한다. 코드 참조에는 HATIR의 \code{mla.py}, \code{moe.py}, \code{deepep.py} builder, board resolver, sequence connector 및 상태 fixture, validation 원장이 포함된다. 고정 revision과 symbol 참조는 guide specification에 기록한다. 이 백서는 계약을 요약하며 소스 코드를 재배포하거나 README를 검증 보고서라고 주장하지 않는다.
+
+\begin{takeaway}{소스와 근거는 다르다}
+소스 파일은 빌더가 도출하도록 작성된 내용을 보여준다. 측정은 이름이 있는 실행에서 일어난 일을 보여준다. 검증 receipt는 어느 검사가 통과했는지 보여준다. 서로 보완할 뿐 대체할 수 없다.
+\end{takeaway}
+
+\end{document}

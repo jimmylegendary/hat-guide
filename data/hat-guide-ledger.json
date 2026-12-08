@@ -1,0 +1,306 @@
+{
+  "schema_version": "hat-guide-public-ledger/v1",
+  "summary": {
+    "VDCasesAll": 64,
+    "VDCasesFullFortyEight": 48,
+    "VDCasesWindowSixteen": 16,
+    "VDDirectOotCases": 36,
+    "VDHttpCases": 12,
+    "VDScaleFactor": 1.0,
+    "VDMakespanMapeAll": 2.0403338043400487,
+    "VDMakespanMapeFullFortyEight": 2.53726623045077,
+    "VDMakespanMapeWindowSixteen": 0.5495365260078855,
+    "VDTtftMapeAll": 8.005872201644978,
+    "VDTpotMapeAll": 2.8378778638022273,
+    "VDLiveHbmMape": 0.5229350746336061,
+    "VDReservedHbmMape": 0.05629649679517205,
+    "VDLiveHbmWorstKvOn": 2.375192475499187,
+    "VDSpearmanRho": 0.9980769230769231,
+    "VDAnchorPairs": 43,
+    "VDDevTwelvePmuWmape": 14.393748972380275,
+    "VDCuptiSpinIncludedWmape": 168.27441186701628,
+    "VDCuptiSpinExcludedWmape": 13.5319,
+    "VDHostWmapeWindowSixteen": 3.822220691485337,
+    "VDHostSchedulerWmapeWindowSixteen": 84.12264598908813,
+    "VDHostSchedulerMapeWindowSixteen": 54.818900652901405,
+    "VDHostWmapeFullThirtySix": 14.992386021238397,
+    "VDHostMapeFullThirtySix": 410.9535636404839,
+    "VDHostWmapeHttpTwelve": 96.075623562325,
+    "VDHttpNonlaunchWmape": 77.02526765389023,
+    "VDHostNonlaunchWmapeFullThirtySix": 58.07877071042614,
+    "VDMlaRankBase": 512,
+    "VDMlaRankVariant": 256,
+    "VDMlaBytesBase": 31104,
+    "VDMlaBytesVariant": 17280,
+    "VDDsePoints": 192,
+    "VDDseComparableGroups": 63,
+    "VDLineageCases": 48,
+    "VDLineageCount": 3,
+    "VDPhysicalGpuCount": 4,
+    "VDRllmPTtftMape": 20.35,
+    "VDRllmPTpotMape": 21.94,
+    "VDRllmPThroughputMape": 10.16,
+    "VDRllmAThroughputMape": 36.01,
+    "VDRllmMuThroughputMape": 22.85,
+    "VDRllmAnalyticalLatencyMapeMin": 27.68,
+    "VDRllmAnalyticalLatencyMapeMax": 40.65
+  },
+  "codesign_a1_pilot": {
+    "baseline_ns": 1528994325,
+    "variant_ns": 1634375843,
+    "delta_ms": 105.381518,
+    "delta_pct": 6.892211192477775,
+    "staged_smem_bytes": 49152
+  },
+  "regime_breakdowns": {
+    "cohorts": [
+      {
+        "count": 4
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "metrics": {
+          "makespan_ns": {
+            "mape_pct": 5.421727218887861
+          }
+        },
+        "concurrency": 64,
+        "execution_mode": "cg_decode",
+        "kv_key": "kv_off",
+        "partition": "Full48"
+      },
+      {
+        "metrics": {
+          "makespan_ns": {
+            "mape_pct": 1.845042545614366
+          }
+        },
+        "execution_mode": "cg_decode",
+        "concurrency": 64,
+        "kv_key": "kv_on",
+        "partition": "Full48"
+      },
+      {
+        "concurrency": 1
+      },
+      null,
+      {
+        "concurrency": 4
+      },
+      null,
+      null,
+      null,
+      {
+        "metrics": {
+          "makespan_ns": {
+            "mape_pct": 1.8169742448860984
+          }
+        },
+        "execution_mode": "eager",
+        "concurrency": 64,
+        "kv_key": "kv_off",
+        "partition": "Full48"
+      },
+      {
+        "metrics": {
+          "makespan_ns": {
+            "mape_pct": 1.9201642475978327
+          }
+        },
+        "execution_mode": "eager",
+        "concurrency": 64,
+        "kv_key": "kv_on",
+        "partition": "Full48"
+      }
+    ]
+  },
+  "state_scaling_laws": {
+    "curves": {
+      "hybrid_gdn_moe": {
+        "tokens_per_page": 528,
+        "aligned_page_bytes": 21626880,
+        "active_recurrent_bytes": 16097280
+      }
+    }
+  },
+  "stage_b1": {
+    "summary_slices": {
+      "all_28": {
+        "case_count": 28,
+        "makespan": {
+          "v51_mape_pct": 410.7146,
+          "v52_mape_pct": 23.2562
+        },
+        "dev12_wmape": {
+          "v51_mean_wmape_pct": 65.5012,
+          "v52_mean_wmape_pct": 40.7245
+        },
+        "host_6stage_wmape": {
+          "v51_pooled_pct": 39.579,
+          "v52_pooled_pct": 38.8316
+        },
+        "live_hbm": {
+          "v51_mape_pct": 6.623,
+          "v52_mape_pct": 6.6495
+        },
+        "ttft": {
+          "v51_mape_pct": 788.662,
+          "v52_mape_pct": 38.395
+        },
+        "tpot": {
+          "v51_mape_pct": 431.9843,
+          "v52_mape_pct": 26.3774
+        },
+        "sign_cancellation_count": {
+          "v51": 5,
+          "v52": 4
+        }
+      },
+      "by_assembly_x_lineage": {
+        "l40s-pcie-4gpu-v5__Meta-Llama-3.1-8B-Instruct": {
+          "host_6stage_wmape": {
+            "v52_pooled_pct": 104.0342
+          },
+          "makespan": {
+            "v51_mape_pct": 37.8863,
+            "v52_mape_pct": 36.5394
+          },
+          "case_count": 4
+        },
+        "a100-sxm4-80gb-1gpu-v5__DeepSeek-V2-Lite": {
+          "makespan": {
+            "v51_mape_pct": 1485.6552,
+            "v52_mape_pct": 14.9823
+          },
+          "case_count": 4
+        },
+        "a100-sxm4-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct": {
+          "makespan": {
+            "v51_mape_pct": 18.4682,
+            "v52_mape_pct": 18.4682
+          },
+          "case_count": 4
+        },
+        "h100-pcie-80gb-1gpu-v5__DeepSeek-V2-Lite": {
+          "makespan": {
+            "v51_mape_pct": 751.447,
+            "v52_mape_pct": 26.5548
+          },
+          "case_count": 4
+        },
+        "h100-pcie-80gb-1gpu-v5__Meta-Llama-3.1-8B-Instruct": {
+          "makespan": {
+            "v51_mape_pct": 24.2786,
+            "v52_mape_pct": 24.2786
+          },
+          "case_count": 4
+        },
+        "l40s-pcie-4gpu-v5__DeepSeek-V2-Lite": {
+          "makespan": {
+            "v51_mape_pct": 529.1939,
+            "v52_mape_pct": 14.5693
+          },
+          "case_count": 4
+        },
+        "l40s-pcie-4gpu-v5__Qwen3.6-35B-A3B": {
+          "makespan": {
+            "v51_mape_pct": 28.0729,
+            "v52_mape_pct": 27.4011
+          },
+          "case_count": 4
+        }
+      }
+    },
+    "h100_pre_startup_vram_diagnostic": {
+      "all_28cases_reference_comparison": {
+        "diagnostic_orphan_ncu_excess_removed_live_hbm_mape_v52_pct": 2.6052,
+        "diagnostic_pure_vllm_live_hbm_mape_v52_pct": 2.6046
+      },
+      "h100_8cases_summary": {
+        "orphan_ncu_excess_removed_mape_v52_pct": 2.3749,
+        "pure_vllm_process_mape_v52_pct": 2.3727
+      },
+      "cases": [
+        {
+          "pre_startup_occupied_gib": 5.17
+        },
+        null,
+        null,
+        null,
+        {
+          "pre_startup_occupied_gib": 5.16
+        }
+      ]
+    },
+    "pcie_host_dram_spill": {
+      "summary": {
+        "v51_unnegotiated_combined_mape_pct": 30.0604,
+        "v52_host_negotiated_combined_mape_pct": 15.1336,
+        "entry_count": 12,
+        "direction_count": 24
+      },
+      "entries": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "observed": {
+            "observed_spill_gbps": 28.512508,
+            "observed_restore_gbps": 27.692852
+          }
+        },
+        null,
+        null,
+        {
+          "observed": {
+            "observed_spill_gbps": 28.653299,
+            "observed_restore_gbps": 27.873054
+          }
+        }
+      ]
+    },
+    "temporal_causality": {
+      "prediction_precedes_vm_seconds": 3860.328
+    },
+    "concurrency_counts": {
+      "1": 7,
+      "16": 14,
+      "64": 7
+    },
+    "audit": {
+      "tally_60_items": {
+        "FIXED": 56,
+        "PARTIAL": 2,
+        "OPEN": 2
+      },
+      "canonical_4xa100_72case_non_regression": {
+        "zero_bit_sections": {
+          "kpi_gates": true,
+          "cases": true
+        },
+        "full_file_exact_match": false
+      }
+    },
+    "pcie_gen4_x16_raw_line_bandwidth_gbps": {
+      "gbps": 31.50769230769231
+    },
+    "driver_baseline_gib": 0.4100000001490116,
+    "unobserved_cells": [
+      {
+        "assembly_id": "a100-sxm4-80gb-1gpu-v5",
+        "model_short_name": "Qwen3.6-35B-A3B",
+        "status": "unobserved"
+      },
+      {
+        "assembly_id": "h100-pcie-80gb-1gpu-v5",
+        "model_short_name": "Qwen3.6-35B-A3B",
+        "status": "unobserved"
+      }
+    ]
+  }
+}
