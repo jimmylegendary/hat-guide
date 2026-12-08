@@ -3,7 +3,7 @@
 \begin{enumerate}
 \item Platform에서 장치를 선택하고 AttentionBackend와 CustomOp로 연산을 연결한다. KVConnector는 스케줄러와 워커가 옮길 블록을 전달한다. Meta에서 BF16 형상 [2, 128]을 캡처하면 논리 크기는 2 × 128 × 2 = 512 B이고 물리 GPU 할당은 0 B다.
 \item 손계산에서 호스트가 8 µs에 준비되고 장치가 11 µs에 비며 커널이 5 µs 걸린다고 두자. 시작은 max(8, 11) = 11 µs, 종료는 16 µs다. 호스트 완료를 6 µs로 당겨도 종료는 16 µs다.
-\item 두 번째 호출의 호스트 준비가 19 µs이고 장치 비용이 4 µs라면 max(19, 16) + 4 = 23 µs다. 장치는 3 µs 동안 비어 있다. 호스트 단계를 합산할 때 이 노출 구간을 표시한다.
+\item 두 번째 호출의 호스트 준비가 19 µs이고 장치 비용이 4 µs라면 max(19, 16) + 4 = 23 µs다. 장치는 3 µs 동안 비어 있다. 호스트 단계별 시간을 합산할 때는 이 대기 구간을 따로 표시한다.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{llll}\toprule
@@ -15,8 +15,8 @@ B & 19 & 16 & 23\\
 \wpsection{Z3}{L2 잔여량과 링크 상한}
 \begin{enumerate}
 \item 트윈의 capacity\_bytes는 바이트 단위 용량이고 instances 또는 count는 병렬 유닛 수다. bandwidth\_bps는 이 예제에서 초당 바이트, clock\_hz는 초당 사이클을 준다. 대역폭과 용량은 서로 다른 항에 대입한다.
-\item 영구 L2 예산은 max(0, L2 $-$ SM 수 × 스케줄러 수 × 로컬 예산)이다. 표의 KiB를 1024로 나눠 MiB로 바꾼 뒤 뺀다. AD102에서는 96 $-$ 55.46875 = 40.53125 MiB가 남는다. GA100과 GH100에서는 예약분이 L2보다 커서 0 B다.
-\item Gen4 ×16의 인코딩 후 선로 상한은 16 GT/s × 16 × (128/130) ÷ 8 = \VDLineRate{} GB/s다. H100의 관측 D2H 하단 \VDSpillLow{} GB/s를 이 값으로 나누면 약 90.5\%다. Gen5 ×8도 같은 급의 상한을 갖는다. 처리량만으로 협상 토폴로지를 식별할 수 없다.
+\item 영구 L2 예산은 max(0, L2 $-$ SM 수 × 스케줄러 수 × 로컬 예산)이다. 표의 KiB를 1024로 나눠 MiB로 바꾼 뒤 뺀다. AD102에서는 96 $-$ 55.46875 = 40.53125 MiB(42,500,096 B)가 남는다. GA100과 GH100에서는 예약분이 L2보다 커서 0 B다.
+\item Gen4 ×16의 인코딩 후 선로 상한은 16 GT/s × 16 × (128/130) ÷ 8 = \VDLineRate{} GB/s다. H100의 관측 D2H 하단 \VDSpillLow{} GB/s를 이 값으로 나누면 약 90.5\%다. Gen5 ×8도 같은 급의 상한을 갖는다. 처리량만으로 협상 토폴로지를 식별할 수 없다. H100의 전송 방향별 관측 8건에서 전송 시간 MAPE는 v5.1의 55.08\%에서 협상된 링크를 반영한 v5.2의 10.30\%로 줄었다.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{llll}\toprule
@@ -61,9 +61,9 @@ deepep.py & — & —\\
 \wpsection{Z3}{비교 대상을 고정하고 잔차를 읽기}
 \begin{enumerate}
 \item 동일 도착·프롬프트·세션·장치 조건 안에서 예시 후보 A=(10 ms, 8 GiB), B=(12 ms, 9 GiB), C=(9 ms, 10 GiB)를 비교한다. 지연과 메모리가 모두 작을수록 좋다면 A는 B를 지배한다. A와 C는 하나씩 유리해 둘 다 frontier에 남는다.
-\item 12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10$^6$으로 나누면 +\VDPilotDelta{} ms다. 부호는 느려졌음을 뜻한다. 각 요인의 기여에는 단일 변경 두 조건이 더 필요하다.
+\item 12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10$^6$으로 나누면 +\VDPilotDelta{} ms다. 부호는 느려졌음을 뜻한다. 각 변경의 기여를 구하려면 브리지만 바꾼 경우와 SMEM만 바꾼 경우를 각각 비교해야 한다.
 \item L1 논리 바이트 보존 오차는 0.00\%다. 4×A100 물리 \VDCasesAll{}건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B.1은 같은 \VDTransferCases{}건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다.
-\item 공식 Live HBM에는 시작 시 점유가 포함된다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 \VDProcessAll{}\% (약 2.60\%)다. 동일 모집단에서도 분모를 바꾸면 평가가 달라진다.
+\item Stage B.1 전체 28건의 공식 Live HBM 오차는 기동 시점의 점유량을 포함해 6.65\%다. H100에서 고아 프로파일러의 초과 점유분만 빼면 전체 평균은 2.6052\%(약 2.61\%)다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 \VDProcessAll{}\% (약 2.60\%)다. H100 8건만 모으면 두 진단의 평균은 각각 2.3749\%와 2.3727\%다.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{lll}\toprule

@@ -12,8 +12,8 @@ EXAMPLES = {
              "Platform selects the device. AttentionBackend and CustomOp route operations. KVConnector conveys block transfers between scheduler and worker. Capturing a BF16 [2, 128] shape on Meta records 2 × 128 × 2 = 512 logical bytes with 0 B allocated on the GPU."),
             ("손계산에서 호스트가 8 µs에 준비되고 장치가 11 µs에 비며 커널이 5 µs 걸린다고 두자. 시작은 max(8, 11) = 11 µs, 종료는 16 µs다. 호스트 완료를 6 µs로 당겨도 종료는 16 µs다.",
              "For a worked trace, let the host be ready at 8 µs, the device free at 11 µs and the kernel cost 5 µs. Start at max(8, 11) = 11 µs and finish at 16 µs. Finishing host work at 6 µs still gives 16 µs."),
-            ("두 번째 호출의 호스트 준비가 19 µs이고 장치 비용이 4 µs라면 max(19, 16) + 4 = 23 µs다. 장치는 3 µs 동안 비어 있다. 호스트 단계를 합산할 때 이 노출 구간을 표시한다.",
-             "If the next call is ready at 19 µs and costs 4 µs on the device, it finishes at max(19, 16) + 4 = 23 µs. The device idles for 3 µs. Mark this exposed interval when interpreting host-stage totals.")
+            ("두 번째 호출의 호스트 준비가 19 µs이고 장치 비용이 4 µs라면 max(19, 16) + 4 = 23 µs다. 장치는 3 µs 동안 비어 있다. 호스트 단계별 시간을 합산할 때는 이 대기 구간을 따로 표시한다.",
+             "If the next call is ready at 19 µs and costs 4 µs on the device, it finishes at max(19, 16) + 4 = 23 µs. The device idles for 3 µs. When reading the host-stage totals, mark the interval the device spent waiting.")
         ],
         [("호출", "Call"), ("Host ready (µs)", "Host ready (µs)"), ("Device free (µs)", "Device free (µs)"), ("Finish (µs)", "Finish (µs)")],
         [("A", "8", "11", "16"), ("B", "19", "16", "23")]),
@@ -22,10 +22,10 @@ EXAMPLES = {
         [
             ("트윈의 capacity_bytes는 바이트 단위 용량이고 instances 또는 count는 병렬 유닛 수다. bandwidth_bps는 이 예제에서 초당 바이트, clock_hz는 초당 사이클을 준다. 대역폭과 용량은 서로 다른 항에 대입한다.",
              "The twin declares capacity_bytes in bytes and instances or count as parallel multiplicity. Here bandwidth_bps supplies bytes per second and clock_hz supplies cycles per second. Capacity and bandwidth enter different terms."),
-            ("영구 L2 예산은 max(0, L2 − SM 수 × 스케줄러 수 × 로컬 예산)이다. 표의 KiB를 1024로 나눠 MiB로 바꾼 뒤 뺀다. AD102에서는 96 − 55.46875 = 40.53125 MiB가 남는다. GA100과 GH100에서는 예약분이 L2보다 커서 0 B다.",
-             "Budget persistent L2 as max(0, L2 − SMs × schedulers × local allowance). Divide KiB by 1024 before subtracting from MiB. AD102 leaves 96 − 55.46875 = 40.53125 MiB. GA100 and GH100 reserve more than their available L2, leaving 0 B."),
-            ("Gen4 ×16의 인코딩 후 선로 상한은 16 GT/s × 16 × (128/130) ÷ 8 = [[VDLineRate]] GB/s다. H100의 관측 D2H 하단 [[VDSpillLow]] GB/s를 이 값으로 나누면 약 90.5%다. Gen5 ×8도 같은 급의 상한을 갖는다. 처리량만으로 협상 토폴로지를 식별할 수 없다.",
-             "For Gen4 ×16 the encoded line ceiling is 16 GT/s × 16 × (128/130) ÷ 8 = [[VDLineRate]] GB/s. Divide the lower observed H100 D2H rate of [[VDSpillLow]] GB/s by that ceiling to get about 90.5%. Gen5 ×8 has the same line-rate class. Payload throughput alone cannot identify the negotiated topology.")
+            ("영구 L2 예산은 max(0, L2 − SM 수 × 스케줄러 수 × 로컬 예산)이다. 표의 KiB를 1024로 나눠 MiB로 바꾼 뒤 뺀다. AD102에서는 96 − 55.46875 = 40.53125 MiB(42,500,096 B)가 남는다. GA100과 GH100에서는 예약분이 L2보다 커서 0 B다.",
+             "Budget persistent L2 as max(0, L2 − SMs × schedulers × local allowance). Divide KiB by 1024 before subtracting from MiB. AD102 leaves 96 − 55.46875 = 40.53125 MiB (42,500,096 B). GA100 and GH100 reserve more than their available L2, leaving 0 B."),
+            ("Gen4 ×16의 인코딩 후 선로 상한은 16 GT/s × 16 × (128/130) ÷ 8 = [[VDLineRate]] GB/s다. H100의 관측 D2H 하단 [[VDSpillLow]] GB/s를 이 값으로 나누면 약 90.5%다. Gen5 ×8도 같은 급의 상한을 갖는다. 처리량만으로 협상 토폴로지를 식별할 수 없다. H100의 전송 방향별 관측 8건에서 전송 시간 MAPE는 v5.1의 55.08%에서 협상된 링크를 반영한 v5.2의 10.30%로 줄었다.",
+             "For Gen4 ×16 the encoded line ceiling is 16 GT/s × 16 × (128/130) ÷ 8 = [[VDLineRate]] GB/s. Divide the lower observed H100 D2H rate of [[VDSpillLow]] GB/s by that ceiling to get about 90.5%. Gen5 ×8 has the same line-rate class. Payload throughput alone cannot identify the negotiated topology. Across the 8 directional observations on H100, transfer-time MAPE fell from 55.08% in v5.1 to 10.30% in v5.2 with the negotiated link.")
         ],
         [("트윈", "Twin"), ("L2 (MiB)", "L2 (MiB)"), ("예약 (KiB)", "Reserved (KiB)"), ("잔여", "Residual")],
         [("AD102","96","142 × 4 × 100","40.53125 MiB"),("GA100","40","108 × 4 × 164","0 B"),("GH100 PCIe","50","114 × 4 × 228","0 B")]),
@@ -62,12 +62,12 @@ EXAMPLES = {
         [
             ("동일 도착·프롬프트·세션·장치 조건 안에서 예시 후보 A=(10 ms, 8 GiB), B=(12 ms, 9 GiB), C=(9 ms, 10 GiB)를 비교한다. 지연과 메모리가 모두 작을수록 좋다면 A는 B를 지배한다. A와 C는 하나씩 유리해 둘 다 frontier에 남는다.",
              "Within identical arrivals, prompts, sessions and device conditions, take illustrative candidates A=(10 ms, 8 GiB), B=(12 ms, 9 GiB) and C=(9 ms, 10 GiB). Minimizing both quantities eliminates B because A dominates it. A and C each win one axis and both survive."),
-            ("12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10⁶으로 나누면 +[[VDPilotDelta]] ms다. 부호는 느려졌음을 뜻한다. 각 요인의 기여에는 단일 변경 두 조건이 더 필요하다.",
-             "The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10⁶ to obtain +[[VDPilotDelta]] ms. The sign means slower. Two single-intervention cells are needed to separate the effects."),
+            ("12/02-A1은 브리지와 SMEM을 함께 바꿨다. 원장 ns의 차를 10⁶으로 나누면 +[[VDPilotDelta]] ms다. 부호는 느려졌음을 뜻한다. 각 변경의 기여를 구하려면 브리지만 바꾼 경우와 SMEM만 바꾼 경우를 각각 비교해야 한다.",
+             "The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10⁶ to obtain +[[VDPilotDelta]] ms. The positive sign means the simulated run took longer. To separate the effects, repeat the comparison once with only the bridge change and once with only the SMEM change."),
             ("L1 논리 바이트 보존 오차는 0.00%다. 4×A100 물리 [[VDCasesAll]]건에서는 케이스별 절대 백분율 오차를 평균한다. 별도 72건 정준 회귀는 KPI·cases 구획의 0-bit 차이를 확인한다. Stage B.1은 같은 [[VDTransferCases]]건에서 v5.1 사전예측과 v5.2 사후수리를 각각 비교한다.",
              "L1 logical byte conservation has 0.00% error. Physical MAPE on [[VDCasesAll]] cases on 4×A100 averages per-case absolute percentage errors. A separate 72-case regression checks zero-bit differences in KPI and cases sections. Stage B.1 compares v5.1 blind prediction and v5.2 post-observation repair on the same [[VDTransferCases]] cases."),
-            ("공식 Live HBM에는 시작 시 점유가 포함된다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 [[VDProcessAll]]% (약 2.60%)다. 동일 모집단에서도 분모를 바꾸면 평가가 달라진다.",
-             "Official Live HBM includes startup occupancy. Replacing H100 observations with vLLM process memory and averaging across all cases gives [[VDProcessAll]]% (about 2.60%). A changed reference changes the reported error even on identical cases.")
+            ("Stage B.1 전체 28건의 공식 Live HBM 오차는 기동 시점의 점유량을 포함해 6.65%다. H100에서 고아 프로파일러의 초과 점유분만 빼면 전체 평균은 2.6052%(약 2.61%)다. H100 관측을 vLLM 프로세스 기준으로 바꿔 전체 평균을 다시 구하면 [[VDProcessAll]]% (약 2.60%)다. H100 8건만 모으면 두 진단의 평균은 각각 2.3749%와 2.3727%다.",
+             "Across all 28 Stage B.1 cases, official Live HBM MAPE is 6.65% with startup occupancy included. Removing excess orphan-profiler occupancy on H100 gives 2.6052% (about 2.61%) across those same cases. Replacing H100 observations with vLLM process memory and averaging across all cases gives [[VDProcessAll]]% (about 2.60%). Restricted to the eight H100 cases, the same diagnostics give 2.3749% and 2.3727%, respectively.")
         ],
         [("모집단","Population"),("Live HBM MAPE (%)","Live HBM MAPE (%)"),("Makespan MAPE (%)","Makespan MAPE (%)")],
         [("4×A100","[[VDLiveHbmMape]]","[[VDMakespanMapeAll]]"),("B.1 v5.1","[[VDBlindHbm]]","[[VDBlindSpan]]"),("B.1 v5.2","[[VDRepairHbm]]","[[VDRepairSpan]]")])

@@ -12741,7 +12741,7 @@
       "id": "fig6-intervention",
       "title": "Figure 6 · MLA rank and intervention",
       "section": "Evidence figure",
-      "notes": "Figure 6 · MLA rank and intervention. MLA state changes and the A1 bridge/kernel intervention are different quantities.\n\nMLA rank 512→256; bytes 31104→17280. A1 changes bridge latency and 49152 B staged SMEM together. Combined simulated makespan delta: +105.38 ms; not physical.\n\nMLA rank/byte values describe a source-bound model variation. The 12/02-A1 pilot changes bridge block latency and staged shared memory together, moving simulated makespan from baseline to the joint setting. Since both changed, it does not isolate either effect.\n\nWhich simultaneous changes cannot be claimed as a single cause?\n\nDo not attribute +105.38 ms to SMEM alone.\n\nFigure 7 separates Stage B.1 repair from the regression gate.",
+      "notes": "Figure 6 · MLA rank and intervention. MLA state changes and the A1 bridge/kernel intervention are different quantities.\n\nMLA rank 512→256; bytes 31104→17280. A1 changes bridge latency and 49152 B staged SMEM together. Combined simulated makespan delta: +105.38 ms; not physical.\n\nThe MLA byte counts follow from the rank in the model. In the 12/02-A1 simulation, the bridge block latency and staged shared memory changed together. The difference in makespan from the baseline therefore measures their combined effect.\n\nWhich comparisons would isolate the contributions of the bridge and SMEM changes?\n\nDo not attribute +105.38 ms to SMEM alone.\n\nFigure 7 separates Stage B.1 repair from the regression gate.",
       "citations": [
         {
           "id": "ledger",

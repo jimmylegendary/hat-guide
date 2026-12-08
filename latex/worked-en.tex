@@ -3,7 +3,7 @@
 \begin{enumerate}
 \item Platform selects the device. AttentionBackend and CustomOp route operations. KVConnector conveys block transfers between scheduler and worker. Capturing a BF16 [2, 128] shape on Meta records 2 × 128 × 2 = 512 logical bytes with 0 B allocated on the GPU.
 \item For a worked trace, let the host be ready at 8 µs, the device free at 11 µs and the kernel cost 5 µs. Start at max(8, 11) = 11 µs and finish at 16 µs. Finishing host work at 6 µs still gives 16 µs.
-\item If the next call is ready at 19 µs and costs 4 µs on the device, it finishes at max(19, 16) + 4 = 23 µs. The device idles for 3 µs. Mark this exposed interval when interpreting host-stage totals.
+\item If the next call is ready at 19 µs and costs 4 µs on the device, it finishes at max(19, 16) + 4 = 23 µs. The device idles for 3 µs. When reading the host-stage totals, mark the interval the device spent waiting.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{llll}\toprule
@@ -15,8 +15,8 @@ B & 19 & 16 & 23\\
 \wpsection{Z3}{Residual L2 and the link ceiling}
 \begin{enumerate}
 \item The twin declares capacity\_bytes in bytes and instances or count as parallel multiplicity. Here bandwidth\_bps supplies bytes per second and clock\_hz supplies cycles per second. Capacity and bandwidth enter different terms.
-\item Budget persistent L2 as max(0, L2 $-$ SMs × schedulers × local allowance). Divide KiB by 1024 before subtracting from MiB. AD102 leaves 96 $-$ 55.46875 = 40.53125 MiB. GA100 and GH100 reserve more than their available L2, leaving 0 B.
-\item For Gen4 ×16 the encoded line ceiling is 16 GT/s × 16 × (128/130) ÷ 8 = \VDLineRate{} GB/s. Divide the lower observed H100 D2H rate of \VDSpillLow{} GB/s by that ceiling to get about 90.5\%. Gen5 ×8 has the same line-rate class. Payload throughput alone cannot identify the negotiated topology.
+\item Budget persistent L2 as max(0, L2 $-$ SMs × schedulers × local allowance). Divide KiB by 1024 before subtracting from MiB. AD102 leaves 96 $-$ 55.46875 = 40.53125 MiB (42,500,096 B). GA100 and GH100 reserve more than their available L2, leaving 0 B.
+\item For Gen4 ×16 the encoded line ceiling is 16 GT/s × 16 × (128/130) ÷ 8 = \VDLineRate{} GB/s. Divide the lower observed H100 D2H rate of \VDSpillLow{} GB/s by that ceiling to get about 90.5\%. Gen5 ×8 has the same line-rate class. Payload throughput alone cannot identify the negotiated topology. Across the 8 directional observations on H100, transfer-time MAPE fell from 55.08\% in v5.1 to 10.30\% in v5.2 with the negotiated link.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{llll}\toprule
@@ -61,9 +61,9 @@ Tokens & Dense GQA & Hybrid & MLA 512\\\midrule
 \wpsection{Z3}{Freeze a cohort and interpret its residuals}
 \begin{enumerate}
 \item Within identical arrivals, prompts, sessions and device conditions, take illustrative candidates A=(10 ms, 8 GiB), B=(12 ms, 9 GiB) and C=(9 ms, 10 GiB). Minimizing both quantities eliminates B because A dominates it. A and C each win one axis and both survive.
-\item The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10$^6$ to obtain +\VDPilotDelta{} ms. The sign means slower. Two single-intervention cells are needed to separate the effects.
+\item The 12/02-A1 pilot changed the bridge and SMEM together. Subtract baseline ns from joint ns, then divide by 10$^6$ to obtain +\VDPilotDelta{} ms. The positive sign means the simulated run took longer. To separate the effects, repeat the comparison once with only the bridge change and once with only the SMEM change.
 \item L1 logical byte conservation has 0.00\% error. Physical MAPE on \VDCasesAll{} cases on 4×A100 averages per-case absolute percentage errors. A separate 72-case regression checks zero-bit differences in KPI and cases sections. Stage B.1 compares v5.1 blind prediction and v5.2 post-observation repair on the same \VDTransferCases{} cases.
-\item Official Live HBM includes startup occupancy. Replacing H100 observations with vLLM process memory and averaging across all cases gives \VDProcessAll{}\% (about 2.60\%). A changed reference changes the reported error even on identical cases.
+\item Across all 28 Stage B.1 cases, official Live HBM MAPE is 6.65\% with startup occupancy included. Removing excess orphan-profiler occupancy on H100 gives 2.6052\% (about 2.61\%) across those same cases. Replacing H100 observations with vLLM process memory and averaging across all cases gives \VDProcessAll{}\% (about 2.60\%). Restricted to the eight H100 cases, the same diagnostics give 2.3749\% and 2.3727\%, respectively.
 \end{enumerate}
 \begin{center}\small
 \begin{tabular}{lll}\toprule

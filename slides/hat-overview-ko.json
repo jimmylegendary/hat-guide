@@ -12741,7 +12741,7 @@
       "id": "fig6-intervention",
       "title": "Figure 6 · MLA rank과 intervention",
       "section": "증거 그림",
-      "notes": "Figure 6 · MLA rank과 intervention. MLA state change와 A1 bridge/kernel intervention은 다른 종류의 값이다.\n\nMLA rank 512→256; bytes 31104→17280. A1 changes bridge latency and 49152 B staged SMEM together. Combined simulated makespan delta: +105.38 ms; not physical.\n\nMLA rank/byte values describe a source-bound model variation. The 12/02-A1 pilot changes bridge block latency and staged shared memory together, moving simulated makespan from baseline to the joint setting. Because both changed, the result does not isolate either effect.\n\n동시에 바뀐 변수 중 무엇을 단일 원인으로 말할 수 없는가?\n\n+105.38 ms를 SMEM alone에 귀속하지 않는다.\n\nFigure 7은 Stage B.1 repair와 regression gate를 분리한다.",
+      "notes": "Figure 6 · MLA rank과 intervention. MLA state change와 A1 bridge/kernel intervention은 다른 종류의 값이다.\n\nMLA rank 512→256; bytes 31104→17280. A1 changes bridge latency and 49152 B staged SMEM together. Combined simulated makespan delta: +105.38 ms; not physical.\n\nMLA 표의 바이트 수는 모델에서 선택한 rank에 따라 달라진다. 12/02-A1에서 비교한 값은 시뮬레이션 실행 시간이다. 브리지 블록 지연과 staged SMEM을 함께 바꿨으므로 기준 실행과의 차이에는 두 변경의 효과가 함께 들어 있다.\n\n브리지와 SMEM의 기여를 각각 구하려면 어떤 비교가 더 필요한가?\n\n+105.38 ms를 SMEM alone에 귀속하지 않는다.\n\nFigure 7은 Stage B.1 repair와 regression gate를 분리한다.",
       "citations": [
         {
           "id": "ledger",
@@ -13520,7 +13520,7 @@
       "id": "fig8-pcie",
       "title": "Figure 8 · PCIe와 HBM",
       "section": "증거 그림",
-      "notes": "Figure 8 · PCIe와 HBM. spill 방향률과 official/diagnostic Live HBM은 별도 측정 정의다.\n\n12 cases / 24 directions; MAPE 30.06%→15.13%. D2H 28.51–28.65, H2D 27.69–27.87 GB/s; line ceiling 31.508. Official HBM 6.6230→6.6495%; diagnostics orphan 2.6052/2.3749, vLLM-only 2.6046/2.3727%.\n\nTwelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling, not as if they were identical. Official Live HBM retains startup occupancy. The orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors.\n\n공식 HBM과 진단 HBM은 각각 어떤 분모를 사용했는가?\n\nPCIe payload는 HBF latency를 보정하지 않는다.\n\n마지막으로 오늘의 claim ceiling과 다음 실험을 요약한다.",
+      "notes": "Figure 8 · PCIe와 HBM. spill 방향률과 official/diagnostic Live HBM은 별도 측정 정의다.\n\n12 cases / 24 directions; MAPE 30.06%→15.13%. D2H 28.51–28.65, H2D 27.69–27.87 GB/s; line ceiling 31.508. Official HBM 6.6230→6.6495%; diagnostics orphan 2.6052/2.3749, vLLM-only 2.6046/2.3727%.\n\n스필 12건에서 전송 방향을 나누면 관측값은 24개다. 관측한 페이로드 처리량을 Gen4 x16의 선로 상한과 비교한다. 공식 Live HBM에는 기동 시점의 점유량도 들어간다. 두 진단에서는 H100의 관측값만 교체한 뒤 전체 오차를 다시 계산한다. 하나는 고아 프로파일러의 초과 점유분을 빼고 다른 하나는 vLLM 프로세스의 점유량만 센다.\n\n공식 HBM과 진단 HBM은 각각 어떤 분모를 사용했는가?\n\nPCIe payload는 HBF latency를 보정하지 않는다.\n\n마지막으로 오늘의 claim ceiling과 다음 실험을 요약한다.",
       "citations": [
         {
           "id": "ledger",

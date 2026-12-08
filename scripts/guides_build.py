@@ -29,7 +29,7 @@ GUIDES = {
         "ko": {
             "title": "런타임: vLLM에서 HATIR까지",
             "kicker": "기술 가이드 01 · 실행 경로",
-            "lead": "HAT은 vLLM의 모델 실행 흐름을 바꾸지 않고 관측한 연산을 하드웨어 트윈과 비용 계약에 연결합니다.",
+            "lead": "vLLM이 모델을 실행하면 HAT은 각 연산을 관측합니다. 그 연산을 하드웨어 트윈과 비용 계약에 연결하는 경로를 따라가 봅니다.",
             "image_alt": "소프트웨어 연산과 하드웨어 트윈이 계층별로 연결되는 그림",
             "image_caption": "운영 스택과 하드웨어 트윈이 계약을 통해 만납니다.",
             "image_limit": "단순화 한계: 그림은 프로세스 경계와 캡처 시점을 생략하며, 실제 GPU 실행을 뜻하지 않습니다.",
@@ -86,7 +86,7 @@ GUIDES = {
         "en": {
             "title": "Runtime: From vLLM to HATIR",
             "kicker": "Technical guide 01 · Execution path",
-            "lead": "HAT connects the operators observed in vLLM’s model flow to a hardware twin and cost contract without replacing vLLM.",
+            "lead": "As vLLM runs a model, HAT observes its operators. Follow one operator from the runtime to its hardware twin and cost contract.",
             "image_alt": "Software operators connected to a hardware twin through layered contracts",
             "image_caption": "The serving stack meets the hardware twin through explicit contracts.",
             "image_limit": "Simplification limit: the diagram omits process boundaries and capture timing; it does not depict GPU execution.",
@@ -146,7 +146,7 @@ GUIDES = {
         "ko": {
             "title": "하드웨어: 트윈과 협상된 링크",
             "kicker": "기술 가이드 02 · 자원 계약",
-            "lead": "HAT의 하드웨어 트윈은 부품·메모리 계층·실행 대상을 선언합니다. 비용 모델은 선언된 물리와 협상 결과를 입력으로 받습니다.",
+            "lead": "HAT의 하드웨어 트윈은 부품·메모리 계층·실행 대상을 선언합니다. 비용 모델은 트윈에 기록된 물리 특성과 실제 링크 협상 결과를 함께 사용합니다.",
             "image_alt": "가속기 연산부와 HBM, L2, 호스트 메모리 계층",
             "image_caption": "트윈은 메모리와 실행 계층을 관계로 나타냅니다.",
             "image_limit": "단순화 한계: 실제 보드 배선·NUMA 토폴로지·런타임 관측값은 생략했습니다.",
@@ -203,7 +203,7 @@ GUIDES = {
         "en": {
             "title": "Hardware: Twins and negotiated links",
             "kicker": "Technical guide 02 · Resource contract",
-            "lead": "A HAT hardware twin declares components, memory tiers, and execution targets. Cost models consume those declarations and negotiated link facts.",
+            "lead": "A HAT hardware twin declares components, memory tiers, and execution targets. The cost model uses those hardware properties along with the negotiated link settings.",
             "image_alt": "Accelerator compute with HBM, L2, and host-memory tiers",
             "image_caption": "The twin describes memory and execution tiers as a connected structure.",
             "image_limit": "Simplification limit: board wiring, NUMA topology, and runtime observations are omitted.",
@@ -263,7 +263,7 @@ GUIDES = {
         "ko": {
             "title": "커널: 타일에서 비용까지",
             "kicker": "기술 가이드 03 · HATIR L2",
-            "lead": "HATIR는 연산 타일과 메모리 경계를 통해 분석 비용을 도출합니다. 같은 커널 호출에서 데이터 재사용과 계산량을 함께 설명합니다.",
+            "lead": "HATIR가 커널 호출 하나의 비용을 계산하는 과정을 살펴봅니다. 타일마다 필요한 연산량과 메모리 계층 사이에서 재사용하는 데이터를 추적합니다.",
             "image_alt": "넓은 분석 수준에서 커널 경로와 비용 상세로 좁혀지는 흐름",
             "image_caption": "커널 분석은 호출 의미와 계층별 이동을 연결합니다.",
             "image_limit": "단순화 한계: 그림은 특정 커널의 occupancy, launch, synchronization 세부를 나타내지 않습니다.",
@@ -321,7 +321,7 @@ GUIDES = {
         "en": {
             "title": "Kernels: From tiles to cost",
             "kicker": "Technical guide 03 · HATIR L2",
-            "lead": "HATIR derives analytical cost through operator tiles and memory boundaries, explaining reuse and work from the same kernel call.",
+            "lead": "Follow one kernel call through HATIR’s cost model. For each tile, trace the work it performs and the data it reuses across memory levels.",
             "image_alt": "A flow that narrows from broad analysis levels into kernel and cost detail",
             "image_caption": "Kernel analysis connects operator meaning to tier-by-tier movement.",
             "image_limit": "Simplification limit: the diagram omits kernel-specific occupancy, launch, and synchronization details.",
@@ -382,7 +382,7 @@ GUIDES = {
         "ko": {
             "title": "상태: KV, GDN, 공유와 스필",
             "kicker": "기술 가이드 04 · 시퀀스 상태",
-            "lead": "시퀀스 상태의 크기와 생명주기를 구분하면 공유 prefix, 하이브리드 캐시, 선점, 느린 tier 이동을 과장 없이 설명할 수 있습니다.",
+            "lead": "시퀀스 상태가 차지하는 바이트 수와 메모리에 머무는 시간을 따로 추적합니다. prefix 공유, 하이브리드 캐시, 선점, 느린 계층으로의 이동에서 이 두 값이 어떻게 달라지는지 살펴봅니다.",
             "image_alt": "공유 상태와 계층 메모리의 배치 관계",
             "image_caption": "블록 상태는 중복 참조와 tier별 점유를 따로 추적합니다.",
             "image_limit": "단순화 한계: 그림은 물리 tensor 주소·실제 DMA·동시 세션 타이밍을 나타내지 않습니다.",
@@ -446,7 +446,7 @@ GUIDES = {
         "en": {
             "title": "State: KV, GDN, sharing, and spill",
             "kicker": "Technical guide 04 · Sequence state",
-            "lead": "Separating state size from state lifetime lets us explain shared prefixes, hybrid caches, preemption, and slow-tier movement without overstating them.",
+            "lead": "Track how many bytes each sequence holds and how long they stay resident. Follow that state through prefix sharing, hybrid caching, preemption and transfers to a slower tier.",
             "image_alt": "Shared sequence state placed across a tiered memory hierarchy",
             "image_caption": "Block state tracks shared references separately from occupancy by tier.",
             "image_limit": "Simplification limit: tensor addresses, physical DMA, and concurrent session timing are omitted.",
@@ -513,7 +513,7 @@ GUIDES = {
         "ko": {
             "title": "검증: 설계 탐색과 봉인 게이트",
             "kicker": "기술 가이드 05 · 증거의 범위",
-            "lead": "HAT Plane은 후보를 비교하고 HAT Validation은 주장을 대조합니다. 비교 집단·오차 분모·봉인 상태를 섞지 않아야 숫자가 의미를 유지합니다.",
+            "lead": "HAT Plane은 후보를 비교하고 HAT Validation은 주장을 대조합니다. 결과를 읽을 때는 어떤 집단을 비교했는지, 오차를 어떤 값으로 나눴는지, 어느 결과까지 봉인했는지 확인합니다.",
             "image_alt": "설계 탐색 후보가 단계별 검증 게이트를 거쳐 봉인되는 흐름",
             "image_caption": "탐색 결과와 독립 검증 결과는 서로 다른 질문에 답합니다.",
             "image_limit": "단순화 한계: 개별 run의 원시 trace, 예외 입력, 수락 경계는 표시하지 않았습니다.",
@@ -571,7 +571,7 @@ GUIDES = {
         "en": {
             "title": "Validation: DSE and sealed gates",
             "kicker": "Technical guide 05 · Evidence scope",
-            "lead": "HAT Plane compares candidates; HAT Validation challenges claims. Keep comparison cohorts, error denominators, and seal states separate so the numbers remain meaningful.",
+            "lead": "HAT Plane compares candidates. HAT Validation checks the resulting claims. For each result, identify the comparison cohort, the denominator used to compute error and the scope of the seal.",
             "image_alt": "Design candidates moving through validation gates into a sealed result",
             "image_caption": "Design-space exploration and independent validation answer different questions.",
             "image_limit": "Simplification limit: raw per-run traces, adversarial inputs, and acceptance rules are omitted.",

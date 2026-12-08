@@ -20,7 +20,7 @@
   </header>
   <main id="contract" data-zoom="Z3">
     <header class="hero">
-      <div><p class="series">기술 가이드 04 · 시퀀스 상태</p><h1>상태: KV, GDN, 공유와 스필</h1><p class="sub">시퀀스 상태의 크기와 생명주기를 구분하면 공유 prefix, 하이브리드 캐시, 선점, 느린 tier 이동을 과장 없이 설명할 수 있습니다.</p><p><span class="badge">Z3 · 심층 계약</span></p></div>
+      <div><p class="series">기술 가이드 04 · 시퀀스 상태</p><h1>상태: KV, GDN, 공유와 스필</h1><p class="sub">시퀀스 상태가 차지하는 바이트 수와 메모리에 머무는 시간을 따로 추적합니다. prefix 공유, 하이브리드 캐시, 선점, 느린 계층으로의 이동에서 이 두 값이 어떻게 달라지는지 살펴봅니다.</p><p><span class="badge">Z3 · 심층 계약</span></p></div>
       <figure><img src="../assets/illustrations/tiered-memory-hierarchy.png" alt="공유 상태와 계층 메모리의 배치 관계"><figcaption><strong>블록 상태는 중복 참조와 tier별 점유를 따로 추적합니다.</strong><br><span>단순화 한계: 그림은 물리 tensor 주소·실제 DMA·동시 세션 타이밍을 나타내지 않습니다.</span></figcaption></figure>
     </header>
     <div class="layout">

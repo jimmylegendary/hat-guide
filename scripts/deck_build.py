@@ -264,7 +264,7 @@ SLIDE_OVERRIDES = {
  "fig6-intervention":{
   "claim":P("MLA state change와 A1 bridge/kernel intervention은 다른 종류의 값이다.","MLA state changes and the A1 bridge/kernel intervention are different quantities."),
   "bullets":[P("MLA rank [[VDMlaRankBase]]→[[VDMlaRankVariant]]; bytes [[VDMlaBytesBase]]→[[VDMlaBytesVariant]].","MLA rank [[VDMlaRankBase]]→[[VDMlaRankVariant]]; bytes [[VDMlaBytesBase]]→[[VDMlaBytesVariant]]."),P("A1 changes bridge latency and [[VDPilotSmem]] B staged SMEM together.","A1 changes bridge latency and [[VDPilotSmem]] B staged SMEM together."),P("Combined simulated makespan delta: +[[VDPilotDelta]] ms; not physical.","Combined simulated makespan delta: +[[VDPilotDelta]] ms; not physical.")],
-  "talk":P("MLA rank/byte values describe a source-bound model variation. The 12/02-A1 pilot changes bridge block latency and staged shared memory together, moving simulated makespan from baseline to the joint setting. Because both changed, the result does not isolate either effect.","MLA rank/byte values describe a source-bound model variation. The 12/02-A1 pilot changes bridge block latency and staged shared memory together, moving simulated makespan from baseline to the joint setting. Since both changed, it does not isolate either effect."),
+  "talk":P("MLA 표의 바이트 수는 모델에서 선택한 rank에 따라 달라진다. 12/02-A1에서 비교한 값은 시뮬레이션 실행 시간이다. 브리지 블록 지연과 staged SMEM을 함께 바꿨으므로 기준 실행과의 차이에는 두 변경의 효과가 함께 들어 있다.","The MLA byte counts follow from the rank in the model. In the 12/02-A1 simulation, the bridge block latency and staged shared memory changed together. The difference in makespan from the baseline therefore measures their combined effect."),
  },
  "fig7-stage":{
   "claim":P("Stage B.1는 assembly×lineage matrix와 all_28 aggregate를 분리해 보여준다.","Stage B.1 separates the assembly×lineage matrix from the all_28 aggregate."),
@@ -276,7 +276,7 @@ SLIDE_OVERRIDES = {
  "fig8-pcie":{
   "claim":P("spill 방향률과 official/diagnostic Live HBM은 별도 측정 정의다.","Directional spill rates and official/diagnostic Live HBM are separate measurement definitions."),
   "bullets":[P("[[VDSpillCases]] cases / [[VDSpillDirections]] directions; MAPE [[VDBlindSpill]]%→[[VDRepairSpill]]%.","[[VDSpillCases]] cases / [[VDSpillDirections]] directions; MAPE [[VDBlindSpill]]%→[[VDRepairSpill]]%."),P("D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]].","D2H [[VDSpillLow]]–[[VDSpillHigh]], H2D [[VDRestoreLow]]–[[VDRestoreHigh]] GB/s; line ceiling [[VDLineRate]]."),P("Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.","Official HBM [[VDBlindHbm]]→[[VDRepairHbm]]%; diagnostics orphan [[VDOrphanAll]]/[[VDOrphanHopper]], vLLM-only [[VDProcessAll]]/[[VDProcessHopper]]%.")],
-  "talk":P("Twelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling, not as if they were identical. Official Live HBM retains startup occupancy. The orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors.","Twelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling; they are not identical. Official Live HBM retains startup occupancy. Orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors."),
+  "talk":P("스필 12건에서 전송 방향을 나누면 관측값은 24개다. 관측한 페이로드 처리량을 Gen4 x16의 선로 상한과 비교한다. 공식 Live HBM에는 기동 시점의 점유량도 들어간다. 두 진단에서는 H100의 관측값만 교체한 뒤 전체 오차를 다시 계산한다. 하나는 고아 프로파일러의 초과 점유분을 빼고 다른 하나는 vLLM 프로세스의 점유량만 센다.","Twelve spill cases contribute twenty-four directional observations. Compare payload throughput with the Gen4 x16 ceiling; they are not identical. Official Live HBM retains startup occupancy. Orphan-profiler and vLLM-only diagnostics replace H100 values and recompute all-case errors."),
   "boundary":P("PCIe payload는 HBF latency를 보정하지 않는다.","PCIe payload does not calibrate HBF latency."),
  },
 }
@@ -669,7 +669,7 @@ QUESTIONS = {
  "fig3-attribution":P("pooling 뒤에도 어떤 host 단계 오차가 남는가?","Which host-stage error remains after pooling?"),
  "fig4-lineage":P("어떤 상태 계보가 현재 Pareto 비교 범위에 들어가는가?","Which state lineages belong in the current Pareto comparison?"),
  "fig5-regimes":P("각 graph/eager pair는 같은 창과 동시성에서 나온 값인가?","Does each graph/eager pair use the same window and concurrency?"),
- "fig6-intervention":P("동시에 바뀐 변수 중 무엇을 단일 원인으로 말할 수 없는가?","Which simultaneous changes cannot be claimed as a single cause?"),
+ "fig6-intervention":P("브리지와 SMEM의 기여를 각각 구하려면 어떤 비교가 더 필요한가?","Which comparisons would isolate the contributions of the bridge and SMEM changes?"),
  "fig7-stage":P("어떤 assembly/lineage cell은 아직 관측되지 않았는가?","Which assembly/lineage cells remain unobserved?"),
  "fig8-pcie":P("공식 HBM과 진단 HBM은 각각 어떤 분모를 사용했는가?","Which denominator does official HBM use, and which does each diagnostic use?"),
  "public-figure-1":P("Full48·Window16·Stage B.1과 regression scope를 어떻게 나눠 읽는가?","How should Full48, Window16, Stage B.1 and the regression scope be separated?"),

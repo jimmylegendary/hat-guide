@@ -20,7 +20,7 @@
   </header>
   <main id="contract" data-zoom="Z3">
     <header class="hero">
-      <div><p class="series">Technical guide 04 · Sequence state</p><h1>State: KV, GDN, sharing, and spill</h1><p class="sub">Separating state size from state lifetime lets us explain shared prefixes, hybrid caches, preemption, and slow-tier movement without overstating them.</p><p><span class="badge">Z3 · Deep contract</span></p></div>
+      <div><p class="series">Technical guide 04 · Sequence state</p><h1>State: KV, GDN, sharing, and spill</h1><p class="sub">Track how many bytes each sequence holds and how long they stay resident. Follow that state through prefix sharing, hybrid caching, preemption and transfers to a slower tier.</p><p><span class="badge">Z3 · Deep contract</span></p></div>
       <figure><img src="../../assets/illustrations/tiered-memory-hierarchy.png" alt="Shared sequence state placed across a tiered memory hierarchy"><figcaption><strong>Block state tracks shared references separately from occupancy by tier.</strong><br><span>Simplification limit: tensor addresses, physical DMA, and concurrent session timing are omitted.</span></figcaption></figure>
     </header>
     <div class="layout">
