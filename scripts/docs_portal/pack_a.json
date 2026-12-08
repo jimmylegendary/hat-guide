@@ -2443,8 +2443,8 @@
         "en": "Glossary of calls, memory and time"
       },
       "lead": {
-        "ko": "하나의 요청을 설명하는 용어에도 서로 다른 분모가 있습니다.",
-        "en": "Terms used for one request have different denominators."
+        "ko": "요청 하나를 예로 들어 시간, 처리량, 메모리 지표가 무엇을 세는지 구분합니다.",
+        "en": "Use one request to distinguish what timing, throughput and memory metrics count."
       },
       "diagram_id": "two_number_os",
       "charts": [],
@@ -3393,8 +3393,8 @@
         "en": "IR lowering pipeline"
       },
       "lead": {
-        "ko": "캡처에는 실제 호출의 symbol과 인자가 남지만 요청별 KV 페이지의 의미를 풀려면 스케줄러 문맥도 필요합니다.",
-        "en": "The capture retains the actual call symbol and arguments."
+        "ko": "캡처한 호출 심볼과 인자를 스케줄러 문맥에 연결해 각 요청이 사용한 KV 페이지를 식별합니다.",
+        "en": "Use the scheduler context to connect captured call symbols and arguments to each request’s KV pages."
       },
       "diagram_id": "ir_lowering",
       "charts": [],
@@ -5208,8 +5208,8 @@
         "en": "HatGraph and component composition"
       },
       "lead": {
-        "ko": "부품을 조합한 결과가 재현되어도 그 위의 데이터 이동 경로가 올바르다는 보장은 별도로 확인해야 합니다.",
-        "en": "Reproducing a component assembly and validating its data movement are separate checks."
+        "ko": "부품 조립의 재현성을 확인한 뒤 데이터 이동 경로의 출발점과 도착점을 대조합니다.",
+        "en": "Reproduce the component assembly, then check the endpoints of its data paths."
       },
       "diagram_id": "hat_graph_inflate",
       "charts": [],
@@ -6436,8 +6436,8 @@
         "en": "Resource Plane architecture"
       },
       "lead": {
-        "ko": "노드의 자원 상태를 하나의 권위 있는 원장에서 관리합니다.",
-        "en": "Use one authoritative resource ledger per node."
+        "ko": "노드에서 할당과 해제가 일어날 때 자원 원장의 어떤 값이 변하는지 추적합니다.",
+        "en": "Follow allocations and releases through a node’s resource ledger."
       },
       "diagram_id": "rp_extent_wal",
       "charts": [],

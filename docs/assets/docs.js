@@ -132,3 +132,58 @@ const observer = new IntersectionObserver(entries => {
     toc.forEach(a => a.classList.toggle('active',a.hash === '#' + entry.target.id));
 }, {rootMargin:'-65px 0px -64% 0px'});
 all('main h2').forEach(h => observer.observe(h));
+
+const domainToggle = $('.domain-toggle');
+function closeDomains() {
+  domainToggle.setAttribute('aria-expanded', 'false');
+}
+domainToggle.onclick = () => {
+  domainToggle.setAttribute('aria-expanded', String(domainToggle.getAttribute('aria-expanded') !== 'true'));
+};
+document.addEventListener('click', e => {
+  if (!e.target.closest('.domain-toggle, .top')) closeDomains();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && domainToggle.getAttribute('aria-expanded') === 'true') {
+    closeDomains();
+    domainToggle.focus();
+  }
+});
+
+const controls = $('[data-explorer-controls]');
+if (controls) {
+  const query = $('[data-explorer-query]', controls);
+  const type = $('[data-explorer-type]', controls);
+  const repo = $('[data-explorer-repo]', controls);
+  const records = all('[data-explorer-kind]').map(el => [el, el.textContent.toLocaleLowerCase()]);
+  function filter() {
+    const term = query.value.trim().toLocaleLowerCase();
+    let count = 0;
+    for (const [el, text] of records) {
+      el.hidden = !(text.includes(term) && (type.value === 'all' || el.dataset.explorerKind === type.value)
+        && (repo.value === 'all' || el.dataset.explorerSource === repo.value));
+      if (!el.hidden) count++;
+    }
+    $('[data-explorer-count]', controls).textContent = en ? count + ' matches' : count + '개 항목';
+  }
+  function revealAnchor() {
+    const id = location.hash.slice(1);
+    const el = document.getElementById(id);
+    if (el?.closest('[data-explorer-kind]')?.hidden) {
+      query.value = '';
+      type.value = repo.value = 'all';
+      filter();
+      el.scrollIntoView();
+    }
+  }
+  controls.hidden = false;
+  controls.addEventListener('input', filter);
+  window.addEventListener('hashchange', revealAnchor);
+  window.addEventListener('pageshow', revealAnchor);
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[href]');
+    if (a?.href === location.href) revealAnchor();
+  });
+  filter();
+  revealAnchor();
+}

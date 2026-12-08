@@ -2611,6 +2611,231 @@
       "symbols": [
         "bind_recipe_plans"
       ]
+    },
+    {
+      "id": "schema.r2-runtime-ports-get-runtime-port",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/r2_runtime_ports.py",
+      "symbols": [
+        "get_runtime_port"
+      ]
+    },
+    {
+      "id": "schema.r2-runtime-ports-get-sequence-port",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/r2_runtime_ports.py",
+      "symbols": [
+        "get_sequence_port"
+      ]
+    },
+    {
+      "id": "schema.r2-runtime-ports-require-sequence-port",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/r2_runtime_ports.py",
+      "symbols": [
+        "require_sequence_port"
+      ]
+    },
+    {
+      "id": "schema.r2-runtime-ports-cleanworkerrefusal",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/r2_runtime_ports.py",
+      "symbols": [
+        "CleanWorkerRefusal"
+      ]
+    },
+    {
+      "id": "rp.events-replay-hatrp-events",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/events.py",
+      "symbols": [
+        "replay_hatrp_events"
+      ]
+    },
+    {
+      "id": "rp.events-execution-event-digest",
+      "repo": "../hat-rp",
+      "commit": "4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "path": "hatos/events.py",
+      "symbols": [
+        "execution_event_digest"
+      ]
+    },
+    {
+      "id": "sequence.policy-engine-cachelookupresult",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/policy_engine.py",
+      "symbols": [
+        "CacheLookupResult"
+      ]
+    },
+    {
+      "id": "sequence.policy-engine-cacheputresult",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/policy_engine.py",
+      "symbols": [
+        "CachePutResult"
+      ]
+    },
+    {
+      "id": "sequence.policy-engine-tierspec",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/policy_engine.py",
+      "symbols": [
+        "TierSpec"
+      ]
+    },
+    {
+      "id": "sequence.policy-engine-make-eviction-policy",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/policy_engine.py",
+      "symbols": [
+        "make_eviction_policy"
+      ]
+    },
+    {
+      "id": "hatir.deepep-deepepunsupportedboundary",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/hatir/builders/deepep.py",
+      "symbols": [
+        "DeepEPUnsupportedBoundary"
+      ]
+    },
+    {
+      "id": "hatir.deepep-deepeptopologylevel",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/hatir/builders/deepep.py",
+      "symbols": [
+        "DeepEPTopologyLevel"
+      ]
+    },
+    {
+      "id": "validation.qwen36-sp03-verdict-sp03verdicterror",
+      "repo": "../hat-validation",
+      "commit": "511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "path": "common/qwen36_sp03_verdict.py",
+      "symbols": [
+        "SP03VerdictError"
+      ]
+    },
+    {
+      "id": "schema.hardware-models-extract-hardware-models-from-twin",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/hardware_models.py",
+      "symbols": [
+        "extract_hardware_models_from_twin"
+      ]
+    },
+    {
+      "id": "schema.hardware-models-extract-all-target-hardware-models-from-twin",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/hardware_models.py",
+      "symbols": [
+        "extract_all_target_hardware_models_from_twin"
+      ]
+    },
+    {
+      "id": "schema.hardware-models-hardwaremodelerror",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/hardware_models.py",
+      "symbols": [
+        "HardwareModelError"
+      ]
+    },
+    {
+      "id": "schema.composition-resolve-twin-bundle-with-occurrences",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/composition.py",
+      "symbols": [
+        "resolve_twin_bundle_with_occurrences"
+      ]
+    },
+    {
+      "id": "hattorch.canonical-engine-main",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/canonical_engine.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "schema.cli-inflate-main",
+      "repo": "../hat-schema",
+      "commit": "c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "path": "hat_schema/cli_inflate.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "hatir.trace-cli-main",
+      "repo": "../hatir",
+      "commit": "9c399f0157476295e255d6767ed73ef0e4f325af",
+      "path": "impl/hatir/trace_cli.py",
+      "symbols": [
+        "main"
+      ]
+    },
+    {
+      "id": "plane-rp2.reproduce-v4-192-matrix-load-state",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "symbols": [
+        "load_state"
+      ]
+    },
+    {
+      "id": "plane-rp2.reproduce-v4-192-matrix-save-state",
+      "repo": "../hat-plane-rp2",
+      "commit": "dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "path": "caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py",
+      "symbols": [
+        "save_state"
+      ]
+    },
+    {
+      "id": "hattorch.device-runtime-deviceruntime",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/vllm26/device_runtime.py",
+      "symbols": [
+        "DeviceRuntime"
+      ]
+    },
+    {
+      "id": "hattorch.clean-sequence-materialization-cleansequencematerializer",
+      "repo": "../hattorch",
+      "commit": "da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "path": "hattorch/vllm26/clean_sequence_materialization.py",
+      "symbols": [
+        "CleanSequenceMaterializer"
+      ]
+    },
+    {
+      "id": "sequence.-r2-ports-ensure-base-sequence-ports",
+      "repo": "../hat-sequence",
+      "commit": "02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "path": "hat_sequence/integrations/vllm26/_r2_ports.py",
+      "symbols": [
+        "ensure_base_sequence_ports"
+      ]
     }
   ],
   "editions": [
@@ -2656,6 +2881,9 @@
         "benchmarks/v5-a100-corpus.html",
         "benchmarks/stage-b1-cross-generation.html",
         "benchmarks/codesign-studies-and-roadmap.html",
+        "reference/python-api.html",
+        "reference/schemas-and-configs.html",
+        "reference/cli-and-operations.html",
         "reference/evidence-explorer.html",
         "reference/publications-and-downloads.html",
         "deck/index.html"
@@ -2703,6 +2931,9 @@
         "en/benchmarks/v5-a100-corpus.html",
         "en/benchmarks/stage-b1-cross-generation.html",
         "en/benchmarks/codesign-studies-and-roadmap.html",
+        "en/reference/python-api.html",
+        "en/reference/schemas-and-configs.html",
+        "en/reference/cli-and-operations.html",
         "en/reference/evidence-explorer.html",
         "en/reference/publications-and-downloads.html",
         "deck/en.html"
@@ -2753,7 +2984,7 @@
   ],
   "docs_portal": {
     "search_index": "assets/search-index.json",
-    "min_doc_pages_per_edition": 41,
+    "min_doc_pages_per_edition": 44,
     "exclude_from_portal_chrome": [
       "deck/index.html",
       "deck/en.html"

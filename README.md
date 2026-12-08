@@ -4,7 +4,7 @@ A bilingual field guide to the Hardware Abstraction Toolkit for LLM serving and 
 
 [한국어 기술 문서](https://jimmylegendary.github.io/hat-guide/) · [English documentation](https://jimmylegendary.github.io/hat-guide/en/) · [웹 프레젠터](https://jimmylegendary.github.io/hat-guide/deck/) · [English presentation](https://jimmylegendary.github.io/hat-guide/deck/en.html)
 
-The static site in `docs/` contains 41 documents in each language across nine sections, with a full-text index, code and metric references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
+The static site in `docs/` contains 44 documents in each language (88 documents and two web presentations in total) across nine sections, with a full-text index, code and metric references, Python API, schema and CLI references, editable PowerPoint slides and print PDFs in both languages. Reading levels Z0–Z3 move from an overview to implementation contracts. Fidelity levels L1–L3 specify the evidence required for a model claim. L3 causal replay is planned.
 
 ## Run the kernel example
 

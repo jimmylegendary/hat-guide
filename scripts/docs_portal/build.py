@@ -111,8 +111,14 @@ def render(slug, lang, spec, metrics, index):
             if key in illustrations:
                 body += artwork(illustrations[key], plain(name))
             if key == "index":
-                body += '<div class="routes">' + "".join(link(k) for k in (
-                    "getting-started/quickstart", "getting-started/ecosystem-map", "benchmarks/v5-a100-corpus")) + '</div>'
+                cards = []
+                for group_key, labels in GROUPS.items():
+                    members = [k for k, page in PAGES.items() if page["group"] == group_key]
+                    examples = [k for k in members if k != "index"][:2]
+                    topics = "".join(link(k) for k in examples)
+                    count = f'{len(members)} {t("문서", "documents")}'
+                    cards.append(f'<div class="directory-card"><strong>{labels[en]}</strong><small>{count}</small>{topics}</div>')
+                body += '<div class="directory-grid">' + "".join(cards) + '</div>'
         if i == len(row["sections"]) - 1:
             body += "".join(callout(item, lang, expand) for item in row["callouts"])
         section(part["id"], expand(part["title"][lang]), body)
@@ -140,6 +146,15 @@ def render(slug, lang, spec, metrics, index):
         section(f"fig-{number}",caption,f'<figure><a href="{target}"><img src="{target}" alt="{caption}" loading="lazy"></a><figcaption>{caption}</figcaption></figure>')
     if key == "evidence-explorer":
         bindings = {r["macro"]:r for r in spec["metrics"]+spec["derived_metrics"]}
+        repo_names = sorted({Path(r["repo"]).name for r in refs.values()})
+        options = "".join(f'<option>{repo}</option>' for repo in repo_names)
+        controls = (f'<div class="explorer-controls" data-explorer-controls hidden>'
+                    f'<label>{t("검색어","Search terms")}<input type="search" data-explorer-query></label>'
+                    f'<label>{t("유형","Type")}<select data-explorer-type><option value="all">{t("전체","All")}</option>'
+                    f'<option value="metrics">{t("지표","Metrics")}</option><option value="symbols">{t("심볼","Symbols")}</option></select></label>'
+                    f'<label>{t("저장소","Repository")}<select data-explorer-repo><option value="all">{t("전체","All")}</option>'
+                    f'<option>hat-guide</option>{options}</select></label><output data-explorer-count aria-live="polite"></output></div>')
+        sections.insert(0, controls)
         for code in (False, True):
             items = []
             for ident, record in (refs if code else bindings).items():
@@ -156,7 +171,9 @@ def render(slug, lang, spec, metrics, index):
                 title = ", ".join(record["symbols"]) if code else ident
                 entry(ident,escape(title),plain(desc))
                 attr = f' data-code-ref="{ident}"' if code else ""
-                items.append(f'<div class="record"{attr}><h3 id="{ident}">{ident}</h3>{desc}</div>')
+                repo = Path(record["repo"]).name if code else "hat-guide"
+                kind = "symbols" if code else "metrics"
+                items.append(f'<div class="record" data-explorer-kind="{kind}" data-explorer-source="{repo}"{attr}><h3 id="{ident}">{ident}</h3>{desc}</div>')
             heading = t("구현 심볼","Implementation symbols") if code else t("원장 지표","Ledger metrics")
             section("symbols" if code else "metrics",heading,f'<p>{heading} · {len(items)}</p>'+"".join(items),f'<p>{heading} · {len(items)}</p>')
     if key == "quickstart":
@@ -176,7 +193,10 @@ def render(slug, lang, spec, metrics, index):
         if 0 <= i+delta < len(order):
             other = order[i+delta]
             neighbors.append(f'<a data-docs-{marker} href="{href(other)}"><small>{label}</small>{expand(PAGES[other]["title"][lang])}</a>')
-    top = "".join(link(k, label) for k,label in [("getting-started/overview",t("가이드","Guides")),("design/vllm-oot-integration",t("설계","Design")),("reference/evidence-explorer",t("레퍼런스","Reference"))])
+    top = "".join(link(k, label) for k, label in [
+        ("getting-started/overview", t("시작하기", "Guides")), ("design/vllm-oot-integration", t("설계", "Design")),
+        ("hardware/hw-schema-overview", t("하드웨어", "Hardware")), ("kernels/folded-tiling-and-roofline", t("커널", "Kernels")),
+        ("benchmarks/v5-a100-corpus", t("벤치마크", "Benchmarks")), ("reference/python-api", t("레퍼런스", "Reference"))])
     heading = f'<div class="crumb">{t("문서","Docs")} <span> / </span> {group}</div><h1>{name}</h1><p class="lead">{lead}</p>'
     if key == "index":
         heading += artwork("hero-digital-twin",t("가속기와 서빙 트윈의 연결","Accelerator and serving twin"))
@@ -185,7 +205,7 @@ def render(slug, lang, spec, metrics, index):
     doc = f"""<!doctype html>
 <html lang="{lang}" data-root="{url("assets/docs.js").removesuffix("assets/docs.js") or "./"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name} · HAT Docs</title><link rel="stylesheet" href="{url("assets/docs.css")}"><script defer src="{url("assets/docs.js")}"></script></head>
 <body><a class="skip" href="#article">{t("본문으로 이동","Skip to content")}</a>
-<header><button id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="{t("문서 메뉴","Document menu")}">☰</button><a class="brand" href="{href("index")}"><span class="mark" aria-hidden="true">H</span> HAT Docs</a><span class="version">v3.1</span><nav class="top">{top}</nav><div class="tools"><button data-docs-search aria-haspopup="dialog">⌕ <span>{t("검색","Search")}</span> <kbd>Ctrl K</kbd></button><a data-docs-lang-switch href="{url(mirror+slug+".html")}">{t("EN","한국어")}</a><button id="theme" aria-label="{t("어두운 테마","Dark theme")}" aria-pressed="false">◐</button></div></header>
+<header><button id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="{t("문서 메뉴","Document menu")}">☰</button><a class="brand" href="{href("index")}"><span class="mark" aria-hidden="true">H</span> HAT Docs</a><span class="version">v5.2</span><button class="domain-toggle" aria-expanded="false" aria-controls="domains">{t("분야", "Topics")}</button><nav class="top" id="domains">{top}</nav><div class="tools"><button data-docs-search aria-haspopup="dialog">⌕ <span>{t("검색","Search")}</span> <kbd>Ctrl K</kbd></button><a data-docs-lang-switch href="{url(mirror+slug+".html")}">{t("EN","한국어")}</a><button id="theme" aria-label="{t("어두운 테마","Dark theme")}" aria-pressed="false">◐</button></div></header>
 <div class="layout"><button class="shade" hidden aria-label="{t("메뉴 닫기","Close menu")}"></button><aside id="sidebar"><div class="rail-title">{t("문서 탐색","Documentation")}</div><nav data-docs-sidebar>{"".join(sidebar)}</nav></aside>
 <main id="article" data-zoom="{zoom}">{heading}{"".join(sections)}<nav class="neighbors">{"".join(neighbors)}</nav></main>
 <aside class="right"><div class="rail-title">{t("이 문서에서","On this page")}</div><nav data-docs-toc>{"".join(toc)}</nav><div class="related"><b>{t("관련 자료","Resources")}</b>{rail_links}</div></aside></div>

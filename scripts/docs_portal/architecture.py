@@ -42,6 +42,16 @@ GRAPHS = {
         ["Compute leaf|SM별 물리 자원|Physical resources per SM","units / partitions|ALU 구성과 분할|ALU inventory and partitions","exec_hierarchy|warp · warpgroup · CTA|Warp, warpgroup and CTA",
          "Residency bound|스레드·블록 상한|Thread and block limits","Operand types|입력 및 누산 dtype|Input and accumulator dtype","mma_isa|이름 · 범위 · mnk|Name, scope and mnk"],
         [(0,1),(1,2),(1,3),(2,5),(4,5)]),
+    "package_ports": (
+        "중립 포트 등록과 조회|Registering and retrieving neutral ports",
+        ["Runtime producer|클래스와 후크|Classes and hooks", "register_runtime_ports|이름으로 등록|Register named hooks", "get_runtime_port|기본값 허용|Optional default",
+         "Sequence producer|코덱과 데이터 클래스|Codecs and dataclasses", "register_sequence_ports|이름으로 등록|Register named codecs", "require_sequence_port|필수 코덱 조회|Require registered codec"],
+        [(0,1),(1,2),(3,4),(4,5)]),
+    "schema_layers": (
+        "트윈 구성과 실행 계약의 식별자|Twin composition and execution contract identities",
+        ["Assembly|로컬 소스 참조|Local source references","Composition lock|소스 집합과 해시|Source set and digests","Inflated twin|정준 트윈 다이제스트|Canonical twin digest",
+         "Target contract|대상과 자원 요구사항|Target and requirements","Deployment overlay|계약 출처와 슬롯|Contract source and slots","Resolution|배포 바인딩 확인|Check deployment bindings"],
+        [(0,1),(1,2),(3,4),(4,5)]),
     "hat_graph_inflate": (
         "조립 출처를 잠그고 이동 끝점을 확인한다|Lock composition and resolve movement endpoints",
         ["Local bundle|구성요소 참조 해소|Resolve component refs","inflate --locked|소스 집합 검증|Verify locked source set","Canonical twin|정준 다이제스트 대조|Match canonical digest",

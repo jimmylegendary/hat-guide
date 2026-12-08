@@ -15,7 +15,7 @@
       "path": "index.html",
       "anchor": "scope",
       "title": "요청에서 설계점까지",
-      "text": "같은 프롬프트라도 직전 턴의 KV 페이지가 남아 있으면 prefill에서 읽고 쓸 양이 달라집니다. 먼저 요청과 세션 이력을 고정하고 실행 경로를 캡처하세요. 그다음 하드웨어 트윈만 바꾸면 호출열이 같은 두 설계점을 비교할 수 있습니다. 처음 실행할 때는 Getting Started에서 예제의 stages를 확인한 뒤 Design의 capture 경로와 Hardware의 target에 연결하세요. 원장 수치의 분모가 궁금할 때는 Reference의 Evidence Explorer에서 매크로를 찾습니다. Ctrl+K로 심볼 이름을 검색하면 해당 본문으로 이동할 수 있습니다. L1호출 · 바이트 보존L2자원별 서비스 시간L3사건 재생 · 예정 후보를 거를 때마다 필요한 증거가 달라진다. 폭은 후보 수의 개념도다. 각 단계의 통과율은 측정하지 않았다. 첫 커널과 정준 서빙 작업 실행저장소와 계약4×A100 v5 물리 코퍼스",
+      "text": "같은 프롬프트라도 직전 턴의 KV 페이지가 남아 있으면 prefill에서 읽고 쓸 양이 달라집니다. 먼저 요청과 세션 이력을 고정하고 실행 경로를 캡처하세요. 그다음 하드웨어 트윈만 바꾸면 호출열이 같은 두 설계점을 비교할 수 있습니다. 처음 실행할 때는 Getting Started에서 예제의 stages를 확인한 뒤 Design의 capture 경로와 Hardware의 target에 연결하세요. 원장 수치의 분모가 궁금할 때는 Reference의 Evidence Explorer에서 매크로를 찾습니다. Ctrl+K로 심볼 이름을 검색하면 해당 본문으로 이동할 수 있습니다. L1호출 · 바이트 보존L2자원별 서비스 시간L3사건 재생 · 예정 후보를 거를 때마다 필요한 증거가 달라진다. 폭은 후보 수의 개념도다. 각 단계의 통과율은 측정하지 않았다. 시작하기4 문서HAT 개요첫 커널과 정준 서빙 작업 실행 핵심 개념5 문서모델 충실도 L1–L3정준 실행 경로 설계6 문서vLLM OOT 플러그인PrivateUse1과 Meta 캡처 하드웨어6 문서.hw 입력 스키마SM·ALU·ISA 필드 자원 관리3 문서Resource Plane 아키텍처HBM 회계와 KV 풀 크기 커널6 문서타일을 접어 Roofline 계산하기Service work와 unfolded trace 시퀀스4 문서모델 계보별 상태와 페이지 회계KVCacheManager와 vLLM 0.26 connector 벤치마크5 문서HAT Plane에서 비교 가능한 설계점 만들기HAT Validation의 독립 검증 절차 레퍼런스5 문서Python API 레퍼런스트윈·구성·이벤트 스키마",
       "section_label": "시작하기",
       "page_title": "HAT 기술 문서"
     },
@@ -618,7 +618,7 @@
       "path": "concepts/glossary.html",
       "anchor": "",
       "title": "용어집: 호출·메모리·시간",
-      "text": "하나의 요청을 설명하는 용어에도 서로 다른 분모가 있습니다.",
+      "text": "요청 하나를 예로 들어 시간, 처리량, 메모리 지표가 무엇을 세는지 구분합니다.",
       "section_label": "핵심 개념",
       "page_title": "용어집: 호출·메모리·시간"
     },
@@ -843,7 +843,7 @@
       "path": "design/ir-lowering-pipeline.html",
       "anchor": "",
       "title": "IR lowering 파이프라인",
-      "text": "캡처에는 실제 호출의 symbol과 인자가 남지만 요청별 KV 페이지의 의미를 풀려면 스케줄러 문맥도 필요합니다.",
+      "text": "캡처한 호출 심볼과 인자를 스케줄러 문맥에 연결해 각 요청이 사용한 KV 페이지를 식별합니다.",
       "section_label": "설계",
       "page_title": "IR lowering 파이프라인"
     },
@@ -1284,7 +1284,7 @@
       "path": "hardware/hat-graph-and-composition.html",
       "anchor": "",
       "title": "HatGraph와 구성 잠금",
-      "text": "부품을 조합한 결과가 재현되어도 그 위의 데이터 이동 경로가 올바르다는 보장은 별도로 확인해야 합니다.",
+      "text": "부품 조립의 재현성을 확인한 뒤 데이터 이동 경로의 출발점과 도착점을 대조합니다.",
       "section_label": "하드웨어",
       "page_title": "HatGraph와 구성 잠금"
     },
@@ -1581,7 +1581,7 @@
       "path": "resource-plane/architecture.html",
       "anchor": "",
       "title": "Resource Plane 아키텍처",
-      "text": "노드의 자원 상태를 하나의 권위 있는 원장에서 관리합니다.",
+      "text": "노드에서 할당과 해제가 일어날 때 자원 원장의 어떤 값이 변하는지 추적합니다.",
       "section_label": "자원 관리",
       "page_title": "Resource Plane 아키텍처"
     },
@@ -2427,7 +2427,7 @@
       "path": "sequence/agentic-multiturn-scheduling.html",
       "anchor": "",
       "title": "Agent의 여러 턴과 KV 선점",
-      "text": "tool 대기 중 다른 session이 진입하는 경우를 따라가며 언제 prefix가 살아남고 어떤 요청이 선점되는지 확인합니다.",
+      "text": "한 세션이 도구 응답을 기다리는 동안 다른 세션이 들어오면 어떤 prefix가 남고 어떤 요청이 선점되는지 추적합니다.",
       "section_label": "시퀀스",
       "page_title": "Agent의 여러 턴과 KV 선점"
     },
@@ -3006,6 +3006,222 @@
       "text": "Local frontierWorked inputs · JSON 복사 points = {\"a\": (10, 5), \"b\": (11, 4), \"c\": (12, 6)} def dominates(x, y): return x[0] >= y[0] and x[1] <= y[1] and x != y front = [k for k, p in points.items() if not any(dominates(q, p) for q in points.values())] assert set(front) == {\"b\", \"c\"} { \"fixture\": \"synthetic matched cohort\", \"objectives\": [ \"maximize output tokens/s\", \"minimize ms per output token\" ], \"points\": { \"a\": [ 10, 5 ], \"b\": [ 11, 4 ], \"c\": [ 12, 6 ] } }",
       "section_label": "벤치마크",
       "page_title": "Co-design 사례와 Stage C 로드맵"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "",
+      "title": "Python API 레퍼런스",
+      "text": "작업 파일을 읽는 어댑터에서 시작해 장치 포트, 캐시, 커널과 검증 결과를 차례로 따라갑니다.",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "job",
+      "title": "파일에서 모델링 호출까지",
+      "text": "hat-system의 계약 검사는 계획과 기능표의 정준 경로가 일치하는지 대조합니다. 실행 진입점은 hattorch.canonical_engine입니다. test_v50_contract_is_synchronized() → None · 계획과 기능표의 버전 계약을 대조합니다. sys.canonical-contract run_canonical_job_files(job_path: str, out_path: str, *, default_model: str | None=None) → dict[str, Any] · 작업 파일을 읽고 결과를 기록한 뒤 결과 사전을 반환합니다. hattorch.run-job-files 파일에서 모델링 호출까지 항목 해석과 사용법 job_path twin_file을 작업 디렉터리 기준으로 읽습니다. model_config_file 로컬 모델 디렉터리 또는 JSON 설정 파일입니다. out_path 파일 어댑터가 결과를 기록할 경로입니다. Runtime producer클래스와 후크register_runtime_ports이름으로 등록get_runtime_port기본값 허용Sequence producer코덱과 데이터 클래스register_sequence_ports이름으로 등록require_sequence_port필수 코덱 조회 중립 포트 등록과 조회",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "registry",
+      "title": "장치와 시퀀스 포트 등록",
+      "text": "DeviceRuntimePort와 SequenceMaterializerPort는 메서드가 없는 중립 기반 클래스입니다. 실제 클래스나 코덱을 이름으로 등록한 뒤 소비자가 같은 이름으로 조회합니다. get_runtime_port(name: str, default: Any=None) → Any · 등록값 또는 지정한 기본값을 반환합니다. schema.r2-runtime-ports-get-runtime-port get_sequence_port(name: str, default: Any=None) → Any · 선택적 코덱을 조회합니다. schema.r2-runtime-ports-get-sequence-port require_sequence_port(name: str) → Any · 필수 항목이 없거나 None이면 CleanWorkerRefusal을 발생시킵니다. schema.r2-runtime-ports-require-sequence-port CleanWorkerRefusal · 예외의 code로 거부 원인을 구분합니다. schema.r2-runtime-ports-cleanworkerrefusal DeviceRuntime · device_runtime_cls로 등록되는 DeviceRuntimePort 구현체입니다. hattorch.device-runtime-deviceruntime CleanSequenceMaterializer · SequenceMaterializerPort의 구현체이며 런타임 레지스트리의 materializer_cls에 연결됩니다. hattorch.clean-sequence-materialization-cleansequencematerializer ensure_base_sequence_ports() → None · member_key_cls와 snapshot_binding_cls 등 기본 데이터 클래스를 시퀀스 레지스트리에 등록합니다. sequence.-r2-ports-ensure-base-sequence-ports 장치와 시퀀스 포트 등록 항목 해석과 사용법 register_runtime_ports(**entries) 런타임 클래스와 후크를 이름으로 바인딩합니다. register_sequence_ports(**entries) 시퀀스 코덱과 데이터 클래스를 바인딩합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "events",
+      "title": "자원 상태 재생",
+      "text": "hatos.events는 입력 순서대로 할당·해제·메모리 접근을 재생합니다. 복원된 인스턴스의 원장에서 각 입력 이벤트를 추적할 수 있습니다. replay_hatrp_events(twin: Any, events: Sequence[HATRPEvent]) · 트윈과 이벤트열로 Hatos 상태를 복원합니다. rp.events-replay-hatrp-events execution_event_digest(base_events) · 순서가 있는 이벤트열의 SHA-256을 반환합니다. rp.events-execution-event-digest",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "sequence-cache",
+      "title": "캐시 조회와 배치 결과",
+      "text": "호출자는 hit를 확인한 뒤 접근한 티어와 전송량을 읽습니다. 승격이나 퇴거가 일어나면 결과에 포함된 상태 변경도 함께 기록합니다. CacheLookupResult · 조회와 전송 비용, 퇴거 내역을 담습니다. sequence.policy-engine-cachelookupresult CachePutResult · 배치한 티어와 spill 이벤트를 담습니다. sequence.policy-engine-cacheputresult TierSpec · 티어별 용량과 방향별 대역폭을 선언합니다. sequence.policy-engine-tierspec make_eviction_policy(policy: str | EvictionPolicy, **kwargs: Any) → EvictionPolicy · 정책 이름을 해석하거나 기존 정책 인스턴스를 반환합니다. sequence.policy-engine-make-eviction-policy 캐시 조회와 배치 결과 항목 해석과 사용법 found_tier / promoted_to_tier 조회된 위치와 승격 목적지를 구분합니다. placed / already_resident 배치 결과와 기존 상주 여부를 확인합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "deepep",
+      "title": "DeepEP 비용 경계",
+      "text": "k_deep_ep는 입력으로 전송 계약을 계산한 뒤 DeepEPUnsupportedBoundary를 발생시킵니다. 예외에서 관측 가능한 계약과 미지원 비용 경계를 따로 읽을 수 있습니다. DeepEPUnsupportedBoundary · NotImplementedError를 상속하며 계약을 보존합니다. hatir.deepep-deepepunsupportedboundary DeepEPTopologyLevel · 참여 그룹의 이름, 종류와 크기를 보관합니다. hatir.deepep-deepeptopologylevel DeepEP 비용 경계 항목 해석과 사용법 boundary 외부 구현에서 비용 평가가 멈춘 위치입니다. contract 입력에서 유도된 토폴로지와 복사 계약입니다.",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "analysis",
+      "title": "행렬 결과와 독립 판정",
+      "text": "Plane의 extract_kpis는 결과 문서에서 지표를 추출합니다. 검증 도구는 증거 파일의 내용을 해시해 판정 입력을 고정합니다. extract_kpis(res_doc: dict[str, Any]) → dict[str, Any] · 결과 ID와 시간·처리량·메모리 지표를 추출합니다. plane.extract-kpis sha256_file(path: Path) → str · 파일 바이트를 순차적으로 읽어 SHA-256을 반환합니다. validation.sha256-file SP03VerdictError · SP03 판정을 구성할 수 없을 때의 오류입니다. validation.qwen36-sp03-verdict-sp03verdicterror 예제의 등록 범위 예제는 현재 Python 프로세스의 레지스트리를 갱신합니다. 새 프로세스에서 실행하세요.",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/python-api.html",
+      "anchor": "examples",
+      "title": "코드 예제",
+      "text": "RuntimeSequence 복사 from hat_schema.r2_runtime_ports import get_runtime_port, register_runtime_ports register_runtime_ports(example_device=dict) assert get_runtime_port(\"example_device\") is dict from hat_schema.r2_runtime_ports import register_sequence_ports, require_sequence_port register_sequence_ports(example_codec=bytes) assert require_sequence_port(\"example_codec\") is bytes",
+      "section_label": "레퍼런스",
+      "page_title": "Python API 레퍼런스"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "",
+      "title": "트윈·구성·이벤트 스키마",
+      "text": "하드웨어 계층의 선언부터 구성 고정, 실행 계약, 이벤트와 결과 JSON까지 필드의 소유자와 단위를 확인합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "levels",
+      "title": "메모리 계층과 경로 선택",
+      "text": "Level은 하드웨어 노드 하나를 표현합니다. LevelGraph에서 실행 엔진을 고르면 루트에서 해당 엔진까지의 경로가 LevelStack이 됩니다. 메모리 계층과 경로 선택 항목 해석과 사용법 level_id / role 트윈 내부 노드와 역할을 식별합니다. Level.residency hw_cache는 하드웨어 캐시, sw_managed는 명시적으로 관리하는 저장 영역입니다. capacity_bytes / bandwidth_bps 용량과 바이트 전송률을 각각 기록합니다. Assembly로컬 소스 참조Composition lock소스 집합과 해시Inflated twin정준 트윈 다이제스트Target contract대상과 자원 요구사항Deployment overlay계약 출처와 슬롯Resolution배포 바인딩 확인 트윈 구성과 실행 계약의 식별자",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "isa",
+      "title": "SM에서 ALU와 ISA까지",
+      "text": "v0.5 실행 기술자는 SM 내부 구조와 명령을 기술합니다. 메모리 상주 정책은 해당 메모리 Level에 둡니다. SM에서 ALU와 ISA까지 항목 해석과 사용법 units / subpartitions SM당 유닛 구성과 분할 수입니다. occupancy 스레드, 워프, 블록, 레지스터 등 동시 상주의 제약입니다. exec_hierarchy / mma_isa 실행 계층과 MMA 명령 목록으로 상세 트레이스를 해석합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "extract",
+      "title": "엄격한 모델 추출",
+      "text": "strict_zero_fallback은 hardware_models.py 함수의 호출 인자입니다. 고정 소스에서 단일 대상 함수의 기본값은 False, 전체 대상 함수는 True입니다. extract_hardware_models_from_twin(source: str | PathLike[str] | Mapping[str, Any] | InflatedTwin | LevelGraph | LevelStack, target_index: int | None=None, strict_zero_fallback: bool=False, *, bundle_root: str | PathLike[str] | None=None) → ExtractedHardwareModels · 선택한 대상의 모델을 추출합니다. schema.hardware-models-extract-hardware-models-from-twin extract_all_target_hardware_models_from_twin(twin: str | PathLike[str] | Mapping[str, Any] | InflatedTwin | LevelGraph | LevelStack, *, bundle_root: str | PathLike[str] | None=None, strict_zero_fallback: bool=True) → dict[str, dict[str, Any]] · 전체 실행 대상의 모델을 추출합니다. schema.hardware-models-extract-all-target-hardware-models-from-twin HardwareModelError · 모델 제약을 위반한 입력을 식별합니다. schema.hardware-models-hardwaremodelerror",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "composition",
+      "title": "구성 잠금과 배포 오버레이",
+      "text": "구성 잠금은 해소한 소스 집합과 다이제스트를 고정합니다. 실행 계약의 자원 요구사항과 배포 시점의 슬롯은 서로 다른 문서에 속합니다. resolve_twin_bundle_with_occurrences(source: Any, *, bundle_root: Optional[Any]=None, lock_path: Optional[Any]=None, locked: bool=False) → Tuple[InflatedTwin, CanonicalOccurrenceMap] · 정준 트윈과 발생 위치 맵을 함께 반환합니다. schema.composition-resolve-twin-bundle-with-occurrences 구성 잠금과 배포 오버레이 항목 해석과 사용법 hat-target-execution-contract/v1 target_id, execution_atoms, launch_contract, transfer_contracts가 실행 대상을 기술합니다. hat-deployment-overlay/v2 contract_id와 contract_source로 계약을 가리키고 slots에 배포 항목을 둡니다.",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "event-wire",
+      "title": "자원 이벤트의 wire v2",
+      "text": "hatrp-event-v2.schema.json의 schema_version은 hatrp-event/v2입니다. provenance는 값을 만든 주체와 원본 증거를 함께 식별합니다. 자원 이벤트의 wire v2 항목 해석과 사용법 provenance.source observed, derived, modeled 중 하나입니다. producer / source_ids 생산자 이름과 하나 이상의 출처 ID가 필요합니다. timing_status / duration_us 평가 상태와 마이크로초 단위 시간을 구분합니다. 시간 필드는 null을 허용합니다. routing 전문가 라우팅 이벤트는 구조화된 routing과 빈 attributes를 요구합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "result",
+      "title": "작업 파일과 결과 귀속",
+      "text": "작업 파일의 twin_file과 trace_file은 서로 다른 입력을 가리킵니다. 결과에서 총 소요 시간과 호스트 CPU, 도구 대기 시간을 별도 관측량으로 읽습니다. 작업 파일과 결과 귀속 항목 해석과 사용법 summary.makespan → makespan_ns 결과 추출기는 스칼라 또는 value 필드를 읽습니다. summary.throughput → output_tps 출력 처리량이며 decode_throughput과 별도입니다. host_cpu_breakdown / tool_execution_wait 호스트 귀속과 도구 대기의 세부 내역입니다. scheduler_summary.prefix_cache_hit_rate 스케줄러가 보고한 prefix 적중률입니다. 합성 입력 두 예제는 각각 하드웨어 선언과 wire 이벤트를 설명합니다. 예제에 적힌 용량과 바이트 수는 측정값이 아닙니다.",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/schemas-and-configs.html",
+      "anchor": "examples",
+      "title": "코드 예제",
+      "text": "Synthetic .hwEvent v2 복사 version: \"0.1\" root: id: memory name: Sample memory level: hbm spec: {capacity: \"1 GiB\", bandwidth: \"32 GB/s\"} children: - id: matrix name: Sample matrix unit level: pe spec: {peak_tops: 1} { \"schema_version\": \"hatrp-event/v2\", \"event_id\": \"sample-read\", \"sequence\": 0, \"event_type\": \"memory_read\", \"dependencies\": [], \"provenance\": { \"source\": \"modeled\", \"producer\": \"sample\", \"source_ids\": [ \"sample-twin\" ] }, \"resource_id\": \"memory\", \"duration_us\": null, \"timing_status\": \"not_evaluated\", \"kernel_instance_id\": null, \"logical_op_ids\": [], \"num_bytes\": 64, \"attributes\": {} }",
+      "section_label": "레퍼런스",
+      "page_title": "트윈·구성·이벤트 스키마"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "",
+      "title": "CLI와 장애 진단",
+      "text": "작업 파일을 실행하고 트윈과 트레이스를 검사한 뒤, 결과가 누락되거나 봉인이 실패했을 때 복구할 지점을 찾습니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "canonical",
+      "title": "정준 작업 실행",
+      "text": "python3 -m hattorch.canonical_engine은 작업 번들을 받거나 트윈과 개별 입력을 받습니다. 결과 파일을 지정하고 실패 시 먼저 입력 모드를 확인합니다. main(argv: Sequence[str] | None=None) → int · 인자를 파싱해 작업 번들 또는 트윈 실행으로 분기합니다. hattorch.canonical-engine-main 정준 작업 실행 항목 해석과 사용법 --job / --out 작업 JSON과 결과 경로를 지정합니다. --twin / --model / --trace 트윈 기반 호출에서 모델과 요청열을 연결합니다. --level 트윈 기반 호출은 L1 또는 L2를 사용하며 기본값은 L2입니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "inflate",
+      "title": "구성 파일 해소",
+      "text": "hat-schema-inflate는 SOURCE에서 시작합니다. 잠긴 입력을 재현할 때는 --lock에 경로를 넘기고 --locked를 켭니다. main(argv: Optional[Sequence[str]]=None) → int · 구성·파일 오류 시 stderr에 진단을 쓰고 2를 반환합니다. schema.cli-inflate-main 구성 파일 해소 항목 해석과 사용법 --out DIR 필수 출력 디렉터리입니다. --locked 인자 값이 없는 스위치입니다. 소스 집합과 다이제스트를 대조합니다. --occurrence-map-out FILE 같은 해소 작업의 위치 맵을 저장합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "trace-export",
+      "title": "트레이스 크기와 내보내기",
+      "text": "count로 먼저 이벤트 수를 살핀 뒤 같은 twin, spec, granularity로 emit을 실행합니다. 짧은 샘플은 --limit으로 제한할 수 있습니다. main(argv=None) → int · info, kernels, count, emit 하위 명령을 처리합니다. hatir.trace-cli-main 트레이스 크기와 내보내기 항목 해석과 사용법 --format hatir_isa_v1 트윈의 ISA 이벤트 형식을 선택합니다. --format chakra Chakra 소비자를 위한 이벤트 출력을 선택합니다. --out emit의 출력 경로입니다. 생략하면 표준 출력에 씁니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "matrix",
+      "title": "설계 행렬과 단조성 검사",
+      "text": "Plane의 reproduce_v4_192_matrix.py는 --mode pilot 또는 full로 실행 범위를 정합니다. 비교 시 동일 부하·하드웨어 조건의 쌍을 고른 뒤 prefix 적중률과 처리량, 활성 HBM과 도구 대기의 보존식을 확인합니다. load_state(state_path: Path) → dict[str, Any] · 완료 항목과 트레이스 참조를 읽어 재개합니다. plane-rp2.reproduce-v4-192-matrix-load-state save_state(state_path: Path, state: dict[str, Any]) → None · 임시 파일을 쓴 뒤 상태 파일을 교체합니다. plane-rp2.reproduce-v4-192-matrix-save-state verify_physics_monotonicity(records: list[dict[str, Any]], *, mode: str) → dict[str, Any] · 완료된 레코드의 대응 쌍과 보존 조건을 검사합니다. plane.physics-monotonicity",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "offline",
+      "title": "이미지 고정과 독립 대조군",
+      "text": "준비 단계에서 표준 TLS로 digest가 고정된 이미지를 로컬 컨테이너 저장소에 복사합니다. 실행 시 같은 저장소에서 pull과 네트워크를 끄고 실험에 필요한 모델 파일을 로컬에서 제공합니다. 이미지 고정과 독립 대조군 항목 해석과 사용법 A / B GPU 없는 실행 가능성, HAT를 끈 실제 vLLM 호출열을 각각 확인합니다. C / D GPU 노출 상태의 Meta 할당과 드라이버 접근 차단 경계를 검사합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "diagnostics",
+      "title": "실패 지점별 복구 절차",
+      "text": "입력 고정, 실행, 문서 봉인을 각각 검사하면 처음 어긋난 산출물을 찾을 수 있습니다. 수정 뒤에는 같은 입력으로 해당 단계를 다시 실행합니다. 실패 지점별 복구 절차 항목 해석과 사용법 Locked composition rejected lock과 SOURCE가 같은 리비전인지 확인하고 --bundle-root 아래 참조를 대조합니다. r2_sequence_port_unregistered 코덱 생산자가 같은 프로세스에서 같은 이름을 등록했는지 확인합니다. DeepEPUnsupportedBoundary boundary와 contract를 보존하고 외부 전송 시간은 미평가로 기록합니다. compile-guide --worktree --emit-metrics-only로 metrics.json을 만든 뒤 페이지를 생성합니다. 산출물을 커밋하고 --data-dir를 지정해 봉인합니다. 입력 준비 sample 경로에는 같은 리비전으로 준비한 합성 파일을 두세요. 이미지 예제는 승인된 다이제스트와 준비 단계에서 접근할 수 있는 레지스트리가 필요합니다.",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/cli-and-operations.html",
+      "anchor": "examples",
+      "title": "코드 예제",
+      "text": "Model & traceInspect & sealPinned image 복사 python3 -m hattorch.canonical_engine --job sample/job.json --out result.json hat-trace-convert count --twin sample/twin.json --spec sample/kernel.json --granularity isa hat-schema-inflate sample/assembly.json --lock sample/lock.json --locked --out build/twin python3 -m veridraft compile-guide guide-spec.json --data-dir build/sealed # Set DIGEST to the approved sha256 digest before staging. skopeo copy \"docker://registry.example.org/hat/validation@${DIGEST}\" containers-storage:localhost/hat-validation:staged podman run --pull=never --network=none localhost/hat-validation:staged --help",
+      "section_label": "레퍼런스",
+      "page_title": "CLI와 장애 진단"
     },
     {
       "edition": "ko",
@@ -5512,9 +5728,234 @@
     {
       "edition": "ko",
       "path": "reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-get-runtime-port",
+      "title": "get_runtime_port",
+      "text": "등록값 또는 지정한 기본값을 반환합니다. get_runtime_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-get-sequence-port",
+      "title": "get_sequence_port",
+      "text": "선택적 코덱을 조회합니다. get_sequence_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-require-sequence-port",
+      "title": "require_sequence_port",
+      "text": "필수 항목이 없거나 None이면 CleanWorkerRefusal을 발생시킵니다. require_sequence_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-cleanworkerrefusal",
+      "title": "CleanWorkerRefusal",
+      "text": "예외의 code로 거부 원인을 구분합니다. CleanWorkerRefusal hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "rp.events-replay-hatrp-events",
+      "title": "replay_hatrp_events",
+      "text": "트윈과 이벤트열로 Hatos 상태를 복원합니다. replay_hatrp_events hat-rp · hatos/events.py 4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "rp.events-execution-event-digest",
+      "title": "execution_event_digest",
+      "text": "순서가 있는 이벤트열의 SHA-256을 반환합니다. execution_event_digest hat-rp · hatos/events.py 4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-cachelookupresult",
+      "title": "CacheLookupResult",
+      "text": "조회와 전송 비용, 퇴거 내역을 담습니다. CacheLookupResult hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-cacheputresult",
+      "title": "CachePutResult",
+      "text": "배치한 티어와 spill 이벤트를 담습니다. CachePutResult hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-tierspec",
+      "title": "TierSpec",
+      "text": "티어별 용량과 방향별 대역폭을 선언합니다. TierSpec hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-make-eviction-policy",
+      "title": "make_eviction_policy",
+      "text": "정책 이름을 해석하거나 기존 정책 인스턴스를 반환합니다. make_eviction_policy hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hatir.deepep-deepepunsupportedboundary",
+      "title": "DeepEPUnsupportedBoundary",
+      "text": "NotImplementedError를 상속하며 계약을 보존합니다. DeepEPUnsupportedBoundary hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hatir.deepep-deepeptopologylevel",
+      "title": "DeepEPTopologyLevel",
+      "text": "참여 그룹의 이름, 종류와 크기를 보관합니다. DeepEPTopologyLevel hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "validation.qwen36-sp03-verdict-sp03verdicterror",
+      "title": "SP03VerdictError",
+      "text": "SP03 판정을 구성할 수 없을 때의 오류입니다. SP03VerdictError hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-extract-hardware-models-from-twin",
+      "title": "extract_hardware_models_from_twin",
+      "text": "선택한 대상의 모델을 추출합니다. extract_hardware_models_from_twin hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-extract-all-target-hardware-models-from-twin",
+      "title": "extract_all_target_hardware_models_from_twin",
+      "text": "전체 실행 대상의 모델을 추출합니다. extract_all_target_hardware_models_from_twin hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-hardwaremodelerror",
+      "title": "HardwareModelError",
+      "text": "모델 제약을 위반한 입력을 식별합니다. HardwareModelError hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.composition-resolve-twin-bundle-with-occurrences",
+      "title": "resolve_twin_bundle_with_occurrences",
+      "text": "정준 트윈과 발생 위치 맵을 함께 반환합니다. resolve_twin_bundle_with_occurrences hat-schema · hat_schema/composition.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hattorch.canonical-engine-main",
+      "title": "main",
+      "text": "인자를 파싱해 작업 번들 또는 트윈 실행으로 분기합니다. main hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "schema.cli-inflate-main",
+      "title": "main",
+      "text": "구성·파일 오류 시 stderr에 진단을 쓰고 2를 반환합니다. main hat-schema · hat_schema/cli_inflate.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hatir.trace-cli-main",
+      "title": "main",
+      "text": "info, kernels, count, emit 하위 명령을 처리합니다. main hatir · impl/hatir/trace_cli.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "plane-rp2.reproduce-v4-192-matrix-load-state",
+      "title": "load_state",
+      "text": "완료 항목과 트레이스 참조를 읽어 재개합니다. load_state hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "plane-rp2.reproduce-v4-192-matrix-save-state",
+      "title": "save_state",
+      "text": "임시 파일을 쓴 뒤 상태 파일을 교체합니다. save_state hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hattorch.device-runtime-deviceruntime",
+      "title": "DeviceRuntime",
+      "text": "device_runtime_cls로 등록되는 DeviceRuntimePort 구현체입니다. DeviceRuntime hattorch · hattorch/vllm26/device_runtime.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "hattorch.clean-sequence-materialization-cleansequencematerializer",
+      "title": "CleanSequenceMaterializer",
+      "text": "SequenceMaterializerPort의 구현체이며 런타임 레지스트리의 materializer_cls에 연결됩니다. CleanSequenceMaterializer hattorch · hattorch/vllm26/clean_sequence_materialization.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
+      "anchor": "sequence.-r2-ports-ensure-base-sequence-ports",
+      "title": "ensure_base_sequence_ports",
+      "text": "member_key_cls와 snapshot_binding_cls 등 기본 데이터 클래스를 시퀀스 레지스트리에 등록합니다. ensure_base_sequence_ports hat-sequence · hat_sequence/integrations/vllm26/_r2_ports.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "레퍼런스",
+      "page_title": "근거 탐색기 사용법"
+    },
+    {
+      "edition": "ko",
+      "path": "reference/evidence-explorer.html",
       "anchor": "symbols",
       "title": "구현 심볼",
-      "text": "구현 심볼 · 128",
+      "text": "구현 심볼 · 153",
       "section_label": "레퍼런스",
       "page_title": "근거 탐색기 사용법"
     },
@@ -5577,7 +6018,7 @@
       "path": "en/index.html",
       "anchor": "scope",
       "title": "From request to design point",
-      "text": "Two requests with the same prompt may reuse different KV pages. Fix the arrivals and session history before capturing the work. Changing just the twin then gives two design points with a common instruction stream. For a first run, inspect the example stages in Getting Started and follow them to the capture path in Design and the target in Hardware. For a ledger value, look up its macro in the Evidence Explorer under Reference. Use Ctrl+K with a symbol name to jump to its documentation. L1Work & bytesL2Resource service timeL3Event replay · planned Each filter calls for different evidence. Widths illustrate screening. They do not encode measured acceptance rates. Run a kernel estimate and a canonical serving jobRepository mapThe physical 4×A100 v5 corpus",
+      "text": "Two requests with the same prompt may reuse different KV pages. Fix the arrivals and session history before capturing the work. Changing just the twin then gives two design points with a common instruction stream. For a first run, inspect the example stages in Getting Started and follow them to the capture path in Design and the target in Hardware. For a ledger value, look up its macro in the Evidence Explorer under Reference. Use Ctrl+K with a symbol name to jump to its documentation. L1Work & bytesL2Resource service timeL3Event replay · planned Each filter calls for different evidence. Widths illustrate screening. They do not encode measured acceptance rates. Getting started4 documentsWhat HAT modelsRun a kernel estimate and a canonical serving job Concepts5 documentsModel fidelity, L1–L3Canonical execution path Design6 documentsvLLM OOT integrationPrivateUse1 and Meta capture Hardware6 documentsThe .hw input contractSM, ALU and ISA fields Resource plane3 documentsResource Plane architectureHBM accounting and KV sizing Kernels6 documentsFold a tile into a roofline estimateService work and the unfolded trace Sequence4 documentsState and page accounting by model lineageKVCacheManager and the vLLM 0.26 connector Benchmarks5 documentsBuild comparable design points in HAT PlaneIndependent verification with HAT Validation Reference5 documentsPython API referenceTwin, configuration and event schemas",
       "section_label": "Getting started",
       "page_title": "HAT documentation"
     },
@@ -6180,7 +6621,7 @@
       "path": "en/concepts/glossary.html",
       "anchor": "",
       "title": "Glossary of calls, memory and time",
-      "text": "Terms used for one request have different denominators.",
+      "text": "Use one request to distinguish what timing, throughput and memory metrics count.",
       "section_label": "Concepts",
       "page_title": "Glossary of calls, memory and time"
     },
@@ -6405,7 +6846,7 @@
       "path": "en/design/ir-lowering-pipeline.html",
       "anchor": "",
       "title": "IR lowering pipeline",
-      "text": "The capture retains the actual call symbol and arguments.",
+      "text": "Use the scheduler context to connect captured call symbols and arguments to each request’s KV pages.",
       "section_label": "Design",
       "page_title": "IR lowering pipeline"
     },
@@ -6846,7 +7287,7 @@
       "path": "en/hardware/hat-graph-and-composition.html",
       "anchor": "",
       "title": "HatGraph and component composition",
-      "text": "Reproducing a component assembly and validating its data movement are separate checks.",
+      "text": "Reproduce the component assembly, then check the endpoints of its data paths.",
       "section_label": "Hardware",
       "page_title": "HatGraph and component composition"
     },
@@ -7143,7 +7584,7 @@
       "path": "en/resource-plane/architecture.html",
       "anchor": "",
       "title": "Resource Plane architecture",
-      "text": "Use one authoritative resource ledger per node.",
+      "text": "Follow allocations and releases through a node’s resource ledger.",
       "section_label": "Resource plane",
       "page_title": "Resource Plane architecture"
     },
@@ -7989,7 +8430,7 @@
       "path": "en/sequence/agentic-multiturn-scheduling.html",
       "anchor": "",
       "title": "Multi-turn agent scheduling and KV preemption",
-      "text": "Trace an interleaved tool wait to see which prefixes survive and how the scheduler chooses a preemption victim.",
+      "text": "Follow two interleaved sessions through a tool wait to see which prefixes survive and which request is preempted.",
       "section_label": "Sequence",
       "page_title": "Multi-turn agent scheduling and KV preemption"
     },
@@ -8568,6 +9009,222 @@
       "text": "Local frontierWorked inputs · JSON Copy points = {\"a\": (10, 5), \"b\": (11, 4), \"c\": (12, 6)} def dominates(x, y): return x[0] >= y[0] and x[1] <= y[1] and x != y front = [k for k, p in points.items() if not any(dominates(q, p) for q in points.values())] assert set(front) == {\"b\", \"c\"} { \"fixture\": \"synthetic matched cohort\", \"objectives\": [ \"maximize output tokens/s\", \"minimize ms per output token\" ], \"points\": { \"a\": [ 10, 5 ], \"b\": [ 11, 4 ], \"c\": [ 12, 6 ] } }",
       "section_label": "Benchmarks",
       "page_title": "Co-design studies and the Stage C roadmap"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "",
+      "title": "Python API reference",
+      "text": "Follow a file-backed job through the runtime registry, cache, kernel boundary and independent verdict.",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "job",
+      "title": "From job file to modeling call",
+      "text": "The hat-system contract test checks the canonical path across the plan and feature matrix. The executable adapter lives in hattorch.canonical_engine. test_v50_contract_is_synchronized() → None · Compares the versioned contracts in the plan and coverage matrix. sys.canonical-contract run_canonical_job_files(job_path: str, out_path: str, *, default_model: str | None=None) → dict[str, Any] · Reads the job, writes the result and returns the result dictionary. hattorch.run-job-files From job file to modeling call Entry Interpretation and use job_path Resolve twin_file relative to the job file. model_config_file Supply a local model directory or JSON configuration file. out_path Destination for the file adapter’s result. Runtime producerClasses and hooksregister_runtime_portsRegister named hooksget_runtime_portOptional defaultSequence producerCodecs and dataclassesregister_sequence_portsRegister named codecsrequire_sequence_portRequire registered codec Registering and retrieving neutral ports",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "registry",
+      "title": "Registering device and sequence ports",
+      "text": "DeviceRuntimePort and SequenceMaterializerPort are neutral base classes with no methods. Producers register concrete classes or codecs by name. Consumers use the same name to retrieve them. get_runtime_port(name: str, default: Any=None) → Any · Returns the registered value or the supplied default. schema.r2-runtime-ports-get-runtime-port get_sequence_port(name: str, default: Any=None) → Any · Looks up an optional sequence codec. schema.r2-runtime-ports-get-sequence-port require_sequence_port(name: str) → Any · Raises CleanWorkerRefusal when the required entry is missing or None. schema.r2-runtime-ports-require-sequence-port CleanWorkerRefusal · Carries the refusal code alongside the message. schema.r2-runtime-ports-cleanworkerrefusal DeviceRuntime · Implements DeviceRuntimePort and registers under device_runtime_cls. hattorch.device-runtime-deviceruntime CleanSequenceMaterializer · Implements SequenceMaterializerPort and binds materializer_cls in the runtime registry. hattorch.clean-sequence-materialization-cleansequencematerializer ensure_base_sequence_ports() → None · Binds the base dataclasses, including member_key_cls and snapshot_binding_cls, in the sequence registry. sequence.-r2-ports-ensure-base-sequence-ports Registering device and sequence ports Entry Interpretation and use register_runtime_ports(**entries) Bind runtime classes and hooks by name. register_sequence_ports(**entries) Bind sequence codecs and dataclasses.",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "events",
+      "title": "Replaying resource state",
+      "text": "hatos.events replays allocation, free and memory accesses in input order. The restored instance retains each input record in its ledger. replay_hatrp_events(twin: Any, events: Sequence[HATRPEvent]) · Reconstructs a Hatos instance from a twin and event sequence. rp.events-replay-hatrp-events execution_event_digest(base_events) · Returns the SHA-256 digest of the ordered event stream. rp.events-execution-event-digest",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "sequence-cache",
+      "title": "Reading cache outcomes",
+      "text": "Check hit before reading the supplying tier and transfer volume. Record promotion and eviction alongside the lookup outcome. CacheLookupResult · Carries lookup, transfer costs and evictions. sequence.policy-engine-cachelookupresult CachePutResult · Carries the destination tier and spill events. sequence.policy-engine-cacheputresult TierSpec · Declares tier capacity and directional bandwidth. sequence.policy-engine-tierspec make_eviction_policy(policy: str | EvictionPolicy, **kwargs: Any) → EvictionPolicy · Resolves a policy name or returns an existing policy instance. sequence.policy-engine-make-eviction-policy Reading cache outcomes Entry Interpretation and use found_tier / promoted_to_tier Distinguish the supplying tier from the promotion destination. placed / already_resident Read placement success and prior residency separately.",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "deepep",
+      "title": "DeepEP cost boundary",
+      "text": "k_deep_ep derives the transport contract and then raises DeepEPUnsupportedBoundary. The exception retains both the derived contract and the name of the unsupported cost boundary. DeepEPUnsupportedBoundary · Extends NotImplementedError and retains the contract. hatir.deepep-deepepunsupportedboundary DeepEPTopologyLevel · Describes a participant group by name, kind and group size. hatir.deepep-deepeptopologylevel DeepEP cost boundary Entry Interpretation and use boundary Identifies the external body where pricing stopped. contract Retains topology and copy information derived from the inputs.",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "analysis",
+      "title": "Matrix results and independent verdicts",
+      "text": "Plane extracts KPI values from a result document. The validation harness hashes evidence files to identify the precise inputs used for a verdict. extract_kpis(res_doc: dict[str, Any]) → dict[str, Any] · Extracts the result ID, timing, throughput and memory indicators. plane.extract-kpis sha256_file(path: Path) → str · Streams file bytes into SHA-256. validation.sha256-file SP03VerdictError · Signals failure to construct an SP03 verdict. validation.qwen36-sp03-verdict-sp03verdicterror Registry lifetime Run the examples in a fresh Python process. Registration updates its module-level registry.",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/python-api.html",
+      "anchor": "examples",
+      "title": "Code examples",
+      "text": "RuntimeSequence Copy from hat_schema.r2_runtime_ports import get_runtime_port, register_runtime_ports register_runtime_ports(example_device=dict) assert get_runtime_port(\"example_device\") is dict from hat_schema.r2_runtime_ports import register_sequence_ports, require_sequence_port register_sequence_ports(example_codec=bytes) assert require_sequence_port(\"example_codec\") is bytes",
+      "section_label": "Reference",
+      "page_title": "Python API reference"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "",
+      "title": "Twin, configuration and event schemas",
+      "text": "Trace a field from hardware declaration through composition, execution contracts, events and result JSON.",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "levels",
+      "title": "Memory levels and path selection",
+      "text": "A Level describes one hardware node. Selecting an engine in a LevelGraph produces the root-to-engine path as a LevelStack. Memory levels and path selection Entry Interpretation and use level_id / role Identify a node and its role in the twin. Level.residency hw_cache denotes hardware caching and sw_managed denotes explicitly managed storage. capacity_bytes / bandwidth_bps Record capacity and byte transfer rate separately. AssemblyLocal source referencesComposition lockSource set and digestsInflated twinCanonical twin digestTarget contractTarget and requirementsDeployment overlayContract source and slotsResolutionCheck deployment bindings Twin composition and execution contract identities",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "isa",
+      "title": "From SM inventory to ISA",
+      "text": "The v0.5 execution descriptors describe the internal structure and instructions of an SM. Residency belongs on the relevant memory level. From SM inventory to ISA Entry Interpretation and use units / subpartitions Per-SM unit inventory and partition count. occupancy Resource limits on resident threads, warps and blocks. exec_hierarchy / mma_isa Use the execution hierarchy and MMA instruction catalog to interpret fine traces.",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "extract",
+      "title": "Strict hardware model extraction",
+      "text": "Pass strict_zero_fallback to the extraction function in hardware_models.py. The single-target extractor defaults to False and the all-target extractor defaults to True. extract_hardware_models_from_twin(source: str | PathLike[str] | Mapping[str, Any] | InflatedTwin | LevelGraph | LevelStack, target_index: int | None=None, strict_zero_fallback: bool=False, *, bundle_root: str | PathLike[str] | None=None) → ExtractedHardwareModels · Extracts models for a selected target. schema.hardware-models-extract-hardware-models-from-twin extract_all_target_hardware_models_from_twin(twin: str | PathLike[str] | Mapping[str, Any] | InflatedTwin | LevelGraph | LevelStack, *, bundle_root: str | PathLike[str] | None=None, strict_zero_fallback: bool=True) → dict[str, dict[str, Any]] · Extracts models across execution targets. schema.hardware-models-extract-all-target-hardware-models-from-twin HardwareModelError · Identifies a violated hardware-model invariant. schema.hardware-models-hardwaremodelerror",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "composition",
+      "title": "Composition lock and deployment overlay",
+      "text": "The composition lock pins the resolved source set and digests. Resource requirements and deployment slots belong to distinct documents. resolve_twin_bundle_with_occurrences(source: Any, *, bundle_root: Optional[Any]=None, lock_path: Optional[Any]=None, locked: bool=False) → Tuple[InflatedTwin, CanonicalOccurrenceMap] · Returns the inflated twin and canonical occurrence map. schema.composition-resolve-twin-bundle-with-occurrences Composition lock and deployment overlay Entry Interpretation and use hat-target-execution-contract/v1 target_id, execution_atoms, launch_contract and transfer_contracts describe target execution. hat-deployment-overlay/v2 contract_id and contract_source identify the contract. slots carries deployment entries.",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "event-wire",
+      "title": "Resource event wire v2",
+      "text": "hatrp-event-v2.schema.json requires schema_version hatrp-event/v2. Provenance identifies the producer and its source evidence. Resource event wire v2 Entry Interpretation and use provenance.source One of observed, derived or modeled. producer / source_ids Supply a producer name and at least one source identifier. timing_status / duration_us Store evaluation status alongside duration in microseconds. The duration field permits null. routing Expert routing events require structured routing and empty attributes.",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "result",
+      "title": "Job files and result attribution",
+      "text": "A job’s twin_file and trace_file identify different inputs. Read elapsed time, host CPU time and tool wait as separate observables. Job files and result attribution Entry Interpretation and use summary.makespan → makespan_ns The extractor reads a scalar or a wrapped value. summary.throughput → output_tps Output throughput is distinct from decode_throughput. host_cpu_breakdown / tool_execution_wait These subdocuments break down host attribution and tool wait. scheduler_summary.prefix_cache_hit_rate The scheduler-reported prefix hit rate. Synthetic inputs The two fixtures illustrate hardware declaration and event serialization. Their capacities and byte counts are synthetic.",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/schemas-and-configs.html",
+      "anchor": "examples",
+      "title": "Code examples",
+      "text": "Synthetic .hwEvent v2 Copy version: \"0.1\" root: id: memory name: Sample memory level: hbm spec: {capacity: \"1 GiB\", bandwidth: \"32 GB/s\"} children: - id: matrix name: Sample matrix unit level: pe spec: {peak_tops: 1} { \"schema_version\": \"hatrp-event/v2\", \"event_id\": \"sample-read\", \"sequence\": 0, \"event_type\": \"memory_read\", \"dependencies\": [], \"provenance\": { \"source\": \"modeled\", \"producer\": \"sample\", \"source_ids\": [ \"sample-twin\" ] }, \"resource_id\": \"memory\", \"duration_us\": null, \"timing_status\": \"not_evaluated\", \"kernel_instance_id\": null, \"logical_op_ids\": [], \"num_bytes\": 64, \"attributes\": {} }",
+      "section_label": "Reference",
+      "page_title": "Twin, configuration and event schemas"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "",
+      "title": "CLI and troubleshooting",
+      "text": "Run a file-backed job, inspect its twin and trace, and locate the first missing input when a result or seal fails.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "canonical",
+      "title": "Running the canonical adapter",
+      "text": "python3 -m hattorch.canonical_engine accepts a job bundle or a twin with individual inputs. Name an output file and check the input mode first when parsing fails. main(argv: Sequence[str] | None=None) → int · Parses arguments and selects job or twin execution. hattorch.canonical-engine-main Running the canonical adapter Entry Interpretation and use --job / --out Supply the job JSON and result path. --twin / --model / --trace Attach the model and request trace in twin mode. --level Twin mode accepts L1 or L2 and defaults to L2.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "inflate",
+      "title": "Inflating a composition",
+      "text": "hat-schema-inflate starts at SOURCE. To reproduce locked inputs, pass the lock path to --lock and enable --locked. main(argv: Optional[Sequence[str]]=None) → int · Reports composition and I/O errors on stderr and returns 2. schema.cli-inflate-main Inflating a composition Entry Interpretation and use --out DIR Required artifact directory. --locked A flag without a value. Requires an exact match for sources and digests. --occurrence-map-out FILE Writes the occurrence map from the same resolution pass.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "trace-export",
+      "title": "Counting and exporting traces",
+      "text": "Use count to inspect cardinality before emit. Keep twin, spec and granularity fixed and set --limit for a short sample. main(argv=None) → int · Dispatches the info, kernels, count and emit subcommands. hatir.trace-cli-main Counting and exporting traces Entry Interpretation and use --format hatir_isa_v1 Select the twin ISA event representation. --format chakra Select the event output for a Chakra consumer. --out Destination for emit. Omit it to stream to stdout.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "matrix",
+      "title": "Matrix and monotonicity checks",
+      "text": "Select pilot or full with --mode in reproduce_v4_192_matrix.py. Use matched pairs when checking prefix hit rate, throughput, live HBM and tool-wait conservation. load_state(state_path: Path) → dict[str, Any] · Reads completed entries and trace references for resumption. plane-rp2.reproduce-v4-192-matrix-load-state save_state(state_path: Path, state: dict[str, Any]) → None · Writes a temporary file and replaces the state file. plane-rp2.reproduce-v4-192-matrix-save-state verify_physics_monotonicity(records: list[dict[str, Any]], *, mode: str) → dict[str, Any] · Checks matched records and conservation constraints. plane.physics-monotonicity",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "offline",
+      "title": "Image pinning and independent controls",
+      "text": "Stage the digest-pinned image into the local container store over standard TLS. For the run, disable pulling and networking and supply the staged model files locally. Image pinning and independent controls Entry Interpretation and use A / B Check GPU-free feasibility and the physical vLLM call stream with HAT disabled. C / D Inspect Meta allocation with the GPU visible and enforce the driver access boundary.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "diagnostics",
+      "title": "Troubleshooting by failure point",
+      "text": "Check input pinning, execution and publication separately to locate the first divergent artifact. Repeat that step with the same inputs after correcting it. Troubleshooting by failure point Entry Interpretation and use Locked composition rejected Match lock and SOURCE revisions, then check references beneath --bundle-root. r2_sequence_port_unregistered Check that the producer registered the same name in the consuming process. DeepEPUnsupportedBoundary Retain boundary and contract and mark external transport timing unevaluated. compile-guide Bootstrap metrics.json with --worktree --emit-metrics-only, generate pages, commit the rendered site, then seal with --data-dir. Prepare local inputs Populate sample paths with synthetic files for the pinned revision. Image staging requires an approved digest and a reachable registry.",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/cli-and-operations.html",
+      "anchor": "examples",
+      "title": "Code examples",
+      "text": "Model & traceInspect & sealPinned image Copy python3 -m hattorch.canonical_engine --job sample/job.json --out result.json hat-trace-convert count --twin sample/twin.json --spec sample/kernel.json --granularity isa hat-schema-inflate sample/assembly.json --lock sample/lock.json --locked --out build/twin python3 -m veridraft compile-guide guide-spec.json --data-dir build/sealed # Set DIGEST to the approved sha256 digest before staging. skopeo copy \"docker://registry.example.org/hat/validation@${DIGEST}\" containers-storage:localhost/hat-validation:staged podman run --pull=never --network=none localhost/hat-validation:staged --help",
+      "section_label": "Reference",
+      "page_title": "CLI and troubleshooting"
     },
     {
       "edition": "en",
@@ -11074,9 +11731,234 @@
     {
       "edition": "en",
       "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-get-runtime-port",
+      "title": "get_runtime_port",
+      "text": "Returns the registered value or the supplied default. get_runtime_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-get-sequence-port",
+      "title": "get_sequence_port",
+      "text": "Looks up an optional sequence codec. get_sequence_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-require-sequence-port",
+      "title": "require_sequence_port",
+      "text": "Raises CleanWorkerRefusal when the required entry is missing or None. require_sequence_port hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.r2-runtime-ports-cleanworkerrefusal",
+      "title": "CleanWorkerRefusal",
+      "text": "Carries the refusal code alongside the message. CleanWorkerRefusal hat-schema · hat_schema/r2_runtime_ports.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "rp.events-replay-hatrp-events",
+      "title": "replay_hatrp_events",
+      "text": "Reconstructs a Hatos instance from a twin and event sequence. replay_hatrp_events hat-rp · hatos/events.py 4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "rp.events-execution-event-digest",
+      "title": "execution_event_digest",
+      "text": "Returns the SHA-256 digest of the ordered event stream. execution_event_digest hat-rp · hatos/events.py 4f9c1569cc35c516161ce2431dbdeecff1738c66",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-cachelookupresult",
+      "title": "CacheLookupResult",
+      "text": "Carries lookup, transfer costs and evictions. CacheLookupResult hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-cacheputresult",
+      "title": "CachePutResult",
+      "text": "Carries the destination tier and spill events. CachePutResult hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-tierspec",
+      "title": "TierSpec",
+      "text": "Declares tier capacity and directional bandwidth. TierSpec hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "sequence.policy-engine-make-eviction-policy",
+      "title": "make_eviction_policy",
+      "text": "Resolves a policy name or returns an existing policy instance. make_eviction_policy hat-sequence · hat_sequence/policy_engine.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hatir.deepep-deepepunsupportedboundary",
+      "title": "DeepEPUnsupportedBoundary",
+      "text": "Extends NotImplementedError and retains the contract. DeepEPUnsupportedBoundary hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hatir.deepep-deepeptopologylevel",
+      "title": "DeepEPTopologyLevel",
+      "text": "Describes a participant group by name, kind and group size. DeepEPTopologyLevel hatir · impl/hatir/builders/deepep.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "validation.qwen36-sp03-verdict-sp03verdicterror",
+      "title": "SP03VerdictError",
+      "text": "Signals failure to construct an SP03 verdict. SP03VerdictError hat-validation · common/qwen36_sp03_verdict.py 511b7b1ecb470439fcf8ac79f3cfd0b8e91e9e2c",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-extract-hardware-models-from-twin",
+      "title": "extract_hardware_models_from_twin",
+      "text": "Extracts models for a selected target. extract_hardware_models_from_twin hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-extract-all-target-hardware-models-from-twin",
+      "title": "extract_all_target_hardware_models_from_twin",
+      "text": "Extracts models across execution targets. extract_all_target_hardware_models_from_twin hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.hardware-models-hardwaremodelerror",
+      "title": "HardwareModelError",
+      "text": "Identifies a violated hardware-model invariant. HardwareModelError hat-schema · hat_schema/hardware_models.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.composition-resolve-twin-bundle-with-occurrences",
+      "title": "resolve_twin_bundle_with_occurrences",
+      "text": "Returns the inflated twin and canonical occurrence map. resolve_twin_bundle_with_occurrences hat-schema · hat_schema/composition.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hattorch.canonical-engine-main",
+      "title": "main",
+      "text": "Parses arguments and selects job or twin execution. main hattorch · hattorch/canonical_engine.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "schema.cli-inflate-main",
+      "title": "main",
+      "text": "Reports composition and I/O errors on stderr and returns 2. main hat-schema · hat_schema/cli_inflate.py c89f1940eb86b6e4b281bea702f67c9dbe9a6e44",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hatir.trace-cli-main",
+      "title": "main",
+      "text": "Dispatches the info, kernels, count and emit subcommands. main hatir · impl/hatir/trace_cli.py 9c399f0157476295e255d6767ed73ef0e4f325af",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "plane-rp2.reproduce-v4-192-matrix-load-state",
+      "title": "load_state",
+      "text": "Reads completed entries and trace references for resumption. load_state hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "plane-rp2.reproduce-v4-192-matrix-save-state",
+      "title": "save_state",
+      "text": "Writes a temporary file and replaces the state file. save_state hat-plane-rp2 · caw01-workbench/services/plane-server/scripts/reproduce_v4_192_matrix.py dc39a6381b74611234b6a64093dff6eb86f3e698",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hattorch.device-runtime-deviceruntime",
+      "title": "DeviceRuntime",
+      "text": "Implements DeviceRuntimePort and registers under device_runtime_cls. DeviceRuntime hattorch · hattorch/vllm26/device_runtime.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "hattorch.clean-sequence-materialization-cleansequencematerializer",
+      "title": "CleanSequenceMaterializer",
+      "text": "Implements SequenceMaterializerPort and binds materializer_cls in the runtime registry. CleanSequenceMaterializer hattorch · hattorch/vllm26/clean_sequence_materialization.py da64c6808aac72f629cd33fc8b298504b5f4192f",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
+      "anchor": "sequence.-r2-ports-ensure-base-sequence-ports",
+      "title": "ensure_base_sequence_ports",
+      "text": "Binds the base dataclasses, including member_key_cls and snapshot_binding_cls, in the sequence registry. ensure_base_sequence_ports hat-sequence · hat_sequence/integrations/vllm26/_r2_ports.py 02aa6957181043854f6ac7c66f04f29930ebb75e",
+      "section_label": "Reference",
+      "page_title": "Using the evidence explorer"
+    },
+    {
+      "edition": "en",
+      "path": "en/reference/evidence-explorer.html",
       "anchor": "symbols",
       "title": "Implementation symbols",
-      "text": "Implementation symbols · 128",
+      "text": "Implementation symbols · 153",
       "section_label": "Reference",
       "page_title": "Using the evidence explorer"
     },
