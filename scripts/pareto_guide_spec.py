@@ -89,11 +89,23 @@ PAPER_SCALARS = (
 )
 PAPER_DERIVED = ({"macro": "VDParetoSplitGain", "op": "ratio", "numerator": "VDParetoOpenAiCombEff",
                   "denominator": "VDParetoTierZeroEff", "digits": 1, "unit": "ratio"},)
+# Guide-only ratios of two declared Pareto values (no hand-computed numbers in prose).
+GUIDE_DERIVED = tuple({"macro": "VDPareto" + name, "op": "ratio", "numerator": "VDPareto" + top,
+                       "denominator": "VDPareto" + bottom, "digits": digits, "unit": "ratio"}
+                      for name, top, bottom, digits in (
+                          ("HbmFiveOverFourBw", "VrHbmFiveTierZeroTbs", "VrHbmFourTierZeroTbs", 1),
+                          ("HbmFiveOverAwsPj", "HbmFivePj", "AwsPj", 2),
+                          ("HbmFiveOverAwsTdp", "HbmFiveRackKw", "AwsRackKw", 2),
+                          ("ScaleUpOverEthernet", "ScaleUpTbs", "EthernetTbs", 1),
+                          ("EthernetOverNvlinkHop", "EthernetHopNs", "VrHbmFourHopNs", 1),
+                          ("AwsOverNvidiaDecode", "AwsFourByThreeDecodeUser", "NvidiaTwoByTwoDecodeUser", 1),
+                          ("LpxInterOverIntraHop", "LpxInterHopNs", "LpxTenRackHopNs", 1)))
 # Guide block, per design: suffix, pointer template ({hw}), digits, scale, unit.
 TWIN_FAMILY = (
     ("Sips", "/twins/{hw}/sip_count", 0, 1, "count"),
     ("TdpKw", "/twins/{hw}/system_tdp_w", 0, 0.001, "kW"),
     ("IdleKw", "/twins/{hw}/rack_idle_power_w", 0, 0.001, "kW"),
+    ("IdleFraction", "/twins/{hw}/idle_fraction", 1, 100, "%"),
     ("FpEightPf", "/twins/{hw}/fp8_dense_flops", 0, 1e-15, "PFLOP/s"),
     ("TierZeroGb", "/twins/{hw}/tier0_capacity_bytes_per_sip", 1, 1e-9, "GB"),
     ("TierZeroTbs", "/twins/{hw}/tier0_bw_bytes_per_s_per_sip", 1, 1e-12, "TB/s"),
@@ -121,6 +133,7 @@ SHARE_FAMILY = (
     ("IdleShare", WALL + "/best_combined_power_shares/{hw}/rack_idle", 1, 100, "%"),
     ("ComputeShare", WALL + "/best_combined_power_shares/{hw}/compute_dynamic", 1, 100, "%"),
     ("MemShare", WALL + "/best_combined_power_shares/{hw}/memory_tier0_dynamic", 1, 100, "%"),
+    ("LinkShare", WALL + "/best_combined_power_shares/{hw}/intra_rack_fabric", 2, 100, "%"),
 )
 GUIDE_SCALARS = (
     ("OpenAiOverHbmFive", f"{WALL}/best_tok_per_w_ratio_vs_hbm5/{OPENAI}/combined", 2, 1, "ratio"),
@@ -130,6 +143,7 @@ GUIDE_SCALARS = (
     ("OpenAiTierOneTbs", f"/twins/{OPENAI}/tier1_bw_bytes_per_s_per_sip", 1, 1e-12, "TB/s"),
     ("OpenAiTierOneNs", f"/twins/{OPENAI}/memory_access_latency_ns/tier1", 0, 1, "ns"),
     ("OpenAiTierOnePj", f"/twins/{OPENAI}/memory_energy_pj_per_byte/tier1", 1, 1, "pJ/B"),
+    ("OpenAiTierOneShare", f"{WALL}/best_combined_power_shares/{OPENAI}/memory_tier1_dynamic", 1, 100, "%"),
     ("LpxRackTdpKw", f"/twins/{LPX}/rack_tdp_w", 0, 0.001, "kW"),
     ("LpxInterHopNs", f"/twins/{LPX}/fabric_hop_latency_ns/inter_rack", 0, 1, "ns"),
     ("LpxInterGbs", f"/twins/{LPX}/inter_rack_fabric_bw_bytes_per_s_per_sip", 0, 1e-9, "GB/s"),
@@ -249,7 +263,7 @@ def generate(spec, ledger):
     derived = [m for m in spec["derived_metrics"] if not m["macro"].startswith("VDPareto")]
     out = dict(spec)
     out["metrics"] = kept + metrics
-    out["derived_metrics"] = derived + [dict(m) for m in PAPER_DERIVED]
+    out["derived_metrics"] = derived + [dict(m) for m in PAPER_DERIVED + GUIDE_DERIVED]
     return out
 
 
@@ -269,7 +283,7 @@ def main():
     text = render(generate(spec, ledger))
     metrics, paper = declarations(ledger)
     summary = {"pareto_metrics": len(metrics), "paper_mirror": paper, "guide_extensions": len(metrics) - paper,
-               "derived": len(PAPER_DERIVED)}
+               "derived": len(PAPER_DERIVED + GUIDE_DERIVED)}
     if args.check:
         if args.spec.read_text(encoding="utf-8") != text:
             raise SystemExit("guide-spec.json differs from the generated power-Pareto declarations")

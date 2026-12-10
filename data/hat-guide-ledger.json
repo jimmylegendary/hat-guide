@@ -890,6 +890,7 @@
         "sip_count": 72,
         "system_tdp_w": 166000.0,
         "rack_idle_power_w": 58000.0,
+        "idle_fraction": 0.3493975903614458,
         "fp8_dense_flops": 1.26e+18,
         "tier0_capacity_bytes_per_sip": 277777777778.0,
         "tier0_bw_bytes_per_s_per_sip": 19444444444444.477,
@@ -914,6 +915,7 @@
         "sip_count": 72,
         "system_tdp_w": 295000.0,
         "rack_idle_power_w": 98000.0,
+        "idle_fraction": 0.33220338983050846,
         "fp8_dense_flops": 1.26e+18,
         "tier0_capacity_bytes_per_sip": 277777777778.0,
         "tier0_bw_bytes_per_s_per_sip": 62500000000000.0,
@@ -935,6 +937,7 @@
         "sip_count": 72,
         "system_tdp_w": 151000.0,
         "rack_idle_power_w": 54000.0,
+        "idle_fraction": 0.3576158940397351,
         "fp8_dense_flops": 7.2e+17,
         "tier0_capacity_bytes_per_sip": 138888888889.0,
         "tier0_bw_bytes_per_s_per_sip": 194444444444444.16,
@@ -955,6 +958,7 @@
         "sip_count": 256,
         "system_tdp_w": 179000.0,
         "rack_idle_power_w": 55000.0,
+        "idle_fraction": 0.30726256983240224,
         "fp8_dense_flops": 8.7e+17,
         "tier0_capacity_bytes_per_sip": 23437500000.0,
         "tier0_bw_bytes_per_s_per_sip": 23437500000000.0,
@@ -973,6 +977,7 @@
         "system_tdp_w": 1540000.0,
         "sip_count": 2560,
         "rack_idle_power_w": 52000.0,
+        "idle_fraction": 0.33766233766233766,
         "fp8_dense_flops": 3.07e+18,
         "tier0_capacity_bytes_per_sip": 500000000.0,
         "tier0_bw_bytes_per_s_per_sip": 150000000000000.0,
@@ -997,6 +1002,7 @@
         "sip_count": 72,
         "system_tdp_w": 158000.0,
         "rack_idle_power_w": 48000.0,
+        "idle_fraction": 0.3037974683544304,
         "fp8_dense_flops": 1.1200000000000014e+18,
         "tier0_capacity_bytes_per_sip": 16000000000.0,
         "tier0_bw_bytes_per_s_per_sip": 62500000000000.0,
@@ -1207,27 +1213,33 @@
           "vr200-hbm4-nvl72": {
             "rack_idle": 0.412732621732937,
             "compute_dynamic": 0.4757025350625222,
-            "memory_tier0_dynamic": 0.10832270106469613
+            "memory_tier0_dynamic": 0.10832270106469613,
+            "intra_rack_fabric": 0.003242142139844622
           },
           "vr200-hbm5-nvl72": {
             "rack_idle": 0.4846697635078148,
             "compute_dynamic": 0.40155966877977173,
-            "memory_tier0_dynamic": 0.1110337449548013
+            "memory_tier0_dynamic": 0.1110337449548013,
+            "intra_rack_fabric": 0.002736822757612243
           },
           "openai-zhbm-lpddr-rack72": {
             "rack_idle": 0.7539448181653639,
             "compute_dynamic": 0.18293974759798826,
-            "memory_tier0_dynamic": 0.049831037260714264
+            "memory_tier0_dynamic": 0.049831037260714264,
+            "intra_rack_fabric": 0.002443488695048632,
+            "memory_tier1_dynamic": 0.010840908280884938
           },
           "aws-zhbm-4x3-rack72": {
             "rack_idle": 0.4885795581187462,
             "compute_dynamic": 0.46270375451109824,
-            "memory_tier0_dynamic": 0.044977905143499954
+            "memory_tier0_dynamic": 0.044977905143499954,
+            "intra_rack_fabric": 0.0037387822266556773
           },
           "nvidia-zhbm-2x2-1h-rack256": {
             "rack_idle": 0.8248003467790365,
             "compute_dynamic": 0.13280900375555815,
-            "memory_tier0_dynamic": 0.04044327806613697
+            "memory_tier0_dynamic": 0.04044327806613697,
+            "intra_rack_fabric": 0.0019473713992684443
           }
         },
         "rack_tdp_ratio_vs_hbm5": {

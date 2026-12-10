@@ -2773,6 +2773,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoVrHbmFourIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/idle_fraction",
+      "macro": "VDParetoVrHbmFourIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoVrHbmFourFpEightPf",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/fp8_dense_flops",
@@ -3023,6 +3033,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoVrHbmFourLinkShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm4-nvl72/intra_rack_fabric",
+      "macro": "VDParetoVrHbmFourLinkShare",
+      "digits": 2,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoVrHbmFiveSips",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/sip_count",
@@ -3050,6 +3070,16 @@
       "digits": 0,
       "scale": 0.001,
       "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/idle_fraction",
+      "macro": "VDParetoVrHbmFiveIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -3303,6 +3333,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoVrHbmFiveLinkShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm5-nvl72/intra_rack_fabric",
+      "macro": "VDParetoVrHbmFiveLinkShare",
+      "digits": 2,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoOpenAiSips",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/sip_count",
@@ -3330,6 +3370,16 @@
       "digits": 0,
       "scale": 0.001,
       "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/idle_fraction",
+      "macro": "VDParetoOpenAiIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -3583,6 +3633,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoOpenAiLinkShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/openai-zhbm-lpddr-rack72/intra_rack_fabric",
+      "macro": "VDParetoOpenAiLinkShare",
+      "digits": 2,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoAwsFourByThreeSips",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/sip_count",
@@ -3610,6 +3670,16 @@
       "digits": 0,
       "scale": 0.001,
       "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/idle_fraction",
+      "macro": "VDParetoAwsFourByThreeIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -3863,6 +3933,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeLinkShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/aws-zhbm-4x3-rack72/intra_rack_fabric",
+      "macro": "VDParetoAwsFourByThreeLinkShare",
+      "digits": 2,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoNvidiaTwoByTwoSips",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/sip_count",
@@ -3890,6 +3970,16 @@
       "digits": 0,
       "scale": 0.001,
       "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/idle_fraction",
+      "macro": "VDParetoNvidiaTwoByTwoIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -4143,6 +4233,16 @@
     },
     {
       "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoLinkShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/nvidia-zhbm-2x2-1h-rack256/intra_rack_fabric",
+      "macro": "VDParetoNvidiaTwoByTwoLinkShare",
+      "digits": 2,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
       "name": "ParetoLpxTenRackSips",
       "artifact": "v5_ledger",
       "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/sip_count",
@@ -4170,6 +4270,16 @@
       "digits": 0,
       "scale": 0.001,
       "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackIdleFraction",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/idle_fraction",
+      "macro": "VDParetoLpxTenRackIdleFraction",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -4460,6 +4570,16 @@
       "digits": 1,
       "scale": 1,
       "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierOneShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/openai-zhbm-lpddr-rack72/memory_tier1_dynamic",
+      "macro": "VDParetoOpenAiTierOneShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
     },
     {
       "result_id": "pareto",
@@ -5010,6 +5130,62 @@
       "op": "ratio",
       "numerator": "VDParetoOpenAiCombEff",
       "denominator": "VDParetoTierZeroEff",
+      "digits": 1,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoHbmFiveOverFourBw",
+      "op": "ratio",
+      "numerator": "VDParetoVrHbmFiveTierZeroTbs",
+      "denominator": "VDParetoVrHbmFourTierZeroTbs",
+      "digits": 1,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoHbmFiveOverAwsPj",
+      "op": "ratio",
+      "numerator": "VDParetoHbmFivePj",
+      "denominator": "VDParetoAwsPj",
+      "digits": 2,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoHbmFiveOverAwsTdp",
+      "op": "ratio",
+      "numerator": "VDParetoHbmFiveRackKw",
+      "denominator": "VDParetoAwsRackKw",
+      "digits": 2,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoScaleUpOverEthernet",
+      "op": "ratio",
+      "numerator": "VDParetoScaleUpTbs",
+      "denominator": "VDParetoEthernetTbs",
+      "digits": 1,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoEthernetOverNvlinkHop",
+      "op": "ratio",
+      "numerator": "VDParetoEthernetHopNs",
+      "denominator": "VDParetoVrHbmFourHopNs",
+      "digits": 1,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoAwsOverNvidiaDecode",
+      "op": "ratio",
+      "numerator": "VDParetoAwsFourByThreeDecodeUser",
+      "denominator": "VDParetoNvidiaTwoByTwoDecodeUser",
+      "digits": 1,
+      "unit": "ratio"
+    },
+    {
+      "macro": "VDParetoLpxInterOverIntraHop",
+      "op": "ratio",
+      "numerator": "VDParetoLpxInterHopNs",
+      "denominator": "VDParetoLpxTenRackHopNs",
       "digits": 1,
       "unit": "ratio"
     }
