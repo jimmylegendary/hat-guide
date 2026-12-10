@@ -182,8 +182,7 @@ def self_test():
     pages = [fixture_page(s, [r["id"] for r in records] if s == "index" else [])
              for s, meta in PAGES.items() if meta["shard"] == 1]
     original = dict(shard=1, pages=pages, new_code_refs=records)
-    tmp = Path("/tmp/hat-paper-evidence/e1-u2/tmp")
-    tmp.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.gettempdir())  # honours TMPDIR; no host path in the public tree
     checks = []
     with tempfile.TemporaryDirectory(dir=tmp) as d:
         path = Path(d) / "shard_01.json"
