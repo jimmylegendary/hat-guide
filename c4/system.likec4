@@ -1,0 +1,635 @@
+// HAT Guide — C4 architecture model: elements, relationships, static views
+// Bilingual convention is described in specification.likec4.
+
+model {
+
+  // ── Person and external evidence ───────────────────────────────────────
+  researcher = actor 'Researcher / Architect' {
+    description 'Runs unmodified vLLM workloads on HAT hardware twins and reads the results.'
+    metadata {
+      title_ko '연구자·아키텍트'
+      description_ko '무수정 vLLM 워크로드를 HAT 하드웨어 트윈 위에서 실행하고 결과를 해석한다.'
+    }
+  }
+
+  golden = external 'External Golden Control' {
+    #witness
+    description 'The same scenario run on a real accelerator: independent evidence, never a HAT fidelity level and never an L4.'
+    metadata {
+      title_ko '외부 골든 대조군'
+      description_ko '같은 시나리오를 실제 가속기에서 돌린 독립 증거. HAT fidelity 레벨이 아니며 L4도 아니다.'
+    }
+  }
+
+  // ── The real system stack (left side of the mirror) ────────────────────
+  real_serving = real_layer 'Job Scheduler · Serving Engine' {
+    description 'Admits requests, decides each batch and runs the model graph with attention and MoE kernels and a paged KV cache.'
+    metadata {
+      title_ko '잡 스케줄러·서빙 엔진'
+      description_ko '요청을 받아 배치를 정하고, 어텐션·MoE 커널과 페이지형 KV 캐시로 모델 그래프를 실행한다.'
+    }
+  }
+
+  real_torch = real_layer 'PyTorch Device Runtime' {
+    description 'Dispatcher, allocator, device guard and streams.'
+    metadata {
+      title_ko 'PyTorch 디바이스 런타임'
+      description_ko '디스패처, 할당기, 디바이스 가드, 스트림.'
+    }
+  }
+
+  real_rtos = real_layer 'Runtime · OS / Driver' {
+    description 'Address spaces, resource accounting and memory-tier policy.'
+    metadata {
+      title_ko '런타임·OS/드라이버'
+      description_ko '주소 공간, 자원 회계, 메모리 티어 정책.'
+    }
+  }
+
+  real_si = real_layer 'Silicon' {
+    description 'GPU, NPU or SoC with its real memory hierarchy.'
+    metadata {
+      title_ko '실리콘'
+      description_ko '실제 메모리 계층을 가진 GPU·NPU·SoC.'
+    }
+  }
+
+  // ── HAT modules (right side of the mirror) ─────────────────────────────
+  vllm = module 'Unmodified vLLM' {
+    technology 'upstream Python · 0-line modification'
+    description 'The real scheduler and engine run exactly as shipped; HAT only supplies the platform beneath them. The roadmap front hat-model will cover new models and serving algorithms beyond vLLM semantics.'
+    metadata {
+      title_ko '무수정 vLLM'
+      description_ko '실제 스케줄러와 엔진이 배포본 그대로 돌고, HAT은 그 아래 플랫폼만 제공한다. vLLM 의미론 너머의 신규 모델·서빙 알고리즘은 로드맵 프론트인 hat-model이 맡을 예정이다.'
+      repo 'vllm (upstream)'
+      code [
+        'hattorch › pyproject.toml › vllm.platform_plugins',
+        'hattorch › pyproject.toml › vllm.general_plugins'
+      ]
+    }
+
+    engine = part 'Scheduler & engine' {
+      technology 'unmodified Python'
+      description 'The shipped vLLM scheduler, workers and model code, running as-is.'
+      metadata {
+        title_ko '스케줄러·엔진'
+        description_ko '배포본 그대로 도는 vLLM 스케줄러·워커·모델 코드.'
+        repo 'vllm (upstream)'
+      }
+    }
+
+    plugins = part 'Plugin entry points' {
+      technology 'Python entry_points'
+      description 'vllm.platform_plugins and vllm.general_plugins are resolved while vLLM boots.'
+      metadata {
+        title_ko '플러그인 entry_points'
+        description_ko 'vLLM이 부팅하는 동안 vllm.platform_plugins와 vllm.general_plugins를 해석한다.'
+        repo 'vllm (upstream)'
+      }
+    }
+  }
+
+  hattorch = module 'hattorch' {
+    technology 'Python · C++ · PrivateUse1'
+    description 'Out-of-tree platform, weightless device substrate, dispatch capture and the L1 backend.'
+    metadata {
+      title_ko 'hattorch'
+      description_ko '트리 밖(OOT) 플랫폼, 무중량 디바이스 기판, 디스패치 캡처, L1 백엔드.'
+      repo 'hattorch'
+      code [
+        'hattorch › platform.py › HatPlatform',
+        'hattorch › weightless_backend.cpp › WeightlessAllocator',
+        'hattorch › dispatch.py › HatCapture',
+        'hattorch › l1_roofline.py › l1_cost'
+      ]
+    }
+
+    plat = part 'HatPlatform' {
+      technology 'vLLM OOT platform'
+      description 'Answers every capability and memory query from the .hw twin and never initializes CUDA.'
+      metadata {
+        title_ko 'HatPlatform'
+        description_ko '모든 역량·메모리 질의를 .hw 트윈으로 답하며 CUDA를 초기화하지 않는다.'
+        repo 'hattorch'
+        code ['hattorch › platform.py › HatPlatform']
+      }
+    }
+
+    nvml = part '_ForbiddenNvml' {
+      technology 'poisoned pynvml'
+      description 'A leaked NVML call fails closed instead of silently reaching a real GPU.'
+      metadata {
+        title_ko '_ForbiddenNvml'
+        description_ko 'NVML 호출이 새면 실제 GPU로 가지 않고 즉시 fail-closed로 막힌다.'
+        repo 'hattorch'
+        code ['hattorch › platform.py › _ForbiddenNvml']
+      }
+    }
+
+    pu1 = substrate "PrivateUse1 'hat:0'" {
+      technology 'C++ · c10 DeviceAllocator'
+      description 'WeightlessAllocator counts logical allocations and bytes but returns no physical pointer (physical_bytes == 0); HatGuardImpl keeps device guard, stream and storage identity.'
+      metadata {
+        title_ko "PrivateUse1 'hat:0'"
+        description_ko 'WeightlessAllocator는 논리 할당 횟수와 바이트만 세고 물리 포인터는 돌려주지 않는다(physical_bytes == 0). HatGuardImpl이 디바이스 가드·스트림·스토리지 정체성을 유지한다.'
+        repo 'hattorch'
+        code [
+          'hattorch › weightless_backend.cpp › WeightlessAllocator',
+          'hattorch › weightless_backend.cpp › HatGuardImpl'
+        ]
+      }
+    }
+
+    capture = part 'Dispatch capture' {
+      technology 'TorchDispatchMode'
+      description 'Records every op read-only: names, tensor extents and last-writer data edges.'
+      metadata {
+        title_ko '디스패치 캡처'
+        description_ko '모든 연산을 읽기 전용으로 기록한다: 이름, 텐서 extent, last-writer 데이터 엣지.'
+        repo 'hattorch'
+        code ['hattorch › dispatch.py › HatCapture']
+      }
+    }
+
+    fx = part 'FX Witness' {
+      #witness
+      technology 'torch FX / dispatch-only tracer'
+      description 'Independent tracer graphs that check the capture for completeness; never an execution lowering.'
+      metadata {
+        title_ko 'FX Witness'
+        description_ko 'torch 자체 트레이서로 뽑은 독립 그래프로 캡처의 완전성을 검증한다. 실행 로워링이 아니다.'
+        repo 'hattorch'
+        code ['hattorch › fx_oracle.py']
+      }
+    }
+
+    l1 = part 'L1 Op Roofline' {
+      technology 'analytical backend'
+      description 'Per op: duration = max(flops / peak_flops, bytes / peak_bw), with no derate constants.'
+      metadata {
+        title_ko 'L1 Op Roofline'
+        description_ko '연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 보정 상수는 없다.'
+        repo 'hattorch'
+        code ['hattorch › l1_roofline.py › l1_cost']
+      }
+    }
+  }
+
+  hat_rp = module 'HAT RP' {
+    technology 'Python · hat-rp'
+    description 'Single resource and address-space authority shared by the scheduler and vLLM.'
+    metadata {
+      title_ko 'HAT RP'
+      description_ko '스케줄러와 vLLM이 함께 쓰는 단일 자원·주소 공간 권위(에뮬레이션 OS).'
+      repo 'hat-rp'
+      code [
+        'hat-rp › resource_state.py › RPResourceState',
+        'hat-rp › extent.py › Extent',
+        'hat-rp › events.py › HATRPEventLedger'
+      ]
+    }
+
+    memstore = part 'Extent & MemStore' {
+      technology 'address-range accounting'
+      description 'Per-tier Extent accounting (nominal vs physical bytes), two-tier placement and a last-writer data plane over [va_start, va_end).'
+      metadata {
+        title_ko 'Extent & MemStore'
+        description_ko '티어별 Extent 회계(nominal 대 physical 바이트), 2-티어 배치, [va_start, va_end) 주소 구간 기반 last-writer 데이터 플레인.'
+        repo 'hat-rp'
+        code [
+          'hat-rp › extent.py › Extent',
+          'hat-rp › dataplane.py › MemStore',
+          'hat-rp › tier_placement.py › plan_two_tier_placement'
+        ]
+      }
+    }
+
+    rstate = part 'RPResourceState' {
+      technology 'observed resource snapshot'
+      description 'Observed free SMs, remaining L2 and SRAM, operand tiers and negotiated link bandwidth.'
+      metadata {
+        title_ko 'RPResourceState'
+        description_ko '관측된 가용 SM, 남은 L2·SRAM, 피연산자 티어, 협상된 링크 대역폭.'
+        repo 'hat-rp'
+        code ['hat-rp › resource_state.py › RPResourceState']
+      }
+    }
+
+    ledger = part 'Event ledger' {
+      technology 'hatrp-events.jsonl'
+      description 'Provenance-bearing launch, memory, DMA, cache and sync events, written from L2 upward.'
+      metadata {
+        title_ko '이벤트 원장'
+        description_ko 'L2부터 기록되는, 출처(provenance)를 가진 런치·메모리·DMA·캐시·동기화 이벤트.'
+        repo 'hat-rp'
+        code ['hat-rp › events.py › HATRPEventLedger']
+      }
+    }
+
+    macro = part 'Macro DES' {
+      #roadmap
+      technology 'L3 discrete-event engine'
+      description 'Request scheduling and the address-based memory and cache state machine on the L3 clock.'
+      metadata {
+        title_ko 'Macro DES'
+        description_ko 'L3 시계 위에서 요청 스케줄링과 주소 기반 메모리·캐시 상태기계를 구동한다.'
+        repo 'hat-rp'
+      }
+    }
+  }
+
+  hat_sequence = module 'hat-sequence' {
+    technology 'Python · hat kv manager'
+    description 'Drives KV block lifetime, prefix hits and two-tier placement along the request timeline.'
+    metadata {
+      title_ko 'hat-sequence'
+      description_ko '요청 시간축을 따라 KV 블록 수명, 프리픽스 히트, 2-티어 배치를 구동한다.'
+      repo 'hat-sequence'
+      code [
+        'hat-sequence › prefix_reuse.py › plan_prefix_hit',
+        'hat-sequence › offload_manager.py › HatSequenceOffloadingManager'
+      ]
+    }
+
+    prefix = part 'Prefix-hit plan' {
+      technology 'block-granular'
+      description 'The warm part of a request is rounded down to a block boundary; the rest is prefilled.'
+      metadata {
+        title_ko '프리픽스 히트 계획'
+        description_ko '요청의 웜 구간은 블록 경계로 내림하고 나머지는 프리필한다.'
+        repo 'hat-sequence'
+        code ['hat-sequence › prefix_reuse.py › plan_prefix_hit']
+      }
+    }
+
+    spill = part 'Spill & restore' {
+      technology 'vLLM offloading manager'
+      description 'Moves KV blocks between Tier-0 and an optional Tier-1 and so causes the spill and restore traffic.'
+      metadata {
+        title_ko '스필·복원'
+        description_ko 'KV 블록을 Tier-0과 선택적 Tier-1 사이에서 옮기며 스필·복원 트래픽을 일으킨다.'
+        repo 'hat-sequence'
+        code ['hat-sequence › offload_manager.py › HatSequenceOffloadingManager']
+      }
+    }
+
+    conn = part 'KV connector' {
+      technology 'KVConnectorFactory'
+      description "Hooks request progress into hat-sequence through vLLM's KVConnectorFactory."
+      metadata {
+        title_ko 'KV 커넥터'
+        description_ko "vLLM의 KVConnectorFactory를 통해 요청 진행을 hat-sequence에 연결한다."
+        repo 'hattorch'
+        code ['hattorch › clean_sequence_connector.py › register_clean_sequence_connector']
+      }
+    }
+  }
+
+  hat_schema = module 'hat-schema' {
+    technology 'Python · .hw twin schema'
+    description 'Authors the .hw twin: memory model, programming model and the sim block.'
+    metadata {
+      title_ko 'hat-schema'
+      description_ko '.hw 트윈을 작성한다: 메모리 모델, 프로그래밍 모델, sim 블록.'
+      repo 'hat-schema'
+      code [
+        'hat-schema › __init__.py › MemoryModelSpec',
+        'hat-schema › __init__.py › ProgrammingModelSpec'
+      ]
+    }
+  }
+
+  hatir = module 'hatir' {
+    technology 'Python · HATIR kernels'
+    description 'Custom-kernel semantics and the lowering of the captured graph onto the twin: tiling, launch, CUDA Graph and SoC attribution.'
+    metadata {
+      title_ko 'hatir'
+      description_ko '커스텀 커널 의미론과, 캡처 그래프를 트윈 위로 내리는 로워링: 타일링·런치·CUDA Graph·SoC 귀속.'
+      repo 'hatir'
+      code [
+        'hatir › op_registry.py › get_registered_op',
+        'hatir › dynamic_optimizer.py › DynamicTilingOptimizer',
+        'hatir › unfold.py › unfold'
+      ]
+    }
+
+    opreg = part 'op_registry' {
+      technology 'custom-kernel contracts'
+      description 'Output and in-place contracts for opaque custom kernels such as attention, MoE, MLA and GDN.'
+      metadata {
+        title_ko 'op_registry'
+        description_ko '어텐션·MoE·MLA·GDN 같은 불투명 커스텀 커널의 출력·in-place 계약.'
+        repo 'hatir'
+        code ['hatir › op_registry.py › get_registered_op']
+      }
+    }
+
+    kern = part 'Kernelization' {
+      technology 'execution lowering'
+      description 'Lowers the logical graph into resolved kernel instances and a launch and memory event DAG.'
+      metadata {
+        title_ko 'Kernelization'
+        description_ko '논리 그래프를 resolved kernel 인스턴스와 런치·메모리 이벤트 DAG로 내린다.'
+        repo 'hatir'
+      }
+    }
+
+    dyn = part 'DynamicTilingOptimizer' {
+      technology 'resource-aware tiling'
+      description 'Fits tile and super-tile sizes to what RPResourceState reports and re-derives access times.'
+      metadata {
+        title_ko 'DynamicTilingOptimizer'
+        description_ko 'RPResourceState가 알려 준 자원에 맞춰 타일·수퍼타일 크기를 정하고 접근 시간을 다시 계산한다.'
+        repo 'hatir'
+        code ['hatir › dynamic_optimizer.py › DynamicTilingOptimizer']
+      }
+    }
+
+    soc = part '6×18 SoC cost' {
+      technology 'cost attribution'
+      description 'Attributes cost to 6 categories and 18 SoC components, including launch and CUDA Graph amortization.'
+      metadata {
+        title_ko '6×18 SoC 비용'
+        description_ko '런치와 CUDA Graph 상각을 포함해 6개 범주 × 18개 SoC 컴포넌트로 비용을 귀속한다.'
+        repo 'hatir'
+      }
+    }
+
+    unfold = part 'unfold' {
+      technology 'event expansion'
+      description 'Expands the tiling plan into an order-preserving fine event trace.'
+      metadata {
+        title_ko 'unfold'
+        description_ko '타일링 계획을 순서를 보존하는 세밀한 이벤트 트레이스로 전개한다.'
+        repo 'hatir'
+        code ['hatir › unfold.py › unfold']
+      }
+    }
+  }
+
+  hat_replay = module 'HAT Replay' {
+    #roadmap
+    technology 'L3 temporal replay'
+    description 'Temporal replay engine for L3: queueing, contention and overlap on a shared clock. The backend is not executable yet.'
+    metadata {
+      title_ko 'HAT Replay'
+      description_ko 'L3용 시간축 리플레이 엔진: 공유 시계 위의 큐잉·경합·오버랩. 백엔드는 아직 실행할 수 없다.'
+      repo 'hat-replay (roadmap)'
+    }
+
+    micro = part 'Micro DES' {
+      #roadmap
+      technology 'kernel · memory · fabric'
+      description 'Replays kernel, memory and fabric events with queueing, contention and overlap.'
+      metadata {
+        title_ko 'Micro DES'
+        description_ko '커널·메모리·패브릭 이벤트를 큐잉·경합·오버랩과 함께 재생한다.'
+        repo 'hat-replay (roadmap)'
+      }
+    }
+
+    real = part 'Realizable L3' {
+      #roadmap
+      technology 'causal policy profile'
+      description 'Replays only what a causal policy can implement inside the chosen Programming Model, Recipe and state-access contract.'
+      metadata {
+        title_ko 'Realizable L3'
+        description_ko '선택한 Programming Model·Recipe·상태 접근 계약 안에서 인과적 정책이 구현할 수 있는 흐름만 재생한다.'
+        repo 'hat-replay (roadmap)'
+      }
+    }
+
+    oracle = part 'L3 Oracle' {
+      #roadmap
+      #oracle
+      technology 'state-omniscient profile'
+      description 'Allows full future and resource state to explore the theoretical bound; reported separately and never mixed with Realizable L3.'
+      metadata {
+        title_ko 'L3 Oracle'
+        description_ko '미래·자원 상태를 모두 허용해 이론적 한계를 탐색한다. 별도로 보고하며 Realizable L3와 섞지 않는다.'
+        repo 'hat-replay (roadmap)'
+      }
+    }
+  }
+
+  hat_validation = module 'hat-validation' {
+    technology 'Python · executable profiles'
+    description 'Executable fidelity profiles and fail-closed gates: unknown profiles, forbidden artifacts and stale evidence all fail.'
+    metadata {
+      title_ko 'hat-validation'
+      description_ko '실행 가능한 fidelity 프로파일과 fail-closed 게이트: 알 수 없는 프로파일·금지 산출물·낡은 증거는 모두 실패한다.'
+      repo 'hat-validation'
+    }
+
+    gates = gate 'Fail-closed gates' {
+      technology 'per-level verdicts'
+      description 'Profile allow, require and forbid; closure, conservation and replay-equivalence checks.'
+      metadata {
+        title_ko 'Fail-closed 게이트'
+        description_ko '프로파일 허용·필수·금지, 폐쇄성(closure)·보존성·재생 동치 검사.'
+        repo 'hat-validation'
+      }
+    }
+  }
+
+  // ── The four contract artifacts ────────────────────────────────────────
+  a_twin = artifact '.hw twin' {
+    description 'The hardware twin authored by hat-schema: the single source of truth for every consumer.'
+    metadata {
+      title_ko '.hw 트윈'
+      description_ko 'hat-schema가 작성하는 하드웨어 트윈: 모든 소비자의 단일 진실원.'
+    }
+  }
+
+  a_capture = artifact 'Logical Capture DAG' {
+    description 'Ops, tensor extents and dependency edges captured from the unmodified forward pass.'
+    metadata {
+      title_ko '논리 캡처 DAG'
+      description_ko '무수정 forward에서 포착한 연산·텐서 extent·의존 엣지.'
+    }
+  }
+
+  a_ledger = artifact 'HAT RP State & Event Ledger' {
+    description 'Resource state plus the provenance-bearing execution event ledger.'
+    metadata {
+      title_ko 'HAT RP 상태·이벤트 원장'
+      description_ko '자원 상태와 출처(provenance)를 가진 실행 이벤트 원장.'
+    }
+  }
+
+  a_unfold = artifact 'Unfolded ISA Trace' {
+    description 'Order-preserving fine event trace with explicit dependency edges.'
+    metadata {
+      title_ko '전개된 ISA 트레이스'
+      description_ko '명시적 의존 엣지를 가진, 순서를 보존하는 세밀한 이벤트 트레이스.'
+    }
+  }
+
+  // ── Effective cost, accumulated level by level ─────────────────────────
+  e1 = cost 'E1 = L1' {
+    description 'The op-level analytical baseline.'
+    metadata {
+      title_ko 'E1 = L1'
+      description_ko '연산 단위 분석 기준선.'
+    }
+  }
+
+  e2 = cost 'E2 = L2-covered + L1 carry-forward' {
+    description 'Covered units replace L1; uncovered units carry forward with their source identity, with no gap and no double count.'
+    metadata {
+      title_ko 'E2 = L2 커버 + L1 이월'
+      description_ko '커버된 단위는 L1을 대체하고, 미대체 단위는 출처를 유지한 채 이월한다. 누락도 중복도 없다.'
+    }
+  }
+
+  e3 = cost 'E3 = L3-covered + effective-L2 carry-forward' {
+    #roadmap
+    description 'Replayed units replace effective L2; unreplayed units carry forward with their source identity.'
+    metadata {
+      title_ko 'E3 = L3 커버 + 유효 L2 이월'
+      description_ko '재생된 단위는 유효 L2를 대체하고, 재생되지 않은 단위는 출처를 유지한 채 이월한다.'
+    }
+  }
+
+  // ── Mirror relationships: real stack layer -> HAT counterpart ──────────
+  real_serving -[mirrors]-> vllm 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_torch -[mirrors]-> hattorch 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_rtos -[mirrors]-> hat_rp 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_rtos -[mirrors]-> hat_sequence 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_si -[mirrors]-> hat_schema 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_si -[mirrors]-> hatir 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+  real_si -[mirrors]-> hat_replay 'mirrors' {
+    metadata { title_ko '미러' }
+  }
+
+  // ── Contract relationships: modules joined by artifacts, not by code ───
+  vllm -> hattorch 'platform seam' {
+    metadata { title_ko '플랫폼 접점' }
+  }
+  hat_schema -[produces]-> a_twin 'authors' {
+    metadata { title_ko '작성' }
+  }
+  a_twin -[consumes]-> hattorch 'consumed by' {
+    metadata { title_ko '소비' }
+  }
+  a_twin -[consumes]-> hat_rp 'consumed by' {
+    metadata { title_ko '소비' }
+  }
+  a_twin -[consumes]-> hatir 'consumed by' {
+    metadata { title_ko '소비' }
+  }
+  a_twin -[consumes]-> hat_replay 'consumed by' {
+    metadata { title_ko '소비' }
+  }
+  hattorch -[produces]-> a_capture 'records' {
+    metadata { title_ko '기록' }
+  }
+  a_capture -[consumes]-> hatir 'lowered by' {
+    metadata { title_ko '로워링' }
+  }
+  hat_sequence -> hat_rp 'tier residency' {
+    metadata { title_ko '티어 거주' }
+  }
+  hat_rp -[produces]-> a_ledger 'publishes' {
+    metadata { title_ko '게시' }
+  }
+  a_ledger -[consumes]-> hatir 'state in' {
+    metadata { title_ko '상태 입력' }
+  }
+  hatir -[produces]-> a_ledger 'events out' {
+    metadata { title_ko '이벤트 출력' }
+  }
+  hatir -[produces]-> a_unfold 'unfolds' {
+    metadata { title_ko '전개' }
+  }
+  a_unfold -[consumes]-> hat_replay 'replayed by' {
+    metadata { title_ko '재생' }
+  }
+  a_ledger -[consumes]-> hat_replay 'state + events' {
+    metadata { title_ko '상태·이벤트' }
+  }
+}
+
+views {
+
+  view system_mirror {
+    title 'System mirror'
+    description '''
+      Every layer of the real system stack on the left has one counterpart on the right, so cost and bottlenecks emerge from the structure instead of from fitted constants.
+      @ko.title 시스템 미러
+      @ko.desc 왼쪽 실제 시스템 스택의 각 계층은 오른쪽에 하나의 대응물을 가진다. 그래서 비용과 병목은 보정 상수가 아니라 구조에서 창발한다.
+    '''
+
+    // The include order steers the layout engine (verified with likec4 1.59.0): the real
+    // layers in stack order plus the modules in reverse give the stack top-to-bottom.
+    include real_serving, real_torch, real_rtos, real_si
+    include hat_replay with {
+      navigateTo l3_flow
+    }
+    include hatir with {
+      navigateTo l2_flow
+    }
+    include hat_schema with {
+      navigateTo module_contracts
+    }
+    include hat_sequence with {
+      navigateTo module_contracts
+    }
+    include hat_rp with {
+      navigateTo module_contracts
+    }
+    include hattorch with {
+      navigateTo zero_mod_boot
+    }
+    include vllm with {
+      navigateTo zero_mod_boot
+    }
+
+    // Keep the view a pure two-column mirror: intra-HAT relations belong to module_contracts.
+    exclude vllm -> hattorch
+    exclude hat_sequence -> hat_rp
+
+    autoLayout LeftRight 30 20
+  }
+
+  view module_contracts {
+    title 'Module contracts'
+    description '''
+      HAT modules are joined by four contract artifacts rather than by code dependencies: the .hw twin, the Logical Capture DAG, the HAT RP State & Event Ledger and the Unfolded ISA Trace.
+      @ko.title 모듈 계약
+      @ko.desc HAT 모듈은 코드 의존이 아니라 네 가지 계약 산출물로 이어진다: .hw 트윈, 논리 캡처 DAG, HAT RP 상태·이벤트 원장, 전개된 ISA 트레이스.
+    '''
+
+    include vllm with {
+      navigateTo zero_mod_boot
+    }
+    include hattorch with {
+      navigateTo l1_flow
+    }
+    include hat_schema, hat_sequence
+    include hat_rp with {
+      navigateTo l2_flow
+    }
+    include hatir with {
+      navigateTo l2_flow
+    }
+    include hat_replay with {
+      navigateTo l3_flow
+    }
+    include a_twin, a_capture, a_ledger, a_unfold
+
+    autoLayout TopBottom 30 20
+  }
+}

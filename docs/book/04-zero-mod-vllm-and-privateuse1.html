@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko" data-root="../" data-edition="ko" data-slug="book/04-zero-mod-vllm-and-privateuse1" data-track="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vLLM 수정 0건 결합과 PrivateUse1 해부 · HAT Guide</title>
+<meta name="description" content="vLLM 수정 0건 결합과 PrivateUse1 해부 HAT은 vLLM 소스를 한 줄도 바꾸지 않고 전 스택을 잇는다. 이 장은 그 연결을 네 단계로 해부한다. 진입점으로 스스로 적재되고, 플랫폼으로 위장하며, PrivateUse1 무중량 기판 위에서 텐서를 만들고, 런타임 고리로">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../assets/v5/docs-v5.css">
+<script>try{var t=localStorage.getItem('hat-guide-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<script defer src="../assets/v5/docs-v5.js"></script>
+</head>
+<body>
+<a class="skip" href="#article">본문으로 이동</a>
+<header class="topbar">
+<button type="button" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="문서 메뉴">☰</button>
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">H</span><span>HAT Guide</span></a>
+<nav class="track-tabs" aria-label="트랙"><a class="track-tab" href="01-motivation-and-four-way-dilemma.html" aria-current="true">Track A · 아키텍처 북</a><a class="track-tab" href="../reference/r1-hat-schema.html">Track B · 모듈·데이터 레퍼런스</a></nav>
+<div class="tools">
+<button type="button" class="search-button" data-docs-search aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><span>검색</span><kbd>Ctrl K</kbd></button>
+<a class="lang-switch" data-docs-lang-switch href="../en/book/04-zero-mod-vllm-and-privateuse1.html" hreflang="en" lang="en" title="English">EN</a>
+<button type="button" class="theme-toggle" aria-pressed="false" aria-label="테마 전환"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
+</div>
+</header>
+<div class="layout">
+<button type="button" class="scrim" hidden aria-label="닫기"></button>
+<aside id="sidebar" class="sidebar"><nav data-docs-sidebar aria-label="문서 탐색"><a class="side-home" href="../index.html">포털 홈</a><details class="side-track" data-track="A" open><summary>Track A · 아키텍처 북</summary><details class="side-part" open><summary>Part 1 · 제작 동기와 설계 철학</summary><a href="01-motivation-and-four-way-dilemma.html"><span class="side-num">01</span> 제작 동기와 4중 딜레마 돌파</a><a href="02-first-principle-and-four-pillars.html"><span class="side-num">02</span> 제1원칙과 4대 철학 기둥</a></details><details class="side-part" open><summary>Part 2 · 전체 구조와 무수정 결합</summary><a href="03-architecture-and-four-contracts.html"><span class="side-num">03</span> 전체 구조와 4대 계약 산출물</a><a href="04-zero-mod-vllm-and-privateuse1.html" aria-current="page"><span class="side-num">04</span> vLLM 수정 0건 결합과 PrivateUse1 해부</a><a href="05-counterfactual-necessity-proof.html"><span class="side-num">05</span> 5대 요소의 반사실적 부재 증명</a></details><details class="side-part" open><summary>Part 3 · 모듈 역할과 핵심 메커니즘</summary><a href="06-hat-schema.html"><span class="side-num">06</span> hat-schema: .hw 트윈 단일 진실원</a><a href="07-privateuse1-and-hattorch.html"><span class="side-num">07</span> PrivateUse1(&#x27;hat:0&#x27;)와 hattorch</a><a href="08-hat-rp-and-hat-sequence.html"><span class="side-num">08</span> HAT RP와 hat-sequence</a><a href="09-hatir-validation-and-plane.html"><span class="side-num">09</span> hatir · hat-validation · HAT Plane</a></details><details class="side-part" open><summary>Part 4 · L1·L2·L3 실행 Flow</summary><a href="10-cumulative-fidelity-matrix.html"><span class="side-num">10</span> 누적 충실도와 전체 매트릭스</a><a href="11-l1-op-analytical-flow.html"><span class="side-num">11</span> L1 Op Analytical Flow</a><a href="12-l2-kernel-dynamic-rp-flow.html"><span class="side-num">12</span> L2 Kernel/Recipe Flow와 동적 RP 피드백</a><a href="13-l3-temporal-replay-flow.html"><span class="side-num">13</span> L3 Temporal Replay Flow</a></details><details class="side-part" open><summary>Part 5 · 실험 결과와 실측 비교</summary><a href="14-measurement-invariants-and-reading.html"><span class="side-num">14</span> 측정 불변식과 결과 해석법</a><a href="15-kernel-anchors-and-a100-pass1.html"><span class="side-num">15</span> 커널 앵커와 4×A100 Pass-1 실측 대조</a><a href="16-stage-b-cross-architecture.html"><span class="side-num">16</span> 3세대 GPU × 3계보 교차 아키텍처 대조</a><a href="17-pcie-spill-restore-and-l2-residuals.html"><span class="side-num">17</span> PCIe 스필·복원 24방향과 L2 잔차</a></details><details class="side-part" open><summary>Part 6 · L3 로드맵과 DSE 청사진</summary><a href="18-l3-hat-replay-roadmap-and-hat-model.html"><span class="side-num">18</span> L3 HAT Replay 로드맵과 hat-model</a><a href="19-memory-centric-codesign-dse.html"><span class="side-num">19</span> 메모리 중심 공동설계 DSE 방법론</a><a href="20-deepseek-v4-pro-6hw-power-pareto-dse.html"><span class="side-num">20</span> DeepSeek-V4-Pro × 6-HW Power-Pareto</a></details></details><details class="side-track" data-track="B"><summary>Track B · 모듈·데이터 레퍼런스</summary><a href="../reference/r1-hat-schema.html"><span class="side-num">R1</span> hat-schema 레퍼런스</a><a href="../reference/r2-hattorch-and-privateuse1.html"><span class="side-num">R2</span> hattorch &amp; PrivateUse1 레퍼런스</a><a href="../reference/r3-hat-rp.html"><span class="side-num">R3</span> HAT RP 레퍼런스</a><a href="../reference/r4-hatir.html"><span class="side-num">R4</span> hatir 레퍼런스</a><a href="../reference/r5-hat-sequence.html"><span class="side-num">R5</span> hat-sequence 레퍼런스</a><a href="../reference/r6-hat-validation-and-hat-plane.html"><span class="side-num">R6</span> hat-validation &amp; HAT Plane 레퍼런스</a><a href="../reference/r7-empirical-case-explorer.html"><span class="side-num">R7</span> 실측 원장 전수 탐색기</a><a href="../reference/r8-power-pareto-and-dse-explorer.html"><span class="side-num">R8</span> Power-Pareto &amp; DSE 탐색기</a><a href="../reference/r9-architecture-and-flow-atlas.html"><span class="side-num">R9</span> 아키텍처 &amp; Flow 도면 아틀라스</a></details></nav></aside>
+<main id="article" data-zoom="Z1">
+<p class="crumb">Track A · 아키텍처 북 · Part 2 · 전체 구조와 무수정 결합</p>
+<div class="page-head"><h1>vLLM 수정 0건 결합과 PrivateUse1 해부</h1><p class="lead">HAT은 vLLM 소스를 한 줄도 바꾸지 않고 전 스택을 잇는다. 이 장은 그 연결을 네 단계로 해부한다. 진입점으로 스스로 적재되고, 플랫폼으로 위장하며, <code>PrivateUse1</code> 무중량 기판 위에서 텐서를 만들고, 런타임 고리로 hatir·HAT RP·hat-sequence에 닿는다. 단계마다 고정 커밋의 원문 코드를 옮겨 놓고 줄 단위로 읽는다.</p></div>
+<section class="doc-section"><h2 id="zero-line-principle">수정 0건이라는 원칙</h2><p>HAT은 vLLM 소스를 한 줄도 고치지 않는다. 계측 코드를 끼워 넣지도 않고, 모델 파일을 포크하지도 않으며, 패치를 덧대지도 않는다. 그런데도 vLLM이 부팅하는 순간부터 마지막 요청이 끝날 때까지, 모든 장치 질의는 트윈이 답하고, 모든 텐서는 무중량 장치 위에 만들어지며, 모든 연산은 HAT의 레지스트리를 거치고, 모든 KV 블록의 움직임은 HAT RP의 장부에 남는다. 이 장은 그 연결이 어떤 이음매를 통해 이루어지는지를 네 단계로 나누어 해부하고, 단계마다 고정 커밋의 원문 코드를 옮겨 놓고 줄 단위로 읽는다.</p><figure class="diagram" id="fig-1"><div class="diagram-frame" data-diagram="inline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" aria-labelledby="svg1-hgd02-title svg1-hgd02-desc" preserveAspectRatio="xMidYMid meet" role="img" aria-label="vLLM 수정 0건 결합의 네 단계 — 진입점 기생, 플랫폼 위장, PrivateUse1 무중량 기판, 런타임 연결을 보여 주는 도면" class="diagram-svg hgd hgd02"><title id="svg1-hgd02-title">무수정 vLLM 결합: entry_points, 플랫폼 위장, PrivateUse1 무중량 기판, 런타임 연결 / Zero-modification coupling: entry points, platform disguise, weightless PrivateUse1 substrate and runtime links</title><desc id="svg1-hgd02-desc">vLLM 코드를 고치지 않고 부팅 세 단계로 HAT 기판을 얹고, 이어서 hattorch가 hat-rp, hat-sequence, hatir와 어떻게 연결되는지 시퀀스로 보인다. Three boot stages put the HAT substrate beneath unmodified vLLM, then a sequence shows how hattorch connects to hat-rp, hat-sequence and hatir.</desc><defs><marker id="svg1-hgd02-a-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk m-muted" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-a-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk m-accent" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-a-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk m-link" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-a-danger" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk m-danger" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-a-ok" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk m-ok" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-o-muted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline class="mo m-muted" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-o-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline class="mo m-accent" points="0 0, 8 3, 0 6"/></marker><marker id="svg1-hgd02-o-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline class="mo m-link" points="0 0, 8 3, 0 6"/></marker></defs><style>svg.hgd02{--bg:#f6f7fb;--surface:#ffffff;--surface2:#eceff6;--ink:#1b2133;--muted:#465068;--soft:#566078;--rule:#cdd3e0;--strong:#7a849a;--accent:#b83c0a;--atint:#fdece2;--link:#1d4ed8;--ltint:#e8efff;--danger:#b42323;--dtint:#fde8e8;--ok:#1f7a45;--otint:#e3f4ea;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Noto Sans Mono CJK KR",monospace;display:block;max-width:100%;height:auto}
+@media (prefers-color-scheme:dark){svg.hgd02{--bg:#12151f;--surface:#1b2030;--surface2:#262c40;--ink:#eef1f8;--muted:#bac2d6;--soft:#9ea8bf;--rule:#38405a;--strong:#6b7691;--accent:#ff9d66;--atint:#3a2a21;--link:#8fb3ff;--ltint:#1c2846;--danger:#ff9494;--dtint:#3d1d1d;--ok:#6fd29a;--otint:#15321f}}
+:root[data-theme="light"] svg.hgd02,svg.hgd02[data-theme="light"],svg.hgd02:has(#hgd02-ko-light:target),svg.hgd02:has(#hgd02-en-light:target){--bg:#f6f7fb;--surface:#ffffff;--surface2:#eceff6;--ink:#1b2133;--muted:#465068;--soft:#566078;--rule:#cdd3e0;--strong:#7a849a;--accent:#b83c0a;--atint:#fdece2;--link:#1d4ed8;--ltint:#e8efff;--danger:#b42323;--dtint:#fde8e8;--ok:#1f7a45;--otint:#e3f4ea}
+:root[data-theme="dark"] svg.hgd02,svg.hgd02[data-theme="dark"],svg.hgd02:has(#hgd02-ko-dark:target),svg.hgd02:has(#hgd02-en-dark:target){--bg:#12151f;--surface:#1b2030;--surface2:#262c40;--ink:#eef1f8;--muted:#bac2d6;--soft:#9ea8bf;--rule:#38405a;--strong:#6b7691;--accent:#ff9d66;--atint:#3a2a21;--link:#8fb3ff;--ltint:#1c2846;--danger:#ff9494;--dtint:#3d1d1d;--ok:#6fd29a;--otint:#15321f}
+svg.hgd02 .en{display:none}
+svg.hgd02:lang(en) .ko{display:none}
+svg.hgd02:lang(en) .en{display:inline}
+svg.hgd02:has(#hgd02-en-light:target) .ko,svg.hgd02:has(#hgd02-en-dark:target) .ko{display:none}
+svg.hgd02:has(#hgd02-en-light:target) .en,svg.hgd02:has(#hgd02-en-dark:target) .en{display:inline}
+svg.hgd02 .bgr{fill:var(--bg)}
+svg.hgd02 .nm{font:600 16px var(--sans);fill:var(--ink)}
+svg.hgd02 .n2{font:600 12px var(--sans);fill:var(--ink)}
+svg.hgd02 .sb{font:400 12px var(--mono);fill:var(--muted)}
+svg.hgd02 .tx{font:400 12px var(--sans);fill:var(--muted)}
+svg.hgd02 .ey{font:500 12px var(--mono);letter-spacing:.08em;fill:var(--soft)}
+svg.hgd02 .el{font:400 12px var(--mono);fill:var(--muted)}
+svg.hgd02 .bd{font:600 12px var(--sans);fill:var(--ink)}
+svg.hgd02 .bn{font:700 12px var(--sans);fill:var(--surface)}
+svg.hgd02 .zl{font:500 12px var(--mono);letter-spacing:.06em;fill:var(--soft)}
+svg.hgd02 .lt{font:600 12px var(--sans);fill:var(--ink)}
+svg.hgd02 .lg{font:400 12px var(--sans);fill:var(--muted)}
+svg.hgd02 .hd{font:650 20px var(--sans);fill:var(--ink)}
+svg.hgd02 .nb{fill:var(--surface);stroke:var(--ink);stroke-width:1}
+svg.hgd02 .ns{fill:var(--surface2);stroke:var(--muted);stroke-width:1}
+svg.hgd02 .nx{fill:var(--bg);stroke:var(--strong);stroke-width:1}
+svg.hgd02 .ni{fill:var(--surface2);stroke:var(--soft);stroke-width:1}
+svg.hgd02 .no{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+svg.hgd02 .nf{fill:var(--atint);stroke:var(--accent);stroke-width:1.2}
+svg.hgd02 .na{fill:var(--ltint);stroke:var(--link);stroke-width:1}
+svg.hgd02 .nd{fill:var(--dtint);stroke:var(--danger);stroke-width:1;stroke-dasharray:4 3}
+svg.hgd02 .nk{fill:var(--otint);stroke:var(--ok);stroke-width:1}
+svg.hgd02 .nc{fill:var(--surface);stroke:var(--strong);stroke-width:.8}
+svg.hgd02 .np{fill:none;stroke:none}
+svg.hgd02 .fold{fill:none;stroke:var(--link);stroke-width:.8}
+svg.hgd02 .tg{fill:var(--surface);stroke:var(--muted);stroke-width:.8}
+svg.hgd02 .bg{fill:var(--ink)}
+svg.hgd02 .zn{fill:none;stroke:var(--rule);stroke-width:.8}
+svg.hgd02 .zd{stroke-dasharray:4 4}
+svg.hgd02 .ln{fill:none;stroke:var(--rule);stroke-width:.8}
+svg.hgd02 .lc{fill:var(--surface2);stroke:var(--rule);stroke-width:.8}
+svg.hgd02 .hr{stroke:var(--rule);stroke-width:.8}
+svg.hgd02 .lf{stroke:var(--strong);stroke-width:1;stroke-dasharray:3 3}
+svg.hgd02 .ed{fill:none;stroke-width:1.2}
+svg.hgd02 .dash{stroke-dasharray:5 4}
+svg.hgd02 .e-muted{stroke:var(--muted)}svg.hgd02 .e-accent{stroke:var(--accent)}svg.hgd02 .e-link{stroke:var(--link)}svg.hgd02 .e-danger{stroke:var(--danger)}svg.hgd02 .e-ok{stroke:var(--ok)}
+svg.hgd02 .mk.m-muted{fill:var(--muted)}svg.hgd02 .mk.m-accent{fill:var(--accent)}svg.hgd02 .mk.m-link{fill:var(--link)}svg.hgd02 .mk.m-danger{fill:var(--danger)}svg.hgd02 .mk.m-ok{fill:var(--ok)}
+svg.hgd02 .mo{fill:none;stroke-width:1.2}svg.hgd02 .mo.m-muted{stroke:var(--muted)}svg.hgd02 .mo.m-accent{stroke:var(--accent)}svg.hgd02 .mo.m-link{stroke:var(--link)}
+svg.hgd02 .lm{fill:var(--bg)}</style><rect id="svg1-hgd02-ko-light" width="0" height="0"/><rect id="svg1-hgd02-ko-dark" width="0" height="0"/><rect id="svg1-hgd02-en-light" width="0" height="0"/><rect id="svg1-hgd02-en-dark" width="0" height="0"/><rect class="bgr" width="960" height="716"/><line class="lf" x1="104" y1="268" x2="104" y2="640"/><line class="lf" x1="292" y1="268" x2="292" y2="640"/><line class="lf" x1="480" y1="268" x2="480" y2="640"/><line class="lf" x1="668" y1="268" x2="668" y2="640"/><line class="lf" x1="856" y1="268" x2="856" y2="640"/><path class="ed e-muted" d="M304,108 L344,108" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted" d="M616,108 L656,108" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted" d="M104,296 L668,296" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted dash" d="M668,328 L104,328" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted" d="M104,376 L856,376" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted" d="M856,408 L668,408" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-muted" d="M104,456 L292,456" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-link" d="M292,488 L480,488" marker-end="url(#svg1-hgd02-a-link)"/><path class="ed e-muted dash" d="M480,520 L292,520" marker-end="url(#svg1-hgd02-a-muted)"/><path class="ed e-link" d="M668,568 L480,568" marker-end="url(#svg1-hgd02-a-link)"/><path class="ed e-link" d="M480,600 L668,600" marker-end="url(#svg1-hgd02-a-link)"/><rect class="lm" x="124" y="272" width="144" height="16" rx="4"/><text class="el ko" x="196" y="284" text-anchor="middle">KV 예산 질의</text><text class="el en" x="196" y="284" text-anchor="middle">available memory?</text><rect class="lm" x="136" y="304" width="120" height="16" rx="4"/><text class="el" x="196" y="316" text-anchor="middle">num_gpu_blocks</text><rect class="lm" x="128" y="352" width="136" height="16" rx="4"/><text class="el ko" x="196" y="364" text-anchor="middle">요청 진행</text><text class="el en" x="196" y="364" text-anchor="middle">request progress</text><rect class="lm" x="700" y="384" width="120" height="16" rx="4"/><text class="el ko" x="760" y="396" text-anchor="middle">티어 거주 갱신</text><text class="el en" x="760" y="396" text-anchor="middle">tier residency</text><rect class="lm" x="148" y="432" width="96" height="16" rx="4"/><text class="el ko" x="196" y="444" text-anchor="middle">연산 디스패치</text><text class="el en" x="196" y="444" text-anchor="middle">dispatch op</text><rect class="lm" x="336" y="464" width="96" height="16" rx="4"/><text class="el" x="384" y="476" text-anchor="middle">op_registry</text><rect class="lm" x="324" y="496" width="120" height="16" rx="4"/><text class="el ko" x="384" y="508" text-anchor="middle">무중량 텐서</text><text class="el en" x="384" y="508" text-anchor="middle">weightless out</text><rect class="lm" x="508" y="544" width="128" height="16" rx="4"/><text class="el" x="572" y="556" text-anchor="middle">RPResourceState</text><rect class="lm" x="516" y="576" width="112" height="16" rx="4"/><text class="el ko" x="572" y="588" text-anchor="middle">실행 이벤트</text><text class="el en" x="572" y="588" text-anchor="middle">events ledger</text><g class="node" data-id="s1"><rect class="nb" x="32" y="48" width="272" height="124" rx="6"/><text class="nm ko" x="168" y="84" text-anchor="middle">① 진입점 기생</text><text class="nm en" x="168" y="84" text-anchor="middle">① Entry-point parasitism</text><text class="sb" x="168" y="104" text-anchor="middle">vllm.platform_plugins</text><text class="sb" x="168" y="120" text-anchor="middle">vllm.general_plugins</text><text class="tx ko" x="168" y="136" text-anchor="middle">vLLM이 부팅하며 스스로 로드한다</text><text class="tx en" x="168" y="136" text-anchor="middle">vLLM loads them itself at boot</text><text class="tx ko" x="168" y="152" text-anchor="middle">vLLM 소스 수정 0줄</text><text class="tx en" x="168" y="152" text-anchor="middle">0 lines of vLLM source changed</text></g><g class="node" data-id="s2"><rect class="nb" x="344" y="48" width="272" height="124" rx="6"/><text class="nm ko" x="480" y="84" text-anchor="middle">② 플랫폼 위장</text><text class="nm en" x="480" y="84" text-anchor="middle">② Platform disguise</text><text class="sb" x="480" y="104" text-anchor="middle">HatPlatform</text><text class="sb" x="480" y="120" text-anchor="middle">_ForbiddenNvml</text><text class="tx ko" x="480" y="136" text-anchor="middle">질의는 .hw 트윈이 대신 답한다</text><text class="tx en" x="480" y="136" text-anchor="middle">queries answered by the .hw twin</text><text class="tx ko" x="480" y="152" text-anchor="middle">실제 GPU·NVML 접근은 차단</text><text class="tx en" x="480" y="152" text-anchor="middle">real GPU and NVML access blocked</text></g><g class="node" data-id="s3"><rect class="nf" x="656" y="48" width="272" height="124" rx="6"/><text class="nm" x="792" y="84" text-anchor="middle">③ PrivateUse1 'hat:0'</text><text class="sb" x="792" y="104" text-anchor="middle">WeightlessAllocator</text><text class="sb" x="792" y="120" text-anchor="middle">physical_bytes == 0</text><text class="tx ko" x="792" y="136" text-anchor="middle">논리 할당만 센다 · 물리 포인터 없음</text><text class="tx en" x="792" y="136" text-anchor="middle">counts logical bytes only · no pointer</text><text class="tx ko" x="792" y="152" text-anchor="middle">가드·스트림·스토리지 정체성 보존</text><text class="tx en" x="792" y="152" text-anchor="middle">guard, stream, storage identity kept</text></g><g class="node" data-id="vllm"><rect class="nb" x="32" y="228" width="144" height="40" rx="6"/><text class="nm" x="104" y="256" text-anchor="middle">vLLM</text></g><g class="node" data-id="torch"><rect class="nb" x="220" y="228" width="144" height="40" rx="6"/><text class="nm" x="292" y="256" text-anchor="middle">hattorch</text></g><g class="node" data-id="ir"><rect class="nb" x="408" y="228" width="144" height="40" rx="6"/><text class="nm" x="480" y="256" text-anchor="middle">hatir</text></g><g class="node" data-id="rp"><rect class="nb" x="596" y="228" width="144" height="40" rx="6"/><text class="nm" x="668" y="256" text-anchor="middle">HAT RP</text></g><g class="node" data-id="seq"><rect class="nb" x="784" y="228" width="144" height="40" rx="6"/><text class="nm" x="856" y="256" text-anchor="middle">hat-sequence</text></g><text class="ey ko" x="32" y="28">부팅 — 세 단계</text><text class="ey en" x="32" y="28">Boot — three stages</text><text class="ey ko" x="32" y="212">④ 런타임 연결 — hattorch ↔ hatir / HAT RP / hat-sequence</text><text class="ey en" x="32" y="212">④ Runtime links — hattorch ↔ hatir / HAT RP / hat-sequence</text><line class="hr" x1="32" y1="652" x2="928" y2="652"/><text class="ey ko" x="32" y="676">범례</text><text class="ey en" x="32" y="676">Legend</text><rect class="nb" x="104" y="668" width="20" height="12" rx="4"/><text class="lg ko" x="132" y="676">모듈 · 생명선</text><text class="lg en" x="132" y="676">Module · lifeline</text><rect class="nf" x="260" y="668" width="20" height="12" rx="4"/><text class="lg ko" x="288" y="676">무중량 기판 (결합의 핵심)</text><text class="lg en" x="288" y="676">Weightless substrate (the coupling)</text><line class="ed e-muted" x1="544" y1="672" x2="568" y2="672"/><text class="lg ko" x="576" y="676">호출</text><text class="lg en" x="576" y="676">Call</text><line class="ed e-muted dash" x1="628" y1="672" x2="652" y2="672"/><text class="lg ko" x="660" y="676">반환</text><text class="lg en" x="660" y="676">Return</text><line class="ed e-link" x1="104" y1="696" x2="128" y2="696"/><text class="lg ko" x="136" y="700">계약 산출물 접근</text><text class="lg en" x="136" y="700">Contract-artifact access</text></svg></div><figcaption>왼쪽은 부팅의 세 단계, 오른쪽은 런타임 연결이다. 굵은 띠가 결합의 핵심인 무중량 기판이고, 점선 화살표는 계약 산출물 접근을 뜻한다. <a class="diagram-open" href="../assets/diagrams/02-zero-mod-vllm-privateuse1.svg">원본 SVG 열기</a></figcaption></figure><p>도면을 위에서 아래로 읽으면 부팅의 세 단계가 차례로 나온다. vLLM이 진입점 그룹에서 HAT의 플러그인을 스스로 찾아 적재하고, HAT의 플랫폼이 장치에 관한 모든 질문에 트윈으로 답하며, 텐서는 PyTorch의 공식 확장 슬롯에 등록된 무중량 장치 위에서 만들어진다. 오른쪽의 생명선들은 부팅이 끝난 뒤 실행 중에 이어지는 네 갈래의 연결이다. KV 예산 질의, 요청 진행에 따른 티어 거주 갱신, 연산 디스패치와 무중량 출력, 그리고 실행 이벤트의 기록이다.</p><div class="subsection"><h3 id="why-zero-lines">왜 한 줄도 고치지 않는가</h3><p>포크는 첫날에는 싸고 매일 비싸진다. vLLM은 몇 주마다 새 판을 내고, 판마다 모델 지원과 스케줄러와 커널 경로가 바뀐다. 계측을 넣은 포크는 그 변화를 따라가기 위해 충돌을 풀고 계측을 다시 옮기는 일을 영원히 반복해야 한다. 그 일을 미루는 동안 포크는 업스트림과 멀어지고, 멀어진 만큼 HAT이 평가하는 엔진은 사람들이 실제로 쓰는 엔진이 아니게 된다.</p><p>더 근본적인 이유는 앞 장들에서 세운 원칙에 있다. HAT이 vLLM을 쓰는 이유는 vLLM의 코드가 곧 모델과 서빙 동작의 명세이기 때문이다. 그 코드를 고치는 순간 명세는 HAT이 고친 명세가 되고, 의미론 충실도는 다시 사람의 해석에 기대게 된다. 그래서 HAT은 모든 관측과 개입을 PyTorch와 vLLM이 공식적으로 열어 둔 이음매에서만 한다. 플랫폼 플러그인, 일반 플러그인, KV 커넥터 팩토리, PyTorch의 디스패치 모드와 <code>PrivateUse1</code> 확장 슬롯이 그 이음매다.</p></div><div class="subsection"><h3 id="four-stage-overview">네 단계 개관</h3><ol><li><strong>진입점 기생</strong> — vLLM이 부팅하며 <code>vllm.platform_plugins</code>와 <code>vllm.general_plugins</code> 그룹을 훑을 때 HAT의 플랫폼과 일반 플러그인이 함께 적재된다.</li><li><strong>플랫폼 위장</strong> — <code>HatPlatform</code>이 장치 수, 이름, 능력, 메모리 총량 질의에 트윈으로 답하고, <code>_ForbiddenNvml</code> 독약과 속성 차단으로 실제 GPU 경로를 닫는다.</li><li><strong>무중량 기판</strong> — <code>PrivateUse1(&#x27;hat:0&#x27;)</code>의 C++ 할당기가 논리 바이트만 세고 빈 포인터를 돌려주며, 가드와 훅이 장치 정체성을 지킨다.</li><li><strong>런타임 연결</strong> — 부팅의 KV 예산, 요청 진행의 블록 배치, 스텝의 연산 디스패치가 각각 HAT RP, hat-sequence, hatir로 이어진다.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="네 단계가 쓰는 이음매와 vLLM이 보는 것"><table><caption>네 단계가 쓰는 이음매와 vLLM이 보는 것</caption><thead><tr><th scope="col">단계</th><th scope="col">공식 이음매</th><th scope="col">HAT 쪽 구성 요소</th><th scope="col">vLLM이 보는 것</th></tr></thead><tbody><tr><td>1. 진입점</td><td>Python 패키지 진입점 그룹</td><td>플랫폼·일반 플러그인 등록 함수</td><td>설치된 플러그인 하나</td></tr><tr><td>2. 플랫폼</td><td>vLLM 플랫폼 인터페이스</td><td><a class="ref" data-code-ref="torch.oot-platform" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.oot-platform" title="hattorch@939a9e23 · platform.py"><code>HatPlatform</code></a></td><td>CUDA 정체성을 가진 장치</td></tr><tr><td>3. 기판</td><td>PyTorch <code>PrivateUse1</code> 디스패치 키</td><td><a class="ref" data-code-ref="torch.weightless-backend" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.weightless-backend" title="hattorch@939a9e23 · weightless_backend.cpp"><code>WeightlessAllocator</code></a></td><td>정식 가속기 장치 <code>hat:0</code></td></tr><tr><td>4. 런타임</td><td>워커 메서드, KV 커넥터, 디스패치 모드</td><td><a class="ref" data-code-ref="torch.hatir-bridge" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.hatir-bridge" title="hattorch@939a9e23 · hatir_dispatch_bridge.py"><code>dispatch_hatir_op</code></a>, <a class="ref" data-code-ref="seq.offload-manager" href="../reference/r5-hat-sequence.html#ref-seq.offload-manager" title="hat-sequence@40f4c350 · offload_manager.py"><code>HatSequenceOffloadingManager</code></a></td><td>평소와 같은 KV 예산, 오프로딩, 연산 결과</td></tr></tbody></table></div></div></section><section class="doc-section"><h2 id="stage-entry-points">1단계 — 진입점 기생</h2><p>Python 패키지는 설치될 때 진입점이라는 이름표를 남길 수 있다. 진입점은 그룹 이름과 호출할 함수의 경로로 이루어지고, 어떤 프로그램이든 그룹 이름으로 설치된 진입점을 모두 찾아 부를 수 있다. vLLM은 부팅 초기에 바로 이 방식으로 플러그인을 찾는다. 그래서 hattorch를 설치하기만 하면, vLLM은 누구의 지시도 받지 않고 HAT의 등록 함수를 스스로 부른다. 기생이라는 이름은 이 성질에서 왔다. 숙주가 스스로 문을 열어 준다.</p><div class="subsection"><h3 id="plugin-groups">두 플러그인 그룹과 커널 플러그인</h3><p>vLLM이 훑는 그룹은 둘이다. 플랫폼 플러그인 그룹의 함수는 사용할 플랫폼 클래스의 경로를 돌려주거나, 해당이 없으면 아무것도 돌려주지 않는다. 일반 플러그인 그룹의 함수는 반환값 없이 등록이라는 부수 효과를 일으킨다. 포착 장치를 켜고, 가드를 준비하고, KV 커넥터 이름을 팩토리에 올리는 일이 여기서 일어난다. hattorch는 두 그룹에 각각 등록 함수를 올려 두었고, 같은 패키지 정보 안에 hatir가 런타임 제공자를 찾는 그룹도 함께 선언해 둔다.</p><div class="code-panel"><p class="code-caption">hattorch 고정 커밋의 진입점 선언과 커널 플러그인 적재기 발췌 — 떨어진 구간 사이는 <code># …</code>로 표시했다(발췌·일부 생략).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-2-0" aria-controls="panel-2-0" aria-selected="true" tabindex="0">pyproject.toml · 진입점 / entry points</button><button type="button" role="tab" id="tab-2-1" aria-controls="panel-2-1" aria-selected="false" tabindex="-1">loader.py · 커널 플러그인 / kernel plugins</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-2-0" aria-labelledby="tab-2-0" tabindex="0" data-lang="text"><code>[project.entry-points.<span class="tok-string">&quot;vllm.platform_plugins&quot;</span>]
+hat = <span class="tok-string">&quot;hattorch.frontend.platform:register&quot;</span>
+hat_vllm26_platform = <span class="tok-string">&quot;hattorch.vllm26.plugin:register_platform&quot;</span>
+
+[project.entry-points.<span class="tok-string">&quot;vllm.general_plugins&quot;</span>]
+hat_capture = <span class="tok-string">&quot;hattorch.frontend:register&quot;</span>
+hat_vllm26_guard = <span class="tok-string">&quot;hattorch.vllm26.plugin:register_general&quot;</span>
+
+[project.entry-points.<span class="tok-string">&quot;hatir.runtime_providers&quot;</span>]
+hattorch = <span class="tok-string">&quot;hattorch.hatir_runtime_provider:register_hatir_runtime_providers&quot;</span></code></pre><pre role="tabpanel" id="panel-2-1" aria-labelledby="tab-2-1" tabindex="0" data-lang="python" hidden><code>ENTRYPOINT_GROUP = <span class="tok-string">&quot;hattorch.kernel_plugins&quot;</span>
+ENV_PATH = <span class="tok-string">&quot;HAT_KERNELS_PATH&quot;</span>
+L1_FALLBACK = <span class="tok-string">&quot;l1_fallback&quot;</span>
+<span class="tok-comment"># …</span>
+<span class="tok-keyword">def</span> _load_from_entrypoints() -&gt; list[KernelPlugin]:
+    plugins: list[KernelPlugin] = []
+    <span class="tok-keyword">try</span>:
+        <span class="tok-keyword">from</span> importlib.metadata <span class="tok-keyword">import</span> entry_points
+    <span class="tok-keyword">except</span> Exception:
+        <span class="tok-keyword">return</span> plugins
+    <span class="tok-keyword">try</span>:
+        eps = entry_points()
+        group = (eps.select(group=ENTRYPOINT_GROUP)
+                 <span class="tok-keyword">if</span> hasattr(eps, <span class="tok-string">&quot;select&quot;</span>) <span class="tok-keyword">else</span> eps.get(ENTRYPOINT_GROUP, []))
+    <span class="tok-keyword">except</span> Exception:
+        <span class="tok-keyword">return</span> plugins
+    <span class="tok-keyword">for</span> ep <span class="tok-keyword">in</span> group:
+        <span class="tok-keyword">try</span>:
+            obj = ep.load()
+        <span class="tok-keyword">except</span> Exception:
+            <span class="tok-keyword">continue</span>
+        p = _coerce_plugin(obj)
+        <span class="tok-keyword">if</span> p <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:
+            plugins.append(p)
+    <span class="tok-keyword">return</span> plugins
+
+
+<span class="tok-keyword">def</span> load_plugins(path: str | <span class="tok-keyword">None</span> = <span class="tok-keyword">None</span>, use_entrypoints: bool = <span class="tok-keyword">True</span>) -&gt; <span class="tok-string">&quot;PluginRegistry&quot;</span>:
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;entry-point + HAT_KERNELS_PATH(인자 우선, 없으면 env) 에서 플러그인 로드.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    plugins: list[KernelPlugin] = []
+    <span class="tok-keyword">if</span> use_entrypoints:
+        plugins.extend(_load_from_entrypoints())
+    scan = path <span class="tok-keyword">if</span> path <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> os.environ.get(ENV_PATH)
+    <span class="tok-keyword">if</span> scan:
+        plugins.extend(_load_from_path(scan))
+    <span class="tok-keyword">return</span> PluginRegistry(plugins)
+<span class="tok-comment"># …</span>
+<span class="tok-keyword">def</span> cost_op(op: <span class="tok-string">&quot;OpNode&quot;</span>, twin: TwinCompute, registry: <span class="tok-string">&quot;PluginRegistry&quot;</span>) -&gt; CostResult:
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;단일 op 디스패치. 미커버 = 무성 skip 아님, source=l1_fallback으로 L1 코스트.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    p = registry.find(op)
+    <span class="tok-keyword">if</span> p <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:
+        res = p.cost(op, twin)
+        <span class="tok-comment"># 플러그인이 source를 안 채웠으면 이름으로 보정</span>
+        <span class="tok-keyword">if</span> res.source <span class="tok-keyword">in</span> (<span class="tok-string">&quot;l1_roofline&quot;</span>, <span class="tok-string">&quot;&quot;</span>, <span class="tok-keyword">None</span>):
+            res = CostResult(res.duration_us, res.flops, res.bytes, res.bound,
+                             res.level, source=p.name)
+        <span class="tok-keyword">return</span> res
+    <span class="tok-keyword">return</span> l1_cost(op, twin, source=L1_FALLBACK)</code></pre><p class="code-source">출처: <a class="ref" data-code-ref="torch.plugin-loader" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.plugin-loader" title="hattorch@939a9e23 · loader.py"><code>load_plugins</code></a></p></div><p>두 번째 탭은 같은 진입점 방식을 HAT 안쪽에서 한 번 더 쓰는 장면이다. hattorch는 자기 커널 비용 플러그인을 <code>hattorch.kernel_plugins</code> 그룹에서 찾고, 개발 중에는 <code>HAT_KERNELS_PATH</code> 디렉터리의 파일을 옆에서 적재할 수도 있다(<a class="ref" data-code-ref="torch.plugin-loader" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.plugin-loader" title="hattorch@939a9e23 · loader.py"><code>load_plugins</code></a>). 눈여겨볼 곳은 마지막 함수다. 어떤 플러그인도 맡지 않은 연산은 조용히 건너뛰지 않고, 출처가 <code>l1_fallback</code>으로 표시된 L1 비용을 받는다. 커버리지 보고는 어느 연산이 어느 플러그인으로, 어느 연산이 명시적 대체로 값이 매겨졌는지를 전수 기록한다. 대체가 숨겨지지 않으므로 결과를 읽는 사람은 그 비율로 해상도를 판단할 수 있다.</p></div><div class="subsection"><h3 id="kv-connector-registration">KV 커넥터를 먼저 등록하는 이유</h3><p>일반 플러그인이 하는 일 가운데 순서가 특히 중요한 것이 KV 커넥터 등록이다. vLLM의 KV 전송과 오프로딩은 커넥터 팩토리에 이름으로 등록된 클래스를 찾아 쓰고, 엔진 설정을 만드는 시점에 설정에 적힌 커넥터 이름이 팩토리에 있는지를 검사한다. 그런데 이 검사는 플랫폼이 설정을 다듬는 단계보다 먼저 일어난다. 그래서 HAT의 일반 플러그인은 엔진 인자가 설정으로 바뀌기 전에, 시퀀스 커넥터와 오프로딩 명세의 이름만 팩토리에 먼저 올려 둔다. 실제 커넥터 객체는 나중에 워커가 설정을 넘겨받은 뒤에야 만들어진다.</p><p>이 순서 덕분에 hat-sequence의 오프로딩 관리자는 vLLM의 표준 오프로딩 경로에 그대로 꽂힌다. vLLM은 늘 하던 대로 오프로딩 관리자의 메서드를 부르고, 그 메서드들이 HAT의 블록 정책과 HAT RP의 티어 장부로 이어진다. 등록된 커넥터의 이름과 모듈과 원격 측정 출력 경로는 메타데이터로 다시 읽을 수 있어서, 실험이 끝난 뒤 어떤 커넥터가 실제로 쓰였는지를 결과와 함께 남길 수 있다. 커넥터가 등록되지 않은 실행은 그 사실도 메타데이터에 그대로 적힌다.</p></div></section><section class="doc-section"><h2 id="stage-platform-disguise">2단계 — HatPlatform 위장과 실제 GPU 차단</h2><p>플랫폼은 vLLM이 장치에 관해 묻는 모든 질문의 창구다. 장치가 몇 개인지, 이름과 계산 능력이 무엇인지, 메모리가 얼마인지, 어떤 통신 클래스를 쓸지, 고정 메모리를 쓸 수 있는지가 모두 플랫폼 메서드로 답해진다. HAT의 플랫폼은 CUDA의 정체성을 물려받아 vLLM이 CUDA 쪽 코드 경로를 그대로 타게 하면서, 그 경로가 실제로 묻는 질문에는 하나도 빠짐없이 트윈으로 답한다.</p><div class="subsection"><h3 id="twin-answers">모든 질의는 트윈이 답한다</h3><p>트윈 레인이 켜지면, 곧 트윈 경로 환경 변수가 설정되고 트윈 프로파일이 트윈 기반 모드를 승인하면, 장치 수는 트윈이 선언한 대상 수에서 가시 장치 규칙을 적용해 나오고, 현재 장치 번호는 트윈이 고른 대상의 번호가 되며, 계산 능력과 장치 이름과 메모리 총량은 트윈 프로파일에서 나온다. 메모리 정보 질의는 총량과 여유량으로 같은 트윈 용량을 돌려준다. 실제 여유량은 이 단계에서 의미가 없기 때문이다. 누가 얼마를 쓰고 있는지는 PyTorch의 할당기가 아니라 HAT RP의 장부가 답한다.</p><div class="code-panel"><p class="code-caption">OOT 플랫폼 고정 커밋 발췌 — 트윈 레인과 무관한 안내 문자열 한 줄은 <code># …</code>로 생략했다(발췌·일부 생략).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-3-0" aria-controls="panel-3-0" aria-selected="true" tabindex="0">_ForbiddenNvml · 독약 / poison</button><button type="button" role="tab" id="tab-3-1" aria-controls="panel-3-1" aria-selected="false" tabindex="-1">HatPlatform · 속성 차단 / attribute block</button><button type="button" role="tab" id="tab-3-2" aria-controls="panel-3-2" aria-selected="false" tabindex="-1">mem_get_info · 트윈 용량 / twin capacity</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-3-0" aria-labelledby="tab-3-0" tabindex="0" data-lang="python"><code><span class="tok-keyword">class</span> _ForbiddenNvml:
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;twin 레인에서 ``cuda_module.pynvml`` 자리에 앉는 독약.&quot;</span><span class="tok-string">&quot;&quot;</span>
+
+    <span class="tok-keyword">def</span> __getattr__(self, name: str) -&gt; Any:
+        <span class="tok-keyword">if</span> name.startswith(<span class="tok-string">&quot;__&quot;</span>) <span class="tok-keyword">and</span> name.endswith(<span class="tok-string">&quot;__&quot;</span>):
+            <span class="tok-keyword">raise</span> AttributeError(name)
+        <span class="tok-keyword">raise</span> NvmlAccessForbidden(
+            <span class="tok-string">&quot;twin 레인은 NVML을 조회하지 않는다; twin이 유일한 소스다 &quot;</span>
+            f<span class="tok-string">&quot;(pynvml.{name})&quot;</span>
+        )
+<span class="tok-comment"># …</span>
+<span class="tok-keyword">def</span> nvml_poisoned() -&gt; bool:
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;``NVML_POISONED``의 읽기 접근자.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    <span class="tok-keyword">return</span> NVML_POISONED
+
+
+<span class="tok-keyword">def</span> _poison_nvml() -&gt; <span class="tok-keyword">None</span>:
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;멱등. 두 번째 호출은 이미 앉은 독약을 갈아끼우지 않는다.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    <span class="tok-keyword">global</span> NVML_POISONED
+    <span class="tok-keyword">if</span> NVML_POISONED:
+        <span class="tok-keyword">return</span>
+    cuda_module.pynvml = _ForbiddenNvml()
+    NVML_POISONED = <span class="tok-keyword">True</span></code></pre><pre role="tabpanel" id="panel-3-1" aria-labelledby="tab-3-1" tabindex="0" data-lang="python" hidden><code><span class="tok-keyword">class</span> HatPlatform(NvmlCudaPlatform):
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;Twin-backed metadata with CUDA dispatch identity and no CUDA context.&quot;</span><span class="tok-string">&quot;&quot;</span>
+
+    <span class="tok-comment"># ``Platform.__getattr__``가 torch.cuda로 넘기기 전에 클래스 속성이 이긴다.</span>
+    Stream = HatBlockedCudaObject
+    Event = HatBlockedCudaObject
+
+    <span class="tok-comment"># -- 레인 무관 차단 ---------------------------------------------------</span>
+
+    <span class="tok-keyword">def</span> __getattr__(self, key: str) -&gt; Any:
+        <span class="tok-comment"># pickle이 __getstate__ 같은 dunder를 확인한다. None을 돌려주면 pickle이</span>
+        <span class="tok-comment"># 그것을 실제 값으로 보고 호출하려 든다(interface.py:1127-1129와 동일).</span>
+        <span class="tok-keyword">if</span> key.startswith(<span class="tok-string">&quot;__&quot;</span>) <span class="tok-keyword">and</span> key.endswith(<span class="tok-string">&quot;__&quot;</span>):
+            <span class="tok-keyword">raise</span> AttributeError(key)
+        <span class="tok-keyword">raise</span> PlatformAttributeNotDeclared(
+            f<span class="tok-string">&quot;HatPlatform은 선언되지 않은 속성 {key!r}에 답하지 않는다; &quot;</span>
+            <span class="tok-string">&quot;torch.cuda 폴백은 금지다&quot;</span>
+        )
+</code></pre><pre role="tabpanel" id="panel-3-2" aria-labelledby="tab-3-2" tabindex="0" data-lang="python" hidden><code>    @classmethod
+    <span class="tok-keyword">def</span> mem_get_info(cls) -&gt; tuple[int, int]:
+        <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> twin_backed_lane_enabled():
+            <span class="tok-keyword">raise</span> CudaPublicPathBlocked(
+                <span class="tok-comment"># …</span>
+            )
+        total = int(_twin_profile().total_memory_bytes)
+        <span class="tok-keyword">return</span> (total, total)</code></pre><p class="code-source">출처: <a class="ref" data-code-ref="torch.oot-platform" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.oot-platform" title="hattorch@939a9e23 · platform.py"><code>HatPlatform</code></a></p></div><p>세 번째 탭의 <code>mem_get_info</code>는 이 장 전체의 축소판이다. 트윈 레인이 아니면 공개 CUDA 경로가 막혔다는 예외를 던지고, 트윈 레인이면 트윈 프로파일의 메모리 총량을 정수로 읽어 총량과 여유량으로 함께 돌려준다. 어떤 경우에도 실제 장치에 묻지 않는다. 같은 패턴이 장치 수, 계산 능력, 이름, NUMA 노드, PCI 버스 식별자 질의에서 반복된다. 이 메서드들이 하나라도 빠지면, 빠진 메서드는 부모 클래스의 구현으로 떨어져 실제 드라이버를 부르게 된다. 다음 절의 독약이 그 위험을 막는다.</p></div><div class="subsection"><h3 id="nvml-poison">NVML 독약과 torch.cuda 폴백 차단</h3><p>첫 번째 탭의 <code>_ForbiddenNvml</code>은 이름 그대로 독약이다. 플랫폼이 설정을 다듬는 단계에 들어서면 <code>_poison_nvml</code>이 vLLM CUDA 플랫폼 모듈의 <code>pynvml</code> 자리를 이 객체로 바꿔 끼운다. 그 뒤로 누군가 NVML의 어떤 속성이든 건드리면 <code>NvmlAccessForbidden</code>이 그 자리에서 터진다. 이것은 실패를 피하려는 대체 경로가 아니라 실패를 드러내려는 그물이다. HAT이 오버라이드를 빠뜨린 상속 메서드가 있다면, 그 메서드가 조용히 NVML로 새어 나가는 대신 즉시 이름을 찍고 멈춘다. 독약이 앉았는지는 모듈 전역 값으로 남아, 실행 설정 기록의 <code>nvml_poisoned</code> 필드에 적힌다.</p><p>두 번째 탭은 또 다른 누수 경로를 막는다. vLLM의 플랫폼 기반 클래스에는 선언되지 않은 속성을 조용히 <code>torch.cuda</code>로 넘기는 훅이 있어서, 스트림, 이벤트, 현재 스트림, 현재 장치, 동기화, 그래프 풀 같은 이름이 모두 그리로 샐 수 있다. <code>HatPlatform</code>의 <code>__getattr__</code>는 그런 이름에 답하지 않고 <code>PlatformAttributeNotDeclared</code>를 던진다. 허용 목록은 계약상 비어 있다. 누수가 발견되면 목록을 늘리지 않고 명시적 오버라이드를 추가한다. 스트림과 이벤트 클래스는 접근은 되지만 만들려는 순간 예외를 던지는 자리채움으로 바뀌어 있다. vLLM이 <code>hasattr</code>로 능력을 떠보는 코드가 죽지 않도록, 접근과 사용을 나누어 막은 것이다.</p><p>hattorch에는 CPU 플랫폼에 기대는 또 하나의 플랫폼 경로도 있다. 이 경로는 vLLM의 CPU 워커 기계를 그대로 빌려 실행하고, 장치의 정체성과 용량에 관한 질문만 트윈으로 답한다(<a class="ref" data-code-ref="torch.frontend-platform" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.frontend-platform" title="hattorch@939a9e23 · platform.py"><code>HatPlatform.get_device_total_memory</code></a>). 이때 KV 블록 수를 실제로 정하는 값은 워커의 가용 메모리 계산이므로, 워커를 HAT의 워커로 바꿔 그 계산이 HAT RP의 예산을 돌려주게 한다(<a class="ref" data-code-ref="torch.worker" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.worker" title="hattorch@939a9e23 · worker.py"><code>HatWorker</code></a>). 두 경로 모두 vLLM 소스는 그대로이고, 바뀌는 것은 vLLM이 공식적으로 교체를 허락한 클래스뿐이다.</p></div></section><section class="doc-section"><h2 id="stage-privateuse1">3단계 — PrivateUse1(&#x27;hat:0&#x27;) 무중량 기판</h2><p>PyTorch는 바깥에서 만든 가속기를 위해 <code>PrivateUse1</code>이라는 디스패치 키를 공식적으로 비워 두었다. 이 키에 할당기, 디바이스 가드, 가속기 훅, 연산 구현을 등록하면 그 장치는 CPU나 CUDA와 같은 자격을 가진 장치가 된다. HAT은 이 슬롯을 <code>hat:0</code>이라는 이름으로 채운다. 결합 구조 전체에서 가장 중요한 한 점을 꼽으라면 바로 여기다. 이 장치가 있기에 vLLM은 진짜 장치 위에서 텐서를 만들고 옮기고 쪼갤 수 있고, 그 모든 일이 물리 바이트 없이 일어난다.</p><div class="subsection"><h3 id="weightless-allocator">무중량 할당기를 줄 단위로 읽기</h3><div class="code-panel"><p class="code-caption">무중량 C++ 기판 고정 커밋 발췌 — 세 번째 탭의 떨어진 구간 사이는 <code>// …</code>로 표시했다(발췌·일부 생략).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-4-0" aria-controls="panel-4-0" aria-selected="true" tabindex="0">WeightlessAllocator</button><button type="button" role="tab" id="tab-4-1" aria-controls="panel-4-1" aria-selected="false" tabindex="-1">HatGuardImpl</button><button type="button" role="tab" id="tab-4-2" aria-controls="panel-4-2" aria-selected="false" tabindex="-1">등록·설치 / registration</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-4-0" aria-labelledby="tab-4-0" tabindex="0" data-lang="cpp"><code>thread_local c10::DeviceIndex current_device = <span class="tok-number">0</span>;
+std::atomic&lt;int64_t&gt; logical_allocations{<span class="tok-number">0</span>};
+std::atomic&lt;int64_t&gt; logical_bytes{<span class="tok-number">0</span>};
+
+<span class="tok-keyword">void</span> delete_nothing(<span class="tok-keyword">void</span>*) {}
+
+<span class="tok-keyword">class</span> WeightlessAllocator <span class="tok-keyword">final</span> : <span class="tok-keyword">public</span> c10::DeviceAllocator {
+ <span class="tok-keyword">public</span>:
+  c10::DataPtr allocate(size_t nbytes) <span class="tok-keyword">override</span> {
+    logical_allocations.fetch_add(<span class="tok-number">1</span>, std::memory_order_relaxed);
+    logical_bytes.fetch_add(static_cast&lt;int64_t&gt;(nbytes), std::memory_order_relaxed);
+    <span class="tok-keyword">auto</span> device = c10::Device(c10::DeviceType::PrivateUse1, current_device);
+    <span class="tok-keyword">return</span> {<span class="tok-keyword">nullptr</span>, <span class="tok-keyword">nullptr</span>, &amp;delete_nothing, device};
+  }
+
+  c10::DeleterFnPtr raw_deleter() <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> {
+    <span class="tok-keyword">return</span> &amp;delete_nothing;
+  }
+
+  <span class="tok-keyword">void</span> copy_data(<span class="tok-keyword">void</span>*, <span class="tok-keyword">const</span> <span class="tok-keyword">void</span>*, std::size_t) <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> {
+    TORCH_CHECK(false, <span class="tok-string">&quot;HAT weightless backend has no physical payload&quot;</span>);
+  }
+
+  bool initialized() <span class="tok-keyword">override</span> { <span class="tok-keyword">return</span> true; }
+
+  <span class="tok-keyword">void</span> emptyCache(c10::MempoolId_t) <span class="tok-keyword">override</span> {}
+
+  <span class="tok-keyword">void</span> recordStream(<span class="tok-keyword">const</span> c10::DataPtr&amp; ptr, c10::Stream stream) <span class="tok-keyword">override</span> {
+    TORCH_CHECK(
+        ptr.device().is_privateuseone(),
+        <span class="tok-string">&quot;HAT weightless allocator received a non-HAT allocation&quot;</span>);
+    TORCH_CHECK(
+        stream.device_type() == c10::DeviceType::PrivateUse1,
+        <span class="tok-string">&quot;HAT weightless allocator received a non-HAT stream&quot;</span>);
+  }
+
+  c10::CachingDeviceAllocator::DeviceStats getDeviceStats(
+      c10::DeviceIndex) <span class="tok-keyword">override</span> {
+    <span class="tok-keyword">return</span> {};
+  }
+
+  <span class="tok-keyword">void</span> resetAccumulatedStats(c10::DeviceIndex) <span class="tok-keyword">override</span> {}
+
+  <span class="tok-keyword">void</span> resetPeakStats(c10::DeviceIndex) <span class="tok-keyword">override</span> {}
+
+  std::pair&lt;size_t, size_t&gt; getMemoryInfo(c10::DeviceIndex) <span class="tok-keyword">override</span> {
+    <span class="tok-keyword">return</span> {<span class="tok-number">0</span>, <span class="tok-number">0</span>};
+  }
+};
+
+WeightlessAllocator allocator;</code></pre><pre role="tabpanel" id="panel-4-1" aria-labelledby="tab-4-1" tabindex="0" data-lang="cpp" hidden><code><span class="tok-keyword">struct</span> HatGuardImpl <span class="tok-keyword">final</span> : <span class="tok-keyword">public</span> c10::impl::DeviceGuardImplInterface {
+  <span class="tok-keyword">static</span> constexpr c10::DeviceType static_type = c10::DeviceType::PrivateUse1;
+
+  c10::DeviceType type() <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> { <span class="tok-keyword">return</span> static_type; }
+
+  c10::Device exchangeDevice(c10::Device device) <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> {
+    TORCH_CHECK(device.is_privateuseone(), <span class="tok-string">&quot;expected HAT PrivateUse1 device&quot;</span>);
+    <span class="tok-keyword">auto</span> previous = current_device;
+    current_device = device.index() &lt; <span class="tok-number">0</span> ? <span class="tok-number">0</span> : device.index();
+    <span class="tok-keyword">return</span> {static_type, previous};
+  }
+
+  c10::Device getDevice() <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> { <span class="tok-keyword">return</span> {static_type, current_device}; }
+
+  <span class="tok-keyword">void</span> setDevice(c10::Device device) <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> {
+    TORCH_CHECK(device.is_privateuseone(), <span class="tok-string">&quot;expected HAT PrivateUse1 device&quot;</span>);
+    current_device = device.index() &lt; <span class="tok-number">0</span> ? <span class="tok-number">0</span> : device.index();
+  }
+
+  <span class="tok-keyword">void</span> uncheckedSetDevice(c10::Device device) <span class="tok-keyword">const</span> noexcept <span class="tok-keyword">override</span> {
+    current_device = device.index() &lt; <span class="tok-number">0</span> ? <span class="tok-number">0</span> : device.index();
+  }
+
+  c10::Stream getStream(c10::Device device) <span class="tok-keyword">const</span> <span class="tok-keyword">override</span> {
+    <span class="tok-keyword">return</span> c10::Stream(c10::Stream::DEFAULT, device);
+  }
+
+  c10::Stream exchangeStream(c10::Stream stream) <span class="tok-keyword">const</span> noexcept <span class="tok-keyword">override</span> {
+    <span class="tok-keyword">return</span> c10::Stream(c10::Stream::DEFAULT, stream.device());
+  }
+
+  c10::DeviceIndex deviceCount() <span class="tok-keyword">const</span> noexcept <span class="tok-keyword">override</span> { <span class="tok-keyword">return</span> <span class="tok-number">1</span>; }
+};</code></pre><pre role="tabpanel" id="panel-4-2" aria-labelledby="tab-4-2" tabindex="0" data-lang="cpp" hidden><code>C10_REGISTER_GUARD_IMPL(PrivateUse1, HatGuardImpl);
+
+TORCH_LIBRARY_IMPL(aten, PrivateUse1, m) {
+  m.impl(<span class="tok-string">&quot;empty.memory_format&quot;</span>, empty_memory_format);
+  m.impl(<span class="tok-string">&quot;empty_strided&quot;</span>, empty_strided);
+  m.impl(<span class="tok-string">&quot;as_strided&quot;</span>, as_strided);
+  m.impl(<span class="tok-string">&quot;arange&quot;</span>, arange_end);
+  m.impl(<span class="tok-string">&quot;arange.start&quot;</span>, arange_start);
+  m.impl(<span class="tok-string">&quot;arange.start_step&quot;</span>, arange_start_step);
+  m.impl(<span class="tok-string">&quot;mean.dim&quot;</span>, mean_dim_metadata);
+  m.impl(<span class="tok-string">&quot;_copy_from&quot;</span>, copy_from);
+  m.impl(<span class="tok-string">&quot;_copy_from_and_resize&quot;</span>, copy_from_and_resize);
+}
+
+TORCH_LIBRARY_IMPL(_, PrivateUse1, m) {
+  m.fallback(torch::CppFunction::makeFromBoxedFunction&lt;&amp;meta_fallback&gt;());
+}
+<span class="tok-comment">// …</span>
+<span class="tok-keyword">struct</span> InstallAllocator {
+  InstallAllocator() { c10::SetAllocator(c10::DeviceType::PrivateUse1, &amp;allocator, <span class="tok-number">255</span>); }
+};
+
+InstallAllocator install_allocator;
+<span class="tok-comment">// …</span>
+<span class="tok-keyword">struct</span> InstallAcceleratorHooks {
+  InstallAcceleratorHooks() {
+    at::RegisterPrivateUse1HooksInterface(&amp;accelerator_hooks);
+  }
+};
+
+InstallAcceleratorHooks install_accelerator_hooks;
+
+TORCH_LIBRARY(hat_weightless, m) {
+  m.def(
+      <span class="tok-string">&quot;logical_allocations() -&gt; int&quot;</span>,
+      []() { <span class="tok-keyword">return</span> logical_allocations.load(); });
+  m.def(<span class="tok-string">&quot;logical_bytes() -&gt; int&quot;</span>, []() { <span class="tok-keyword">return</span> logical_bytes.load(); });
+}</code></pre><p class="code-source">출처: <a class="ref" data-code-ref="torch.weightless-backend" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.weightless-backend" title="hattorch@939a9e23 · weightless_backend.cpp"><code>WeightlessAllocator</code></a></p></div><p>첫 번째 탭을 위에서부터 읽어 보자. 맨 위의 스레드 지역 변수가 현재 장치 번호를 들고, 원자 계수기 두 개가 논리 할당 횟수와 논리 바이트를 센다. <code>allocate</code>는 요청된 바이트 수를 계수기에 더한 뒤, 데이터 포인터와 문맥 포인터가 모두 비어 있고 해제 함수가 아무 일도 하지 않는 <code>DataPtr</code>를 현재 <code>PrivateUse1</code> 장치 정보와 함께 돌려준다. 내용 복사를 요청받으면 물리 적재물이 없다는 검사 실패로 멈추고, 메모리 정보 질의에는 0과 0으로 답한다. 스트림 기록 요청에는 할당과 스트림이 모두 HAT 장치의 것인지만 확인한다.</p><figure class="math-block"><div class="math" role="math" aria-label="\mathrm{physical_bytes} = 0, \quad \mathrm{logical_bytes} = \sum_{a} n_{a}"><span class="mrm">physical_bytes</span> = 0,   <span class="mrm">logical_bytes</span> = ∑<sub>a</sub> n<sub>a</sub></div><figcaption>무중량 할당기의 불변식 — 물리 바이트는 언제나 0이고, 논리 바이트는 요청된 크기의 합이다</figcaption><ol class="math-steps"><li>할당 <span class="math-inline">a</span>마다 요청 크기 <span class="math-inline">n<sub>a</sub></span>가 논리 계수기에 더해지고, 해제 함수가 아무것도 하지 않으므로 계수기는 줄지 않는다. 계수기는 누적 요청량을 세는 감사 장치이지 현재 점유량이 아니다.</li><li>현재 점유량은 HAT RP의 명목 바이트 장부가 따로 관리한다. 두 장부를 분리한 덕분에, PyTorch 쪽의 할당 패턴과 트윈 쪽의 용량 회계가 서로의 구현에 기대지 않는다.</li><li>논리 계수기는 <code>hat_weightless</code> 연산 라이브러리로 Python에서 읽을 수 있어, 실험이 끝난 뒤 vLLM이 요청한 총량을 물리 사용량 0과 나란히 기록할 수 있다.</li></ol></figure><p>세 번째 탭은 이 부품들이 PyTorch에 꽂히는 자리다. 가드 구현이 <code>PrivateUse1</code>에 등록되고, 빈 텐서 생성과 보폭 지정 생성, 보폭 보기, 범위 생성, 복사 같은 aten 연산이 메타데이터만 다루는 구현으로 연결된다. 따로 구현이 없는 나머지 aten 연산은 상자형 메타 폴백으로 떨어진다. 할당기는 정적 설치 객체가 만들어지는 순간 <code>PrivateUse1</code>의 할당기로 등록되고, 가속기 훅도 같은 방식으로 설치된다. 마지막의 <code>hat_weightless</code> 라이브러리가 두 계수기를 바깥에 내보인다.</p></div><div class="subsection"><h3 id="guard-and-hooks">디바이스 가드, 가속기 훅, 메타 폴백</h3><p>두 번째 탭의 <code>HatGuardImpl</code>은 장치 정체성을 지키는 부품이다. 현재 장치를 바꾸고, 읽고, 교환하는 요청이 들어오면 장치가 <code>PrivateUse1</code>인지 확인한 뒤 스레드 지역 변수의 장치 번호를 바꾼다. 스트림은 언제나 기본 스트림이고, 장치 수는 1이다. vLLM의 워커가 장치 문맥을 열고 닫으며 텐서를 옮길 때 이 가드가 그 요청을 모두 받아 준다. 가드가 없으면 PyTorch는 장치 문맥을 바꾸는 순간 실패하고, 가드가 실제 장치를 건드린다면 무중량이라는 전제가 무너진다.</p><p>가속기 훅은 더 일반적인 경로를 위한 것이다. 분산 통신 초기화 같은 PyTorch의 일반 경로는 가속기 훅이 등록되어 있는지와 장치 번호가 맞는지만 묻는다. HAT의 훅은 장치가 만들어져 있고 사용 가능하며, 0번 장치에 주 문맥이 있다고 답한다. 반면 포인터에서 장치를 알아내라는 요청처럼 무중량 의미론 밖의 요구에는 물리 포인터가 없다는 실패로 답한다. 할 수 있는 약속만 하고, 할 수 없는 약속은 실패로 거절하는 셈이다.</p><p>메타 폴백에는 함정이 하나 있다. PyTorch는 많은 aten 연산의 메타 커널로 Python 참조 분해를 쓰는데, 분해 안의 원시 연산이 다시 <code>PrivateUse1</code>로 디스패치되면 같은 무중량 텐서 위에서 aten으로 되돌아오는 순환이 생긴다. aten, 폴백, 메타, 참조 분해, 원시 연산, 다시 aten으로 도는 이 고리는 재귀 한도에 닿을 때까지 멈추지 않는다. 그래서 HAT은 이 경로로 닿는 원시 연산마다 메타데이터만 다루는 <code>PrivateUse1</code> 구현을 등록해 고리를 끊는다. 비교, 조건 선택, 비트 연산처럼 모델 코드가 장치 위에서 부르는 원시 연산이 새로 발견되면, 그 연산의 구현을 추가하는 것이 정해진 처방이다.</p><p>메타 장치를 쓰면 되지 않느냐는 물음에도 여기서 답할 수 있다. 메타 텐서는 모양과 자료형을 갖지만, 장치 가드, 스트림, 저장소 주소와 변경 정체성, 그리고 <code>PrivateUse1</code> 전용 디스패치 격리를 갖지 못한다. vLLM 워커는 장치 문맥을 열고 텐서의 저장소가 같은지를 비교하며 제자리 연산의 결과를 다음 연산에 넘기는데, 메타 텐서 위에서는 이런 계약이 도중에 깨진다. 정식 장치 슬롯이 필요한 이유가 바로 이것이다.</p></div></section><section class="doc-section"><h2 id="stage-runtime-links">4단계 — vLLM → hattorch ↔ hatir / HAT RP / hat-sequence</h2><p>부팅의 세 단계가 무대를 세웠다면, 네 번째 단계는 그 무대 위에서 실제 연결이 일어나는 방식이다. 연결은 세 순간에 일어난다. 부팅 끝에 한 번 일어나는 KV 예산 질의, 요청이 진행되는 동안 계속되는 블록 배치와 오프로딩, 그리고 스텝마다 일어나는 연산 디스패치다. 세 연결은 서로 다른 모듈로 이어지지만, 모두 같은 장부를 읽고 쓴다.</p><div class="subsection"><h3 id="boot-kv-budget">부팅 — KV 예산과 num_gpu_blocks</h3><p>vLLM의 워커는 모델을 적재한 뒤 KV 캐시에 쓸 수 있는 메모리를 계산해 엔진에 돌려주고, 엔진은 그 값을 블록 하나의 바이트로 나누어 <code>num_gpu_blocks</code>를 확정한다. HAT의 워커는 이 계산을 트윈 예산으로 바꾼다. 매개변수마다 원소 수와 원소 크기를 곱해 가중치의 명목 바이트를 구하고, HAT RP에 그만큼을 물리 0의 예약으로 잡은 뒤, HAT RP가 돌려주는 KV 예산을 그대로 반환한다(<a class="ref" data-code-ref="torch.worker" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.worker" title="hattorch@939a9e23 · worker.py"><code>HatWorker</code></a>). HAT RP 쪽에서 그 예산은 티어의 남은 명목 용량에서 여유분을 뺀 값이고, 음수가 되면 0으로 잘린다(<a class="ref" data-code-ref="rp.kv-budget" href="../reference/r3-hat-rp.html#ref-rp.kv-budget" title="hat-rp@96e422b3 · instance.py"><code>available_kv_bytes</code></a>).</p><div class="code-panel"><p class="code-caption">HAT RP 고정 커밋의 할당과 예산 질의 발췌 — 공개 규칙상 옮길 수 없는 문서 문자열과 반환문 각 한 줄은 <code># …</code>로 생략했다(발췌·일부 생략).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-5-0" aria-controls="panel-5-0" aria-selected="true" tabindex="0">instance.py · allocate · phantom</button><button type="button" role="tab" id="tab-5-1" aria-controls="panel-5-1" aria-selected="false" tabindex="-1">instance.py · 예산 질의 / budget queries</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-5-0" aria-labelledby="tab-5-0" tabindex="0" data-lang="python"><code>    @_revision_locked
+    <span class="tok-keyword">def</span> allocate(self, tier: str, nominal: int, *, klass: str = <span class="tok-string">&quot;os&quot;</span>,
+                 owner: str = <span class="tok-string">&quot;unknown&quot;</span>, protection: str = <span class="tok-string">&quot;default&quot;</span>,
+                 provenance: str | <span class="tok-keyword">None</span> = <span class="tok-keyword">None</span>, physical: int = <span class="tok-number">0</span>,
+                 _record: bool = <span class="tok-keyword">True</span>, _event: bool = <span class="tok-keyword">True</span>) -&gt; int:
+        <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;name(VA 예약) + allocate(물리 map)를 한 번에. physical 기본 0 = full-fake phantom.
+
+        반환 = grant_id (handle; 포인터·텐서 없음 — syscall 유사 API, PA-16).
+        &quot;</span><span class="tok-string">&quot;&quot;</span>
+        space = self.spaces[tier]
+        <span class="tok-comment"># id는 place()가 성공한 뒤에만 소비한다 — 실패한 allocate가 _next_grant/_next_extent를</span>
+        <span class="tok-comment"># 전진시키면 keyframe+WAL replay 등가가 깨진다(WAL에는 실패가 남지 않으므로).</span>
+        gid = self._next_grant
+        eid = self._next_extent
+        e = Extent(eid=eid, tier=tier, va_start=<span class="tok-number">0</span>, nominal=nominal, physical=physical,
+                   klass=klass, protection=protection, owner=owner,
+                   provenance=provenance, grant_id=gid)
+        space.place(e)  <span class="tok-comment"># first-fit + 인접 병합(같은 grant/키면 흡수)</span>
+        self._next_grant = gid + <span class="tok-number">1</span>
+        self._next_extent = eid + <span class="tok-number">1</span>
+        <span class="tok-comment"># place가 병합으로 eid를 없앴을 수 있음 → 현재 이 grant에 속한 extent들 수집</span>
+        ext_ids = [x.eid <span class="tok-keyword">for</span> x <span class="tok-keyword">in</span> space.extents <span class="tok-keyword">if</span> x.grant_id == gid]
+        self.grants[gid] = Grant(gid, tier, klass, owner, nominal, ext_ids)
+        <span class="tok-keyword">if</span> _record:
+            self.wal.append(<span class="tok-string">&quot;allocate&quot;</span>, tier=tier, nominal=nominal, klass=klass,
+                            owner=owner, protection=protection,
+                            provenance=provenance, physical=physical)
+        <span class="tok-keyword">if</span> _event:
+            self._append_hatrp_event(
+                <span class="tok-string">&quot;alloc&quot;</span>, tier, num_bytes=nominal, source_id=<span class="tok-string">&quot;api:allocate&quot;</span>,
+                attributes={
+                    <span class="tok-string">&quot;tier&quot;</span>: tier, <span class="tok-string">&quot;nominal&quot;</span>: nominal, <span class="tok-string">&quot;klass&quot;</span>: klass,
+                    <span class="tok-string">&quot;owner&quot;</span>: owner, <span class="tok-string">&quot;protection&quot;</span>: protection,
+                    <span class="tok-string">&quot;provenance&quot;</span>: provenance, <span class="tok-string">&quot;physical&quot;</span>: physical,
+                },
+            )
+        self._grant_revision.bump_locked()
+        <span class="tok-keyword">return</span> gid
+
+    <span class="tok-keyword">def</span> phantom(self, tier: str, nominal: int, *, klass: str, owner: str = <span class="tok-string">&quot;model&quot;</span>,
+                **kw) -&gt; int:
+        <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;물리 0의 큰 VA 예약 (weights / KV). full-fake에선 allocate와 동치지만 의도 명시.&quot;</span><span class="tok-string">&quot;&quot;</span>
+        <span class="tok-keyword">return</span> self.allocate(tier, nominal, klass=klass, owner=owner, physical=<span class="tok-number">0</span>, **kw)</code></pre><pre role="tabpanel" id="panel-5-1" aria-labelledby="tab-5-1" tabindex="0" data-lang="python" hidden><code>    <span class="tok-keyword">def</span> free_bytes(self, tier: str) -&gt; int:
+        <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;twin budget 잔여 = capacity − Σnominal.&quot;</span><span class="tok-string">&quot;&quot;</span>
+        <span class="tok-keyword">return</span> self.spaces[tier].free_nominal()
+
+    <span class="tok-keyword">def</span> physical_bytes(self, tier: str) -&gt; int:
+        <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;host 실 RAM 사용 (full-fake면 ≈ 0).&quot;</span><span class="tok-string">&quot;&quot;</span>
+        <span class="tok-keyword">return</span> self.spaces[tier].physical_used()
+
+    <span class="tok-keyword">def</span> available_kv_bytes(self, tier: str = <span class="tok-string">&quot;HBM&quot;</span>, headroom: int = <span class="tok-number">0</span>) -&gt; int:
+        <span class="tok-comment"># …</span>
+        <span class="tok-keyword">return</span> max(<span class="tok-number">0</span>, self.free_bytes(tier) - headroom)
+
+    <span class="tok-keyword">def</span> lookup(self, tier: str, va: int) -&gt; Extent | <span class="tok-keyword">None</span>:
+        <span class="tok-keyword">return</span> self.spaces[tier].lookup(va)
+
+    <span class="tok-keyword">def</span> resource_state_snapshot(self, **kwargs: Any) -&gt; RPResourceState:
+        <span class="tok-comment"># …</span></code></pre><p class="code-source">출처: <a class="ref" data-code-ref="rp.kv-budget" href="../reference/r3-hat-rp.html#ref-rp.kv-budget" title="hat-rp@96e422b3 · instance.py"><code>available_kv_bytes</code></a></p></div><p>첫 번째 탭의 <code>allocate</code>는 이름 예약과 물리 매핑을 한 번에 하는 시스템 호출처럼 생겼다. 반환값은 포인터도 텐서도 아닌 grant 번호다. 주소 구간은 처음 맞는 자리에 놓이고 같은 키의 이웃과 병합되며, 배치가 성공한 뒤에만 번호가 소비된다. 실패한 할당이 번호를 앞당기면 키프레임과 재생의 등가가 깨지기 때문이다. 할당은 내부 복구 기록과 실행 이벤트 원장에 함께 남는다. <code>phantom</code>은 같은 일을 물리 0으로 하되 의도를 이름에 드러낸 것이다. 두 번째 탭에서 <code>free_bytes</code>는 용량에서 명목 합을 뺀 값, <code>physical_bytes</code>는 호스트 실제 사용량, <code>available_kv_bytes</code>는 거기서 여유분을 뺀 값이다.</p><figure class="math-block"><div class="math" role="math" aria-label="N_{\mathrm{blocks}} = \lfloor \frac{C - W - H}{2 \cdot L \cdot H_{\mathrm{kv}} \cdot d \cdot b \cdot T_{\mathrm{blk}}} \rfloor">N<sub><span class="mrm">blocks</span></sub> = ⌊ <span class="frac"><span class="num">C - W - H</span><span class="den">2 · L · H<sub><span class="mrm">kv</span></sub> · d · b · T<sub><span class="mrm">blk</span></sub></span></span> ⌋</div><figcaption>KV 블록 수의 유도 — 분자는 HAT RP의 KV 예산, 분모는 블록 하나의 바이트</figcaption><ol class="math-steps"><li>공개된 Llama-3.1-8B 구조(층 <span class="math-inline">L = 32</span>, KV 헤드 <span class="math-inline">H<sub><span class="mrm">kv</span></sub> = 8</span>, 헤드 차원 <span class="math-inline">d = 128</span>, BF16 <span class="math-inline">b = 2</span>)를 넣으면 토큰 하나의 K와 V는 131,072바이트이고, 블록당 토큰 <span class="math-inline">T<sub><span class="mrm">blk</span></sub> = 16</span>이면 블록 하나는 2,097,152바이트, 곧 2 MiB다.</li><li>HBM 티어 용량이 80 GiB인 트윈이라면 <span class="math-inline">C</span>는 85,899,345,920바이트다. 매개변수 약 80억 3천만 개를 BF16으로 잡은 가중치 <span class="math-inline">W</span>는 약 16,060,000,000바이트이고, 여유분 <span class="math-inline">H</span>를 4 GiB(4,294,967,296바이트)로 두면 KV 예산은 65,544,378,624바이트가 된다.</li><li>이를 블록 바이트로 나누고 내림하면 <span class="math-inline">N<sub><span class="mrm">blocks</span></sub></span> = 31,253이고, 동시에 담을 수 있는 토큰은 500,048개다. 이 계산은 공개 모델 상수로 만든 손계산 예시이며 실측 결과가 아니다. 실제 실행에서는 분자의 세 값이 모두 트윈과 HAT RP 장부에서 온다.</li></ol></figure><p>손계산이 보여 주는 것은 숫자 자체보다 숫자의 출처다. 이 장의 어디에서도 누군가 블록 수를 정해 주지 않는다. 트윈의 용량과 모델의 매개변수 바이트와 엔진의 블록 크기라는 세 구조적 사실이 만나 블록 수가 정해지고, 그 블록 수가 이후 모든 스텝의 배치 상한이 된다. 실측 비교에서 예약된 HBM의 MAPE가 <span class="metric" data-vd="VDReservedHbmMape">0.06</span>%에 머무는 것은, 이 경로가 실제 장치의 KV 풀 예약과 같은 구조로 움직인다는 것을 보여 준다. KV 풀과 CUDA Graph 풀을 함께 회계하는 세부는 HAT RP의 HBM 회계가 맡는다(<a class="ref" data-code-ref="rp.hbm-accounting" href="../reference/r3-hat-rp.html#ref-rp.hbm-accounting" title="hat-rp@96e422b3 · hbm_accounting.py"><code>derive_vllm_kv_pool_budget</code></a>).</p></div><div class="subsection"><h3 id="request-progress">요청 진행 — hat-sequence와 2-티어 오프로딩</h3><p>요청이 진행되는 동안 KV 블록은 계속 움직인다. 프리픽스가 맞으면 이미 계산된 블록이 재사용되고, HBM이 모자라면 블록이 호스트 쪽 티어로 저장되었다가 필요할 때 다시 적재된다. vLLM은 이 움직임을 표준 오프로딩 관리자 인터페이스로 부르고, HAT은 그 인터페이스를 그대로 구현한 관리자를 내놓는다. 메서드 이름과 인자 모양은 vLLM의 것과 같고, 안쪽의 결정만 hat-sequence의 계획과 HAT RP의 장부로 이어진다.</p><div class="code-panel"><p class="code-caption">hat-sequence 고정 커밋의 vLLM 오프로딩 관리자 발췌 — 저장·적재 명세, 생성자, 요청 시작과 저장 준비(발췌).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-6-0" aria-controls="panel-6-0" aria-selected="true" tabindex="0">SequenceStoreSpec · SequenceLoadSpec</button><button type="button" role="tab" id="tab-6-1" aria-controls="panel-6-1" aria-selected="false" tabindex="-1">HatSequenceOffloadingManager.__init__</button><button type="button" role="tab" id="tab-6-2" aria-controls="panel-6-2" aria-selected="false" tabindex="-1">on_new_request · prepare_store</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-6-0" aria-labelledby="tab-6-0" tabindex="0" data-lang="python"><code>@dataclass(frozen=<span class="tok-keyword">True</span>, slots=<span class="tok-keyword">True</span>)
+<span class="tok-keyword">class</span> SequenceStoreSpec(LoadStoreSpec):
+    authority: StoreAuthority
+    keys: tuple[bytes, ...]
+    job_authority: JobAuthority | <span class="tok-keyword">None</span> = <span class="tok-keyword">None</span>
+
+
+@dataclass(frozen=<span class="tok-keyword">True</span>, slots=<span class="tok-keyword">True</span>)
+<span class="tok-keyword">class</span> SequenceLoadSpec(LoadStoreSpec):
+    authority: StoreAuthority
+    keys: tuple[bytes, ...]
+    file_expectation: CheckpointFileExpectation
+    owners: tuple[RestoreOwner, ...]
+    job_authority: JobAuthority | <span class="tok-keyword">None</span> = <span class="tok-keyword">None</span></code></pre><pre role="tabpanel" id="panel-6-1" aria-labelledby="tab-6-1" tabindex="0" data-lang="python" hidden><code><span class="tok-keyword">class</span> HatSequenceOffloadingManager(OffloadingManager):
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;Stock signatures with explicit request-scoped plans and no global cache.&quot;</span><span class="tok-string">&quot;&quot;</span>
+
+    <span class="tok-keyword">def</span> __init__(self, *, store_authorities: tuple[StoreAuthority, ...],
+                 host_capacity_bytes: int, incarnation: int, group_id: str,
+                 group_generation: str):
+        <span class="tok-keyword">if</span> (type(store_authorities) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> tuple <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> store_authorities
+                <span class="tok-keyword">or</span> any(type(row) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> StoreAuthority <span class="tok-keyword">for</span> row <span class="tok-keyword">in</span> store_authorities)
+                <span class="tok-keyword">or</span> len({row.binding.request_id <span class="tok-keyword">for</span> row <span class="tok-keyword">in</span> store_authorities}) != len(store_authorities)
+                <span class="tok-keyword">or</span> type(host_capacity_bytes) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> int <span class="tok-keyword">or</span> host_capacity_bytes &lt;= <span class="tok-number">0</span>
+                <span class="tok-keyword">or</span> type(incarnation) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> int <span class="tok-keyword">or</span> incarnation &lt;= <span class="tok-number">0</span>
+                <span class="tok-keyword">or</span> type(group_id) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> str <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> group_id
+                <span class="tok-keyword">or</span> type(group_generation) <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> str <span class="tok-keyword">or</span> len(group_generation) != <span class="tok-number">64</span>
+                <span class="tok-keyword">or</span> any(c <span class="tok-keyword">not</span> <span class="tok-keyword">in</span> <span class="tok-string">&quot;0123456789abcdef&quot;</span> <span class="tok-keyword">for</span> c <span class="tok-keyword">in</span> group_generation)):
+            <span class="tok-keyword">raise</span> OffloadManagerError(<span class="tok-string">&quot;manager needs independent plans and finite host capacity&quot;</span>)
+        <span class="tok-keyword">for</span> plan <span class="tok-keyword">in</span> store_authorities:
+            plan.__post_init__()
+        self._initialize_state(store_authorities=store_authorities,
+            host_capacity_bytes=host_capacity_bytes, incarnation=incarnation,
+            group_id=group_id, group_generation=group_generation)</code></pre><pre role="tabpanel" id="panel-6-2" aria-labelledby="tab-6-2" tabindex="0" data-lang="python" hidden><code>    <span class="tok-keyword">def</span> on_new_request(self, req_context):
+        _request_id(req_context)
+        self._live()
+        <span class="tok-keyword">return</span> RequestOffloadingContext(policy=OffloadPolicy.BLOCK_LEVEL)
+
+    <span class="tok-keyword">def</span> prepare_store(self, keys, req_context):
+        req = _request_id(req_context)
+        rows = _keys(keys)
+        <span class="tok-keyword">with</span> self._lock:
+            self._live()
+            plan = self._plans.get(req)
+            <span class="tok-keyword">if</span> plan <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> set(rows).issubset(plan.keys):
+                <span class="tok-keyword">raise</span> OffloadManagerError(<span class="tok-string">&quot;stock store differs from independent source keys&quot;</span>)
+            <span class="tok-keyword">if</span> set(rows) != set(plan.keys):
+                <span class="tok-keyword">return</span> <span class="tok-keyword">None</span>
+            existing = [key <span class="tok-keyword">in</span> self._ready <span class="tok-keyword">for</span> key <span class="tok-keyword">in</span> rows]
+            <span class="tok-keyword">if</span> all(existing):
+                <span class="tok-keyword">if</span> any(self._ready[key][<span class="tok-number">0</span>] != plan <span class="tok-keyword">for</span> key <span class="tok-keyword">in</span> rows):
+                    <span class="tok-keyword">raise</span> OffloadManagerError(<span class="tok-string">&quot;ready key belongs to another source checkpoint&quot;</span>)
+                <span class="tok-keyword">return</span> PrepareStoreOutput([], SequenceStoreSpec(plan, ()), [])
+            <span class="tok-keyword">if</span> any(existing) <span class="tok-keyword">or</span> req <span class="tok-keyword">in</span> self._pending_stores:
+                <span class="tok-keyword">return</span> <span class="tok-keyword">None</span>
+            used = sum(p.encoded_bytes <span class="tok-keyword">for</span> p <span class="tok-keyword">in</span> self._pending_stores.values())
+            used += sum(entry[<span class="tok-number">0</span>].encoded_bytes <span class="tok-keyword">for</span> entry <span class="tok-keyword">in</span> set(self._ready.values()))
+            <span class="tok-keyword">if</span> used + plan.encoded_bytes &gt; self._capacity:
+                <span class="tok-keyword">return</span> <span class="tok-keyword">None</span>
+            self._pending_stores[req] = plan
+            <span class="tok-keyword">return</span> PrepareStoreOutput(list(rows), SequenceStoreSpec(plan, rows), [])</code></pre><p class="code-source">출처: <a class="ref" data-code-ref="seq.offload-manager" href="../reference/r5-hat-sequence.html#ref-seq.offload-manager" title="hat-sequence@40f4c350 · offload_manager.py"><code>HatSequenceOffloadingManager</code></a></p></div><p>생성자는 받아들일 수 있는 것을 처음부터 좁힌다. 저장 권한 묶음은 요청마다 하나씩 서로 독립이어야 하고, 호스트 용량은 양의 유한 정수여야 하며, 그룹 세대는 64자리 16진수여야 한다. 어긋나면 관리자는 만들어지지 않는다. <code>on_new_request</code>는 요청 문맥이 vLLM이 만든 표준 형식인지 확인한 뒤 블록 단위 정책을 돌려준다. <code>prepare_store</code>는 이 요청의 저장 계획이 독립적으로 정해 둔 키와 vLLM이 저장하려는 키가 같은지를 확인하고, 호스트 용량을 넘지 않을 때에만 저장 명세를 내준다. 용량을 넘으면 저장을 하지 않는다고 답할 뿐, 조용히 일부만 저장하지 않는다.</p><p>이 관리자의 문서 문자열은 논리 KV 구간과 인코딩된 호스트 바이트가 서로 다르며, 모델링된 서비스 시간은 의도적으로 없다고 적는다. 시간을 매기는 일은 관리자의 몫이 아니라는 뜻이다. 관리자는 무엇이 언제 어디로 움직였는지를 정확히 남기고, 그 움직임이 PCIe나 패브릭 위에서 얼마의 시간을 쓰는지는 HAT RP가 내놓는 협상된 링크 대역폭과 hatir의 티어 경로 비용이 계산한다. 역할을 이렇게 나눈 덕분에, 같은 오프로딩 기록을 다른 링크를 선언한 트윈 위에서 다시 평가할 수 있다.</p></div><div class="subsection"><h3 id="step-dispatch">스텝 — 디스패치 브리지와 비용 평가</h3><p>스텝마다 모델의 forward가 수백에서 수천 개의 연산을 부른다. 그 연산들이 <code>hat:0</code> 장치에 닿는 순간 디스패치 브리지가 가로챈다. 브리지는 연산을 실제로 계산하지 않는다. 대신 hatir 레지스트리에 등록된 계약을 찾아, 그 계약이 말하는 모양과 자료형의 무중량 출력을 만들어 돌려주고, 같은 순간 포착 이벤트를 내보낸다. vLLM 입장에서 연산은 정상적으로 끝났고, HAT 입장에서는 비용을 매길 재료가 하나 더 쌓였다.</p><div class="code-panel"><p class="code-caption">디스패치 브리지 고정 커밋 발췌 — 두 번째 탭의 떨어진 구간 사이는 <code># …</code>로 표시했다(발췌·일부 생략).</p><div class="code-tools"><div role="tablist" aria-label="Code"><button type="button" role="tab" id="tab-7-0" aria-controls="panel-7-0" aria-selected="true" tabindex="0">dispatch_hatir_op</button><button type="button" role="tab" id="tab-7-1" aria-controls="panel-7-1" aria-selected="false" tabindex="-1">HatPrivateUse1DispatchGuard · install</button></div><button type="button" class="copy">복사</button></div><pre role="tabpanel" id="panel-7-0" aria-labelledby="tab-7-0" tabindex="0" data-lang="python"><code><span class="tok-keyword">def</span> dispatch_hatir_op(func, args, kwargs, *, constructing=<span class="tok-keyword">False</span>):
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;Gate the exact overload before any redispatch to the native backend.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    leaves = tree_leaves((args, kwargs))
+    tensors = [v <span class="tok-keyword">for</span> v <span class="tok-keyword">in</span> leaves <span class="tok-keyword">if</span> isinstance(v, torch.Tensor)]
+    device = next((t.device <span class="tok-keyword">for</span> t <span class="tok-keyword">in</span> tensors <span class="tok-keyword">if</span> t.device.type <span class="tok-keyword">in</span> _HAT), <span class="tok-keyword">None</span>)
+    requested = next((v <span class="tok-keyword">for</span> v <span class="tok-keyword">in</span> leaves <span class="tok-keyword">if</span> isinstance(v, torch.device)), <span class="tok-keyword">None</span>)
+    <span class="tok-keyword">if</span> device <span class="tok-keyword">is</span> <span class="tok-keyword">None</span>:
+        <span class="tok-keyword">if</span> requested <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">or</span> requested.type <span class="tok-keyword">not</span> <span class="tok-keyword">in</span> _HAT:
+            <span class="tok-keyword">return</span> func(*args, **kwargs)
+        device = requested
+
+    symbol = func.name()
+    <span class="tok-keyword">if</span> symbol <span class="tok-keyword">in</span> ZERO_COST_VIEW_OPS <span class="tok-keyword">or</span> symbol <span class="tok-keyword">in</span> WEIGHTLESS_FACTORY_OPS:
+        <span class="tok-keyword">return</span> _expose_storage(func(*args, **kwargs))
+    <span class="tok-keyword">if</span> constructing <span class="tok-keyword">and</span> symbol <span class="tok-keyword">in</span> _PARAMETER_INIT:
+        <span class="tok-keyword">return</span> args[<span class="tok-number">0</span>]
+    <span class="tok-keyword">if</span> constructing <span class="tok-keyword">and</span> symbol <span class="tok-keyword">in</span> WEIGHTLESS_RANDOM_FACTORY_OPS:
+        <span class="tok-keyword">return</span> _expose_storage(_random_factory_as_empty(func, args, kwargs, device))
+
+    spec = _require_spec(symbol, tensors)
+    <span class="tok-keyword">if</span> symbol <span class="tok-keyword">not</span> <span class="tok-keyword">in</span> _bound_schemas:
+        _bind_spec(spec)  <span class="tok-comment"># The owner can publish its torch.library schema after backend startup.</span>
+    <span class="tok-comment"># Crossing a physical device boundary cannot produce payload from a null allocation.</span>
+    <span class="tok-keyword">if</span> requested <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>:
+        <span class="tok-keyword">if</span> requested.type == <span class="tok-string">&quot;meta&quot;</span>:
+            device = requested
+        <span class="tok-keyword">elif</span> requested.type <span class="tok-keyword">not</span> <span class="tok-keyword">in</span> _HAT <span class="tok-keyword">or</span> any(t.device.type == <span class="tok-string">&quot;cpu&quot;</span> <span class="tok-keyword">and</span> t.ndim <span class="tok-keyword">and</span> t.numel() <span class="tok-keyword">for</span> t <span class="tok-keyword">in</span> tensors):
+            <span class="tok-keyword">raise</span> RuntimeError(<span class="tok-string">&quot;HAT weightless tensor cannot materialize physical payload&quot;</span>)
+    <span class="tok-keyword">with</span> no_dispatch():
+        output = _expose_storage(_spec_output(spec, func, args, kwargs, device))
+    sinks = _sinks.get()
+    <span class="tok-keyword">if</span> sinks:
+        outputs = _tensors(output)
+        typed_operands = tensors <span class="tok-keyword">or</span> outputs
+        event = HatirDispatchedOpEvent(symbol, spec.canonical_kernel, spec.stage_bucket,
+                                      *_signature(tensors), *_signature(outputs),
+                                      typed_operands[<span class="tok-number">0</span>].element_size() <span class="tok-keyword">if</span> typed_operands <span class="tok-keyword">else</span> <span class="tok-number">0</span>,
+                                      _scalar_attributes(func, args, kwargs) <span class="tok-keyword">if</span> spec.author <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> {},
+                                      spec.author <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span>)
+        <span class="tok-keyword">for</span> sink <span class="tok-keyword">in</span> sinks:
+            sink(event)
+    <span class="tok-keyword">return</span> output</code></pre><pre role="tabpanel" id="panel-7-1" aria-labelledby="tab-7-1" tabindex="0" data-lang="python" hidden><code><span class="tok-keyword">class</span> HatPrivateUse1DispatchGuard(TorchDispatchMode):
+    <span class="tok-keyword">def</span> __torch_dispatch__(self, func, types, args=(), kwargs=<span class="tok-keyword">None</span>):
+        <span class="tok-keyword">return</span> dispatch_hatir_op(func, args, kwargs <span class="tok-keyword">or</span> {})
+<span class="tok-comment"># …</span>
+<span class="tok-keyword">def</span> install_hat_privateuse1_guard():
+    <span class="tok-string">&quot;&quot;</span><span class="tok-string">&quot;Install once on this thread, matching PyTorch&#x27;s dispatch-mode stack.&quot;</span><span class="tok-string">&quot;&quot;</span>
+    guard = getattr(_active, <span class="tok-string">&quot;guard&quot;</span>, <span class="tok-keyword">None</span>)
+    <span class="tok-keyword">if</span> guard <span class="tok-keyword">is</span> <span class="tok-keyword">None</span>:
+        bind_registered_hatir_ops()
+        guard = HatPrivateUse1DispatchGuard()
+        <span class="tok-keyword">with</span> _below_user_modes():
+            guard.__enter__()
+        _active.guard = guard
+    <span class="tok-keyword">return</span> guard</code></pre><p class="code-source">출처: <a class="ref" data-code-ref="torch.hatir-bridge" href="../reference/r2-hattorch-and-privateuse1.html#ref-torch.hatir-bridge" title="hattorch@939a9e23 · hatir_dispatch_bridge.py"><code>dispatch_hatir_op</code></a></p></div><p><code>dispatch_hatir_op</code>를 위에서부터 따라가면 결정의 순서가 그대로 보인다. 먼저 인자 속 텐서 가운데 HAT 장치에 있는 것을 찾고, 없으면 연산을 원래대로 통과시킨다. 보기 연산과 팩토리 연산은 계약 없이 저장소만 무중량으로 노출한다. 모델을 구성하는 중이라면 매개변수 초기화는 입력을 그대로 돌려주고, 난수 팩토리는 같은 모양의 빈 텐서로 대신한다. 나머지는 모두 <code>_require_spec</code>을 거치며, 등록되지 않은 기호는 <code>UnregisteredHatirKernelError</code>로 멈춘다. 무중량 텐서를 실제 장치로 옮기려는 요청은 물리 적재물을 만들 수 없다는 오류로 거절된다.</p><p>계약이 정해지면 출력은 디스패치를 끈 상태에서 만들어진다. 계약은 출력이 어느 입력 인자에 제자리로 쓰이는지, 출력이 없는지, 첫 입력과 같은 모양의 새 텐서인지를 정하는 출력 정책을 갖거나, 출력 모양을 계산하는 함수를 갖는다. 둘 다 없으면 메타 텐서 위에서 연산을 한 번 실행해 모양을 얻는다(<a class="ref" data-code-ref="ir.op-registry" href="../reference/r4-hatir.html#ref-ir.op-registry" title="hatir@41d9f29a · op_registry.py"><code>HatirOpSpec</code></a>). 마지막으로 포착 싱크가 있으면 기호, 정준 커널, 단계, 입출력 모양과 자료형이 담긴 이벤트를 내보낸다. 두 번째 탭의 설치 함수는 이 브리지를 스레드마다 한 번, 사용자의 다른 디스패치 모드 아래에 깔아, 포착 장치 같은 다른 모드와 순서가 꼬이지 않게 한다.</p></div></section><section class="doc-section"><h2 id="debugging-guide">Fail-closed 디버깅 가이드</h2><p>무수정 결합은 실패할 때도 정직하게 실패하도록 짜여 있다. 거의 모든 실패는 예외 이름과 메시지에 원인의 위치를 담고 멈춘다. 이 절은 자주 만나는 증상을 원인과 처방으로 정리한다. 처방에는 공통 규칙이 하나 있다. vLLM을 고치지 않고, 허용 목록을 넓히지 않으며, 기본값을 끼워 넣지 않는다. 고칠 곳은 언제나 트윈의 선언, 레지스트리의 계약, 플랫폼의 명시적 오버라이드 가운데 하나다.</p><div class="subsection"><h3 id="symptom-table">증상별 원인과 처방</h3><div class="table-wrap" tabindex="0" role="region" aria-label="무수정 결합에서 만나는 주요 실패와 처방"><table><caption>무수정 결합에서 만나는 주요 실패와 처방</caption><thead><tr><th scope="col">증상</th><th scope="col">일어난 곳</th><th scope="col">흔한 원인</th><th scope="col">처방</th></tr></thead><tbody><tr><td><code>NvmlAccessForbidden</code></td><td>플랫폼</td><td>오버라이드되지 않은 상속 메서드가 NVML을 건드림</td><td>그 메서드를 트윈으로 답하도록 명시 오버라이드</td></tr><tr><td><code>PlatformAttributeNotDeclared</code></td><td>플랫폼</td><td>vLLM이 선언되지 않은 플랫폼 속성을 찾음</td><td>필요한 속성을 명시적으로 선언, 허용 목록은 비워 둠</td></tr><tr><td><code>CudaPublicPathBlocked</code></td><td>플랫폼</td><td>CUDA 스트림·그래프 풀 생성 시도 또는 트윈 경로 미설정</td><td>트윈 경로 환경 변수와 실행 프로필 확인</td></tr><tr><td><code>UnregisteredHatirKernelError</code></td><td>디스패치 브리지</td><td>새 모델이 등록되지 않은 커스텀 커널을 부름</td><td>그 기호의 출력 계약과 단위 비용 빌더를 hatir에 등록</td></tr><tr><td>물리 적재물을 만들 수 없다는 오류</td><td>디스패치 브리지·기판</td><td>무중량 텐서의 값을 읽거나 실제 장치로 옮기려 함</td><td>값에 기대는 경로를 찾아 메타데이터 연산으로 대체되는지 확인</td></tr><tr><td>재귀 한도 초과</td><td>메타 폴백</td><td>참조 분해 속 원시 연산이 <code>PrivateUse1</code>로 되돌아옴</td><td>그 원시 연산의 메타데이터 전용 구현을 추가</td></tr><tr><td>KV 블록 수가 0</td><td>HAT RP 예산</td><td>가중치와 여유분이 트윈 티어 용량을 넘음</td><td>트윈 용량, 병렬 배치, 여유분 설정을 다시 확인</td></tr><tr><td><code>OffloadManagerError</code></td><td>오프로딩 관리자</td><td>vLLM의 저장 키가 독립 계획과 다르거나 요청 범위 밖 조회</td><td>저장 계획의 키 생성과 요청 순서를 확인</td></tr></tbody></table></div><p>표의 처방에는 하나같이 하지 말아야 할 일이 숨어 있다. NVML 오류를 없애려고 독약을 빼거나, 속성 오류를 없애려고 허용 목록에 이름을 넣거나, 미등록 커널 오류를 없애려고 그 연산을 비용 0으로 통과시키는 일이다. 셋 모두 오류를 지우는 대신 결과를 오염시킨다. 오류는 멈춘 자리에 원인이 있다는 정보이고, 그 정보를 지우면 결과에 지어낸 값이 섞여도 아무도 알 수 없게 된다.</p></div><div class="subsection"><h3 id="triage-order">점검 순서</h3><p>원인을 모를 때는 결합의 단계를 거꾸로 짚지 말고 앞에서부터 짚는 것이 빠르다. 앞 단계의 문제는 뒤 단계에서 엉뚱한 증상으로 나타나기 쉽기 때문이다. 아래 순서는 그 원리를 따른다.</p><ol><li>트윈 경로가 설정되어 있고, 그 트윈이 검증 위원회와 구성 잠금을 통과했는지 확인한다.</li><li>vLLM이 HAT의 플러그인을 적재했는지 진입점 그룹 목록에서 확인하고, KV 커넥터 메타데이터가 등록 상태를 말하는지 본다.</li><li>플랫폼이 장치 수와 메모리 총량을 트윈 값으로 답하는지, 실행 설정 기록에 독약 필드가 참으로 남았는지 확인한다.</li><li>워커가 돌려준 KV 예산과 HAT RP 장부의 명목 합이 맞는지, 블록 수가 0으로 잘리지 않았는지 본다.</li><li>포착 커버리지 보고에서 명시적 대체로 값이 매겨진 연산의 비율과 미등록 커널 목록을 확인한다.</li><li>요청한 비용 레벨이 실제로 쓸 수 있는 레벨인지, 오프로딩 관리자가 요청 범위를 지켰는지 마지막으로 본다.</li></ol><p>이 순서를 따라가면 대부분의 문제는 앞의 세 단계에서 잡힌다. 뒤의 단계에서 처음 드러나는 문제는 대개 새 모델이나 새 옵션이 들여온 진짜 새 일이고, 그때 할 일은 앞 장에서 말한 대로 정해져 있다. 계약을 하나 등록하거나 선언을 하나 채우는 것이다.</p></div></section><section class="doc-section"><h2 id="evidence-of-coupling">결합이 실제로 작동한다는 증거</h2><p>무수정 결합이 설계 의도대로 작동한다는 가장 직접적인 증거는, 수정하지 않은 vLLM이 HAT 위에서 끝까지 돈 실행의 수와 그 실행이 실측과 맞은 정도다. 정준 회귀 스위트는 <span class="metric" data-vd="VDRegressionSuiteCases">72</span>개 사례를 같은 결합 경로로 돌린다. 4×A100 TP4의 물리 GPU <span class="metric" data-vd="VDPhysicalGpuCount">4</span>장에서 잰 실측과 짝을 이룬 Pass-1 대조는 <span class="metric" data-vd="VDCasesAll">64</span>건이고, 이 대조에서 Makespan MAPE는 <span class="metric" data-vd="VDMakespanMapeAll">2.04</span>%이다.</p><p>결합 경로 자체를 시험하는 숫자는 메모리 쪽에 있다. KV 예산이 HAT RP의 장부에서 나오고, 그 장부가 트윈 용량과 가중치의 명목 바이트로 계산된다면, 실제 장치에서 잰 메모리 점유와 맞아야 한다. 실시간 HBM 점유의 MAPE가 <span class="metric" data-vd="VDLiveHbmMape">0.52</span>%, 예약된 HBM의 MAPE가 <span class="metric" data-vd="VDReservedHbmMape">0.06</span>%라는 사실은, 이 장에서 따라간 경로가 실제 엔진의 메모리 결정을 구조째 재현한다는 것을 보여 준다. 시간 쪽 오차가 이보다 큰 것은 시간이 장부보다 훨씬 많은 물리를 거치기 때문이고, 그 분해는 Part 5에서 다룬다.</p><p>결합은 서로 다른 앞문에서도 같은 방식으로 작동한다. Pass-1 대조 가운데 <span class="metric" data-vd="VDDirectOotCases">36</span>건은 엔진을 직접 띄운 Direct OOT 코호트이고, <span class="metric" data-vd="VDHttpCases">12</span>건은 HTTP 서버를 거쳐 요청을 넣은 코호트다. 두 코호트 모두 같은 수정하지 않은 엔진과 같은 결합 경로를 쓴다. 앞문이 다르면 호스트 쪽 단계의 비중이 달라지므로, 호스트 6단계의 오차는 코호트를 나누어 따로 읽어야 한다. 결합이 실제 엔진의 앞문까지 그대로 통과시킨다는 사실이 이 분리를 가능하게 한다.</p><p>다음 장은 이 결합을 이루는 다섯 요소, 곧 <code>PrivateUse1(&#x27;hat:0&#x27;)</code>, hattorch, hatir, HAT RP, hat-sequence가 각각 왜 없어서는 안 되는지를 반사실적으로 증명한다. 이 장이 어떻게 연결되는지를 보였다면, 다음 장은 하나라도 빠지면 무엇이 무너지는지를 보인다. 결합의 각 부품을 더 깊이 들여다보고 싶다면 아래 확대 카드가 <code>PrivateUse1</code>과 hattorch의 내부로 안내한다.</p><p class="zoom-link"><a data-zoom-next="07-privateuse1-and-hattorch.html#article" href="07-privateuse1-and-hattorch.html#article"><span class="zoom-level">Z1 → Z2</span> <span class="zoom-word">확대:</span> PrivateUse1(&#x27;hat:0&#x27;)와 hattorch로 확대 — 무중량 기판과 포착, L1 비용의 내부</a></p></section><aside class="zoom-card" id="zoom-in"><a data-zoom-next="07-privateuse1-and-hattorch.html#article" href="07-privateuse1-and-hattorch.html#article"><span class="zoom-level">Z1 → Z2</span><span class="zoom-word">다음 해상도로 확대</span><strong>PrivateUse1(&#x27;hat:0&#x27;)와 hattorch</strong></a></aside>
+<nav class="neighbors" aria-label="이전·다음 문서"><a class="neighbor-prev" data-docs-prev href="03-architecture-and-four-contracts.html"><small>← 이전</small><span>전체 구조와 4대 계약 산출물</span></a><a class="neighbor-next" data-docs-next href="05-counterfactual-necessity-proof.html"><small>다음 →</small><span>5대 요소의 반사실적 부재 증명</span></a></nav>
+</main>
+<aside class="rail"><p class="rail-title">이 페이지에서</p><nav data-docs-toc aria-label="이 페이지에서"><a class="toc-h2" href="#zero-line-principle">수정 0건이라는 원칙</a><a class="toc-h3" href="#why-zero-lines">왜 한 줄도 고치지 않는가</a><a class="toc-h3" href="#four-stage-overview">네 단계 개관</a><a class="toc-h2" href="#stage-entry-points">1단계 — 진입점 기생</a><a class="toc-h3" href="#plugin-groups">두 플러그인 그룹과 커널 플러그인</a><a class="toc-h3" href="#kv-connector-registration">KV 커넥터를 먼저 등록하는 이유</a><a class="toc-h2" href="#stage-platform-disguise">2단계 — HatPlatform 위장과 실제 GPU 차단</a><a class="toc-h3" href="#twin-answers">모든 질의는 트윈이 답한다</a><a class="toc-h3" href="#nvml-poison">NVML 독약과 torch.cuda 폴백 차단</a><a class="toc-h2" href="#stage-privateuse1">3단계 — PrivateUse1(&#x27;hat:0&#x27;) 무중량 기판</a><a class="toc-h3" href="#weightless-allocator">무중량 할당기를 줄 단위로 읽기</a><a class="toc-h3" href="#guard-and-hooks">디바이스 가드, 가속기 훅, 메타 폴백</a><a class="toc-h2" href="#stage-runtime-links">4단계 — vLLM → hattorch ↔ hatir / HAT RP / hat-sequence</a><a class="toc-h3" href="#boot-kv-budget">부팅 — KV 예산과 num_gpu_blocks</a><a class="toc-h3" href="#request-progress">요청 진행 — hat-sequence와 2-티어 오프로딩</a><a class="toc-h3" href="#step-dispatch">스텝 — 디스패치 브리지와 비용 평가</a><a class="toc-h2" href="#debugging-guide">Fail-closed 디버깅 가이드</a><a class="toc-h3" href="#symptom-table">증상별 원인과 처방</a><a class="toc-h3" href="#triage-order">점검 순서</a><a class="toc-h2" href="#evidence-of-coupling">결합이 실제로 작동한다는 증거</a></nav></aside>
+</div>
+<dialog class="search-dialog" id="search-dialog" aria-label="검색">
+<form method="dialog" class="search-head"><label class="visually-hidden" for="search-input">검색</label>
+<input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="문서·지표·심볼 검색">
+<button type="submit" class="search-close" aria-label="닫기">Esc</button></form>
+<ul id="search-results" class="search-results" aria-label="검색 결과"></ul>
+</dialog>
+</body>
+</html>

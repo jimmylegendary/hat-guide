@@ -1,8 +1,10 @@
-"""Evaluate one MLA and one MoE example on the v4.3 A100 twin.
+"""Evaluate one MLA and one MoE example on the pinned 4×A100 system twin.
 
-Pass the examples directory of the pinned hat-schema checkout. Use the
-HATIR environment matching the guide specification and its native math pin.
-The printed times are analytical examples.
+Pass the examples directory of the pinned hat-schema checkout. The system twin
+defaults to the canonical 4×A100 HGX twin of that directory; ``--twin`` selects
+another twin relative to the same directory. Use the HATIR environment matching
+the guide specification and its native math pin. The printed times are
+analytical examples, not measurements.
 """
 
 import argparse
@@ -23,10 +25,11 @@ from hatir.canonical_graph_evaluator import resolve_rank_hardware
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path, help="hat-schema examples directory")
-    bundle = parser.parse_args().bundle
-    twin = resolve_twin_bundle(
-        bundle / "systems/hgx-a100-4gpu-v43.hw", bundle_root=bundle
-    ).to_dict()
+    parser.add_argument("--twin", default="systems/hgx-a100-4gpu.hw",
+                        help="system twin relative to the examples directory")
+    args = parser.parse_args()
+    bundle = args.bundle
+    twin = resolve_twin_bundle(bundle / args.twin, bundle_root=bundle).to_dict()
     ranks, _, _ = resolve_rank_hardware(twin, tp_size=4)
     hardware = ranks[0]
 

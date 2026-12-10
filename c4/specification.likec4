@@ -1,0 +1,117 @@
+// HAT Guide — C4 architecture model: specification
+// Validated with likec4@1.59.0 (`likec4 validate` + `likec4 export json`).
+//
+// Bilingual convention. The static viewer is built from `likec4 export json`
+// only, so Korean text lives inside the model itself:
+//   elements and relationships : English in title / description,
+//                                Korean in metadata { title_ko, description_ko }
+//   views                      : English in title / description, Korean on
+//                                description lines  `@ko.title …`  `@ko.desc …`
+//   dynamic steps              : English in the step title / description,
+//                                Korean on notes lines `@ko.title …` `@ko.desc …`
+//                                and optional code anchors `@code …`
+// compile_viewer.py fails the build when any visible text lacks its Korean twin.
+
+specification {
+  element actor {
+    notation 'Person'
+    style {
+      size xs
+      shape person
+      color gray
+    }
+  }
+
+  element external {
+    notation 'External evidence'
+    style {
+      size xs
+      color gray
+      border dashed
+    }
+  }
+
+  element real_layer {
+    notation 'Real system stack layer'
+    style {
+      size xs
+      color slate
+    }
+  }
+
+  element module {
+    notation 'HAT module'
+    style {
+      size xs
+      color primary
+    }
+  }
+
+  element part {
+    notation 'Module part'
+    style {
+      size xs
+      color sky
+    }
+  }
+
+  element substrate {
+    notation 'PrivateUse1 substrate'
+    style {
+      size xs
+      color amber
+    }
+  }
+
+  element artifact {
+    notation 'Contract artifact'
+    style {
+      size xs
+      shape document
+      color green
+    }
+  }
+
+  element cost {
+    notation 'Effective cost'
+    style {
+      size xs
+      shape queue
+      color indigo
+    }
+  }
+
+  element gate {
+    notation 'Fail-closed gate'
+    style {
+      size xs
+      color red
+    }
+  }
+
+  // A visible head keeps the layout ranked (mirror pairs stay in two columns).
+  relationship mirrors {
+    color slate
+    line dotted
+    head normal
+  }
+
+  relationship consumes {
+    color green
+    line solid
+    head normal
+  }
+
+  relationship produces {
+    color green
+    line solid
+    head normal
+  }
+
+  // roadmap : design contract only; the backend is not executable yet
+  tag roadmap
+  // oracle  : separate profile, never mixed with realizable results
+  tag oracle
+  // witness : independent evidence, not an execution path
+  tag witness
+}

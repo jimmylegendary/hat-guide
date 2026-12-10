@@ -1,0 +1,6507 @@
+{
+ "schema": 1,
+ "generator": "likec4 1.59.0 export json + c4/compile_viewer.py",
+ "likec4": "1.59.0",
+ "modelSha256": "e9f49bc3493d6ce1ae599ca42f7d69ee4b98d53463135f1b959b5be8217391a0",
+ "views": [
+  {
+   "id": "system_mirror",
+   "type": "static",
+   "title": {
+    "en": "System mirror",
+    "ko": "시스템 미러"
+   },
+   "desc": {
+    "en": "Every layer of the real system stack on the left has one counterpart on the right, so cost and bottlenecks emerge from the structure instead of from fitted constants.",
+    "ko": "왼쪽 실제 시스템 스택의 각 계층은 오른쪽에 하나의 대응물을 가진다. 그래서 비용과 병목은 보정 상수가 아니라 구조에서 창발한다."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 476.0,
+    "height": 820.0
+   },
+   "nodes": [
+    {
+     "id": "real_si",
+     "x": 18.0,
+     "y": 600.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "slate",
+     "kind": "real_layer",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Silicon",
+      "ko": "실리콘"
+     },
+     "desc": {
+      "en": "GPU, NPU or SoC with its real memory hierarchy.",
+      "ko": "실제 메모리 계층을 가진 GPU·NPU·SoC."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "real_rtos",
+     "x": 18.0,
+     "y": 300.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "slate",
+     "kind": "real_layer",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Runtime · OS / Driver",
+      "ko": "런타임·OS/드라이버"
+     },
+     "desc": {
+      "en": "Address spaces, resource accounting and memory-tier policy.",
+      "ko": "주소 공간, 자원 회계, 메모리 티어 정책."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "real_torch",
+     "x": 18.0,
+     "y": 120.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "slate",
+     "kind": "real_layer",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "PyTorch Device Runtime",
+      "ko": "PyTorch 디바이스 런타임"
+     },
+     "desc": {
+      "en": "Dispatcher, allocator, device guard and streams.",
+      "ko": "디스패처, 할당기, 디바이스 가드, 스트림."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "real_serving",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 216.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "slate",
+     "kind": "real_layer",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Job Scheduler · Serving Engine",
+      "ko": "잡 스케줄러·서빙 엔진"
+     },
+     "desc": {
+      "en": "Admits requests, decides each batch and runs the model graph with attention and MoE kernels and a paged KV cache.",
+      "ko": "요청을 받아 배치를 정하고, 어텐션·MoE 커널과 페이지형 KV 캐시로 모델 그래프를 실행한다."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_replay",
+     "x": 296.0,
+     "y": 480.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": "l3_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HAT Replay",
+      "ko": "HAT Replay"
+     },
+     "desc": {
+      "en": "Temporal replay engine for L3: queueing, contention and overlap on a shared clock. The backend is not executable yet.",
+      "ko": "L3용 시간축 리플레이 엔진: 공유 시계 위의 큐잉·경합·오버랩. 백엔드는 아직 실행할 수 없다."
+     },
+     "tech": "L3 temporal replay",
+     "owner": null,
+     "repo": "hat-replay (roadmap)",
+     "code": []
+    },
+    {
+     "id": "hatir",
+     "x": 296.0,
+     "y": 600.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "desc": {
+      "en": "Custom-kernel semantics and the lowering of the captured graph onto the twin: tiling, launch, CUDA Graph and SoC attribution.",
+      "ko": "커스텀 커널 의미론과, 캡처 그래프를 트윈 위로 내리는 로워링: 타일링·런치·CUDA Graph·SoC 귀속."
+     },
+     "tech": "Python · HATIR kernels",
+     "owner": null,
+     "repo": "hatir",
+     "code": [
+      "hatir › op_registry.py › get_registered_op",
+      "hatir › dynamic_optimizer.py › DynamicTilingOptimizer",
+      "hatir › unfold.py › unfold"
+     ]
+    },
+    {
+     "id": "hat_schema",
+     "x": 296.0,
+     "y": 720.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hat-schema",
+      "ko": "hat-schema"
+     },
+     "desc": {
+      "en": "Authors the .hw twin: memory model, programming model and the sim block.",
+      "ko": ".hw 트윈을 작성한다: 메모리 모델, 프로그래밍 모델, sim 블록."
+     },
+     "tech": "Python · .hw twin schema",
+     "owner": null,
+     "repo": "hat-schema",
+     "code": [
+      "hat-schema › __init__.py › MemoryModelSpec",
+      "hat-schema › __init__.py › ProgrammingModelSpec"
+     ]
+    },
+    {
+     "id": "hat_sequence",
+     "x": 296.0,
+     "y": 240.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hat-sequence",
+      "ko": "hat-sequence"
+     },
+     "desc": {
+      "en": "Drives KV block lifetime, prefix hits and two-tier placement along the request timeline.",
+      "ko": "요청 시간축을 따라 KV 블록 수명, 프리픽스 히트, 2-티어 배치를 구동한다."
+     },
+     "tech": "Python · hat kv manager",
+     "owner": null,
+     "repo": "hat-sequence",
+     "code": [
+      "hat-sequence › prefix_reuse.py › plan_prefix_hit",
+      "hat-sequence › offload_manager.py › HatSequenceOffloadingManager"
+     ]
+    },
+    {
+     "id": "hat_rp",
+     "x": 296.0,
+     "y": 360.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "desc": {
+      "en": "Single resource and address-space authority shared by the scheduler and vLLM.",
+      "ko": "스케줄러와 vLLM이 함께 쓰는 단일 자원·주소 공간 권위(에뮬레이션 OS)."
+     },
+     "tech": "Python · hat-rp",
+     "owner": null,
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › resource_state.py › RPResourceState",
+      "hat-rp › extent.py › Extent",
+      "hat-rp › events.py › HATRPEventLedger"
+     ]
+    },
+    {
+     "id": "hattorch",
+     "x": 296.0,
+     "y": 120.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "zero_mod_boot",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "desc": {
+      "en": "Out-of-tree platform, weightless device substrate, dispatch capture and the L1 backend.",
+      "ko": "트리 밖(OOT) 플랫폼, 무중량 디바이스 기판, 디스패치 캡처, L1 백엔드."
+     },
+     "tech": "Python · C++ · PrivateUse1",
+     "owner": null,
+     "repo": "hattorch",
+     "code": [
+      "hattorch › platform.py › HatPlatform",
+      "hattorch › weightless_backend.cpp › WeightlessAllocator",
+      "hattorch › dispatch.py › HatCapture",
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "id": "vllm",
+     "x": 296.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "zero_mod_boot",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Unmodified vLLM",
+      "ko": "무수정 vLLM"
+     },
+     "desc": {
+      "en": "The real scheduler and engine run exactly as shipped; HAT only supplies the platform beneath them. The roadmap front hat-model will cover new models and serving algorithms beyond vLLM semantics.",
+      "ko": "실제 스케줄러와 엔진이 배포본 그대로 돌고, HAT은 그 아래 플랫폼만 제공한다. vLLM 의미론 너머의 신규 모델·서빙 알고리즘은 로드맵 프론트인 hat-model이 맡을 예정이다."
+     },
+     "tech": "upstream Python · 0-line modification",
+     "owner": null,
+     "repo": "vllm (upstream)",
+     "code": [
+      "hattorch › pyproject.toml › vllm.platform_plugins",
+      "hattorch › pyproject.toml › vllm.general_plugins"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "id": "1e7nq1w",
+     "source": "real_si",
+     "target": "hat_replay",
+     "points": [
+      [
+       198.0,
+       611.0
+      ],
+      [
+       226.0,
+       599.0
+      ],
+      [
+       258.0,
+       585.0
+      ],
+      [
+       287.0,
+       573.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 554.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "71tvoz",
+     "source": "real_si",
+     "target": "hatir",
+     "points": [
+      [
+       198.0,
+       650.0
+      ],
+      [
+       226.0,
+       650.0
+      ],
+      [
+       257.0,
+       650.0
+      ],
+      [
+       286.0,
+       650.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 628.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1ez20qu",
+     "source": "real_si",
+     "target": "hat_schema",
+     "points": [
+      [
+       198.0,
+       689.0
+      ],
+      [
+       226.0,
+       701.0
+      ],
+      [
+       258.0,
+       715.0
+      ],
+      [
+       287.0,
+       727.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 685.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "s02ow8",
+     "source": "real_rtos",
+     "target": "hat_sequence",
+     "points": [
+      [
+       198.0,
+       331.0
+      ],
+      [
+       226.0,
+       325.0
+      ],
+      [
+       257.0,
+       318.0
+      ],
+      [
+       286.0,
+       311.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 291.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1sv1xud",
+     "source": "real_rtos",
+     "target": "hat_rp",
+     "points": [
+      [
+       198.0,
+       369.0
+      ],
+      [
+       226.0,
+       375.0
+      ],
+      [
+       257.0,
+       382.0
+      ],
+      [
+       286.0,
+       389.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 356.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1lc3lci",
+     "source": "real_torch",
+     "target": "hattorch",
+     "points": [
+      [
+       198.0,
+       170.0
+      ],
+      [
+       226.0,
+       170.0
+      ],
+      [
+       257.0,
+       170.0
+      ],
+      [
+       286.0,
+       170.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 148.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "14sv2xy",
+     "source": "real_serving",
+     "target": "vllm",
+     "points": [
+      [
+       216.0,
+       50.0
+      ],
+      [
+       239.0,
+       50.0
+      ],
+      [
+       263.0,
+       50.0
+      ],
+      [
+       286.0,
+       50.0
+      ]
+     ],
+     "labelBox": {
+      "x": 232.0,
+      "y": 28.0,
+      "w": 48.0,
+      "h": 18.0
+     },
+     "line": "dotted",
+     "head": "normal",
+     "tail": null,
+     "color": "slate",
+     "kind": "mirrors",
+     "dir": null,
+     "label": {
+      "en": "mirrors",
+      "ko": "미러"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    }
+   ],
+   "steps": []
+  },
+  {
+   "id": "module_contracts",
+   "type": "static",
+   "title": {
+    "en": "Module contracts",
+    "ko": "모듈 계약"
+   },
+   "desc": {
+    "en": "HAT modules are joined by four contract artifacts rather than by code dependencies: the .hw twin, the Logical Capture DAG, the HAT RP State & Event Ledger and the Unfolded ISA Trace.",
+    "ko": "HAT 모듈은 코드 의존이 아니라 네 가지 계약 산출물로 이어진다: .hw 트윈, 논리 캡처 DAG, HAT RP 상태·이벤트 원장, 전개된 ISA 트레이스."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 739.0,
+    "height": 1017.0
+   },
+   "nodes": [
+    {
+     "id": "vllm",
+     "x": 200.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "zero_mod_boot",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Unmodified vLLM",
+      "ko": "무수정 vLLM"
+     },
+     "desc": {
+      "en": "The real scheduler and engine run exactly as shipped; HAT only supplies the platform beneath them. The roadmap front hat-model will cover new models and serving algorithms beyond vLLM semantics.",
+      "ko": "실제 스케줄러와 엔진이 배포본 그대로 돌고, HAT은 그 아래 플랫폼만 제공한다. vLLM 의미론 너머의 신규 모델·서빙 알고리즘은 로드맵 프론트인 hat-model이 맡을 예정이다."
+     },
+     "tech": "upstream Python · 0-line modification",
+     "owner": null,
+     "repo": "vllm (upstream)",
+     "code": [
+      "hattorch › pyproject.toml › vllm.platform_plugins",
+      "hattorch › pyproject.toml › vllm.general_plugins"
+     ]
+    },
+    {
+     "id": "hat_sequence",
+     "x": 0.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hat-sequence",
+      "ko": "hat-sequence"
+     },
+     "desc": {
+      "en": "Drives KV block lifetime, prefix hits and two-tier placement along the request timeline.",
+      "ko": "요청 시간축을 따라 KV 블록 수명, 프리픽스 히트, 2-티어 배치를 구동한다."
+     },
+     "tech": "Python · hat kv manager",
+     "owner": null,
+     "repo": "hat-sequence",
+     "code": [
+      "hat-sequence › prefix_reuse.py › plan_prefix_hit",
+      "hat-sequence › offload_manager.py › HatSequenceOffloadingManager"
+     ]
+    },
+    {
+     "id": "hat_schema",
+     "x": 430.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hat-schema",
+      "ko": "hat-schema"
+     },
+     "desc": {
+      "en": "Authors the .hw twin: memory model, programming model and the sim block.",
+      "ko": ".hw 트윈을 작성한다: 메모리 모델, 프로그래밍 모델, sim 블록."
+     },
+     "tech": "Python · .hw twin schema",
+     "owner": null,
+     "repo": "hat-schema",
+     "code": [
+      "hat-schema › __init__.py › MemoryModelSpec",
+      "hat-schema › __init__.py › ProgrammingModelSpec"
+     ]
+    },
+    {
+     "id": "a_twin",
+     "x": 430.0,
+     "y": 153.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": ".hw twin",
+      "ko": ".hw 트윈"
+     },
+     "desc": {
+      "en": "The hardware twin authored by hat-schema: the single source of truth for every consumer.",
+      "ko": "hat-schema가 작성하는 하드웨어 트윈: 모든 소비자의 단일 진실원."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hattorch",
+     "x": 334.0,
+     "y": 306.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "l1_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "desc": {
+      "en": "Out-of-tree platform, weightless device substrate, dispatch capture and the L1 backend.",
+      "ko": "트리 밖(OOT) 플랫폼, 무중량 디바이스 기판, 디스패치 캡처, L1 백엔드."
+     },
+     "tech": "Python · C++ · PrivateUse1",
+     "owner": null,
+     "repo": "hattorch",
+     "code": [
+      "hattorch › platform.py › HatPlatform",
+      "hattorch › weightless_backend.cpp › WeightlessAllocator",
+      "hattorch › dispatch.py › HatCapture",
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "id": "hat_rp",
+     "x": 134.0,
+     "y": 306.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "desc": {
+      "en": "Single resource and address-space authority shared by the scheduler and vLLM.",
+      "ko": "스케줄러와 vLLM이 함께 쓰는 단일 자원·주소 공간 권위(에뮬레이션 OS)."
+     },
+     "tech": "Python · hat-rp",
+     "owner": null,
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › resource_state.py › RPResourceState",
+      "hat-rp › extent.py › Extent",
+      "hat-rp › events.py › HATRPEventLedger"
+     ]
+    },
+    {
+     "id": "a_capture",
+     "x": 334.0,
+     "y": 458.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Logical Capture DAG",
+      "ko": "논리 캡처 DAG"
+     },
+     "desc": {
+      "en": "Ops, tensor extents and dependency edges captured from the unmodified forward pass.",
+      "ko": "무수정 forward에서 포착한 연산·텐서 extent·의존 엣지."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hatir",
+     "x": 334.0,
+     "y": 611.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "desc": {
+      "en": "Custom-kernel semantics and the lowering of the captured graph onto the twin: tiling, launch, CUDA Graph and SoC attribution.",
+      "ko": "커스텀 커널 의미론과, 캡처 그래프를 트윈 위로 내리는 로워링: 타일링·런치·CUDA Graph·SoC 귀속."
+     },
+     "tech": "Python · HATIR kernels",
+     "owner": null,
+     "repo": "hatir",
+     "code": [
+      "hatir › op_registry.py › get_registered_op",
+      "hatir › dynamic_optimizer.py › DynamicTilingOptimizer",
+      "hatir › unfold.py › unfold"
+     ]
+    },
+    {
+     "id": "a_ledger",
+     "x": 215.0,
+     "y": 764.0,
+     "w": 204.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HAT RP State & Event Ledger",
+      "ko": "HAT RP 상태·이벤트 원장"
+     },
+     "desc": {
+      "en": "Resource state plus the provenance-bearing execution event ledger.",
+      "ko": "자원 상태와 출처(provenance)를 가진 실행 이벤트 원장."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "a_unfold",
+     "x": 439.0,
+     "y": 764.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Unfolded ISA Trace",
+      "ko": "전개된 ISA 트레이스"
+     },
+     "desc": {
+      "en": "Order-preserving fine event trace with explicit dependency edges.",
+      "ko": "명시적 의존 엣지를 가진, 순서를 보존하는 세밀한 이벤트 트레이스."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_replay",
+     "x": 439.0,
+     "y": 917.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "primary",
+     "kind": "module",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": "l3_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HAT Replay",
+      "ko": "HAT Replay"
+     },
+     "desc": {
+      "en": "Temporal replay engine for L3: queueing, contention and overlap on a shared clock. The backend is not executable yet.",
+      "ko": "L3용 시간축 리플레이 엔진: 공유 시계 위의 큐잉·경합·오버랩. 백엔드는 아직 실행할 수 없다."
+     },
+     "tech": "L3 temporal replay",
+     "owner": null,
+     "repo": "hat-replay (roadmap)",
+     "code": []
+    }
+   ],
+   "edges": [
+    {
+     "id": "1op94fi",
+     "source": "vllm",
+     "target": "hattorch",
+     "points": [
+      [
+       280.0,
+       100.0
+      ],
+      [
+       272.0,
+       151.0
+      ],
+      [
+       268.0,
+       233.0
+      ],
+      [
+       305.0,
+       291.0
+      ],
+      [
+       307.0,
+       294.0
+      ],
+      [
+       315.0,
+       299.0
+      ],
+      [
+       325.0,
+       305.0
+      ]
+     ],
+     "labelBox": {
+      "x": 288.0,
+      "y": 192.0,
+      "w": 93.0,
+      "h": 18.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "platform seam",
+      "ko": "플랫폼 접점"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1xloanr",
+     "source": "hat_sequence",
+     "target": "hat_rp",
+     "points": [
+      [
+       112.0,
+       100.0
+      ],
+      [
+       135.0,
+       153.0
+      ],
+      [
+       173.0,
+       239.0
+      ],
+      [
+       198.0,
+       296.0
+      ]
+     ],
+     "labelBox": {
+      "x": 180.0,
+      "y": 192.0,
+      "w": 87.0,
+      "h": 18.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "tier residency",
+      "ko": "티어 거주"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1e530kj",
+     "source": "hat_schema",
+     "target": "a_twin",
+     "points": [
+      [
+       520.0,
+       100.0
+      ],
+      [
+       520.0,
+       114.0
+      ],
+      [
+       520.0,
+       129.0
+      ],
+      [
+       520.0,
+       143.0
+      ]
+     ],
+     "labelBox": {
+      "x": 521.0,
+      "y": 116.0,
+      "w": 51.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "produces",
+     "dir": null,
+     "label": {
+      "en": "authors",
+      "ko": "작성"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1gq96y7",
+     "source": "a_twin",
+     "target": "hattorch",
+     "points": [
+      [
+       451.0,
+       253.0
+      ],
+      [
+       447.0,
+       257.0
+      ],
+      [
+       443.0,
+       262.0
+      ],
+      [
+       440.0,
+       268.0
+      ],
+      [
+       435.0,
+       276.0
+      ],
+      [
+       431.0,
+       286.0
+      ],
+      [
+       429.0,
+       296.0
+      ]
+     ],
+     "labelBox": {
+      "x": 441.0,
+      "y": 269.0,
+      "w": 87.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "consumed by",
+      "ko": "소비"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1m88ya8",
+     "source": "a_twin",
+     "target": "hat_rp",
+     "points": [
+      [
+       430.0,
+       239.0
+      ],
+      [
+       417.0,
+       244.0
+      ],
+      [
+       403.0,
+       249.0
+      ],
+      [
+       390.0,
+       253.0
+      ],
+      [
+       366.0,
+       261.0
+      ],
+      [
+       358.0,
+       257.0
+      ],
+      [
+       336.0,
+       268.0
+      ],
+      [
+       319.0,
+       276.0
+      ],
+      [
+       302.0,
+       288.0
+      ],
+      [
+       286.0,
+       300.0
+      ]
+     ],
+     "labelBox": {
+      "x": 337.0,
+      "y": 269.0,
+      "w": 87.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "consumed by",
+      "ko": "소비"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1yn5axi",
+     "source": "a_twin",
+     "target": "hatir",
+     "points": [
+      [
+       529.0,
+       253.0
+      ],
+      [
+       540.0,
+       322.0
+      ],
+      [
+       553.0,
+       453.0
+      ],
+      [
+       524.0,
+       558.0
+      ],
+      [
+       519.0,
+       575.0
+      ],
+      [
+       510.0,
+       590.0
+      ],
+      [
+       498.0,
+       604.0
+      ]
+     ],
+     "labelBox": {
+      "x": 542.0,
+      "y": 422.0,
+      "w": 87.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "consumed by",
+      "ko": "소비"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "10wyaap",
+     "source": "a_twin",
+     "target": "hat_replay",
+     "points": [
+      [
+       593.0,
+       253.0
+      ],
+      [
+       623.0,
+       279.0
+      ],
+      [
+       650.0,
+       314.0
+      ],
+      [
+       650.0,
+       355.0
+      ],
+      [
+       650.0,
+       355.0
+      ],
+      [
+       650.0,
+       355.0
+      ],
+      [
+       650.0,
+       815.0
+      ],
+      [
+       650.0,
+       857.0
+      ],
+      [
+       638.0,
+       869.0
+      ],
+      [
+       612.0,
+       902.0
+      ],
+      [
+       610.0,
+       904.0
+      ],
+      [
+       608.0,
+       907.0
+      ],
+      [
+       605.0,
+       910.0
+      ]
+     ],
+     "labelBox": {
+      "x": 651.0,
+      "y": 574.0,
+      "w": 87.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "consumed by",
+      "ko": "소비"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "zz705r",
+     "source": "hattorch",
+     "target": "a_capture",
+     "points": [
+      [
+       424.0,
+       406.0
+      ],
+      [
+       424.0,
+       419.0
+      ],
+      [
+       424.0,
+       434.0
+      ],
+      [
+       424.0,
+       448.0
+      ]
+     ],
+     "labelBox": {
+      "x": 425.0,
+      "y": 422.0,
+      "w": 51.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "produces",
+     "dir": null,
+     "label": {
+      "en": "records",
+      "ko": "기록"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "t6ct2u",
+     "source": "a_capture",
+     "target": "hatir",
+     "points": [
+      [
+       424.0,
+       558.0
+      ],
+      [
+       424.0,
+       572.0
+      ],
+      [
+       424.0,
+       587.0
+      ],
+      [
+       424.0,
+       601.0
+      ]
+     ],
+     "labelBox": {
+      "x": 425.0,
+      "y": 574.0,
+      "w": 72.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "lowered by",
+      "ko": "로워링"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "18vct1l",
+     "source": "hat_rp",
+     "target": "a_ledger",
+     "points": [
+      [
+       234.0,
+       405.0
+      ],
+      [
+       251.0,
+       490.0
+      ],
+      [
+       286.0,
+       663.0
+      ],
+      [
+       305.0,
+       754.0
+      ]
+     ],
+     "labelBox": {
+      "x": 274.0,
+      "y": 574.0,
+      "w": 63.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "produces",
+     "dir": null,
+     "label": {
+      "en": "publishes",
+      "ko": "게시"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1sklfpr",
+     "source": "hatir",
+     "target": "a_ledger",
+     "points": [
+      [
+       335.0,
+       711.0
+      ],
+      [
+       331.0,
+       716.0
+      ],
+      [
+       327.0,
+       721.0
+      ],
+      [
+       323.0,
+       726.0
+      ],
+      [
+       318.0,
+       735.0
+      ],
+      [
+       316.0,
+       744.0
+      ],
+      [
+       314.0,
+       754.0
+      ]
+     ],
+     "labelBox": {
+      "x": 324.0,
+      "y": 727.0,
+      "w": 69.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "produces",
+     "dir": null,
+     "label": {
+      "en": "events out",
+      "ko": "이벤트 출력"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1iboh5b",
+     "source": "a_ledger",
+     "target": "hatir",
+     "points": [
+      [
+       383.0,
+       764.0
+      ],
+      [
+       387.0,
+       760.0
+      ],
+      [
+       391.0,
+       754.0
+      ],
+      [
+       395.0,
+       749.0
+      ],
+      [
+       401.0,
+       741.0
+      ],
+      [
+       406.0,
+       731.0
+      ],
+      [
+       409.0,
+       721.0
+      ]
+     ],
+     "labelBox": {
+      "x": 408.0,
+      "y": 727.0,
+      "w": 49.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "state in",
+      "ko": "상태 입력"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "2ilaw",
+     "source": "a_ledger",
+     "target": "hat_replay",
+     "points": [
+      [
+       379.0,
+       864.0
+      ],
+      [
+       396.0,
+       877.0
+      ],
+      [
+       414.0,
+       890.0
+      ],
+      [
+       430.0,
+       902.0
+      ],
+      [
+       435.0,
+       905.0
+      ],
+      [
+       439.0,
+       908.0
+      ],
+      [
+       444.0,
+       911.0
+      ]
+     ],
+     "labelBox": {
+      "x": 431.0,
+      "y": 880.0,
+      "w": 92.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "state + events",
+      "ko": "상태·이벤트"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1chkwaw",
+     "source": "hatir",
+     "target": "a_unfold",
+     "points": [
+      [
+       464.0,
+       711.0
+      ],
+      [
+       468.0,
+       716.0
+      ],
+      [
+       471.0,
+       721.0
+      ],
+      [
+       475.0,
+       726.0
+      ],
+      [
+       482.0,
+       736.0
+      ],
+      [
+       488.0,
+       746.0
+      ],
+      [
+       495.0,
+       756.0
+      ]
+     ],
+     "labelBox": {
+      "x": 490.0,
+      "y": 727.0,
+      "w": 49.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "produces",
+     "dir": null,
+     "label": {
+      "en": "unfolds",
+      "ko": "전개"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    },
+    {
+     "id": "1rdm327",
+     "source": "a_unfold",
+     "target": "hat_replay",
+     "points": [
+      [
+       529.0,
+       864.0
+      ],
+      [
+       529.0,
+       878.0
+      ],
+      [
+       529.0,
+       893.0
+      ],
+      [
+       529.0,
+       907.0
+      ]
+     ],
+     "labelBox": {
+      "x": 530.0,
+      "y": 880.0,
+      "w": 76.0,
+      "h": 18.0
+     },
+     "line": "solid",
+     "head": "normal",
+     "tail": null,
+     "color": "green",
+     "kind": "consumes",
+     "dir": null,
+     "label": {
+      "en": "replayed by",
+      "ko": "재생"
+     },
+     "desc": {
+      "en": "",
+      "ko": ""
+     },
+     "code": []
+    }
+   ],
+   "steps": []
+  },
+  {
+   "id": "zero_mod_boot",
+   "type": "dynamic",
+   "title": {
+    "en": "Zero-modification boot",
+    "ko": "무수정 부팅"
+   },
+   "desc": {
+    "en": "How unmodified vLLM reaches every HAT module with zero source edits: entry points, a disguised platform, a weightless PrivateUse1 substrate and the runtime links to hat-rp, hat-sequence and hatir.",
+    "ko": "vLLM 코드를 한 줄도 고치지 않고 전 스택이 연결되는 과정: entry_points, 위장 플랫폼, 무중량 PrivateUse1 기판, 그리고 hat-rp·hat-sequence·hatir로 이어지는 런타임 연결."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 1846.0,
+    "height": 592.0
+   },
+   "nodes": [
+    {
+     "id": "hattorch.capture",
+     "x": 0.0,
+     "y": 136.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "l1_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Dispatch capture",
+      "ko": "디스패치 캡처"
+     },
+     "desc": {
+      "en": "Records every op read-only: names, tensor extents and last-writer data edges.",
+      "ko": "모든 연산을 읽기 전용으로 기록한다: 이름, 텐서 extent, last-writer 데이터 엣지."
+     },
+     "tech": "TorchDispatchMode",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "id": "hatir.kern",
+     "x": 442.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Kernelization",
+      "ko": "Kernelization"
+     },
+     "desc": {
+      "en": "Lowers the logical graph into resolved kernel instances and a launch and memory event DAG.",
+      "ko": "논리 그래프를 resolved kernel 인스턴스와 런치·메모리 이벤트 DAG로 내린다."
+     },
+     "tech": "execution lowering",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": []
+    },
+    {
+     "id": "hat_rp.memstore",
+     "x": 0.0,
+     "y": 284.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Extent & MemStore",
+      "ko": "Extent & MemStore"
+     },
+     "desc": {
+      "en": "Per-tier Extent accounting (nominal vs physical bytes), two-tier placement and a last-writer data plane over [va_start, va_end).",
+      "ko": "티어별 Extent 회계(nominal 대 physical 바이트), 2-티어 배치, [va_start, va_end) 주소 구간 기반 last-writer 데이터 플레인."
+     },
+     "tech": "address-range accounting",
+     "owner": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › extent.py › Extent",
+      "hat-rp › dataplane.py › MemStore",
+      "hat-rp › tier_placement.py › plan_two_tier_placement"
+     ]
+    },
+    {
+     "id": "hat_sequence.conn",
+     "x": 0.0,
+     "y": 404.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "KV connector",
+      "ko": "KV 커넥터"
+     },
+     "desc": {
+      "en": "Hooks request progress into hat-sequence through vLLM's KVConnectorFactory.",
+      "ko": "vLLM의 KVConnectorFactory를 통해 요청 진행을 hat-sequence에 연결한다."
+     },
+     "tech": "KVConnectorFactory",
+     "owner": {
+      "en": "hat-sequence",
+      "ko": "hat-sequence"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › clean_sequence_connector.py › register_clean_sequence_connector"
+     ]
+    },
+    {
+     "id": "vllm.engine",
+     "x": 442.0,
+     "y": 364.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Scheduler & engine",
+      "ko": "스케줄러·엔진"
+     },
+     "desc": {
+      "en": "The shipped vLLM scheduler, workers and model code, running as-is.",
+      "ko": "배포본 그대로 도는 vLLM 스케줄러·워커·모델 코드."
+     },
+     "tech": "unmodified Python",
+     "owner": {
+      "en": "Unmodified vLLM",
+      "ko": "무수정 vLLM"
+     },
+     "repo": "vllm (upstream)",
+     "code": []
+    },
+    {
+     "id": "vllm.plugins",
+     "x": 855.0,
+     "y": 255.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Plugin entry points",
+      "ko": "플러그인 entry_points"
+     },
+     "desc": {
+      "en": "vllm.platform_plugins and vllm.general_plugins are resolved while vLLM boots.",
+      "ko": "vLLM이 부팅하는 동안 vllm.platform_plugins와 vllm.general_plugins를 해석한다."
+     },
+     "tech": "Python entry_points",
+     "owner": {
+      "en": "Unmodified vLLM",
+      "ko": "무수정 vLLM"
+     },
+     "repo": "vllm (upstream)",
+     "code": []
+    },
+    {
+     "id": "hattorch.plat",
+     "x": 1236.0,
+     "y": 333.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "HatPlatform",
+      "ko": "HatPlatform"
+     },
+     "desc": {
+      "en": "Answers every capability and memory query from the .hw twin and never initializes CUDA.",
+      "ko": "모든 역량·메모리 질의를 .hw 트윈으로 답하며 CUDA를 초기화하지 않는다."
+     },
+     "tech": "vLLM OOT platform",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › platform.py › HatPlatform"
+     ]
+    },
+    {
+     "id": "hattorch.nvml",
+     "x": 1666.0,
+     "y": 299.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "_ForbiddenNvml",
+      "ko": "_ForbiddenNvml"
+     },
+     "desc": {
+      "en": "A leaked NVML call fails closed instead of silently reaching a real GPU.",
+      "ko": "NVML 호출이 새면 실제 GPU로 가지 않고 즉시 fail-closed로 막힌다."
+     },
+     "tech": "poisoned pynvml",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › platform.py › _ForbiddenNvml"
+     ]
+    },
+    {
+     "id": "hattorch.pu1",
+     "x": 1666.0,
+     "y": 419.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "amber",
+     "kind": "substrate",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "PrivateUse1 'hat:0'",
+      "ko": "PrivateUse1 'hat:0'"
+     },
+     "desc": {
+      "en": "WeightlessAllocator counts logical allocations and bytes but returns no physical pointer (physical_bytes == 0); HatGuardImpl keeps device guard, stream and storage identity.",
+      "ko": "WeightlessAllocator는 논리 할당 횟수와 바이트만 세고 물리 포인터는 돌려주지 않는다(physical_bytes == 0). HatGuardImpl이 디바이스 가드·스트림·스토리지 정체성을 유지한다."
+     },
+     "tech": "C++ · c10 DeviceAllocator",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › weightless_backend.cpp › WeightlessAllocator",
+      "hattorch › weightless_backend.cpp › HatGuardImpl"
+     ]
+    },
+    {
+     "id": "hat_sequence.spill",
+     "x": 442.0,
+     "y": 492.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Spill & restore",
+      "ko": "스필·복원"
+     },
+     "desc": {
+      "en": "Moves KV blocks between Tier-0 and an optional Tier-1 and so causes the spill and restore traffic.",
+      "ko": "KV 블록을 Tier-0과 선택적 Tier-1 사이에서 옮기며 스필·복원 트래픽을 일으킨다."
+     },
+     "tech": "vLLM offloading manager",
+     "owner": {
+      "en": "hat-sequence",
+      "ko": "hat-sequence"
+     },
+     "repo": "hat-sequence",
+     "code": [
+      "hat-sequence › offload_manager.py › HatSequenceOffloadingManager"
+     ]
+    },
+    {
+     "id": "hatir.opreg",
+     "x": 442.0,
+     "y": 120.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "op_registry",
+      "ko": "op_registry"
+     },
+     "desc": {
+      "en": "Output and in-place contracts for opaque custom kernels such as attention, MoE, MLA and GDN.",
+      "ko": "어텐션·MoE·MLA·GDN 같은 불투명 커스텀 커널의 출력·in-place 계약."
+     },
+     "tech": "custom-kernel contracts",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "id": "hattorch.l1",
+     "x": 442.0,
+     "y": 240.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "L1 Op Roofline",
+      "ko": "L1 Op Roofline"
+     },
+     "desc": {
+      "en": "Per op: duration = max(flops / peak_flops, bytes / peak_bw), with no derate constants.",
+      "ko": "연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 보정 상수는 없다."
+     },
+     "tech": "analytical backend",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "id": "step-01",
+     "source": "vllm.engine",
+     "target": "vllm.plugins",
+     "points": [
+      [
+       622.0,
+       390.0
+      ],
+      [
+       688.0,
+       373.0
+      ],
+      [
+       777.0,
+       349.0
+      ],
+      [
+       846.0,
+       331.0
+      ]
+     ],
+     "labelBox": {
+      "x": 646.0,
+      "y": 305.0,
+      "w": 173.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "discover plugins at boot",
+      "ko": "부팅 시 플러그인 탐색"
+     },
+     "desc": {
+      "en": "vLLM resolves the vllm.platform_plugins and vllm.general_plugins entry points while it starts; none of its source is touched.",
+      "ko": "부팅 중 vLLM이 vllm.platform_plugins·vllm.general_plugins entry_points를 해석한다. vLLM 소스는 한 줄도 건드리지 않는다."
+     },
+     "code": [
+      "hattorch › pyproject.toml › vllm.platform_plugins"
+     ]
+    },
+    {
+     "id": "step-02",
+     "source": "vllm.plugins",
+     "target": "hattorch.plat",
+     "points": [
+      [
+       1035.0,
+       323.0
+      ],
+      [
+       1093.0,
+       335.0
+      ],
+      [
+       1167.0,
+       350.0
+      ],
+      [
+       1226.0,
+       363.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1077.0,
+      "y": 298.0,
+      "w": 140.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "load platform \"hat\"",
+      "ko": "hat 플랫폼 로드"
+     },
+     "desc": {
+      "en": "The platform plugin registers HatPlatform as the active platform; the general plugin installs capture and the KV connector.",
+      "ko": "플랫폼 플러그인이 HatPlatform을 활성 플랫폼으로 등록하고, general 플러그인이 캡처와 KV 커넥터를 설치한다."
+     },
+     "code": [
+      "hattorch › platform.py › HatPlatform"
+     ]
+    },
+    {
+     "id": "step-03",
+     "source": "vllm.engine",
+     "target": "hattorch.plat",
+     "points": [
+      [
+       622.0,
+       414.0
+      ],
+      [
+       725.0,
+       413.0
+      ],
+      [
+       902.0,
+       411.0
+      ],
+      [
+       1053.0,
+       404.0
+      ],
+      [
+       1110.0,
+       401.0
+      ],
+      [
+       1174.0,
+       396.0
+      ],
+      [
+       1226.0,
+       392.0
+      ]
+     ],
+     "labelBox": {
+      "x": 847.0,
+      "y": 372.0,
+      "w": 202.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "capability & memory queries",
+      "ko": "역량·메모리 질의"
+     },
+     "desc": {
+      "en": "Every device-capability and memory query is answered from the .hw twin, never from NVML or torch.cuda.",
+      "ko": "모든 디바이스 역량·메모리 질의를 NVML이나 torch.cuda가 아니라 .hw 트윈으로 답한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-04",
+     "source": "hattorch.plat",
+     "target": "hattorch.nvml",
+     "points": [
+      [
+       1416.0,
+       376.0
+      ],
+      [
+       1486.0,
+       370.0
+      ],
+      [
+       1583.0,
+       363.0
+      ],
+      [
+       1655.0,
+       357.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1486.0,
+      "y": 326.0,
+      "w": 115.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "poison pynvml",
+      "ko": "pynvml 독약 주입"
+     },
+     "desc": {
+      "en": "On config check the platform swaps pynvml for a poisoned stand-in, so an inherited method that would reach a real GPU fails closed.",
+      "ko": "설정 점검 시 플랫폼이 pynvml을 독약 대역으로 바꿔, 상속된 메서드가 실제 GPU로 새려 하면 fail-closed로 즉시 실패한다."
+     },
+     "code": [
+      "hattorch › platform.py › _ForbiddenNvml"
+     ]
+    },
+    {
+     "id": "step-05",
+     "source": "hattorch.plat",
+     "target": "hattorch.pu1",
+     "points": [
+      [
+       1416.0,
+       414.0
+      ],
+      [
+       1421.0,
+       415.0
+      ],
+      [
+       1426.0,
+       417.0
+      ],
+      [
+       1431.0,
+       418.0
+      ],
+      [
+       1442.0,
+       420.0
+      ],
+      [
+       1564.0,
+       440.0
+      ],
+      [
+       1655.0,
+       454.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1440.0,
+      "y": 386.0,
+      "w": 207.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "register PrivateUse1 as hat:0",
+      "ko": "PrivateUse1을 hat:0으로 등록"
+     },
+     "desc": {
+      "en": "PyTorch's official custom-accelerator slot is registered as device hat:0 together with its guard implementation.",
+      "ko": "PyTorch의 공식 커스텀 가속기 슬롯 PrivateUse1을 hat:0 디바이스와 가드 구현으로 등록한다."
+     },
+     "code": [
+      "hattorch › weightless_backend.cpp › HatGuardImpl"
+     ]
+    },
+    {
+     "id": "step-06",
+     "source": "vllm.engine",
+     "target": "hattorch.pu1",
+     "points": [
+      [
+       622.0,
+       420.0
+      ],
+      [
+       728.0,
+       428.0
+      ],
+      [
+       911.0,
+       439.0
+      ],
+      [
+       1068.0,
+       447.0
+      ],
+      [
+       1277.0,
+       457.0
+      ],
+      [
+       1522.0,
+       463.0
+      ],
+      [
+       1656.0,
+       467.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1085.0,
+      "y": 415.0,
+      "w": 124.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "allocate tensors",
+      "ko": "텐서 할당"
+     },
+     "desc": {
+      "en": "WeightlessAllocator counts logical allocations and bytes and hands back no physical pointer, so physical_bytes stays 0 while guard, stream and storage identity stay intact.",
+      "ko": "WeightlessAllocator는 논리 할당 횟수와 바이트만 세고 물리 포인터는 돌려주지 않는다. physical_bytes는 0으로 유지되고 가드·스트림·스토리지 정체성은 보존된다."
+     },
+     "code": [
+      "hattorch › weightless_backend.cpp › WeightlessAllocator"
+     ]
+    },
+    {
+     "id": "step-07",
+     "source": "vllm.engine",
+     "target": "hat_rp.memstore",
+     "points": [
+      [
+       190.0,
+       349.0
+      ],
+      [
+       192.0,
+       349.0
+      ],
+      [
+       193.0,
+       350.0
+      ],
+      [
+       195.0,
+       350.0
+      ],
+      [
+       298.0,
+       363.0
+      ],
+      [
+       326.0,
+       351.0
+      ],
+      [
+       427.0,
+       375.0
+      ],
+      [
+       432.0,
+       376.0
+      ],
+      [
+       437.0,
+       378.0
+      ],
+      [
+       442.0,
+       379.0
+      ]
+     ],
+     "labelBox": {
+      "x": 204.0,
+      "y": 318.0,
+      "w": 219.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "determine_available_memory()",
+      "ko": "KV 예산 질의"
+     },
+     "desc": {
+      "en": "HAT RP returns twin tier capacity minus weights, activations and headroom as the KV budget, and vLLM fixes num_gpu_blocks from it.",
+      "ko": "HAT RP가 트윈 티어 용량에서 가중치·활성화·여유분을 뺀 KV 예산을 돌려주고, vLLM은 이것으로 num_gpu_blocks를 확정한다."
+     },
+     "code": [
+      "hattorch › clean_worker.py › determine_available_memory",
+      "hat-rp › extent.py › Extent"
+     ]
+    },
+    {
+     "id": "step-08",
+     "source": "vllm.engine",
+     "target": "hat_sequence.conn",
+     "points": [
+      [
+       190.0,
+       439.0
+      ],
+      [
+       192.0,
+       438.0
+      ],
+      [
+       193.0,
+       438.0
+      ],
+      [
+       195.0,
+       438.0
+      ],
+      [
+       279.0,
+       429.0
+      ],
+      [
+       374.0,
+       422.0
+      ],
+      [
+       442.0,
+       418.0
+      ]
+     ],
+     "labelBox": {
+      "x": 250.0,
+      "y": 387.0,
+      "w": 126.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "request lifecycle",
+      "ko": "요청 수명주기"
+     },
+     "desc": {
+      "en": "As requests progress, the KV connector lets hat-sequence plan prefix hits, block placement and two-tier spill and restore.",
+      "ko": "요청이 진행되면 KV 커넥터를 통해 hat-sequence가 프리픽스 히트, 블록 배치, 2-티어 스필·복원을 계획한다."
+     },
+     "code": [
+      "hattorch › clean_sequence_connector.py › register_clean_sequence_connector"
+     ]
+    },
+    {
+     "id": "step-09",
+     "source": "hat_sequence.spill",
+     "target": "hat_rp.memstore",
+     "points": [
+      [
+       179.0,
+       392.0
+      ],
+      [
+       179.0,
+       393.0
+      ],
+      [
+       180.0,
+       393.0
+      ],
+      [
+       180.0,
+       394.0
+      ],
+      [
+       197.0,
+       422.0
+      ],
+      [
+       171.0,
+       520.0
+      ],
+      [
+       195.0,
+       542.0
+      ],
+      [
+       261.0,
+       601.0
+      ],
+      [
+       367.0,
+       590.0
+      ],
+      [
+       442.0,
+       571.0
+      ]
+     ],
+     "labelBox": {
+      "x": 236.0,
+      "y": 510.0,
+      "w": 156.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "update tier residency",
+      "ko": "티어 거주 갱신"
+     },
+     "desc": {
+      "en": "Residency changes land in HAT RP as address-space and operand-tier updates.",
+      "ko": "거주 변화는 HAT RP의 주소 공간과 피연산자 티어 갱신으로 반영된다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-10",
+     "source": "vllm.engine",
+     "target": "hattorch.capture",
+     "points": [
+      [
+       160.0,
+       244.0
+      ],
+      [
+       168.0,
+       253.0
+      ],
+      [
+       175.0,
+       263.0
+      ],
+      [
+       180.0,
+       274.0
+      ],
+      [
+       199.0,
+       316.0
+      ],
+      [
+       161.0,
+       450.0
+      ],
+      [
+       195.0,
+       482.0
+      ],
+      [
+       233.0,
+       517.0
+      ],
+      [
+       378.0,
+       496.0
+      ],
+      [
+       427.0,
+       482.0
+      ],
+      [
+       441.0,
+       478.0
+      ],
+      [
+       454.0,
+       471.0
+      ],
+      [
+       467.0,
+       464.0
+      ]
+     ],
+     "labelBox": {
+      "x": 246.0,
+      "y": 450.0,
+      "w": 136.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "dispatch every op",
+      "ko": "모든 연산 디스패치"
+     },
+     "desc": {
+      "en": "Each step's ops pass through the PrivateUse1 dispatch bridge, which records them read-only.",
+      "ko": "매 스텝의 연산이 PrivateUse1 디스패치 브리지를 지나며 읽기 전용으로 기록된다."
+     },
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "id": "step-11",
+     "source": "hattorch.capture",
+     "target": "hatir.opreg",
+     "points": [
+      [
+       180.0,
+       183.0
+      ],
+      [
+       253.0,
+       180.0
+      ],
+      [
+       356.0,
+       176.0
+      ],
+      [
+       432.0,
+       174.0
+      ]
+     ],
+     "labelBox": {
+      "x": 226.0,
+      "y": 142.0,
+      "w": 175.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "resolve kernel contract",
+      "ko": "커널 계약 해석"
+     },
+     "desc": {
+      "en": "op_registry tells the bridge which arguments of an opaque custom kernel are in-place outputs, so correctly shaped weightless tensors flow back.",
+      "ko": "op_registry가 불투명 커스텀 커널의 어떤 인자가 in-place 출력인지 알려 주어, 올바른 shape의 무중량 텐서가 되돌아간다."
+     },
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "id": "step-12",
+     "source": "hattorch.capture",
+     "target": "hattorch.l1",
+     "points": [
+      [
+       180.0,
+       221.0
+      ],
+      [
+       185.0,
+       223.0
+      ],
+      [
+       190.0,
+       224.0
+      ],
+      [
+       195.0,
+       226.0
+      ],
+      [
+       274.0,
+       248.0
+      ],
+      [
+       365.0,
+       265.0
+      ],
+      [
+       432.0,
+       276.0
+      ]
+     ],
+     "labelBox": {
+      "x": 245.0,
+      "y": 194.0,
+      "w": 137.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "L1: cost each op",
+      "ko": "L1: 연산별 비용"
+     },
+     "desc": {
+      "en": "At fidelity L1 the captured graph is costed by the roofline backend inside hattorch.",
+      "ko": "fidelity L1에서는 캡처된 그래프를 hattorch 안의 roofline 백엔드로 평가한다."
+     },
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "id": "step-13",
+     "source": "hattorch.capture",
+     "target": "hatir.kern",
+     "points": [
+      [
+       180.0,
+       136.0
+      ],
+      [
+       185.0,
+       134.0
+      ],
+      [
+       190.0,
+       132.0
+      ],
+      [
+       195.0,
+       130.0
+      ],
+      [
+       272.0,
+       101.0
+      ],
+      [
+       364.0,
+       80.0
+      ],
+      [
+       432.0,
+       67.0
+      ]
+     ],
+     "labelBox": {
+      "x": 236.0,
+      "y": 36.0,
+      "w": 155.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "L2: lower to kernels",
+      "ko": "L2: 커널로 로워링"
+     },
+     "desc": {
+      "en": "At fidelity L2 the sealed graph is lowered by hatir onto the twin, using RPResourceState for dynamic tiling and recording events.",
+      "ko": "fidelity L2에서는 봉인된 그래프를 hatir가 트윈 위로 내리며, RPResourceState로 동적 타일링을 하고 이벤트를 기록한다."
+     },
+     "code": []
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "edge": "step-01",
+     "title": {
+      "en": "discover plugins at boot",
+      "ko": "부팅 시 플러그인 탐색"
+     },
+     "desc": {
+      "en": "vLLM resolves the vllm.platform_plugins and vllm.general_plugins entry points while it starts; none of its source is touched.",
+      "ko": "부팅 중 vLLM이 vllm.platform_plugins·vllm.general_plugins entry_points를 해석한다. vLLM 소스는 한 줄도 건드리지 않는다."
+     },
+     "code": [
+      "hattorch › pyproject.toml › vllm.platform_plugins"
+     ]
+    },
+    {
+     "n": 2,
+     "edge": "step-02",
+     "title": {
+      "en": "load platform \"hat\"",
+      "ko": "hat 플랫폼 로드"
+     },
+     "desc": {
+      "en": "The platform plugin registers HatPlatform as the active platform; the general plugin installs capture and the KV connector.",
+      "ko": "플랫폼 플러그인이 HatPlatform을 활성 플랫폼으로 등록하고, general 플러그인이 캡처와 KV 커넥터를 설치한다."
+     },
+     "code": [
+      "hattorch › platform.py › HatPlatform"
+     ]
+    },
+    {
+     "n": 3,
+     "edge": "step-03",
+     "title": {
+      "en": "capability & memory queries",
+      "ko": "역량·메모리 질의"
+     },
+     "desc": {
+      "en": "Every device-capability and memory query is answered from the .hw twin, never from NVML or torch.cuda.",
+      "ko": "모든 디바이스 역량·메모리 질의를 NVML이나 torch.cuda가 아니라 .hw 트윈으로 답한다."
+     },
+     "code": []
+    },
+    {
+     "n": 4,
+     "edge": "step-04",
+     "title": {
+      "en": "poison pynvml",
+      "ko": "pynvml 독약 주입"
+     },
+     "desc": {
+      "en": "On config check the platform swaps pynvml for a poisoned stand-in, so an inherited method that would reach a real GPU fails closed.",
+      "ko": "설정 점검 시 플랫폼이 pynvml을 독약 대역으로 바꿔, 상속된 메서드가 실제 GPU로 새려 하면 fail-closed로 즉시 실패한다."
+     },
+     "code": [
+      "hattorch › platform.py › _ForbiddenNvml"
+     ]
+    },
+    {
+     "n": 5,
+     "edge": "step-05",
+     "title": {
+      "en": "register PrivateUse1 as hat:0",
+      "ko": "PrivateUse1을 hat:0으로 등록"
+     },
+     "desc": {
+      "en": "PyTorch's official custom-accelerator slot is registered as device hat:0 together with its guard implementation.",
+      "ko": "PyTorch의 공식 커스텀 가속기 슬롯 PrivateUse1을 hat:0 디바이스와 가드 구현으로 등록한다."
+     },
+     "code": [
+      "hattorch › weightless_backend.cpp › HatGuardImpl"
+     ]
+    },
+    {
+     "n": 6,
+     "edge": "step-06",
+     "title": {
+      "en": "allocate tensors",
+      "ko": "텐서 할당"
+     },
+     "desc": {
+      "en": "WeightlessAllocator counts logical allocations and bytes and hands back no physical pointer, so physical_bytes stays 0 while guard, stream and storage identity stay intact.",
+      "ko": "WeightlessAllocator는 논리 할당 횟수와 바이트만 세고 물리 포인터는 돌려주지 않는다. physical_bytes는 0으로 유지되고 가드·스트림·스토리지 정체성은 보존된다."
+     },
+     "code": [
+      "hattorch › weightless_backend.cpp › WeightlessAllocator"
+     ]
+    },
+    {
+     "n": 7,
+     "edge": "step-07",
+     "title": {
+      "en": "determine_available_memory()",
+      "ko": "KV 예산 질의"
+     },
+     "desc": {
+      "en": "HAT RP returns twin tier capacity minus weights, activations and headroom as the KV budget, and vLLM fixes num_gpu_blocks from it.",
+      "ko": "HAT RP가 트윈 티어 용량에서 가중치·활성화·여유분을 뺀 KV 예산을 돌려주고, vLLM은 이것으로 num_gpu_blocks를 확정한다."
+     },
+     "code": [
+      "hattorch › clean_worker.py › determine_available_memory",
+      "hat-rp › extent.py › Extent"
+     ]
+    },
+    {
+     "n": 8,
+     "edge": "step-08",
+     "title": {
+      "en": "request lifecycle",
+      "ko": "요청 수명주기"
+     },
+     "desc": {
+      "en": "As requests progress, the KV connector lets hat-sequence plan prefix hits, block placement and two-tier spill and restore.",
+      "ko": "요청이 진행되면 KV 커넥터를 통해 hat-sequence가 프리픽스 히트, 블록 배치, 2-티어 스필·복원을 계획한다."
+     },
+     "code": [
+      "hattorch › clean_sequence_connector.py › register_clean_sequence_connector"
+     ]
+    },
+    {
+     "n": 9,
+     "edge": "step-09",
+     "title": {
+      "en": "update tier residency",
+      "ko": "티어 거주 갱신"
+     },
+     "desc": {
+      "en": "Residency changes land in HAT RP as address-space and operand-tier updates.",
+      "ko": "거주 변화는 HAT RP의 주소 공간과 피연산자 티어 갱신으로 반영된다."
+     },
+     "code": []
+    },
+    {
+     "n": 10,
+     "edge": "step-10",
+     "title": {
+      "en": "dispatch every op",
+      "ko": "모든 연산 디스패치"
+     },
+     "desc": {
+      "en": "Each step's ops pass through the PrivateUse1 dispatch bridge, which records them read-only.",
+      "ko": "매 스텝의 연산이 PrivateUse1 디스패치 브리지를 지나며 읽기 전용으로 기록된다."
+     },
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "n": 11,
+     "edge": "step-11",
+     "title": {
+      "en": "resolve kernel contract",
+      "ko": "커널 계약 해석"
+     },
+     "desc": {
+      "en": "op_registry tells the bridge which arguments of an opaque custom kernel are in-place outputs, so correctly shaped weightless tensors flow back.",
+      "ko": "op_registry가 불투명 커스텀 커널의 어떤 인자가 in-place 출력인지 알려 주어, 올바른 shape의 무중량 텐서가 되돌아간다."
+     },
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "n": 12,
+     "edge": "step-12",
+     "title": {
+      "en": "L1: cost each op",
+      "ko": "L1: 연산별 비용"
+     },
+     "desc": {
+      "en": "At fidelity L1 the captured graph is costed by the roofline backend inside hattorch.",
+      "ko": "fidelity L1에서는 캡처된 그래프를 hattorch 안의 roofline 백엔드로 평가한다."
+     },
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "n": 13,
+     "edge": "step-13",
+     "title": {
+      "en": "L2: lower to kernels",
+      "ko": "L2: 커널로 로워링"
+     },
+     "desc": {
+      "en": "At fidelity L2 the sealed graph is lowered by hatir onto the twin, using RPResourceState for dynamic tiling and recording events.",
+      "ko": "fidelity L2에서는 봉인된 그래프를 hatir가 트윈 위로 내리며, RPResourceState로 동적 타일링을 하고 이벤트를 기록한다."
+     },
+     "code": []
+    }
+   ]
+  },
+  {
+   "id": "l1_flow",
+   "type": "dynamic",
+   "title": {
+    "en": "L1 Op Analytical",
+    "ko": "L1 Op Analytical"
+   },
+   "desc": {
+    "en": "L1 observes logical ops, tensor extents and dependencies and builds an op-level analytical baseline. It forbids HATIR, Kernelization, modeled execution events and replay.",
+    "ko": "L1은 논리 연산·텐서 extent·의존성을 관측해 연산 단위 분석 기준선을 만든다. HATIR, Kernelization, 모델링된 실행 이벤트, replay는 금지다."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 1170.0,
+    "height": 606.0
+   },
+   "nodes": [
+    {
+     "id": "hattorch.capture",
+     "x": 769.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "zero_mod_boot",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Dispatch capture",
+      "ko": "디스패치 캡처"
+     },
+     "desc": {
+      "en": "Records every op read-only: names, tensor extents and last-writer data edges.",
+      "ko": "모든 연산을 읽기 전용으로 기록한다: 이름, 텐서 extent, last-writer 데이터 엣지."
+     },
+     "tech": "TorchDispatchMode",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "id": "a_capture",
+     "x": 0.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Logical Capture DAG",
+      "ko": "논리 캡처 DAG"
+     },
+     "desc": {
+      "en": "Ops, tensor extents and dependency edges captured from the unmodified forward pass.",
+      "ko": "무수정 forward에서 포착한 연산·텐서 extent·의존 엣지."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "e1",
+     "x": 569.0,
+     "y": 173.0,
+     "w": 180.0,
+     "h": 92.0,
+     "shape": "queue",
+     "color": "indigo",
+     "kind": "cost",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "E1 = L1",
+      "ko": "E1 = L1"
+     },
+     "desc": {
+      "en": "The op-level analytical baseline.",
+      "ko": "연산 단위 분석 기준선."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_validation.gates",
+     "x": 682.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "red",
+     "kind": "gate",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Fail-closed gates",
+      "ko": "Fail-closed 게이트"
+     },
+     "desc": {
+      "en": "Profile allow, require and forbid; closure, conservation and replay-equivalence checks.",
+      "ko": "프로파일 허용·필수·금지, 폐쇄성(closure)·보존성·재생 동치 검사."
+     },
+     "tech": "per-level verdicts",
+     "owner": {
+      "en": "hat-validation",
+      "ko": "hat-validation"
+     },
+     "repo": "hat-validation",
+     "code": []
+    },
+    {
+     "id": "vllm.engine",
+     "x": 769.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Scheduler & engine",
+      "ko": "스케줄러·엔진"
+     },
+     "desc": {
+      "en": "The shipped vLLM scheduler, workers and model code, running as-is.",
+      "ko": "배포본 그대로 도는 vLLM 스케줄러·워커·모델 코드."
+     },
+     "tech": "unmodified Python",
+     "owner": {
+      "en": "Unmodified vLLM",
+      "ko": "무수정 vLLM"
+     },
+     "repo": "vllm (upstream)",
+     "code": []
+    },
+    {
+     "id": "hattorch.fx",
+     "x": 0.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "witness"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "FX Witness",
+      "ko": "FX Witness"
+     },
+     "desc": {
+      "en": "Independent tracer graphs that check the capture for completeness; never an execution lowering.",
+      "ko": "torch 자체 트레이서로 뽑은 독립 그래프로 캡처의 완전성을 검증한다. 실행 로워링이 아니다."
+     },
+     "tech": "torch FX / dispatch-only tracer",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › fx_oracle.py"
+     ]
+    },
+    {
+     "id": "a_twin",
+     "x": 200.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": ".hw twin",
+      "ko": ".hw 트윈"
+     },
+     "desc": {
+      "en": "The hardware twin authored by hat-schema: the single source of truth for every consumer.",
+      "ko": "hat-schema가 작성하는 하드웨어 트윈: 모든 소비자의 단일 진실원."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hattorch.l1",
+     "x": 426.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "L1 Op Roofline",
+      "ko": "L1 Op Roofline"
+     },
+     "desc": {
+      "en": "Per op: duration = max(flops / peak_flops, bytes / peak_bw), with no derate constants.",
+      "ko": "연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 보정 상수는 없다."
+     },
+     "tech": "analytical backend",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "id": "hat_rp.memstore",
+     "x": 969.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Extent & MemStore",
+      "ko": "Extent & MemStore"
+     },
+     "desc": {
+      "en": "Per-tier Extent accounting (nominal vs physical bytes), two-tier placement and a last-writer data plane over [va_start, va_end).",
+      "ko": "티어별 Extent 회계(nominal 대 physical 바이트), 2-티어 배치, [va_start, va_end) 주소 구간 기반 last-writer 데이터 플레인."
+     },
+     "tech": "address-range accounting",
+     "owner": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › extent.py › Extent",
+      "hat-rp › dataplane.py › MemStore",
+      "hat-rp › tier_placement.py › plan_two_tier_placement"
+     ]
+    },
+    {
+     "id": "golden",
+     "x": 682.0,
+     "y": 506.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "gray",
+     "kind": "external",
+     "tags": [
+      "witness"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "External Golden Control",
+      "ko": "외부 골든 대조군"
+     },
+     "desc": {
+      "en": "The same scenario run on a real accelerator: independent evidence, never a HAT fidelity level and never an L4.",
+      "ko": "같은 시나리오를 실제 가속기에서 돌린 독립 증거. HAT fidelity 레벨이 아니며 L4도 아니다."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    }
+   ],
+   "edges": [
+    {
+     "id": "step-01",
+     "source": "vllm.engine",
+     "target": "hattorch.capture",
+     "points": [
+      [
+       859.0,
+       110.0
+      ],
+      [
+       859.0,
+       129.0
+      ],
+      [
+       859.0,
+       151.0
+      ],
+      [
+       859.0,
+       169.0
+      ]
+     ],
+     "labelBox": {
+      "x": 868.0,
+      "y": 122.0,
+      "w": 99.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "forward ops",
+      "ko": "순전파 연산"
+     },
+     "desc": {
+      "en": "Unmodified vLLM issues ATen and custom-kernel calls into the PrivateUse1 dispatcher.",
+      "ko": "무수정 vLLM이 ATen과 커스텀 커널 호출을 PrivateUse1 디스패처로 보낸다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-02",
+     "source": "hattorch.capture",
+     "target": "a_capture",
+     "points": [
+      [
+       769.0,
+       59.0
+      ],
+      [
+       639.0,
+       72.0
+      ],
+      [
+       391.0,
+       103.0
+      ],
+      [
+       190.0,
+       169.0
+      ],
+      [
+       190.0,
+       169.0
+      ],
+      [
+       190.0,
+       169.0
+      ],
+      [
+       189.0,
+       169.0
+      ]
+     ],
+     "labelBox": {
+      "x": 397.0,
+      "y": 122.0,
+      "w": 123.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "record the DAG",
+      "ko": "DAG 기록"
+     },
+     "desc": {
+      "en": "Op names, tensor extents and last-writer dependency edges are recorded; payloads stay weightless.",
+      "ko": "연산 이름, 텐서 extent, last-writer 의존 엣지를 기록한다. 페이로드는 무중량 그대로다."
+     },
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "id": "step-03",
+     "source": "hattorch.fx",
+     "target": "a_capture",
+     "points": [
+      [
+       90.0,
+       279.0
+      ],
+      [
+       90.0,
+       298.0
+      ],
+      [
+       90.0,
+       319.0
+      ],
+      [
+       90.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 99.0,
+      "y": 290.0,
+      "w": 153.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "check completeness",
+      "ko": "완전성 검증"
+     },
+     "desc": {
+      "en": "An independent FX and dispatch-only tracer witnesses that the capture dropped no op. It is a witness, not an execution lowering.",
+      "ko": "독립된 FX·dispatch-only 트레이서가 캡처에 빠진 연산이 없음을 증언한다. 증인이지 실행 로워링이 아니다."
+     },
+     "code": [
+      "hattorch › fx_oracle.py"
+     ]
+    },
+    {
+     "id": "step-04",
+     "source": "a_twin",
+     "target": "hattorch.l1",
+     "points": [
+      [
+       275.0,
+       269.0
+      ],
+      [
+       272.0,
+       287.0
+      ],
+      [
+       273.0,
+       308.0
+      ],
+      [
+       285.0,
+       323.0
+      ],
+      [
+       301.0,
+       344.0
+      ],
+      [
+       361.0,
+       361.0
+      ],
+      [
+       416.0,
+       371.0
+      ]
+     ],
+     "labelBox": {
+      "x": 294.0,
+      "y": 290.0,
+      "w": 193.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "peak compute · bandwidth",
+      "ko": "최대 연산·대역폭"
+     },
+     "desc": {
+      "en": "Only the roofline inputs of the twin are consumed; the full memory and resource graph is off-limits at L1.",
+      "ko": "트윈에서는 roofline 입력만 소비한다. 전체 메모리·자원 그래프는 L1에서 소비가 금지된다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-05",
+     "source": "a_capture",
+     "target": "hattorch.l1",
+     "points": [
+      [
+       180.0,
+       266.0
+      ],
+      [
+       183.0,
+       267.0
+      ],
+      [
+       187.0,
+       268.0
+      ],
+      [
+       190.0,
+       269.0
+      ],
+      [
+       223.0,
+       277.0
+      ],
+      [
+       466.0,
+       262.0
+      ],
+      [
+       492.0,
+       284.0
+      ],
+      [
+       499.0,
+       290.0
+      ],
+      [
+       505.0,
+       308.0
+      ],
+      [
+       508.0,
+       328.0
+      ]
+     ],
+     "labelBox": {
+      "x": 516.0,
+      "y": 290.0,
+      "w": 105.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "cost each op",
+      "ko": "연산별 비용"
+     },
+     "desc": {
+      "en": "Per op: duration = max(flops / peak_flops, bytes / peak_bw), from ATen FLOPs and nominal tensor bytes.",
+      "ko": "연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 입력은 ATen FLOPs와 명목 텐서 바이트다."
+     },
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "id": "step-06",
+     "source": "hattorch.capture",
+     "target": "hat_rp.memstore",
+     "points": [
+      [
+       949.0,
+       95.0
+      ],
+      [
+       958.0,
+       101.0
+      ],
+      [
+       968.0,
+       108.0
+      ],
+      [
+       976.0,
+       115.0
+      ],
+      [
+       992.0,
+       128.0
+      ],
+      [
+       1007.0,
+       145.0
+      ],
+      [
+       1019.0,
+       161.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1021.0,
+      "y": 122.0,
+      "w": 146.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "coarse logical state",
+      "ko": "거친 논리 상태"
+     },
+     "desc": {
+      "en": "Allocations, logical KV and a coarse resource snapshot only. No execution events exist at L1.",
+      "ko": "할당, 논리 KV, 거친 자원 스냅샷만 남는다. L1에는 실행 이벤트가 없다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-07",
+     "source": "hattorch.l1",
+     "target": "e1",
+     "points": [
+      [
+       655.0,
+       275.0
+      ],
+      [
+       651.0,
+       292.0
+      ],
+      [
+       645.0,
+       309.0
+      ],
+      [
+       635.0,
+       323.0
+      ],
+      [
+       627.0,
+       333.0
+      ],
+      [
+       617.0,
+       342.0
+      ],
+      [
+       606.0,
+       350.0
+      ]
+     ],
+     "labelBox": {
+      "x": 662.0,
+      "y": 290.0,
+      "w": 75.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "E1 = L1",
+      "ko": "E1 = L1"
+     },
+     "desc": {
+      "en": "The op-level analytical baseline becomes the effective cost.",
+      "ko": "연산 단위 분석 기준선이 곧 유효 비용이다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-08",
+     "source": "e1",
+     "target": "hat_validation.gates",
+     "points": [
+      [
+       731.0,
+       264.0
+      ],
+      [
+       738.0,
+       270.0
+      ],
+      [
+       743.0,
+       277.0
+      ],
+      [
+       748.0,
+       284.0
+      ],
+      [
+       757.0,
+       297.0
+      ],
+      [
+       762.0,
+       313.0
+      ],
+      [
+       766.0,
+       328.0
+      ]
+     ],
+     "labelBox": {
+      "x": 773.0,
+      "y": 290.0,
+      "w": 114.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "l1-verdict gate",
+      "ko": "L1 판정 게이트"
+     },
+     "desc": {
+      "en": "Profile allow, require and forbid, capture completeness and physical bytes == 0 are checked. HATIR, Kernelization, execution events and replay are forbidden artifacts.",
+      "ko": "프로파일 허용·필수·금지, 캡처 완전성, physical bytes == 0을 검사한다. HATIR·Kernelization·실행 이벤트·replay는 금지 산출물이다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-09",
+     "source": "hat_validation.gates",
+     "target": "golden",
+     "points": [
+      [
+       772.0,
+       437.0
+      ],
+      [
+       772.0,
+       456.0
+      ],
+      [
+       772.0,
+       477.0
+      ],
+      [
+       772.0,
+       496.0
+      ]
+     ],
+     "labelBox": {
+      "x": 781.0,
+      "y": 459.0,
+      "w": 152.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "compare, not a level",
+      "ko": "대조 (레벨 아님)"
+     },
+     "desc": {
+      "en": "External Golden Control is independent same-scenario real-device evidence. It is compared with, and never counted as, a HAT level.",
+      "ko": "외부 골든 대조군은 같은 시나리오를 실기기로 돌린 독립 증거다. HAT 레벨로 세지 않고 비교만 한다."
+     },
+     "code": []
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "edge": "step-01",
+     "title": {
+      "en": "forward ops",
+      "ko": "순전파 연산"
+     },
+     "desc": {
+      "en": "Unmodified vLLM issues ATen and custom-kernel calls into the PrivateUse1 dispatcher.",
+      "ko": "무수정 vLLM이 ATen과 커스텀 커널 호출을 PrivateUse1 디스패처로 보낸다."
+     },
+     "code": []
+    },
+    {
+     "n": 2,
+     "edge": "step-02",
+     "title": {
+      "en": "record the DAG",
+      "ko": "DAG 기록"
+     },
+     "desc": {
+      "en": "Op names, tensor extents and last-writer dependency edges are recorded; payloads stay weightless.",
+      "ko": "연산 이름, 텐서 extent, last-writer 의존 엣지를 기록한다. 페이로드는 무중량 그대로다."
+     },
+     "code": [
+      "hattorch › dispatch.py › HatCapture"
+     ]
+    },
+    {
+     "n": 3,
+     "edge": "step-03",
+     "title": {
+      "en": "check completeness",
+      "ko": "완전성 검증"
+     },
+     "desc": {
+      "en": "An independent FX and dispatch-only tracer witnesses that the capture dropped no op. It is a witness, not an execution lowering.",
+      "ko": "독립된 FX·dispatch-only 트레이서가 캡처에 빠진 연산이 없음을 증언한다. 증인이지 실행 로워링이 아니다."
+     },
+     "code": [
+      "hattorch › fx_oracle.py"
+     ]
+    },
+    {
+     "n": 4,
+     "edge": "step-04",
+     "title": {
+      "en": "peak compute · bandwidth",
+      "ko": "최대 연산·대역폭"
+     },
+     "desc": {
+      "en": "Only the roofline inputs of the twin are consumed; the full memory and resource graph is off-limits at L1.",
+      "ko": "트윈에서는 roofline 입력만 소비한다. 전체 메모리·자원 그래프는 L1에서 소비가 금지된다."
+     },
+     "code": []
+    },
+    {
+     "n": 5,
+     "edge": "step-05",
+     "title": {
+      "en": "cost each op",
+      "ko": "연산별 비용"
+     },
+     "desc": {
+      "en": "Per op: duration = max(flops / peak_flops, bytes / peak_bw), from ATen FLOPs and nominal tensor bytes.",
+      "ko": "연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 입력은 ATen FLOPs와 명목 텐서 바이트다."
+     },
+     "code": [
+      "hattorch › l1_roofline.py › l1_cost"
+     ]
+    },
+    {
+     "n": 6,
+     "edge": "step-06",
+     "title": {
+      "en": "coarse logical state",
+      "ko": "거친 논리 상태"
+     },
+     "desc": {
+      "en": "Allocations, logical KV and a coarse resource snapshot only. No execution events exist at L1.",
+      "ko": "할당, 논리 KV, 거친 자원 스냅샷만 남는다. L1에는 실행 이벤트가 없다."
+     },
+     "code": []
+    },
+    {
+     "n": 7,
+     "edge": "step-07",
+     "title": {
+      "en": "E1 = L1",
+      "ko": "E1 = L1"
+     },
+     "desc": {
+      "en": "The op-level analytical baseline becomes the effective cost.",
+      "ko": "연산 단위 분석 기준선이 곧 유효 비용이다."
+     },
+     "code": []
+    },
+    {
+     "n": 8,
+     "edge": "step-08",
+     "title": {
+      "en": "l1-verdict gate",
+      "ko": "L1 판정 게이트"
+     },
+     "desc": {
+      "en": "Profile allow, require and forbid, capture completeness and physical bytes == 0 are checked. HATIR, Kernelization, execution events and replay are forbidden artifacts.",
+      "ko": "프로파일 허용·필수·금지, 캡처 완전성, physical bytes == 0을 검사한다. HATIR·Kernelization·실행 이벤트·replay는 금지 산출물이다."
+     },
+     "code": []
+    },
+    {
+     "n": 9,
+     "edge": "step-09",
+     "title": {
+      "en": "compare, not a level",
+      "ko": "대조 (레벨 아님)"
+     },
+     "desc": {
+      "en": "External Golden Control is independent same-scenario real-device evidence. It is compared with, and never counted as, a HAT level.",
+      "ko": "외부 골든 대조군은 같은 시나리오를 실기기로 돌린 독립 증거다. HAT 레벨로 세지 않고 비교만 한다."
+     },
+     "code": []
+    }
+   ]
+  },
+  {
+   "id": "l2_flow",
+   "type": "dynamic",
+   "title": {
+    "en": "L2 Kernel/Recipe Analytical",
+    "ko": "L2 Kernel/Recipe Analytical"
+   },
+   "desc": {
+    "en": "L2 lowers the L1 graph through the Programming Model and Architecture Recipe into resolved kernels and events. RPResourceState and DynamicTilingOptimizer form a feedback loop, and E2 = L2-covered + L1 carry-forward.",
+    "ko": "L2는 L1 그래프를 Programming Model과 Architecture Recipe로 resolved kernel·이벤트까지 내린다. RPResourceState와 DynamicTilingOptimizer가 피드백 루프를 이루고, E2 = L2 커버 + L1 이월이다."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 2164.0,
+    "height": 438.0
+   },
+   "nodes": [
+    {
+     "id": "a_capture",
+     "x": 497.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": "l1_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Logical Capture DAG",
+      "ko": "논리 캡처 DAG"
+     },
+     "desc": {
+      "en": "Ops, tensor extents and dependency edges captured from the unmodified forward pass.",
+      "ko": "무수정 forward에서 포착한 연산·텐서 extent·의존 엣지."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hatir.kern",
+     "x": 497.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Kernelization",
+      "ko": "Kernelization"
+     },
+     "desc": {
+      "en": "Lowers the logical graph into resolved kernel instances and a launch and memory event DAG.",
+      "ko": "논리 그래프를 resolved kernel 인스턴스와 런치·메모리 이벤트 DAG로 내린다."
+     },
+     "tech": "execution lowering",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": []
+    },
+    {
+     "id": "e2",
+     "x": 1552.0,
+     "y": 173.0,
+     "w": 180.0,
+     "h": 92.0,
+     "shape": "queue",
+     "color": "indigo",
+     "kind": "cost",
+     "tags": [],
+     "navigateTo": "l3_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "E2 = L2-covered + L1 carry-forward",
+      "ko": "E2 = L2 커버 + L1 이월"
+     },
+     "desc": {
+      "en": "Covered units replace L1; uncovered units carry forward with their source identity, with no gap and no double count.",
+      "ko": "커버된 단위는 L1을 대체하고, 미대체 단위는 출처를 유지한 채 이월한다. 누락도 중복도 없다."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "a_twin",
+     "x": 219.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": ".hw twin",
+      "ko": ".hw 트윈"
+     },
+     "desc": {
+      "en": "The hardware twin authored by hat-schema: the single source of truth for every consumer.",
+      "ko": "hat-schema가 작성하는 하드웨어 트윈: 모든 소비자의 단일 진실원."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hatir.opreg",
+     "x": 0.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "op_registry",
+      "ko": "op_registry"
+     },
+     "desc": {
+      "en": "Output and in-place contracts for opaque custom kernels such as attention, MoE, MLA and GDN.",
+      "ko": "어텐션·MoE·MLA·GDN 같은 불투명 커스텀 커널의 출력·in-place 계약."
+     },
+     "tech": "custom-kernel contracts",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "id": "hat_rp.rstate",
+     "x": 854.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "RPResourceState",
+      "ko": "RPResourceState"
+     },
+     "desc": {
+      "en": "Observed free SMs, remaining L2 and SRAM, operand tiers and negotiated link bandwidth.",
+      "ko": "관측된 가용 SM, 남은 L2·SRAM, 피연산자 티어, 협상된 링크 대역폭."
+     },
+     "tech": "observed resource snapshot",
+     "owner": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › resource_state.py › RPResourceState"
+     ]
+    },
+    {
+     "id": "hatir.dyn",
+     "x": 994.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "DynamicTilingOptimizer",
+      "ko": "DynamicTilingOptimizer"
+     },
+     "desc": {
+      "en": "Fits tile and super-tile sizes to what RPResourceState reports and re-derives access times.",
+      "ko": "RPResourceState가 알려 준 자원에 맞춰 타일·수퍼타일 크기를 정하고 접근 시간을 다시 계산한다."
+     },
+     "tech": "resource-aware tiling",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": [
+      "hatir › dynamic_optimizer.py › DynamicTilingOptimizer"
+     ]
+    },
+    {
+     "id": "hat_rp.ledger",
+     "x": 628.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Event ledger",
+      "ko": "이벤트 원장"
+     },
+     "desc": {
+      "en": "Provenance-bearing launch, memory, DMA, cache and sync events, written from L2 upward.",
+      "ko": "L2부터 기록되는, 출처(provenance)를 가진 런치·메모리·DMA·캐시·동기화 이벤트."
+     },
+     "tech": "hatrp-events.jsonl",
+     "owner": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "repo": "hat-rp",
+     "code": [
+      "hat-rp › events.py › HATRPEventLedger"
+     ]
+    },
+    {
+     "id": "hatir.soc",
+     "x": 1296.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "6×18 SoC cost",
+      "ko": "6×18 SoC 비용"
+     },
+     "desc": {
+      "en": "Attributes cost to 6 categories and 18 SoC components, including launch and CUDA Graph amortization.",
+      "ko": "런치와 CUDA Graph 상각을 포함해 6개 범주 × 18개 SoC 컴포넌트로 비용을 귀속한다."
+     },
+     "tech": "cost attribution",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": []
+    },
+    {
+     "id": "e1",
+     "x": 1552.0,
+     "y": 342.0,
+     "w": 180.0,
+     "h": 92.0,
+     "shape": "queue",
+     "color": "indigo",
+     "kind": "cost",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "E1 = L1",
+      "ko": "E1 = L1"
+     },
+     "desc": {
+      "en": "The op-level analytical baseline.",
+      "ko": "연산 단위 분석 기준선."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hattorch.fx",
+     "x": 1873.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "witness"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "FX Witness",
+      "ko": "FX Witness"
+     },
+     "desc": {
+      "en": "Independent tracer graphs that check the capture for completeness; never an execution lowering.",
+      "ko": "torch 자체 트레이서로 뽑은 독립 그래프로 캡처의 완전성을 검증한다. 실행 로워링이 아니다."
+     },
+     "tech": "torch FX / dispatch-only tracer",
+     "owner": {
+      "en": "hattorch",
+      "ko": "hattorch"
+     },
+     "repo": "hattorch",
+     "code": [
+      "hattorch › fx_oracle.py"
+     ]
+    },
+    {
+     "id": "hat_validation.gates",
+     "x": 1812.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "red",
+     "kind": "gate",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Fail-closed gates",
+      "ko": "Fail-closed 게이트"
+     },
+     "desc": {
+      "en": "Profile allow, require and forbid; closure, conservation and replay-equivalence checks.",
+      "ko": "프로파일 허용·필수·금지, 폐쇄성(closure)·보존성·재생 동치 검사."
+     },
+     "tech": "per-level verdicts",
+     "owner": {
+      "en": "hat-validation",
+      "ko": "hat-validation"
+     },
+     "repo": "hat-validation",
+     "code": []
+    }
+   ],
+   "edges": [
+    {
+     "id": "step-01",
+     "source": "a_capture",
+     "target": "hatir.kern",
+     "points": [
+      [
+       587.0,
+       100.0
+      ],
+      [
+       587.0,
+       118.0
+      ],
+      [
+       587.0,
+       139.0
+      ],
+      [
+       587.0,
+       159.0
+      ]
+     ],
+     "labelBox": {
+      "x": 596.0,
+      "y": 122.0,
+      "w": 152.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "sealed capture DAG",
+      "ko": "봉인된 캡처 DAG"
+     },
+     "desc": {
+      "en": "Kernelization consumes the sealed Logical Capture DAG. It never parses the FX graph.",
+      "ko": "Kernelization은 봉인된 논리 캡처 DAG를 입력으로 삼는다. FX 그래프를 파싱하지 않는다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-02",
+     "source": "a_twin",
+     "target": "hatir.kern",
+     "points": [
+      [
+       487.0,
+       231.0
+      ],
+      [
+       420.0,
+       241.0
+      ],
+      [
+       340.0,
+       258.0
+      ],
+      [
+       318.0,
+       284.0
+      ],
+      [
+       305.0,
+       298.0
+      ],
+      [
+       302.0,
+       319.0
+      ],
+      [
+       302.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 327.0,
+      "y": 290.0,
+      "w": 240.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "full memory & programming model",
+      "ko": "전체 메모리·프로그래밍 모델"
+     },
+     "desc": {
+      "en": "From L2 up, the Programming Model, the Architecture Recipe and the complete twin level graph are required.",
+      "ko": "L2부터는 Programming Model, Architecture Recipe, 완전한 트윈 레벨 그래프가 필수다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-03",
+     "source": "hatir.opreg",
+     "target": "hatir.kern",
+     "points": [
+      [
+       487.0,
+       219.0
+      ],
+      [
+       361.0,
+       221.0
+      ],
+      [
+       156.0,
+       232.0
+      ],
+      [
+       104.0,
+       284.0
+      ],
+      [
+       90.0,
+       298.0
+      ],
+      [
+       86.0,
+       319.0
+      ],
+      [
+       85.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 113.0,
+      "y": 290.0,
+      "w": 181.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "custom-kernel semantics",
+      "ko": "커스텀 커널 의미론"
+     },
+     "desc": {
+      "en": "Output and in-place contracts and plan physics for opaque kernels such as attention, MoE, MLA and GDN.",
+      "ko": "어텐션·MoE·MLA·GDN 같은 불투명 커널의 출력·in-place 계약과 plan 물리."
+     },
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "id": "step-04",
+     "source": "hat_rp.rstate",
+     "target": "hatir.dyn",
+     "points": [
+      [
+       1000.0,
+       269.0
+      ],
+      [
+       1005.0,
+       274.0
+      ],
+      [
+       1010.0,
+       279.0
+      ],
+      [
+       1014.0,
+       284.0
+      ],
+      [
+       1027.0,
+       299.0
+      ],
+      [
+       1027.0,
+       306.0
+      ],
+      [
+       1038.0,
+       323.0
+      ],
+      [
+       1040.0,
+       325.0
+      ],
+      [
+       1041.0,
+       327.0
+      ],
+      [
+       1043.0,
+       330.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1047.0,
+      "y": 290.0,
+      "w": 138.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "RPResourceState",
+      "ko": "자원 상태 전달"
+     },
+     "desc": {
+      "en": "Free SMs, remaining L2 and SRAM, operand tiers and negotiated link bandwidth, observed at this point of the run.",
+      "ko": "실행의 이 시점에 관측한 가용 SM, 남은 L2·SRAM, 피연산자 티어, 협상된 링크 대역폭."
+     },
+     "code": [
+      "hat-rp › resource_state.py › RPResourceState"
+     ]
+    },
+    {
+     "id": "step-05",
+     "source": "hatir.dyn",
+     "target": "hatir.kern",
+     "points": [
+      [
+       687.0,
+       242.0
+      ],
+      [
+       734.0,
+       252.0
+      ],
+      [
+       792.0,
+       263.0
+      ],
+      [
+       844.0,
+       269.0
+      ],
+      [
+       863.0,
+       271.0
+      ],
+      [
+       1177.0,
+       270.0
+      ],
+      [
+       1190.0,
+       284.0
+      ],
+      [
+       1208.0,
+       302.0
+      ],
+      [
+       1195.0,
+       322.0
+      ],
+      [
+       1174.0,
+       339.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1208.0,
+      "y": 290.0,
+      "w": 77.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "refit tiles",
+      "ko": "타일 재적합"
+     },
+     "desc": {
+      "en": "DynamicTilingOptimizer shrinks and re-optimizes tile and super-tile sizes for what is actually left and re-derives heterogeneous access times.",
+      "ko": "DynamicTilingOptimizer가 실제 남은 자원에 맞춰 타일·수퍼타일을 줄이고 재최적화하며, 이종 메모리 접근 시간을 다시 계산한다."
+     },
+     "code": [
+      "hatir › dynamic_optimizer.py › DynamicTilingOptimizer"
+     ]
+    },
+    {
+     "id": "step-06",
+     "source": "hatir.kern",
+     "target": "hat_rp.ledger",
+     "points": [
+      [
+       577.0,
+       269.0
+      ],
+      [
+       575.0,
+       287.0
+      ],
+      [
+       577.0,
+       307.0
+      ],
+      [
+       587.0,
+       323.0
+      ],
+      [
+       595.0,
+       336.0
+      ],
+      [
+       606.0,
+       346.0
+      ],
+      [
+       619.0,
+       354.0
+      ]
+     ],
+     "labelBox": {
+      "x": 596.0,
+      "y": 290.0,
+      "w": 225.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "launch · memory · DMA events",
+      "ko": "런치·메모리·DMA 이벤트"
+     },
+     "desc": {
+      "en": "Resolved kernel instances emit provenance-bearing events into hatrp-events.jsonl.",
+      "ko": "resolved kernel 인스턴스가 출처를 가진 이벤트를 hatrp-events.jsonl에 기록한다."
+     },
+     "code": [
+      "hat-rp › events.py › HATRPEventLedger"
+     ]
+    },
+    {
+     "id": "step-07",
+     "source": "hat_rp.ledger",
+     "target": "hat_rp.rstate",
+     "points": [
+      [
+       854.0,
+       276.0
+      ],
+      [
+       851.0,
+       278.0
+      ],
+      [
+       849.0,
+       281.0
+      ],
+      [
+       846.0,
+       284.0
+      ],
+      [
+       833.0,
+       298.0
+      ],
+      [
+       839.0,
+       309.0
+      ],
+      [
+       826.0,
+       323.0
+      ],
+      [
+       821.0,
+       328.0
+      ],
+      [
+       814.0,
+       334.0
+      ],
+      [
+       808.0,
+       339.0
+      ]
+     ],
+     "labelBox": {
+      "x": 855.0,
+      "y": 290.0,
+      "w": 150.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "occupancy changes",
+      "ko": "점유 변화 반영"
+     },
+     "desc": {
+      "en": "Concurrent execution and cache occupancy change what is free, and the next snapshot reflects it. This closes the loop.",
+      "ko": "동시 실행과 캐시 점유가 가용 자원을 바꾸고 다음 스냅샷에 반영된다. 이렇게 피드백 루프가 닫힌다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-08",
+     "source": "hatir.kern",
+     "target": "hatir.soc",
+     "points": [
+      [
+       677.0,
+       240.0
+      ],
+      [
+       726.0,
+       251.0
+      ],
+      [
+       788.0,
+       263.0
+      ],
+      [
+       844.0,
+       269.0
+      ],
+      [
+       894.0,
+       274.0
+      ],
+      [
+       1250.0,
+       262.0
+      ],
+      [
+       1295.0,
+       284.0
+      ],
+      [
+       1316.0,
+       294.0
+      ],
+      [
+       1314.0,
+       305.0
+      ],
+      [
+       1329.0,
+       323.0
+      ],
+      [
+       1331.0,
+       325.0
+      ],
+      [
+       1333.0,
+       328.0
+      ],
+      [
+       1335.0,
+       330.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1338.0,
+      "y": 290.0,
+      "w": 106.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "attribute cost",
+      "ko": "비용 귀속"
+     },
+     "desc": {
+      "en": "Launch overhead, CUDA Graph amortization, N:M fusion and 6 categories × 18 SoC components attribute every microsecond.",
+      "ko": "런치 오버헤드, CUDA Graph 상각, N:M 퓨전, 6개 범주 × 18개 SoC 컴포넌트로 시간을 빠짐없이 귀속한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-09",
+     "source": "hatir.soc",
+     "target": "e2",
+     "points": [
+      [
+       1543.0,
+       257.0
+      ],
+      [
+       1526.0,
+       265.0
+      ],
+      [
+       1509.0,
+       274.0
+      ],
+      [
+       1495.0,
+       284.0
+      ],
+      [
+       1488.0,
+       288.0
+      ],
+      [
+       1461.0,
+       314.0
+      ],
+      [
+       1436.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1504.0,
+      "y": 290.0,
+      "w": 130.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "L2-covered units",
+      "ko": "L2 커버 단위"
+     },
+     "desc": {
+      "en": "Units that L2 fully covers replace their L1 cost.",
+      "ko": "L2가 완전히 커버한 단위는 L1 비용을 대체한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-10",
+     "source": "e1",
+     "target": "e2",
+     "points": [
+      [
+       1642.0,
+       275.0
+      ],
+      [
+       1642.0,
+       297.0
+      ],
+      [
+       1642.0,
+       321.0
+      ],
+      [
+       1642.0,
+       342.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1651.0,
+      "y": 290.0,
+      "w": 128.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "L1 carry-forward",
+      "ko": "L1 이월"
+     },
+     "desc": {
+      "en": "Uncovered units carry forward from L1 with their source identity, so nothing is missing and nothing is counted twice.",
+      "ko": "커버되지 않은 단위는 출처를 유지한 채 L1에서 이월된다. 누락도 중복도 없다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-11",
+     "source": "e2",
+     "target": "hat_validation.gates",
+     "points": [
+      [
+       1732.0,
+       249.0
+      ],
+      [
+       1750.0,
+       258.0
+      ],
+      [
+       1769.0,
+       270.0
+      ],
+      [
+       1784.0,
+       284.0
+      ],
+      [
+       1798.0,
+       297.0
+      ],
+      [
+       1791.0,
+       308.0
+      ],
+      [
+       1804.0,
+       323.0
+      ],
+      [
+       1807.0,
+       325.0
+      ],
+      [
+       1809.0,
+       328.0
+      ],
+      [
+       1812.0,
+       331.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1813.0,
+      "y": 290.0,
+      "w": 117.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "closure gates",
+      "ko": "폐쇄성 게이트"
+     },
+     "desc": {
+      "en": "kernelization_closure, launch_event_completeness, memory_event_conservation, fabric_path_closure and cost_level_substitution must pass; a missing producer is fail-closed, never an empty pass.",
+      "ko": "kernelization_closure·launch_event_completeness·memory_event_conservation·fabric_path_closure·cost_level_substitution을 통과해야 한다. 생산자가 없으면 빈 PASS가 아니라 fail-closed다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-12",
+     "source": "hattorch.fx",
+     "target": "hat_validation.gates",
+     "points": [
+      [
+       1955.0,
+       269.0
+      ],
+      [
+       1951.0,
+       286.0
+      ],
+      [
+       1946.0,
+       305.0
+      ],
+      [
+       1939.0,
+       323.0
+      ],
+      [
+       1938.0,
+       325.0
+      ],
+      [
+       1937.0,
+       326.0
+      ],
+      [
+       1937.0,
+       328.0
+      ]
+     ],
+     "labelBox": {
+      "x": 1960.0,
+      "y": 290.0,
+      "w": 201.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "FX Witness stays separate",
+      "ko": "FX Witness는 분리"
+     },
+     "desc": {
+      "en": "FX answers whether capture missed an op; Kernelization answers how ops execute on the target. Neither replaces the other.",
+      "ko": "FX는 캡처가 연산을 빠뜨렸는지를, Kernelization은 목표 HW에서 연산이 어떻게 실행되는지를 답한다. 서로를 대체하지 않는다."
+     },
+     "code": []
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "edge": "step-01",
+     "title": {
+      "en": "sealed capture DAG",
+      "ko": "봉인된 캡처 DAG"
+     },
+     "desc": {
+      "en": "Kernelization consumes the sealed Logical Capture DAG. It never parses the FX graph.",
+      "ko": "Kernelization은 봉인된 논리 캡처 DAG를 입력으로 삼는다. FX 그래프를 파싱하지 않는다."
+     },
+     "code": []
+    },
+    {
+     "n": 2,
+     "edge": "step-02",
+     "title": {
+      "en": "full memory & programming model",
+      "ko": "전체 메모리·프로그래밍 모델"
+     },
+     "desc": {
+      "en": "From L2 up, the Programming Model, the Architecture Recipe and the complete twin level graph are required.",
+      "ko": "L2부터는 Programming Model, Architecture Recipe, 완전한 트윈 레벨 그래프가 필수다."
+     },
+     "code": []
+    },
+    {
+     "n": 3,
+     "edge": "step-03",
+     "title": {
+      "en": "custom-kernel semantics",
+      "ko": "커스텀 커널 의미론"
+     },
+     "desc": {
+      "en": "Output and in-place contracts and plan physics for opaque kernels such as attention, MoE, MLA and GDN.",
+      "ko": "어텐션·MoE·MLA·GDN 같은 불투명 커널의 출력·in-place 계약과 plan 물리."
+     },
+     "code": [
+      "hatir › op_registry.py › get_registered_op"
+     ]
+    },
+    {
+     "n": 4,
+     "edge": "step-04",
+     "title": {
+      "en": "RPResourceState",
+      "ko": "자원 상태 전달"
+     },
+     "desc": {
+      "en": "Free SMs, remaining L2 and SRAM, operand tiers and negotiated link bandwidth, observed at this point of the run.",
+      "ko": "실행의 이 시점에 관측한 가용 SM, 남은 L2·SRAM, 피연산자 티어, 협상된 링크 대역폭."
+     },
+     "code": [
+      "hat-rp › resource_state.py › RPResourceState"
+     ]
+    },
+    {
+     "n": 5,
+     "edge": "step-05",
+     "title": {
+      "en": "refit tiles",
+      "ko": "타일 재적합"
+     },
+     "desc": {
+      "en": "DynamicTilingOptimizer shrinks and re-optimizes tile and super-tile sizes for what is actually left and re-derives heterogeneous access times.",
+      "ko": "DynamicTilingOptimizer가 실제 남은 자원에 맞춰 타일·수퍼타일을 줄이고 재최적화하며, 이종 메모리 접근 시간을 다시 계산한다."
+     },
+     "code": [
+      "hatir › dynamic_optimizer.py › DynamicTilingOptimizer"
+     ]
+    },
+    {
+     "n": 6,
+     "edge": "step-06",
+     "title": {
+      "en": "launch · memory · DMA events",
+      "ko": "런치·메모리·DMA 이벤트"
+     },
+     "desc": {
+      "en": "Resolved kernel instances emit provenance-bearing events into hatrp-events.jsonl.",
+      "ko": "resolved kernel 인스턴스가 출처를 가진 이벤트를 hatrp-events.jsonl에 기록한다."
+     },
+     "code": [
+      "hat-rp › events.py › HATRPEventLedger"
+     ]
+    },
+    {
+     "n": 7,
+     "edge": "step-07",
+     "title": {
+      "en": "occupancy changes",
+      "ko": "점유 변화 반영"
+     },
+     "desc": {
+      "en": "Concurrent execution and cache occupancy change what is free, and the next snapshot reflects it. This closes the loop.",
+      "ko": "동시 실행과 캐시 점유가 가용 자원을 바꾸고 다음 스냅샷에 반영된다. 이렇게 피드백 루프가 닫힌다."
+     },
+     "code": []
+    },
+    {
+     "n": 8,
+     "edge": "step-08",
+     "title": {
+      "en": "attribute cost",
+      "ko": "비용 귀속"
+     },
+     "desc": {
+      "en": "Launch overhead, CUDA Graph amortization, N:M fusion and 6 categories × 18 SoC components attribute every microsecond.",
+      "ko": "런치 오버헤드, CUDA Graph 상각, N:M 퓨전, 6개 범주 × 18개 SoC 컴포넌트로 시간을 빠짐없이 귀속한다."
+     },
+     "code": []
+    },
+    {
+     "n": 9,
+     "edge": "step-09",
+     "title": {
+      "en": "L2-covered units",
+      "ko": "L2 커버 단위"
+     },
+     "desc": {
+      "en": "Units that L2 fully covers replace their L1 cost.",
+      "ko": "L2가 완전히 커버한 단위는 L1 비용을 대체한다."
+     },
+     "code": []
+    },
+    {
+     "n": 10,
+     "edge": "step-10",
+     "title": {
+      "en": "L1 carry-forward",
+      "ko": "L1 이월"
+     },
+     "desc": {
+      "en": "Uncovered units carry forward from L1 with their source identity, so nothing is missing and nothing is counted twice.",
+      "ko": "커버되지 않은 단위는 출처를 유지한 채 L1에서 이월된다. 누락도 중복도 없다."
+     },
+     "code": []
+    },
+    {
+     "n": 11,
+     "edge": "step-11",
+     "title": {
+      "en": "closure gates",
+      "ko": "폐쇄성 게이트"
+     },
+     "desc": {
+      "en": "kernelization_closure, launch_event_completeness, memory_event_conservation, fabric_path_closure and cost_level_substitution must pass; a missing producer is fail-closed, never an empty pass.",
+      "ko": "kernelization_closure·launch_event_completeness·memory_event_conservation·fabric_path_closure·cost_level_substitution을 통과해야 한다. 생산자가 없으면 빈 PASS가 아니라 fail-closed다."
+     },
+     "code": []
+    },
+    {
+     "n": 12,
+     "edge": "step-12",
+     "title": {
+      "en": "FX Witness stays separate",
+      "ko": "FX Witness는 분리"
+     },
+     "desc": {
+      "en": "FX answers whether capture missed an op; Kernelization answers how ops execute on the target. Neither replaces the other.",
+      "ko": "FX는 캡처가 연산을 빠뜨렸는지를, Kernelization은 목표 HW에서 연산이 어떻게 실행되는지를 답한다. 서로를 대체하지 않는다."
+     },
+     "code": []
+    }
+   ]
+  },
+  {
+   "id": "l3_flow",
+   "type": "dynamic",
+   "title": {
+    "en": "L3 Temporal Replay",
+    "ko": "L3 Temporal Replay"
+   },
+   "desc": {
+    "en": "L3 replays the L2 event DAG over time with queues, contention and mutable resource state, on one clock shared by Macro DES and Micro DES. This view is the design contract: the Replay backend is not executable yet.",
+    "ko": "L3는 L2 이벤트 DAG를 큐·경합·가변 자원 상태 위에서 시간축으로 재생하며, Macro DES와 Micro DES가 하나의 시계를 공유한다. 이 뷰는 설계 계약이며 Replay 백엔드는 아직 실행할 수 없다."
+   },
+   "bounds": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 736.0,
+    "height": 997.0
+   },
+   "nodes": [
+    {
+     "id": "a_unfold",
+     "x": 271.0,
+     "y": 0.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Unfolded ISA Trace",
+      "ko": "전개된 ISA 트레이스"
+     },
+     "desc": {
+      "en": "Order-preserving fine event trace with explicit dependency edges.",
+      "ko": "명시적 의존 엣지를 가진, 순서를 보존하는 세밀한 이벤트 트레이스."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "e2",
+     "x": 200.0,
+     "y": 510.0,
+     "w": 180.0,
+     "h": 92.0,
+     "shape": "queue",
+     "color": "indigo",
+     "kind": "cost",
+     "tags": [],
+     "navigateTo": "l2_flow",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "E2 = L2-covered + L1 carry-forward",
+      "ko": "E2 = L2 커버 + L1 이월"
+     },
+     "desc": {
+      "en": "Covered units replace L1; uncovered units carry forward with their source identity, with no gap and no double count.",
+      "ko": "커버된 단위는 L1을 대체하고, 미대체 단위는 출처를 유지한 채 이월한다. 누락도 중복도 없다."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_replay.micro",
+     "x": 171.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": "module_contracts",
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Micro DES",
+      "ko": "Micro DES"
+     },
+     "desc": {
+      "en": "Replays kernel, memory and fabric events with queueing, contention and overlap.",
+      "ko": "커널·메모리·패브릭 이벤트를 큐잉·경합·오버랩과 함께 재생한다."
+     },
+     "tech": "kernel · memory · fabric",
+     "owner": {
+      "en": "HAT Replay",
+      "ko": "HAT Replay"
+     },
+     "repo": "hat-replay (roadmap)",
+     "code": []
+    },
+    {
+     "id": "hatir.unfold",
+     "x": 371.0,
+     "y": 169.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "unfold",
+      "ko": "unfold"
+     },
+     "desc": {
+      "en": "Expands the tiling plan into an order-preserving fine event trace.",
+      "ko": "타일링 계획을 순서를 보존하는 세밀한 이벤트 트레이스로 전개한다."
+     },
+     "tech": "event expansion",
+     "owner": {
+      "en": "hatir",
+      "ko": "hatir"
+     },
+     "repo": "hatir",
+     "code": [
+      "hatir › unfold.py › unfold"
+     ]
+    },
+    {
+     "id": "a_twin",
+     "x": 23.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "document",
+     "color": "green",
+     "kind": "artifact",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": ".hw twin",
+      "ko": ".hw 트윈"
+     },
+     "desc": {
+      "en": "The hardware twin authored by hat-schema: the single source of truth for every consumer.",
+      "ko": "hat-schema가 작성하는 하드웨어 트윈: 모든 소비자의 단일 진실원."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_rp.macro",
+     "x": 268.0,
+     "y": 338.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Macro DES",
+      "ko": "Macro DES"
+     },
+     "desc": {
+      "en": "Request scheduling and the address-based memory and cache state machine on the L3 clock.",
+      "ko": "L3 시계 위에서 요청 스케줄링과 주소 기반 메모리·캐시 상태기계를 구동한다."
+     },
+     "tech": "L3 discrete-event engine",
+     "owner": {
+      "en": "HAT RP",
+      "ko": "HAT RP"
+     },
+     "repo": "hat-rp",
+     "code": []
+    },
+    {
+     "id": "hat_replay.real",
+     "x": 0.0,
+     "y": 506.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Realizable L3",
+      "ko": "Realizable L3"
+     },
+     "desc": {
+      "en": "Replays only what a causal policy can implement inside the chosen Programming Model, Recipe and state-access contract.",
+      "ko": "선택한 Programming Model·Recipe·상태 접근 계약 안에서 인과적 정책이 구현할 수 있는 흐름만 재생한다."
+     },
+     "tech": "causal policy profile",
+     "owner": {
+      "en": "HAT Replay",
+      "ko": "HAT Replay"
+     },
+     "repo": "hat-replay (roadmap)",
+     "code": []
+    },
+    {
+     "id": "hat_replay.oracle",
+     "x": 480.0,
+     "y": 621.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "sky",
+     "kind": "part",
+     "tags": [
+      "roadmap",
+      "oracle"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "L3 Oracle",
+      "ko": "L3 Oracle"
+     },
+     "desc": {
+      "en": "Allows full future and resource state to explore the theoretical bound; reported separately and never mixed with Realizable L3.",
+      "ko": "미래·자원 상태를 모두 허용해 이론적 한계를 탐색한다. 별도로 보고하며 Realizable L3와 섞지 않는다."
+     },
+     "tech": "state-omniscient profile",
+     "owner": {
+      "en": "HAT Replay",
+      "ko": "HAT Replay"
+     },
+     "repo": "hat-replay (roadmap)",
+     "code": []
+    },
+    {
+     "id": "e3",
+     "x": 169.0,
+     "y": 736.0,
+     "w": 215.0,
+     "h": 92.0,
+     "shape": "queue",
+     "color": "indigo",
+     "kind": "cost",
+     "tags": [
+      "roadmap"
+     ],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "E3 = L3-covered + effective-L2 carry-forward",
+      "ko": "E3 = L3 커버 + 유효 L2 이월"
+     },
+     "desc": {
+      "en": "Replayed units replace effective L2; unreplayed units carry forward with their source identity.",
+      "ko": "재생된 단위는 유효 L2를 대체하고, 재생되지 않은 단위는 출처를 유지한 채 이월한다."
+     },
+     "tech": "",
+     "owner": null,
+     "repo": "",
+     "code": []
+    },
+    {
+     "id": "hat_validation.gates",
+     "x": 333.0,
+     "y": 897.0,
+     "w": 180.0,
+     "h": 100.0,
+     "shape": "rectangle",
+     "color": "red",
+     "kind": "gate",
+     "tags": [],
+     "navigateTo": null,
+     "parent": null,
+     "children": [],
+     "level": 0,
+     "title": {
+      "en": "Fail-closed gates",
+      "ko": "Fail-closed 게이트"
+     },
+     "desc": {
+      "en": "Profile allow, require and forbid; closure, conservation and replay-equivalence checks.",
+      "ko": "프로파일 허용·필수·금지, 폐쇄성(closure)·보존성·재생 동치 검사."
+     },
+     "tech": "per-level verdicts",
+     "owner": {
+      "en": "hat-validation",
+      "ko": "hat-validation"
+     },
+     "repo": "hat-validation",
+     "code": []
+    }
+   ],
+   "edges": [
+    {
+     "id": "step-01",
+     "source": "hatir.unfold",
+     "target": "a_unfold",
+     "points": [
+      [
+       411.0,
+       108.0
+      ],
+      [
+       412.0,
+       111.0
+      ],
+      [
+       414.0,
+       113.0
+      ],
+      [
+       415.0,
+       115.0
+      ],
+      [
+       426.0,
+       132.0
+      ],
+      [
+       435.0,
+       151.0
+      ],
+      [
+       442.0,
+       169.0
+      ]
+     ],
+     "labelBox": {
+      "x": 445.0,
+      "y": 122.0,
+      "w": 154.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "unfold plan to events",
+      "ko": "계획을 이벤트로 전개"
+     },
+     "desc": {
+      "en": "Explicit dependency edges are made: load, compute and store, reductions, tile reuse and resource edges.",
+      "ko": "명시적 의존 엣지를 만든다: load → compute → store, 리덕션, 타일 재사용, 자원 엣지."
+     },
+     "code": [
+      "hatir › unfold.py › unfold"
+     ]
+    },
+    {
+     "id": "step-02",
+     "source": "a_twin",
+     "target": "hat_replay.micro",
+     "points": [
+      [
+       162.0,
+       250.0
+      ],
+      [
+       148.0,
+       259.0
+      ],
+      [
+       134.0,
+       270.0
+      ],
+      [
+       124.0,
+       284.0
+      ],
+      [
+       113.0,
+       299.0
+      ],
+      [
+       109.0,
+       319.0
+      ],
+      [
+       109.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 133.0,
+      "y": 290.0,
+      "w": 110.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": ".hw sim block",
+      "ko": ".hw sim 블록"
+     },
+     "desc": {
+      "en": "Transaction latency, ports and banks, issue width, PIM op rate and overlap policy.",
+      "ko": "트랜잭션 지연, 포트·뱅크, 이슈 폭, PIM 연산율, 오버랩 정책."
+     },
+     "code": []
+    },
+    {
+     "id": "step-03",
+     "source": "a_unfold",
+     "target": "hat_replay.micro",
+     "points": [
+      [
+       299.0,
+       100.0
+      ],
+      [
+       295.0,
+       105.0
+      ],
+      [
+       291.0,
+       110.0
+      ],
+      [
+       288.0,
+       115.0
+      ],
+      [
+       280.0,
+       128.0
+      ],
+      [
+       274.0,
+       144.0
+      ],
+      [
+       270.0,
+       159.0
+      ]
+     ],
+     "labelBox": {
+      "x": 297.0,
+      "y": 122.0,
+      "w": 109.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "replay events",
+      "ko": "이벤트 재생"
+     },
+     "desc": {
+      "en": "Micro DES replays kernel, memory and fabric events with queueing, contention and overlap.",
+      "ko": "Micro DES가 커널·메모리·패브릭 이벤트를 큐잉·경합·오버랩과 함께 재생한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-04",
+     "source": "hat_rp.macro",
+     "target": "hat_replay.micro",
+     "points": [
+      [
+       252.0,
+       279.0
+      ],
+      [
+       252.0,
+       294.0
+      ],
+      [
+       254.0,
+       309.0
+      ],
+      [
+       261.0,
+       323.0
+      ],
+      [
+       264.0,
+       328.0
+      ],
+      [
+       268.0,
+       333.0
+      ],
+      [
+       272.0,
+       338.0
+      ]
+     ],
+     "labelBox": {
+      "x": 271.0,
+      "y": 290.0,
+      "w": 104.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": "back",
+     "label": {
+      "en": "shared clock",
+      "ko": "공유 시계"
+     },
+     "desc": {
+      "en": "Macro DES (request scheduling and address-based cache state) and Micro DES advance on one shared clock.",
+      "ko": "Macro DES(요청 스케줄링·주소 기반 캐시 상태)와 Micro DES가 하나의 공유 시계 위에서 진행한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-05",
+     "source": "hat_replay.micro",
+     "target": "hat_rp.macro",
+     "points": [
+      [
+       351.0,
+       264.0
+      ],
+      [
+       366.0,
+       273.0
+      ],
+      [
+       378.0,
+       280.0
+      ],
+      [
+       380.0,
+       284.0
+      ],
+      [
+       388.0,
+       297.0
+      ],
+      [
+       388.0,
+       313.0
+      ],
+      [
+       385.0,
+       328.0
+      ]
+     ],
+     "labelBox": {
+      "x": 396.0,
+      "y": 290.0,
+      "w": 141.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "completion & state",
+      "ko": "완료·상태 전이"
+     },
+     "desc": {
+      "en": "Simulated completions and resource-state changes feed back into the next scheduling and cache decision.",
+      "ko": "시뮬레이션된 완료와 자원 상태 변화가 다음 스케줄링·캐시 결정으로 되먹임된다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-06",
+     "source": "hat_rp.macro",
+     "target": "hat_replay.real",
+     "points": [
+      [
+       279.0,
+       438.0
+      ],
+      [
+       247.0,
+       457.0
+      ],
+      [
+       210.0,
+       481.0
+      ],
+      [
+       177.0,
+       501.0
+      ]
+     ],
+     "labelBox": {
+      "x": 257.0,
+      "y": 459.0,
+      "w": 148.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "causal state access",
+      "ko": "인과적 상태 접근"
+     },
+     "desc": {
+      "en": "Realizable L3 may only query state its policy could causally observe inside the chosen state-access contract.",
+      "ko": "Realizable L3는 선택한 상태 접근 계약 안에서 정책이 인과적으로 관측할 수 있는 상태만 조회한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-07",
+     "source": "hat_rp.macro",
+     "target": "hat_replay.oracle",
+     "points": [
+      [
+       402.0,
+       437.0
+      ],
+      [
+       406.0,
+       443.0
+      ],
+      [
+       410.0,
+       448.0
+      ],
+      [
+       414.0,
+       453.0
+      ],
+      [
+       456.0,
+       506.0
+      ],
+      [
+       501.0,
+       569.0
+      ],
+      [
+       531.0,
+       613.0
+      ]
+     ],
+     "labelBox": {
+      "x": 452.0,
+      "y": 459.0,
+      "w": 189.0,
+      "h": 21.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "omniscient state, separate",
+      "ko": "전지적 상태 (별도)"
+     },
+     "desc": {
+      "en": "L3 Oracle may see the full future and resource state in order to bound the theoretical optimum.",
+      "ko": "L3 Oracle은 전체 미래·자원 상태를 보고 이론적 최적의 한계를 잡는다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-08",
+     "source": "hat_replay.real",
+     "target": "e3",
+     "points": [
+      [
+       93.0,
+       606.0
+      ],
+      [
+       98.0,
+       642.0
+      ],
+      [
+       110.0,
+       690.0
+      ],
+      [
+       138.0,
+       721.0
+      ],
+      [
+       145.0,
+       729.0
+      ],
+      [
+       152.0,
+       736.0
+      ],
+      [
+       161.0,
+       741.0
+      ]
+     ],
+     "labelBox": {
+      "x": 147.0,
+      "y": 659.0,
+      "w": 113.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "replayed units",
+      "ko": "재생된 단위"
+     },
+     "desc": {
+      "en": "Units that Realizable L3 replays replace their effective-L2 cost.",
+      "ko": "Realizable L3가 재생한 단위는 유효 L2 비용을 대체한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-09",
+     "source": "e2",
+     "target": "e3",
+     "points": [
+      [
+       276.0,
+       602.0
+      ],
+      [
+       274.0,
+       609.0
+      ],
+      [
+       273.0,
+       615.0
+      ],
+      [
+       272.0,
+       621.0
+      ],
+      [
+       268.0,
+       656.0
+      ],
+      [
+       269.0,
+       696.0
+      ],
+      [
+       271.0,
+       727.0
+      ]
+     ],
+     "labelBox": {
+      "x": 281.0,
+      "y": 659.0,
+      "w": 185.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "effective-L2 carry-forward",
+      "ko": "유효 L2 이월"
+     },
+     "desc": {
+      "en": "Units that are not replayed carry forward from effective L2 with their source identity.",
+      "ko": "재생되지 않은 단위는 출처를 유지한 채 유효 L2에서 이월된다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-10",
+     "source": "e3",
+     "target": "hat_validation.gates",
+     "points": [
+      [
+       317.0,
+       828.0
+      ],
+      [
+       334.0,
+       847.0
+      ],
+      [
+       354.0,
+       870.0
+      ],
+      [
+       372.0,
+       890.0
+      ]
+     ],
+     "labelBox": {
+      "x": 372.0,
+      "y": 850.0,
+      "w": 143.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "replay equivalence",
+      "ko": "재생 동치 게이트"
+     },
+     "desc": {
+      "en": "hatrp_replay_equivalence checks event and final-state equivalence, and a replay without contention must match the HATIR roofline byte for byte.",
+      "ko": "hatrp_replay_equivalence가 이벤트·최종 상태 동치를 검사하며, 경합이 없는 재생은 HATIR 루프라인과 바이트 단위로 일치해야 한다."
+     },
+     "code": []
+    },
+    {
+     "id": "step-11",
+     "source": "hat_replay.oracle",
+     "target": "hat_validation.gates",
+     "points": [
+      [
+       570.0,
+       721.0
+      ],
+      [
+       567.0,
+       767.0
+      ],
+      [
+       557.0,
+       834.0
+      ],
+      [
+       524.0,
+       882.0
+      ],
+      [
+       522.0,
+       885.0
+      ],
+      [
+       520.0,
+       888.0
+      ],
+      [
+       518.0,
+       890.0
+      ]
+     ],
+     "labelBox": {
+      "x": 578.0,
+      "y": 770.0,
+      "w": 154.0,
+      "h": 20.0
+     },
+     "line": "dashed",
+     "head": "normal",
+     "tail": null,
+     "color": "gray",
+     "kind": null,
+     "dir": null,
+     "label": {
+      "en": "reported separately",
+      "ko": "별도 보고"
+     },
+     "desc": {
+      "en": "Oracle results are labeled L3-oracle and are never blended with Realizable L3.",
+      "ko": "Oracle 결과는 L3-oracle로 표기하며 Realizable L3와 절대 섞지 않는다."
+     },
+     "code": []
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "edge": "step-01",
+     "title": {
+      "en": "unfold plan to events",
+      "ko": "계획을 이벤트로 전개"
+     },
+     "desc": {
+      "en": "Explicit dependency edges are made: load, compute and store, reductions, tile reuse and resource edges.",
+      "ko": "명시적 의존 엣지를 만든다: load → compute → store, 리덕션, 타일 재사용, 자원 엣지."
+     },
+     "code": [
+      "hatir › unfold.py › unfold"
+     ]
+    },
+    {
+     "n": 2,
+     "edge": "step-02",
+     "title": {
+      "en": ".hw sim block",
+      "ko": ".hw sim 블록"
+     },
+     "desc": {
+      "en": "Transaction latency, ports and banks, issue width, PIM op rate and overlap policy.",
+      "ko": "트랜잭션 지연, 포트·뱅크, 이슈 폭, PIM 연산율, 오버랩 정책."
+     },
+     "code": []
+    },
+    {
+     "n": 3,
+     "edge": "step-03",
+     "title": {
+      "en": "replay events",
+      "ko": "이벤트 재생"
+     },
+     "desc": {
+      "en": "Micro DES replays kernel, memory and fabric events with queueing, contention and overlap.",
+      "ko": "Micro DES가 커널·메모리·패브릭 이벤트를 큐잉·경합·오버랩과 함께 재생한다."
+     },
+     "code": []
+    },
+    {
+     "n": 4,
+     "edge": "step-04",
+     "title": {
+      "en": "shared clock",
+      "ko": "공유 시계"
+     },
+     "desc": {
+      "en": "Macro DES (request scheduling and address-based cache state) and Micro DES advance on one shared clock.",
+      "ko": "Macro DES(요청 스케줄링·주소 기반 캐시 상태)와 Micro DES가 하나의 공유 시계 위에서 진행한다."
+     },
+     "code": []
+    },
+    {
+     "n": 5,
+     "edge": "step-05",
+     "title": {
+      "en": "completion & state",
+      "ko": "완료·상태 전이"
+     },
+     "desc": {
+      "en": "Simulated completions and resource-state changes feed back into the next scheduling and cache decision.",
+      "ko": "시뮬레이션된 완료와 자원 상태 변화가 다음 스케줄링·캐시 결정으로 되먹임된다."
+     },
+     "code": []
+    },
+    {
+     "n": 6,
+     "edge": "step-06",
+     "title": {
+      "en": "causal state access",
+      "ko": "인과적 상태 접근"
+     },
+     "desc": {
+      "en": "Realizable L3 may only query state its policy could causally observe inside the chosen state-access contract.",
+      "ko": "Realizable L3는 선택한 상태 접근 계약 안에서 정책이 인과적으로 관측할 수 있는 상태만 조회한다."
+     },
+     "code": []
+    },
+    {
+     "n": 7,
+     "edge": "step-07",
+     "title": {
+      "en": "omniscient state, separate",
+      "ko": "전지적 상태 (별도)"
+     },
+     "desc": {
+      "en": "L3 Oracle may see the full future and resource state in order to bound the theoretical optimum.",
+      "ko": "L3 Oracle은 전체 미래·자원 상태를 보고 이론적 최적의 한계를 잡는다."
+     },
+     "code": []
+    },
+    {
+     "n": 8,
+     "edge": "step-08",
+     "title": {
+      "en": "replayed units",
+      "ko": "재생된 단위"
+     },
+     "desc": {
+      "en": "Units that Realizable L3 replays replace their effective-L2 cost.",
+      "ko": "Realizable L3가 재생한 단위는 유효 L2 비용을 대체한다."
+     },
+     "code": []
+    },
+    {
+     "n": 9,
+     "edge": "step-09",
+     "title": {
+      "en": "effective-L2 carry-forward",
+      "ko": "유효 L2 이월"
+     },
+     "desc": {
+      "en": "Units that are not replayed carry forward from effective L2 with their source identity.",
+      "ko": "재생되지 않은 단위는 출처를 유지한 채 유효 L2에서 이월된다."
+     },
+     "code": []
+    },
+    {
+     "n": 10,
+     "edge": "step-10",
+     "title": {
+      "en": "replay equivalence",
+      "ko": "재생 동치 게이트"
+     },
+     "desc": {
+      "en": "hatrp_replay_equivalence checks event and final-state equivalence, and a replay without contention must match the HATIR roofline byte for byte.",
+      "ko": "hatrp_replay_equivalence가 이벤트·최종 상태 동치를 검사하며, 경합이 없는 재생은 HATIR 루프라인과 바이트 단위로 일치해야 한다."
+     },
+     "code": []
+    },
+    {
+     "n": 11,
+     "edge": "step-11",
+     "title": {
+      "en": "reported separately",
+      "ko": "별도 보고"
+     },
+     "desc": {
+      "en": "Oracle results are labeled L3-oracle and are never blended with Realizable L3.",
+      "ko": "Oracle 결과는 L3-oracle로 표기하며 Realizable L3와 절대 섞지 않는다."
+     },
+     "code": []
+    }
+   ]
+  }
+ ],
+ "kinds": {
+  "real_layer": {
+   "notation": {
+    "en": "Real system stack layer",
+    "ko": "실제 시스템 스택 계층"
+   },
+   "shape": "rectangle",
+   "color": "slate"
+  },
+  "module": {
+   "notation": {
+    "en": "HAT module",
+    "ko": "HAT 모듈"
+   },
+   "shape": "rectangle",
+   "color": "primary"
+  },
+  "artifact": {
+   "notation": {
+    "en": "Contract artifact",
+    "ko": "계약 산출물"
+   },
+   "shape": "document",
+   "color": "green"
+  },
+  "part": {
+   "notation": {
+    "en": "Module part",
+    "ko": "모듈 구성요소"
+   },
+   "shape": "rectangle",
+   "color": "sky"
+  },
+  "substrate": {
+   "notation": {
+    "en": "PrivateUse1 substrate",
+    "ko": "PrivateUse1 기판"
+   },
+   "shape": "rectangle",
+   "color": "amber"
+  },
+  "cost": {
+   "notation": {
+    "en": "Effective cost",
+    "ko": "유효 비용"
+   },
+   "shape": "queue",
+   "color": "indigo"
+  },
+  "gate": {
+   "notation": {
+    "en": "Fail-closed gate",
+    "ko": "Fail-closed 게이트"
+   },
+   "shape": "rectangle",
+   "color": "red"
+  },
+  "external": {
+   "notation": {
+    "en": "External evidence",
+    "ko": "외부 증거"
+   },
+   "shape": "rectangle",
+   "color": "gray"
+  }
+ },
+ "relKinds": {
+  "mirrors": {
+   "en": "Mirror pairing",
+   "ko": "미러 대응"
+  },
+  "produces": {
+   "en": "Produces",
+   "ko": "산출"
+  },
+  "consumes": {
+   "en": "Consumes",
+   "ko": "소비"
+  }
+ }
+}

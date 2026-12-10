@@ -1,0 +1,446 @@
+// HAT Guide — C4 architecture model: dynamic views (step-by-step flows)
+// Each step carries its English title and detail on the step itself and its
+// Korean twin plus optional code anchors in the notes block:
+//   @ko.title …   @ko.desc …   @code <repo › file › symbol>
+
+views {
+
+  // ── 1. Zero-modification boot ──────────────────────────────────────────
+  dynamic view zero_mod_boot {
+    title 'Zero-modification boot'
+    description '''
+      How unmodified vLLM reaches every HAT module with zero source edits: entry points, a disguised platform, a weightless PrivateUse1 substrate and the runtime links to hat-rp, hat-sequence and hatir.
+      @ko.title 무수정 부팅
+      @ko.desc vLLM 코드를 한 줄도 고치지 않고 전 스택이 연결되는 과정: entry_points, 위장 플랫폼, 무중량 PrivateUse1 기판, 그리고 hat-rp·hat-sequence·hatir로 이어지는 런타임 연결.
+    '''
+
+    // Stage 1 — entry-point parasitism
+    vllm.engine -> vllm.plugins 'discover plugins at boot' {
+      description 'vLLM resolves the vllm.platform_plugins and vllm.general_plugins entry points while it starts; none of its source is touched.'
+      notes '''
+        @ko.title 부팅 시 플러그인 탐색
+        @ko.desc 부팅 중 vLLM이 vllm.platform_plugins·vllm.general_plugins entry_points를 해석한다. vLLM 소스는 한 줄도 건드리지 않는다.
+        @code hattorch › pyproject.toml › vllm.platform_plugins
+      '''
+    }
+    vllm.plugins -> hattorch.plat 'load platform "hat"' {
+      description 'The platform plugin registers HatPlatform as the active platform; the general plugin installs capture and the KV connector.'
+      notes '''
+        @ko.title hat 플랫폼 로드
+        @ko.desc 플랫폼 플러그인이 HatPlatform을 활성 플랫폼으로 등록하고, general 플러그인이 캡처와 KV 커넥터를 설치한다.
+        @code hattorch › platform.py › HatPlatform
+      '''
+    }
+
+    // Stage 2 — platform disguise and real-GPU block
+    vllm.engine -> hattorch.plat 'capability & memory queries' {
+      description 'Every device-capability and memory query is answered from the .hw twin, never from NVML or torch.cuda.'
+      notes '''
+        @ko.title 역량·메모리 질의
+        @ko.desc 모든 디바이스 역량·메모리 질의를 NVML이나 torch.cuda가 아니라 .hw 트윈으로 답한다.
+      '''
+    }
+    hattorch.plat -> hattorch.nvml 'poison pynvml' {
+      description 'On config check the platform swaps pynvml for a poisoned stand-in, so an inherited method that would reach a real GPU fails closed.'
+      notes '''
+        @ko.title pynvml 독약 주입
+        @ko.desc 설정 점검 시 플랫폼이 pynvml을 독약 대역으로 바꿔, 상속된 메서드가 실제 GPU로 새려 하면 fail-closed로 즉시 실패한다.
+        @code hattorch › platform.py › _ForbiddenNvml
+      '''
+    }
+
+    // Stage 3 — the weightless PrivateUse1 substrate
+    hattorch.plat -> hattorch.pu1 'register PrivateUse1 as hat:0' {
+      description "PyTorch's official custom-accelerator slot is registered as device hat:0 together with its guard implementation."
+      notes '''
+        @ko.title PrivateUse1을 hat:0으로 등록
+        @ko.desc PyTorch의 공식 커스텀 가속기 슬롯 PrivateUse1을 hat:0 디바이스와 가드 구현으로 등록한다.
+        @code hattorch › weightless_backend.cpp › HatGuardImpl
+      '''
+    }
+    vllm.engine -> hattorch.pu1 'allocate tensors' {
+      description 'WeightlessAllocator counts logical allocations and bytes and hands back no physical pointer, so physical_bytes stays 0 while guard, stream and storage identity stay intact.'
+      notes '''
+        @ko.title 텐서 할당
+        @ko.desc WeightlessAllocator는 논리 할당 횟수와 바이트만 세고 물리 포인터는 돌려주지 않는다. physical_bytes는 0으로 유지되고 가드·스트림·스토리지 정체성은 보존된다.
+        @code hattorch › weightless_backend.cpp › WeightlessAllocator
+      '''
+    }
+
+    // Stage 4 — runtime links to hat-rp, hat-sequence and hatir
+    vllm.engine -> hat_rp.memstore 'determine_available_memory()' {
+      description 'HAT RP returns twin tier capacity minus weights, activations and headroom as the KV budget, and vLLM fixes num_gpu_blocks from it.'
+      notes '''
+        @ko.title KV 예산 질의
+        @ko.desc HAT RP가 트윈 티어 용량에서 가중치·활성화·여유분을 뺀 KV 예산을 돌려주고, vLLM은 이것으로 num_gpu_blocks를 확정한다.
+        @code hattorch › clean_worker.py › determine_available_memory
+        @code hat-rp › extent.py › Extent
+      '''
+    }
+    vllm.engine -> hat_sequence.conn 'request lifecycle' {
+      description 'As requests progress, the KV connector lets hat-sequence plan prefix hits, block placement and two-tier spill and restore.'
+      notes '''
+        @ko.title 요청 수명주기
+        @ko.desc 요청이 진행되면 KV 커넥터를 통해 hat-sequence가 프리픽스 히트, 블록 배치, 2-티어 스필·복원을 계획한다.
+        @code hattorch › clean_sequence_connector.py › register_clean_sequence_connector
+      '''
+    }
+    hat_sequence.spill -> hat_rp.memstore 'update tier residency' {
+      description 'Residency changes land in HAT RP as address-space and operand-tier updates.'
+      notes '''
+        @ko.title 티어 거주 갱신
+        @ko.desc 거주 변화는 HAT RP의 주소 공간과 피연산자 티어 갱신으로 반영된다.
+      '''
+    }
+    vllm.engine -> hattorch.capture 'dispatch every op' {
+      description "Each step's ops pass through the PrivateUse1 dispatch bridge, which records them read-only."
+      notes '''
+        @ko.title 모든 연산 디스패치
+        @ko.desc 매 스텝의 연산이 PrivateUse1 디스패치 브리지를 지나며 읽기 전용으로 기록된다.
+        @code hattorch › dispatch.py › HatCapture
+      '''
+    }
+    hattorch.capture -> hatir.opreg 'resolve kernel contract' {
+      description 'op_registry tells the bridge which arguments of an opaque custom kernel are in-place outputs, so correctly shaped weightless tensors flow back.'
+      notes '''
+        @ko.title 커널 계약 해석
+        @ko.desc op_registry가 불투명 커스텀 커널의 어떤 인자가 in-place 출력인지 알려 주어, 올바른 shape의 무중량 텐서가 되돌아간다.
+        @code hatir › op_registry.py › get_registered_op
+      '''
+    }
+    hattorch.capture -> hattorch.l1 'L1: cost each op' {
+      description 'At fidelity L1 the captured graph is costed by the roofline backend inside hattorch.'
+      notes '''
+        @ko.title L1: 연산별 비용
+        @ko.desc fidelity L1에서는 캡처된 그래프를 hattorch 안의 roofline 백엔드로 평가한다.
+        @code hattorch › l1_roofline.py › l1_cost
+      '''
+    }
+    hattorch.capture -> hatir.kern 'L2: lower to kernels' {
+      description 'At fidelity L2 the sealed graph is lowered by hatir onto the twin, using RPResourceState for dynamic tiling and recording events.'
+      notes '''
+        @ko.title L2: 커널로 로워링
+        @ko.desc fidelity L2에서는 봉인된 그래프를 hatir가 트윈 위로 내리며, RPResourceState로 동적 타일링을 하고 이벤트를 기록한다.
+      '''
+    }
+
+    include hattorch.capture with {
+      navigateTo l1_flow
+    }
+    include hatir.kern with {
+      navigateTo l2_flow
+    }
+    include hat_rp.memstore with {
+      navigateTo module_contracts
+    }
+    include hat_sequence.conn with {
+      navigateTo module_contracts
+    }
+
+    autoLayout LeftRight 30 20
+  }
+
+  // ── 2. L1 Op Analytical ────────────────────────────────────────────────
+  dynamic view l1_flow {
+    title 'L1 Op Analytical'
+    description '''
+      L1 observes logical ops, tensor extents and dependencies and builds an op-level analytical baseline. It forbids HATIR, Kernelization, modeled execution events and replay.
+      @ko.title L1 Op Analytical
+      @ko.desc L1은 논리 연산·텐서 extent·의존성을 관측해 연산 단위 분석 기준선을 만든다. HATIR, Kernelization, 모델링된 실행 이벤트, replay는 금지다.
+    '''
+
+    vllm.engine -> hattorch.capture 'forward ops' {
+      description 'Unmodified vLLM issues ATen and custom-kernel calls into the PrivateUse1 dispatcher.'
+      notes '''
+        @ko.title 순전파 연산
+        @ko.desc 무수정 vLLM이 ATen과 커스텀 커널 호출을 PrivateUse1 디스패처로 보낸다.
+      '''
+    }
+    hattorch.capture -> a_capture 'record the DAG' {
+      description 'Op names, tensor extents and last-writer dependency edges are recorded; payloads stay weightless.'
+      notes '''
+        @ko.title DAG 기록
+        @ko.desc 연산 이름, 텐서 extent, last-writer 의존 엣지를 기록한다. 페이로드는 무중량 그대로다.
+        @code hattorch › dispatch.py › HatCapture
+      '''
+    }
+    hattorch.fx -> a_capture 'check completeness' {
+      description 'An independent FX and dispatch-only tracer witnesses that the capture dropped no op. It is a witness, not an execution lowering.'
+      notes '''
+        @ko.title 완전성 검증
+        @ko.desc 독립된 FX·dispatch-only 트레이서가 캡처에 빠진 연산이 없음을 증언한다. 증인이지 실행 로워링이 아니다.
+        @code hattorch › fx_oracle.py
+      '''
+    }
+    a_twin -> hattorch.l1 'peak compute · bandwidth' {
+      description 'Only the roofline inputs of the twin are consumed; the full memory and resource graph is off-limits at L1.'
+      notes '''
+        @ko.title 최대 연산·대역폭
+        @ko.desc 트윈에서는 roofline 입력만 소비한다. 전체 메모리·자원 그래프는 L1에서 소비가 금지된다.
+      '''
+    }
+    a_capture -> hattorch.l1 'cost each op' {
+      description 'Per op: duration = max(flops / peak_flops, bytes / peak_bw), from ATen FLOPs and nominal tensor bytes.'
+      notes '''
+        @ko.title 연산별 비용
+        @ko.desc 연산마다 duration = max(flops / peak_flops, bytes / peak_bw). 입력은 ATen FLOPs와 명목 텐서 바이트다.
+        @code hattorch › l1_roofline.py › l1_cost
+      '''
+    }
+    hattorch.capture -> hat_rp.memstore 'coarse logical state' {
+      description 'Allocations, logical KV and a coarse resource snapshot only. No execution events exist at L1.'
+      notes '''
+        @ko.title 거친 논리 상태
+        @ko.desc 할당, 논리 KV, 거친 자원 스냅샷만 남는다. L1에는 실행 이벤트가 없다.
+      '''
+    }
+    hattorch.l1 -> e1 'E1 = L1' {
+      description 'The op-level analytical baseline becomes the effective cost.'
+      notes '''
+        @ko.title E1 = L1
+        @ko.desc 연산 단위 분석 기준선이 곧 유효 비용이다.
+      '''
+    }
+    e1 -> hat_validation.gates 'l1-verdict gate' {
+      description 'Profile allow, require and forbid, capture completeness and physical bytes == 0 are checked. HATIR, Kernelization, execution events and replay are forbidden artifacts.'
+      notes '''
+        @ko.title L1 판정 게이트
+        @ko.desc 프로파일 허용·필수·금지, 캡처 완전성, physical bytes == 0을 검사한다. HATIR·Kernelization·실행 이벤트·replay는 금지 산출물이다.
+      '''
+    }
+    hat_validation.gates -> golden 'compare, not a level' {
+      description 'External Golden Control is independent same-scenario real-device evidence. It is compared with, and never counted as, a HAT level.'
+      notes '''
+        @ko.title 대조 (레벨 아님)
+        @ko.desc 외부 골든 대조군은 같은 시나리오를 실기기로 돌린 독립 증거다. HAT 레벨로 세지 않고 비교만 한다.
+      '''
+    }
+
+    include hattorch.capture with {
+      navigateTo zero_mod_boot
+    }
+    include a_capture with {
+      navigateTo l2_flow
+    }
+    include e1 with {
+      navigateTo l2_flow
+    }
+    include hat_validation.gates with {
+      navigateTo module_contracts
+    }
+
+    autoLayout TopBottom 30 20
+  }
+
+  // ── 3. L2 Kernel / Recipe Analytical ───────────────────────────────────
+  dynamic view l2_flow {
+    title 'L2 Kernel/Recipe Analytical'
+    description '''
+      L2 lowers the L1 graph through the Programming Model and Architecture Recipe into resolved kernels and events. RPResourceState and DynamicTilingOptimizer form a feedback loop, and E2 = L2-covered + L1 carry-forward.
+      @ko.title L2 Kernel/Recipe Analytical
+      @ko.desc L2는 L1 그래프를 Programming Model과 Architecture Recipe로 resolved kernel·이벤트까지 내린다. RPResourceState와 DynamicTilingOptimizer가 피드백 루프를 이루고, E2 = L2 커버 + L1 이월이다.
+    '''
+
+    a_capture -> hatir.kern 'sealed capture DAG' {
+      description 'Kernelization consumes the sealed Logical Capture DAG. It never parses the FX graph.'
+      notes '''
+        @ko.title 봉인된 캡처 DAG
+        @ko.desc Kernelization은 봉인된 논리 캡처 DAG를 입력으로 삼는다. FX 그래프를 파싱하지 않는다.
+      '''
+    }
+    a_twin -> hatir.kern 'full memory & programming model' {
+      description 'From L2 up, the Programming Model, the Architecture Recipe and the complete twin level graph are required.'
+      notes '''
+        @ko.title 전체 메모리·프로그래밍 모델
+        @ko.desc L2부터는 Programming Model, Architecture Recipe, 완전한 트윈 레벨 그래프가 필수다.
+      '''
+    }
+    hatir.opreg -> hatir.kern 'custom-kernel semantics' {
+      description 'Output and in-place contracts and plan physics for opaque kernels such as attention, MoE, MLA and GDN.'
+      notes '''
+        @ko.title 커스텀 커널 의미론
+        @ko.desc 어텐션·MoE·MLA·GDN 같은 불투명 커널의 출력·in-place 계약과 plan 물리.
+        @code hatir › op_registry.py › get_registered_op
+      '''
+    }
+    hat_rp.rstate -> hatir.dyn 'RPResourceState' {
+      description 'Free SMs, remaining L2 and SRAM, operand tiers and negotiated link bandwidth, observed at this point of the run.'
+      notes '''
+        @ko.title 자원 상태 전달
+        @ko.desc 실행의 이 시점에 관측한 가용 SM, 남은 L2·SRAM, 피연산자 티어, 협상된 링크 대역폭.
+        @code hat-rp › resource_state.py › RPResourceState
+      '''
+    }
+    hatir.dyn -> hatir.kern 'refit tiles' {
+      description 'DynamicTilingOptimizer shrinks and re-optimizes tile and super-tile sizes for what is actually left and re-derives heterogeneous access times.'
+      notes '''
+        @ko.title 타일 재적합
+        @ko.desc DynamicTilingOptimizer가 실제 남은 자원에 맞춰 타일·수퍼타일을 줄이고 재최적화하며, 이종 메모리 접근 시간을 다시 계산한다.
+        @code hatir › dynamic_optimizer.py › DynamicTilingOptimizer
+      '''
+    }
+    hatir.kern -> hat_rp.ledger 'launch · memory · DMA events' {
+      description 'Resolved kernel instances emit provenance-bearing events into hatrp-events.jsonl.'
+      notes '''
+        @ko.title 런치·메모리·DMA 이벤트
+        @ko.desc resolved kernel 인스턴스가 출처를 가진 이벤트를 hatrp-events.jsonl에 기록한다.
+        @code hat-rp › events.py › HATRPEventLedger
+      '''
+    }
+    hat_rp.ledger -> hat_rp.rstate 'occupancy changes' {
+      description 'Concurrent execution and cache occupancy change what is free, and the next snapshot reflects it. This closes the loop.'
+      notes '''
+        @ko.title 점유 변화 반영
+        @ko.desc 동시 실행과 캐시 점유가 가용 자원을 바꾸고 다음 스냅샷에 반영된다. 이렇게 피드백 루프가 닫힌다.
+      '''
+    }
+    hatir.kern -> hatir.soc 'attribute cost' {
+      description 'Launch overhead, CUDA Graph amortization, N:M fusion and 6 categories × 18 SoC components attribute every microsecond.'
+      notes '''
+        @ko.title 비용 귀속
+        @ko.desc 런치 오버헤드, CUDA Graph 상각, N:M 퓨전, 6개 범주 × 18개 SoC 컴포넌트로 시간을 빠짐없이 귀속한다.
+      '''
+    }
+    hatir.soc -> e2 'L2-covered units' {
+      description 'Units that L2 fully covers replace their L1 cost.'
+      notes '''
+        @ko.title L2 커버 단위
+        @ko.desc L2가 완전히 커버한 단위는 L1 비용을 대체한다.
+      '''
+    }
+    e1 -> e2 'L1 carry-forward' {
+      description 'Uncovered units carry forward from L1 with their source identity, so nothing is missing and nothing is counted twice.'
+      notes '''
+        @ko.title L1 이월
+        @ko.desc 커버되지 않은 단위는 출처를 유지한 채 L1에서 이월된다. 누락도 중복도 없다.
+      '''
+    }
+    e2 -> hat_validation.gates 'closure gates' {
+      description 'kernelization_closure, launch_event_completeness, memory_event_conservation, fabric_path_closure and cost_level_substitution must pass; a missing producer is fail-closed, never an empty pass.'
+      notes '''
+        @ko.title 폐쇄성 게이트
+        @ko.desc kernelization_closure·launch_event_completeness·memory_event_conservation·fabric_path_closure·cost_level_substitution을 통과해야 한다. 생산자가 없으면 빈 PASS가 아니라 fail-closed다.
+      '''
+    }
+    hattorch.fx -> hat_validation.gates 'FX Witness stays separate' {
+      description 'FX answers whether capture missed an op; Kernelization answers how ops execute on the target. Neither replaces the other.'
+      notes '''
+        @ko.title FX Witness는 분리
+        @ko.desc FX는 캡처가 연산을 빠뜨렸는지를, Kernelization은 목표 HW에서 연산이 어떻게 실행되는지를 답한다. 서로를 대체하지 않는다.
+      '''
+    }
+
+    include a_capture with {
+      navigateTo l1_flow
+    }
+    include hatir.kern with {
+      navigateTo module_contracts
+    }
+    include e2 with {
+      navigateTo l3_flow
+    }
+
+    autoLayout TopBottom 30 20
+  }
+
+  // ── 4. L3 Temporal Replay (design contract: backend not executable yet) ─
+  dynamic view l3_flow {
+    title 'L3 Temporal Replay'
+    description '''
+      L3 replays the L2 event DAG over time with queues, contention and mutable resource state, on one clock shared by Macro DES and Micro DES. This view is the design contract: the Replay backend is not executable yet.
+      @ko.title L3 Temporal Replay
+      @ko.desc L3는 L2 이벤트 DAG를 큐·경합·가변 자원 상태 위에서 시간축으로 재생하며, Macro DES와 Micro DES가 하나의 시계를 공유한다. 이 뷰는 설계 계약이며 Replay 백엔드는 아직 실행할 수 없다.
+    '''
+
+    hatir.unfold -> a_unfold 'unfold plan to events' {
+      description 'Explicit dependency edges are made: load, compute and store, reductions, tile reuse and resource edges.'
+      notes '''
+        @ko.title 계획을 이벤트로 전개
+        @ko.desc 명시적 의존 엣지를 만든다: load → compute → store, 리덕션, 타일 재사용, 자원 엣지.
+        @code hatir › unfold.py › unfold
+      '''
+    }
+    a_twin -> hat_replay.micro '.hw sim block' {
+      description 'Transaction latency, ports and banks, issue width, PIM op rate and overlap policy.'
+      notes '''
+        @ko.title .hw sim 블록
+        @ko.desc 트랜잭션 지연, 포트·뱅크, 이슈 폭, PIM 연산율, 오버랩 정책.
+      '''
+    }
+    a_unfold -> hat_replay.micro 'replay events' {
+      description 'Micro DES replays kernel, memory and fabric events with queueing, contention and overlap.'
+      notes '''
+        @ko.title 이벤트 재생
+        @ko.desc Micro DES가 커널·메모리·패브릭 이벤트를 큐잉·경합·오버랩과 함께 재생한다.
+      '''
+    }
+    hat_rp.macro -> hat_replay.micro 'shared clock' {
+      description 'Macro DES (request scheduling and address-based cache state) and Micro DES advance on one shared clock.'
+      notes '''
+        @ko.title 공유 시계
+        @ko.desc Macro DES(요청 스케줄링·주소 기반 캐시 상태)와 Micro DES가 하나의 공유 시계 위에서 진행한다.
+      '''
+    }
+    hat_replay.micro -> hat_rp.macro 'completion & state' {
+      description 'Simulated completions and resource-state changes feed back into the next scheduling and cache decision.'
+      notes '''
+        @ko.title 완료·상태 전이
+        @ko.desc 시뮬레이션된 완료와 자원 상태 변화가 다음 스케줄링·캐시 결정으로 되먹임된다.
+      '''
+    }
+    hat_rp.macro -> hat_replay.real 'causal state access' {
+      description 'Realizable L3 may only query state its policy could causally observe inside the chosen state-access contract.'
+      notes '''
+        @ko.title 인과적 상태 접근
+        @ko.desc Realizable L3는 선택한 상태 접근 계약 안에서 정책이 인과적으로 관측할 수 있는 상태만 조회한다.
+      '''
+    }
+    hat_rp.macro -> hat_replay.oracle 'omniscient state, separate' {
+      description 'L3 Oracle may see the full future and resource state in order to bound the theoretical optimum.'
+      notes '''
+        @ko.title 전지적 상태 (별도)
+        @ko.desc L3 Oracle은 전체 미래·자원 상태를 보고 이론적 최적의 한계를 잡는다.
+      '''
+    }
+    hat_replay.real -> e3 'replayed units' {
+      description 'Units that Realizable L3 replays replace their effective-L2 cost.'
+      notes '''
+        @ko.title 재생된 단위
+        @ko.desc Realizable L3가 재생한 단위는 유효 L2 비용을 대체한다.
+      '''
+    }
+    e2 -> e3 'effective-L2 carry-forward' {
+      description 'Units that are not replayed carry forward from effective L2 with their source identity.'
+      notes '''
+        @ko.title 유효 L2 이월
+        @ko.desc 재생되지 않은 단위는 출처를 유지한 채 유효 L2에서 이월된다.
+      '''
+    }
+    e3 -> hat_validation.gates 'replay equivalence' {
+      description 'hatrp_replay_equivalence checks event and final-state equivalence, and a replay without contention must match the HATIR roofline byte for byte.'
+      notes '''
+        @ko.title 재생 동치 게이트
+        @ko.desc hatrp_replay_equivalence가 이벤트·최종 상태 동치를 검사하며, 경합이 없는 재생은 HATIR 루프라인과 바이트 단위로 일치해야 한다.
+      '''
+    }
+    hat_replay.oracle -> hat_validation.gates 'reported separately' {
+      description 'Oracle results are labeled L3-oracle and are never blended with Realizable L3.'
+      notes '''
+        @ko.title 별도 보고
+        @ko.desc Oracle 결과는 L3-oracle로 표기하며 Realizable L3와 절대 섞지 않는다.
+      '''
+    }
+
+    include a_unfold with {
+      navigateTo l2_flow
+    }
+    include e2 with {
+      navigateTo l2_flow
+    }
+    include hat_replay.micro with {
+      navigateTo module_contracts
+    }
+
+    autoLayout TopBottom 30 20
+  }
+}
