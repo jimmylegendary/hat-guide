@@ -1610,6 +1610,3366 @@
       "digits": 0,
       "scale": 1,
       "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/tp",
+      "macro": "VDParetoVrHbmFourTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/ep",
+      "macro": "VDParetoVrHbmFourEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/dp",
+      "macro": "VDParetoVrHbmFourDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/pp",
+      "macro": "VDParetoVrHbmFourPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourPrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoVrHbmFourPrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoVrHbmFourDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourPrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoVrHbmFourPrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoVrHbmFourDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFourCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourPrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFourPrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFourDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/tp",
+      "macro": "VDParetoVrHbmFiveTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/ep",
+      "macro": "VDParetoVrHbmFiveEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/dp",
+      "macro": "VDParetoVrHbmFiveDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFivePp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/pp",
+      "macro": "VDParetoVrHbmFivePp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFivePrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoVrHbmFivePrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoVrHbmFiveDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFivePrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoVrHbmFivePrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoVrHbmFiveDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFiveCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFivePrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFivePrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoVrHbmFiveDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/tp",
+      "macro": "VDParetoOpenAiTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/ep",
+      "macro": "VDParetoOpenAiEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/dp",
+      "macro": "VDParetoOpenAiDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/pp",
+      "macro": "VDParetoOpenAiPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiPrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoOpenAiPrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoOpenAiDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiPrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoOpenAiPrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoOpenAiDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/y",
+      "macro": "VDParetoOpenAiCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiPrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoOpenAiPrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoOpenAiDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/tp",
+      "macro": "VDParetoAwsFourByThreeTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/ep",
+      "macro": "VDParetoAwsFourByThreeEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/dp",
+      "macro": "VDParetoAwsFourByThreeDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreePp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/pp",
+      "macro": "VDParetoAwsFourByThreePp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreePrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoAwsFourByThreePrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoAwsFourByThreeDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreePrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoAwsFourByThreePrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoAwsFourByThreeDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/y",
+      "macro": "VDParetoAwsFourByThreeCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreePrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoAwsFourByThreePrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoAwsFourByThreeDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/tp",
+      "macro": "VDParetoNvidiaTwoByTwoTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/ep",
+      "macro": "VDParetoNvidiaTwoByTwoEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/dp",
+      "macro": "VDParetoNvidiaTwoByTwoDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/pp",
+      "macro": "VDParetoNvidiaTwoByTwoPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoPrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoNvidiaTwoByTwoPrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoPrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoNvidiaTwoByTwoPrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/y",
+      "macro": "VDParetoNvidiaTwoByTwoCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoPrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoNvidiaTwoByTwoPrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/tp",
+      "macro": "VDParetoLpxTenRackTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackEp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/ep",
+      "macro": "VDParetoLpxTenRackEp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/dp",
+      "macro": "VDParetoLpxTenRackDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/pp",
+      "macro": "VDParetoLpxTenRackPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackPrefillBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/prefill_batch",
+      "macro": "VDParetoLpxTenRackPrefillBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/decode_batch",
+      "macro": "VDParetoLpxTenRackDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackPrefillUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/prefill_units",
+      "macro": "VDParetoLpxTenRackPrefillUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeUnits",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/decode_units",
+      "macro": "VDParetoLpxTenRackDecodeUnits",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackCombEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/y",
+      "macro": "VDParetoLpxTenRackCombEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackPrefillEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/prefill_only/best_tok_per_w/y",
+      "macro": "VDParetoLpxTenRackPrefillEff",
+      "digits": 1,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/decode_only/best_tok_per_w/y",
+      "macro": "VDParetoLpxTenRackDecodeEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoIslK",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/workload/isl_tokens",
+      "macro": "VDParetoIslK",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "K tokens"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOslK",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/workload/osl_tokens",
+      "macro": "VDParetoOslK",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "K tokens"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoPrefixHit",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/workload/prefix_hit_ratio",
+      "macro": "VDParetoPrefixHit",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoEvaluated",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/evaluated",
+      "macro": "VDParetoEvaluated",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoValid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/valid",
+      "macro": "VDParetoValid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoFailClosed",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/capacity_fail_closed",
+      "macro": "VDParetoFailClosed",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoFrontierPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/global_frontier_points",
+      "macro": "VDParetoFrontierPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoDesigns",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/hw_with_valid_records",
+      "macro": "VDParetoDesigns",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoHbmFourRackKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/rack_tdp_w",
+      "macro": "VDParetoHbmFourRackKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoHbmFiveRackKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/rack_tdp_w",
+      "macro": "VDParetoHbmFiveRackKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsRackKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/rack_tdp_w",
+      "macro": "VDParetoAwsRackKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoHbmFivePj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoHbmFivePj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoAwsPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoTierZeroTb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_capacity_bytes_per_rack",
+      "macro": "VDParetoTierZeroTb",
+      "digits": 3,
+      "scale": 1e-12,
+      "unit": "TB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoScaleUpTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/intra_rack_fabric_bw_bytes_per_s_per_rack",
+      "macro": "VDParetoScaleUpTbs",
+      "digits": 0,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoEthernetTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/intra_rack_fabric_bw_bytes_per_s_per_rack",
+      "macro": "VDParetoEthernetTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoEthernetHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoEthernetHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxRacks",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/rack_count",
+      "macro": "VDParetoLpxRacks",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxMw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/system_tdp_w",
+      "macro": "VDParetoLpxMw",
+      "digits": 2,
+      "scale": 1e-06,
+      "unit": "MW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxSramMb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/tier0_capacity_bytes_per_lpu",
+      "macro": "VDParetoLpxSramMb",
+      "digits": 0,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsOverHbmFive",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_tok_per_w_ratio_vs_hbm5/aws-zhbm-4x3-rack72/combined",
+      "macro": "VDParetoAwsOverHbmFive",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoHbmFourOverHbmFive",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_tok_per_w_ratio_vs_hbm5/vr200-hbm4-nvl72/combined",
+      "macro": "VDParetoHbmFourOverHbmFive",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSplitDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_weights_tier1_kv/max_decode_batch",
+      "macro": "VDParetoSplitDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoTierZeroDecodeBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_only/max_decode_batch",
+      "macro": "VDParetoTierZeroDecodeBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoTierZeroEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_only/best_tok_per_w/combined/y",
+      "macro": "VDParetoTierZeroEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillBatchLow",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/max_decode_batch_in_tier0",
+      "macro": "VDParetoSpillBatchLow",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillBatchHigh",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/max_decode_batch_in_tier0",
+      "macro": "VDParetoSpillBatchHigh",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaMaxDecode",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoNvidiaMaxDecode",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsSpeed",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/max_decode_speed_ratio_nvidia_1h_vs_aws_4x3",
+      "macro": "VDParetoNvidiaOverAwsSpeed",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoNvidiaFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaPpOneBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_decode_batch_at_pp1/nvidia-zhbm-2x2-1h-rack256",
+      "macro": "VDParetoNvidiaPpOneBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsPpOneBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_decode_batch_at_pp1/aws-zhbm-4x3-rack72",
+      "macro": "VDParetoAwsPpOneBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaMinTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/min_tp_fitting_at_pp1/nvidia-zhbm-2x2-1h-rack256",
+      "macro": "VDParetoNvidiaMinTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsMinTp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/min_tp_fitting_at_pp1/aws-zhbm-4x3-rack72",
+      "macro": "VDParetoAwsMinTp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/best_tok_per_w_ratio_nvidia_vs_aws/combined",
+      "macro": "VDParetoNvidiaOverAwsEff",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxMaxDecode",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/max_decode_tok_per_s_per_user",
+      "macro": "VDParetoLpxMaxDecode",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoBestOtherMaxDecode",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/max_decode_tok_per_s_per_user_best_other",
+      "macro": "VDParetoBestOtherMaxDecode",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxSpeedGain",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/decode_speed_ratio_vs_best_other",
+      "macro": "VDParetoLpxSpeedGain",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaBand",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/6/min_tokens_per_s_per_user",
+      "macro": "VDParetoSlaBand",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/6/best_tok_per_w/x",
+      "macro": "VDParetoSlaUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/6/best_tok_per_w/y",
+      "macro": "VDParetoSlaEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxGapComb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/aws_zhbm_4x3_over_lpx_tok_per_w_ratio/combined",
+      "macro": "VDParetoLpxGapComb",
+      "digits": 1,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxGapPrefill",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/aws_zhbm_4x3_over_lpx_tok_per_w_ratio/prefill_only",
+      "macro": "VDParetoLpxGapPrefill",
+      "digits": 1,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxGapDecode",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/aws_zhbm_4x3_over_lpx_tok_per_w_ratio/decode_only",
+      "macro": "VDParetoLpxGapDecode",
+      "digits": 1,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoReplicatedLow",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/vllm_dp_replicated_min_tier0_demand_bytes_per_lpu",
+      "macro": "VDParetoReplicatedLow",
+      "digits": 1,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoReplicatedHigh",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/vllm_dp_replicated_max_tier0_demand_bytes_per_lpu",
+      "macro": "VDParetoReplicatedHigh",
+      "digits": 1,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoReplicatedLayouts",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/vllm_dp_replicated_parallel_layouts",
+      "macro": "VDParetoReplicatedLayouts",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/sip_count",
+      "macro": "VDParetoVrHbmFourSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/system_tdp_w",
+      "macro": "VDParetoVrHbmFourTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/rack_idle_power_w",
+      "macro": "VDParetoVrHbmFourIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/fp8_dense_flops",
+      "macro": "VDParetoVrHbmFourFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoVrHbmFourTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoVrHbmFourTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/memory_access_latency_ns/tier0",
+      "macro": "VDParetoVrHbmFourMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoVrHbmFourMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoVrHbmFourHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm4-nvl72/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoVrHbmFourFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm4-nvl72/grid_points",
+      "macro": "VDParetoVrHbmFourGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm4-nvl72/valid_records",
+      "macro": "VDParetoVrHbmFourValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm4-nvl72/excluded",
+      "macro": "VDParetoVrHbmFourExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFourCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourPrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFourPrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFourDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/combined/best_tok_per_w/x",
+      "macro": "VDParetoVrHbmFourCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoVrHbmFourDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm4-nvl72/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoVrHbmFourDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoVrHbmFourDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoVrHbmFourFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/fabric_s",
+      "macro": "VDParetoVrHbmFourFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoVrHbmFourMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/stage_s",
+      "macro": "VDParetoVrHbmFourStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm4-nvl72/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoVrHbmFourFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourIdleShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm4-nvl72/rack_idle",
+      "macro": "VDParetoVrHbmFourIdleShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm4-nvl72/compute_dynamic",
+      "macro": "VDParetoVrHbmFourComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFourMemShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm4-nvl72/memory_tier0_dynamic",
+      "macro": "VDParetoVrHbmFourMemShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/sip_count",
+      "macro": "VDParetoVrHbmFiveSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/system_tdp_w",
+      "macro": "VDParetoVrHbmFiveTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/rack_idle_power_w",
+      "macro": "VDParetoVrHbmFiveIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/fp8_dense_flops",
+      "macro": "VDParetoVrHbmFiveFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoVrHbmFiveTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoVrHbmFiveTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/memory_access_latency_ns/tier0",
+      "macro": "VDParetoVrHbmFiveMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoVrHbmFiveMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoVrHbmFiveHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/vr200-hbm5-nvl72/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoVrHbmFiveFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm5-nvl72/grid_points",
+      "macro": "VDParetoVrHbmFiveGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm5-nvl72/valid_records",
+      "macro": "VDParetoVrHbmFiveValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/vr200-hbm5-nvl72/excluded",
+      "macro": "VDParetoVrHbmFiveExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFiveCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFivePrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFivePrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoVrHbmFiveDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/combined/best_tok_per_w/x",
+      "macro": "VDParetoVrHbmFiveCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoVrHbmFiveDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/vr200-hbm5-nvl72/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoVrHbmFiveDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoVrHbmFiveDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoVrHbmFiveFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/fabric_s",
+      "macro": "VDParetoVrHbmFiveFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoVrHbmFiveMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/stage_s",
+      "macro": "VDParetoVrHbmFiveStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/vr200-hbm5-nvl72/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoVrHbmFiveFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveIdleShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm5-nvl72/rack_idle",
+      "macro": "VDParetoVrHbmFiveIdleShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm5-nvl72/compute_dynamic",
+      "macro": "VDParetoVrHbmFiveComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoVrHbmFiveMemShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/vr200-hbm5-nvl72/memory_tier0_dynamic",
+      "macro": "VDParetoVrHbmFiveMemShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/sip_count",
+      "macro": "VDParetoOpenAiSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/system_tdp_w",
+      "macro": "VDParetoOpenAiTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/rack_idle_power_w",
+      "macro": "VDParetoOpenAiIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/fp8_dense_flops",
+      "macro": "VDParetoOpenAiFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoOpenAiTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoOpenAiTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/memory_access_latency_ns/tier0",
+      "macro": "VDParetoOpenAiMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoOpenAiMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoOpenAiHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoOpenAiFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/openai-zhbm-lpddr-rack72/grid_points",
+      "macro": "VDParetoOpenAiGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/openai-zhbm-lpddr-rack72/valid_records",
+      "macro": "VDParetoOpenAiValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/openai-zhbm-lpddr-rack72/excluded",
+      "macro": "VDParetoOpenAiExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoOpenAiCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiPrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoOpenAiPrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoOpenAiDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/combined/best_tok_per_w/x",
+      "macro": "VDParetoOpenAiCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoOpenAiDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/openai-zhbm-lpddr-rack72/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoOpenAiDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoOpenAiDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoOpenAiFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/fabric_s",
+      "macro": "VDParetoOpenAiFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoOpenAiMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/stage_s",
+      "macro": "VDParetoOpenAiStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/openai-zhbm-lpddr-rack72/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoOpenAiFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiIdleShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/openai-zhbm-lpddr-rack72/rack_idle",
+      "macro": "VDParetoOpenAiIdleShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/openai-zhbm-lpddr-rack72/compute_dynamic",
+      "macro": "VDParetoOpenAiComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiMemShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/openai-zhbm-lpddr-rack72/memory_tier0_dynamic",
+      "macro": "VDParetoOpenAiMemShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/sip_count",
+      "macro": "VDParetoAwsFourByThreeSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/system_tdp_w",
+      "macro": "VDParetoAwsFourByThreeTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/rack_idle_power_w",
+      "macro": "VDParetoAwsFourByThreeIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/fp8_dense_flops",
+      "macro": "VDParetoAwsFourByThreeFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoAwsFourByThreeTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoAwsFourByThreeTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/memory_access_latency_ns/tier0",
+      "macro": "VDParetoAwsFourByThreeMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoAwsFourByThreeMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoAwsFourByThreeHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/aws-zhbm-4x3-rack72/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoAwsFourByThreeFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/aws-zhbm-4x3-rack72/grid_points",
+      "macro": "VDParetoAwsFourByThreeGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/aws-zhbm-4x3-rack72/valid_records",
+      "macro": "VDParetoAwsFourByThreeValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/aws-zhbm-4x3-rack72/excluded",
+      "macro": "VDParetoAwsFourByThreeExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoAwsFourByThreeCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreePrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoAwsFourByThreePrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoAwsFourByThreeDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/combined/best_tok_per_w/x",
+      "macro": "VDParetoAwsFourByThreeCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoAwsFourByThreeDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/aws-zhbm-4x3-rack72/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoAwsFourByThreeDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoAwsFourByThreeDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoAwsFourByThreeFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/fabric_s",
+      "macro": "VDParetoAwsFourByThreeFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoAwsFourByThreeMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/stage_s",
+      "macro": "VDParetoAwsFourByThreeStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/aws-zhbm-4x3-rack72/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoAwsFourByThreeFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeIdleShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/aws-zhbm-4x3-rack72/rack_idle",
+      "macro": "VDParetoAwsFourByThreeIdleShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/aws-zhbm-4x3-rack72/compute_dynamic",
+      "macro": "VDParetoAwsFourByThreeComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsFourByThreeMemShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/aws-zhbm-4x3-rack72/memory_tier0_dynamic",
+      "macro": "VDParetoAwsFourByThreeMemShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/sip_count",
+      "macro": "VDParetoNvidiaTwoByTwoSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/system_tdp_w",
+      "macro": "VDParetoNvidiaTwoByTwoTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/rack_idle_power_w",
+      "macro": "VDParetoNvidiaTwoByTwoIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/fp8_dense_flops",
+      "macro": "VDParetoNvidiaTwoByTwoFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoNvidiaTwoByTwoTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoNvidiaTwoByTwoTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/memory_access_latency_ns/tier0",
+      "macro": "VDParetoNvidiaTwoByTwoMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoNvidiaTwoByTwoMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoNvidiaTwoByTwoHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/nvidia-zhbm-2x2-1h-rack256/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoNvidiaTwoByTwoFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/nvidia-zhbm-2x2-1h-rack256/grid_points",
+      "macro": "VDParetoNvidiaTwoByTwoGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/nvidia-zhbm-2x2-1h-rack256/valid_records",
+      "macro": "VDParetoNvidiaTwoByTwoValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/nvidia-zhbm-2x2-1h-rack256/excluded",
+      "macro": "VDParetoNvidiaTwoByTwoExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoNvidiaTwoByTwoCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoPrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoNvidiaTwoByTwoPrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/combined/best_tok_per_w/x",
+      "macro": "VDParetoNvidiaTwoByTwoCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/nvidia-zhbm-2x2-1h-rack256/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoNvidiaTwoByTwoDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoNvidiaTwoByTwoFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/fabric_s",
+      "macro": "VDParetoNvidiaTwoByTwoFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoNvidiaTwoByTwoMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/stage_s",
+      "macro": "VDParetoNvidiaTwoByTwoStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/nvidia-zhbm-2x2-1h-rack256/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoNvidiaTwoByTwoFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoIdleShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/nvidia-zhbm-2x2-1h-rack256/rack_idle",
+      "macro": "VDParetoNvidiaTwoByTwoIdleShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/nvidia-zhbm-2x2-1h-rack256/compute_dynamic",
+      "macro": "VDParetoNvidiaTwoByTwoComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaTwoByTwoMemShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_combined_power_shares/nvidia-zhbm-2x2-1h-rack256/memory_tier0_dynamic",
+      "macro": "VDParetoNvidiaTwoByTwoMemShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackSips",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/sip_count",
+      "macro": "VDParetoLpxTenRackSips",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/system_tdp_w",
+      "macro": "VDParetoLpxTenRackTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackIdleKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/rack_idle_power_w",
+      "macro": "VDParetoLpxTenRackIdleKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackFpEightPf",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/fp8_dense_flops",
+      "macro": "VDParetoLpxTenRackFpEightPf",
+      "digits": 0,
+      "scale": 1e-15,
+      "unit": "PFLOP/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackTierZeroGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/tier0_capacity_bytes_per_sip",
+      "macro": "VDParetoLpxTenRackTierZeroGb",
+      "digits": 1,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackTierZeroTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/tier0_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoLpxTenRackTierZeroTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackMemNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/memory_access_latency_ns/tier0",
+      "macro": "VDParetoLpxTenRackMemNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackMemPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/memory_energy_pj_per_byte/tier0",
+      "macro": "VDParetoLpxTenRackMemPj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/fabric_hop_latency_ns/intra_rack",
+      "macro": "VDParetoLpxTenRackHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/fabric_energy_pj_per_byte/intra_rack",
+      "macro": "VDParetoLpxTenRackFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/lpx-sram-10rack-2560lpu/grid_points",
+      "macro": "VDParetoLpxTenRackGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackValidRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/lpx-sram-10rack-2560lpu/valid_records",
+      "macro": "VDParetoLpxTenRackValidRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackExcludedRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/by_hw/lpx-sram-10rack-2560lpu/excluded",
+      "macro": "VDParetoLpxTenRackExcludedRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackCombUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/max_tok_per_s_per_user/x",
+      "macro": "VDParetoLpxTenRackCombUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackPrefillUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/prefill_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoLpxTenRackPrefillUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/decode_only/max_tok_per_s_per_user/x",
+      "macro": "VDParetoLpxTenRackDecodeUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackCombEffUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/combined/best_tok_per_w/x",
+      "macro": "VDParetoLpxTenRackCombEffUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeMaxPp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/decode_only/max_tok_per_s_per_user/pp",
+      "macro": "VDParetoLpxTenRackDecodeMaxPp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeMaxBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/optimal/lpx-sram-10rack-2560lpu/decode_only/max_tok_per_s_per_user/decode_batch",
+      "macro": "VDParetoLpxTenRackDecodeMaxBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackDecodeHops",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/fabric_hops/intra_rack",
+      "macro": "VDParetoLpxTenRackDecodeHops",
+      "digits": 1,
+      "scale": 1,
+      "unit": "hops"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackFabricLatUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/fabric_latency_s/intra_rack",
+      "macro": "VDParetoLpxTenRackFabricLatUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackFabricUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/fabric_s",
+      "macro": "VDParetoLpxTenRackFabricUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackMemBoundUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/memory_bound_s",
+      "macro": "VDParetoLpxTenRackMemBoundUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackStageUs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/stage_s",
+      "macro": "VDParetoLpxTenRackStageUs",
+      "digits": 1,
+      "scale": 1000000.0,
+      "unit": "µs"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTenRackFabricShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/max_decode_speed/fabric_share_of_stage",
+      "macro": "VDParetoLpxTenRackFabricShare",
+      "digits": 0,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiOverHbmFive",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_tok_per_w_ratio_vs_hbm5/openai-zhbm-lpddr-rack72/combined",
+      "macro": "VDParetoOpenAiOverHbmFive",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverHbmFive",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/best_tok_per_w_ratio_vs_hbm5/nvidia-zhbm-2x2-1h-rack256/combined",
+      "macro": "VDParetoNvidiaOverHbmFive",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsTdpOverHbmFive",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/hbm5_power_wall/rack_tdp_ratio_vs_hbm5/aws-zhbm-4x3-rack72",
+      "macro": "VDParetoAwsTdpOverHbmFive",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierOneGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/tier1_capacity_bytes_per_sip",
+      "macro": "VDParetoOpenAiTierOneGb",
+      "digits": 2,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierOneTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/tier1_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoOpenAiTierOneTbs",
+      "digits": 1,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierOneNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/memory_access_latency_ns/tier1",
+      "macro": "VDParetoOpenAiTierOneNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoOpenAiTierOnePj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/openai-zhbm-lpddr-rack72/memory_energy_pj_per_byte/tier1",
+      "macro": "VDParetoOpenAiTierOnePj",
+      "digits": 1,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxRackTdpKw",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/rack_tdp_w",
+      "macro": "VDParetoLpxRackTdpKw",
+      "digits": 0,
+      "scale": 0.001,
+      "unit": "kW"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxInterHopNs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/fabric_hop_latency_ns/inter_rack",
+      "macro": "VDParetoLpxInterHopNs",
+      "digits": 0,
+      "scale": 1,
+      "unit": "ns"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxInterGbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/inter_rack_fabric_bw_bytes_per_s_per_sip",
+      "macro": "VDParetoLpxInterGbs",
+      "digits": 0,
+      "scale": 1e-09,
+      "unit": "GB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxInterFabricPj",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/twins/lpx-sram-10rack-2560lpu/fabric_energy_pj_per_byte/inter_rack",
+      "macro": "VDParetoLpxInterFabricPj",
+      "digits": 0,
+      "scale": 1,
+      "unit": "pJ/B"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxFabricTbs",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/by_hw/lpx-sram-10rack-2560lpu/intra_rack_fabric_bw_bytes_per_s_per_rack",
+      "macro": "VDParetoLpxFabricTbs",
+      "digits": 0,
+      "scale": 1e-12,
+      "unit": "TB/s"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxTpSpatial",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/spatial_layout_at_max_decode_speed/tp_spatial",
+      "macro": "VDParetoLpxTpSpatial",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxKvSplit",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/spatial_layout_at_max_decode_speed/kv_split",
+      "macro": "VDParetoLpxKvSplit",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxEffectiveDp",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/spatial_layout_at_max_decode_speed/effective_dp",
+      "macro": "VDParetoLpxEffectiveDp",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxChipsPerUnit",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/spatial_layout_at_max_decode_speed/chips_per_unit",
+      "macro": "VDParetoLpxChipsPerUnit",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxPrefillComputeShare",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/prefill_compute_share_at_best_tok_per_w",
+      "macro": "VDParetoLpxPrefillComputeShare",
+      "digits": 1,
+      "scale": 100,
+      "unit": "%"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoReplicatedExcluded",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/vllm_dp_replicated_excluded",
+      "macro": "VDParetoReplicatedExcluded",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoShardedValid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/compiler_zero_dp_sharded_valid_records",
+      "macro": "VDParetoShardedValid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoShardedExcluded",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/compiler_zero_dp_sharded_capacity_excluded",
+      "macro": "VDParetoShardedExcluded",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoLpxMaxComb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/max_combined_tok_per_s_per_user",
+      "macro": "VDParetoLpxMaxComb",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoBestOtherMaxComb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/lpx_sram/max_combined_tok_per_s_per_user_best_other",
+      "macro": "VDParetoBestOtherMaxComb",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSplitRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_weights_tier1_kv/records",
+      "macro": "VDParetoSplitRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoTierZeroRecords",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_only/records",
+      "macro": "VDParetoTierZeroRecords",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSplitMaxUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_weights_tier1_kv/max_tok_per_s_per_user/combined",
+      "macro": "VDParetoSplitMaxUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoTierZeroMaxUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/by_tier_placement/tier0_only/max_tok_per_s_per_user/combined",
+      "macro": "VDParetoTierZeroMaxUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillBatchMid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/max_decode_batch_in_tier0",
+      "macro": "VDParetoSpillBatchMid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillTpLow",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/tp",
+      "macro": "VDParetoSpillTpLow",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillDpLow",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/dp",
+      "macro": "VDParetoSpillDpLow",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillPpLow",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/pp",
+      "macro": "VDParetoSpillPpLow",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillTpMid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/tp",
+      "macro": "VDParetoSpillTpMid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillDpMid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/dp",
+      "macro": "VDParetoSpillDpMid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillPpMid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/pp",
+      "macro": "VDParetoSpillPpMid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillTpHigh",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/tp",
+      "macro": "VDParetoSpillTpHigh",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillDpHigh",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/dp",
+      "macro": "VDParetoSpillDpHigh",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillPpHigh",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/pp",
+      "macro": "VDParetoSpillPpHigh",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillWeightsLowGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/weights_bytes_per_rank",
+      "macro": "VDParetoSpillWeightsLowGb",
+      "digits": 2,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillWeightsMidGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/weights_bytes_per_rank",
+      "macro": "VDParetoSpillWeightsMidGb",
+      "digits": 2,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillWeightsHighGb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/weights_bytes_per_rank",
+      "macro": "VDParetoSpillWeightsHighGb",
+      "digits": 2,
+      "scale": 1e-09,
+      "unit": "GB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillKvLowMb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/0/decode_kv_bytes_per_sequence_per_rank",
+      "macro": "VDParetoSpillKvLowMb",
+      "digits": 1,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillKvMidMb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/1/decode_kv_bytes_per_sequence_per_rank",
+      "macro": "VDParetoSpillKvMidMb",
+      "digits": 1,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSpillKvHighMb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/zhbm_lpddr_split/tier0_only_spill_threshold_by_parallel/2/decode_kv_bytes_per_sequence_per_rank",
+      "macro": "VDParetoSpillKvHighMb",
+      "digits": 1,
+      "scale": 1e-06,
+      "unit": "MB"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverHbmFourSpeed",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/scale_up_fabric/max_decode_speed_ratio_nvidia_1h_vs_vr200_hbm4",
+      "macro": "VDParetoNvidiaOverHbmFourSpeed",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsUserComb",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_tok_per_s_per_user_ratio_nvidia_vs_aws/combined",
+      "macro": "VDParetoNvidiaOverAwsUserComb",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsUserPrefill",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_tok_per_s_per_user_ratio_nvidia_vs_aws/prefill_only",
+      "macro": "VDParetoNvidiaOverAwsUserPrefill",
+      "digits": 3,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsEffDecode",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/best_tok_per_w_ratio_nvidia_vs_aws/decode_only",
+      "macro": "VDParetoNvidiaOverAwsEffDecode",
+      "digits": 3,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaOverAwsEffPrefill",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/best_tok_per_w_ratio_nvidia_vs_aws/prefill_only",
+      "macro": "VDParetoNvidiaOverAwsEffPrefill",
+      "digits": 2,
+      "scale": 1,
+      "unit": "ratio"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoNvidiaAnyPpBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_decode_batch_any_pp/nvidia-zhbm-2x2-1h-rack256",
+      "macro": "VDParetoNvidiaAnyPpBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoAwsAnyPpBatch",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/insights/stack_1h_vs_4x3/max_decode_batch_any_pp/aws-zhbm-4x3-rack72",
+      "macro": "VDParetoAwsAnyPpBatch",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoGridPoints",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/grid_points",
+      "macro": "VDParetoGridPoints",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoConfigsValid",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/configs_valid",
+      "macro": "VDParetoConfigsValid",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSensitivities",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/counts/sensitivity_evaluations",
+      "macro": "VDParetoSensitivities",
+      "digits": 0,
+      "scale": 1,
+      "unit": "count"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaFiveHundredBand",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/4/min_tokens_per_s_per_user",
+      "macro": "VDParetoSlaFiveHundredBand",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaFiveHundredUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/4/best_tok_per_w/x",
+      "macro": "VDParetoSlaFiveHundredUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaFiveHundredEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/4/best_tok_per_w/y",
+      "macro": "VDParetoSlaFiveHundredEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaThousandBand",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/5/min_tokens_per_s_per_user",
+      "macro": "VDParetoSlaThousandBand",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaThousandUser",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/5/best_tok_per_w/x",
+      "macro": "VDParetoSlaThousandUser",
+      "digits": 0,
+      "scale": 1,
+      "unit": "tokens/s/user"
+    },
+    {
+      "result_id": "pareto",
+      "name": "ParetoSlaThousandEff",
+      "artifact": "v5_ledger",
+      "pointer": "/power_pareto_v54/sla_global/combined/5/best_tok_per_w/y",
+      "macro": "VDParetoSlaThousandEff",
+      "digits": 3,
+      "scale": 1,
+      "unit": "tokens/s/W"
     }
   ],
   "derived_metrics": [
@@ -1644,6 +5004,14 @@
       "denominator": "VDCohortSize",
       "digits": 0,
       "unit": "count"
+    },
+    {
+      "macro": "VDParetoSplitGain",
+      "op": "ratio",
+      "numerator": "VDParetoOpenAiCombEff",
+      "denominator": "VDParetoTierZeroEff",
+      "digits": 1,
+      "unit": "ratio"
     }
   ],
   "code_refs": [

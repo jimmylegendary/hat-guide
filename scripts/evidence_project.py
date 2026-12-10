@@ -134,6 +134,26 @@ def main():
     for cohort_index in (6, 7, 14, 15):
         for field in ("execution_mode", "concurrency", "kv_key", "partition"):
             extra_pointers.append(f"/regime_breakdowns/cohorts/{cohort_index}/{field}")
+    # Stage 6A power-Pareto (analytical_dse): grade, design ids, combined-view chart
+    # coordinates, global frontiers and each optimum's record index and enumerated cells.
+    pareto = "/power_pareto_v54"
+    extra_pointers += [f"{pareto}/{field}" for field in (
+        "claim_tier", "evidence_boundary", "model_id", "workload/mtp_enabled",
+        "hw_order", "views", "enumerations/tier_placement", "enumerations/sharding_mode")]
+    views = get_pointer(source, pareto + "/views")
+    for index, _ in enumerate(get_pointer(source, pareto + "/points")):
+        extra_pointers += [f"{pareto}/points/{index}/{field}" for field in
+                           ("index", "hw_arch_id", "views/combined/x", "views/combined/y")]
+    for view in views:
+        extra_pointers.append(f"{pareto}/frontier/global/{view}")
+        extra_pointers += [f"{pareto}/optimal/global/{view}/best_tok_per_w/{field}"
+                           for field in ("record_index", "hw_arch_id")]
+        for hw in get_pointer(source, pareto + "/hw_order"):
+            extra_pointers += [f"{pareto}/optimal/{hw}/{view}/best_tok_per_w/{field}" for field in
+                               ("record_index", "pd_ratio_label", "tier_placement", "sharding_mode")]
+    for band in (4, 5, 6):
+        extra_pointers += [f"{pareto}/sla_global/combined/{band}/{field}" for field in
+                           ("band", "architectures", "best_tok_per_w/hw_arch_id")]
     for pointer in extra_pointers:
         value = get_pointer(source, pointer)
         set_pointer(projected, source, pointer, value)

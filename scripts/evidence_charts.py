@@ -5,13 +5,19 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 import matplotlib
 
 matplotlib.use("Agg")
+from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
+import matplotlib.text
+import matplotlib.ticker
 import numpy as np
 from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 INK = "#1c2c34"
@@ -367,6 +373,160 @@ def fig8(metrics):
     return fig, "Transfer boundaries and HBM diagnostics"
 
 
+# Stage 6A next-generation designs in ledger order: id, macro stem, display name, color,
+# marker and label offset in points. The LPX name takes its rack count from the ledger.
+PARETO = (("vr200-hbm4-nvl72", "VrHbmFour", "VR200 + HBM4", BLUE, "o", (-30, 12)),
+          ("vr200-hbm5-nvl72", "VrHbmFive", "VR200 + HBM5", VIOLET, "s", (18, -14)),
+          ("openai-zhbm-lpddr-rack72", "OpenAi", "OpenAI zHBM + LPDDR", GOLD, "D", (14, -24)),
+          ("aws-zhbm-4x3-rack72", "AwsFourByThree", "AWS zHBM 4×3", TEAL, "^", (16, 12)),
+          ("nvidia-zhbm-2x2-1h-rack256", "NvidiaTwoByTwo", "NVIDIA zHBM 2×2 1H", "#46525d", "v", (-14, -28)),
+          ("lpx-sram-10rack-2560lpu", "LpxTenRack", "LPX SRAM · {racks} racks", CORAL, "P", (18, 26)))
+
+
+def max_front(points):
+    """Maximize tokens/s/user and tokens/s/W; exact ties both survive."""
+    front = [(x, i) for i, x, y in points
+             if not any(a >= x and b >= y and (a > x or b > y) for _, a, b in points)]
+    return [i for _, i in sorted(front)]
+
+
+def pareto_names(metrics):
+    racks = formatted(metrics, "VDParetoLpxRacks").split()[0]
+    return [name.format(racks=racks) for _, _, name, _, _, _ in PARETO]
+
+
+def fig9(metrics, ledger):
+    p = ledger["power_pareto_v54"]
+    if p["claim_tier"] != "analytical_dse" or p["hw_order"] != [row[0] for row in PARETO]:
+        raise ValueError("power-Pareto grade or design order differs from the public ledger")
+    points = p["points"]
+    if len(points) != int(value(metrics, "VDParetoValid")):
+        raise ValueError("power-Pareto census differs from the public metrics")
+    combined = []
+    for index, point in enumerate(points):
+        x, y = point["views"]["combined"]["x"], point["views"]["combined"]["y"]
+        if point["index"] != index or point["hw_arch_id"] not in p["hw_order"] or not (
+                np.isfinite(x) and np.isfinite(y) and x > 0 and y > 0):
+            raise ValueError("invalid public power-Pareto point")
+        combined.append((index, x, y))
+    if max_front([(0, 1, 2), (1, 2, 1), (2, 1, 1), (3, 1, 2)]) != [0, 3, 1]:
+        raise ValueError("maximizing Pareto self-check failed")
+    front = max_front(combined)
+    if front != p["frontier"]["global"]["combined"] or len(front) != int(value(metrics, "VDParetoFrontierPoints")):
+        raise ValueError("stored global frontier disagrees with recomputation")
+    best = {}
+    for hw, stem, *_ in PARETO:
+        rows = [(x, y) for i, x, y in combined if points[i]["hw_arch_id"] == hw]
+        x, y = value(metrics, f"VDPareto{stem}CombEffUser"), value(metrics, f"VDPareto{stem}CombEff")
+        top = max(rows, key=lambda row: row[1])
+        if top != (x, y):
+            raise ValueError("per-design best efficiency differs from the ledger: " + hw)
+        best[hw] = (x, y, formatted(metrics, f"VDPareto{stem}CombEff").split()[0])
+
+    fig, ax = plt.subplots(figsize=(10.2, 6.6), facecolor=PAPER)
+    fig.subplots_adjust(left=0.085, right=0.885, top=0.79, bottom=0.165)
+    style_ax(ax)
+    ax.grid(axis="both", which="major", color=GRID, linewidth=0.8)
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color(GRID)
+    names = pareto_names(metrics)
+    for number, ((hw, _, _, color, marker, _), name) in enumerate(zip(PARETO, names), 1):
+        rows = [(x, y) for i, x, y in combined if points[i]["hw_arch_id"] == hw]
+        ax.scatter([r[0] for r in rows], [r[1] for r in rows], s=17, marker=marker, color=color,
+                   alpha=0.55, linewidths=0, zorder=2, label=f"#{number} {name}")
+    line = [points[i]["views"]["combined"] for i in front]
+    ax.plot([r["x"] for r in line], [r["y"] for r in line], color=INK, lw=1.3, ls="--", zorder=3,
+            label=f"Global Pareto frontier · {len(front)} points")
+    labels = []
+    for number, (hw, _, _, color, marker, offset) in enumerate(PARETO, 1):
+        x, y, text = best[hw]
+        ax.scatter([x], [y], s=72, marker=marker, facecolors=color, edgecolors=INK, linewidths=0.9, zorder=4)
+        labels.append(ax.annotate(f"#{number}  {text}", (x, y), xytext=offset, textcoords="offset points",
+                                  fontsize=9, color=INK, zorder=5,
+                                  bbox={"boxstyle": "round,pad=0.18", "fc": "white", "ec": "none", "alpha": 0.9},
+                                  arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.7,
+                                              "shrinkA": 0, "shrinkB": 3.5}))
+    band = value(metrics, "VDParetoSlaBand")
+    ax.axvline(band, color=MUTED, lw=0.9, ls=":", zorder=1)
+    xs, ys = [x for _, x, _ in combined], [y for _, _, y in combined]
+    ax.set(xscale="log", yscale="log", xlim=(min(xs) / 1.5, max(xs) * 1.9), ylim=(min(ys) / 2.2, max(ys) * 2.6))
+    labels.append(ax.text(band * 0.93, ax.get_ylim()[0] * 1.35, f"≥{formatted(metrics, 'VDParetoSlaBand')}",
+                          rotation=90, ha="right", va="bottom", fontsize=8.5, color=MUTED))
+    ax.set_xlabel("Interactivity: tokens/s per user (log)")
+    ax.set_ylabel("Efficiency: tokens/s per W (log)")
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+            lambda number, _: f"{number:,.0f}" if number >= 1 else f"{number:g}"))
+        axis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+    megawatt = ax.secondary_yaxis("right", functions=(lambda y: y * 1e6, lambda y: y / 1e6))
+    megawatt.set_ylabel("tokens/s per MW (log)", color=MUTED)
+    megawatt.tick_params(colors=MUTED, labelsize=9)
+    megawatt.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
+        lambda number, _: next((f"{number / scale:g}{unit}" for scale, unit in ((1e6, "M"), (1e3, "k"))
+                                if number >= scale), f"{number:g}")))
+    megawatt.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    megawatt.spines["right"].set_visible(False)
+    handles, legend_names = ax.get_legend_handles_labels()
+    handles.append(Line2D([], [], marker="o", color="none", markerfacecolor="white", markeredgecolor=INK,
+                          markeredgewidth=0.9, markersize=7))
+    legend_names.append("Per-design maximum tokens/s/W (labeled)")
+    legend = ax.legend(handles, legend_names, loc="lower left", bbox_to_anchor=(0, 1.02), ncols=3,
+                       frameon=False, fontsize=8.6, handletextpad=0.35, columnspacing=1.1, borderaxespad=0,
+                       markerscale=1.2)
+    fig.text(0.085, 0.975, "Power-Pareto of six next-generation rack designs", color=INK,
+             fontsize=16, fontweight="bold", ha="left", va="top")
+    fig.text(0.085, 0.035,
+             f"Combined prefill+decode view · {formatted(metrics, 'VDParetoValid').split()[0]} valid of "
+             f"{formatted(metrics, 'VDParetoEvaluated').split()[0]} evaluated operating points · ISL "
+             f"{formatted(metrics, 'VDParetoIslK').split()[0]}K / OSL {formatted(metrics, 'VDParetoOslK').split()[0]}K / "
+             f"prefix hit {formatted(metrics, 'VDParetoPrefixHit').split()[0]}%.\n"
+             "Analytical forward prediction on declared twins (analytical_dse); no silicon of these systems was measured.",
+             color=MUTED, fontsize=8.6, ha="left", va="bottom")
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    boxes = [text.get_window_extent(renderer) for text in labels]
+    keep_out = [legend.get_window_extent(renderer)]
+    axes_box = ax.get_window_extent(renderer)
+    for i, box in enumerate(boxes):
+        if not (axes_box.x0 <= box.x0 and box.x1 <= axes_box.x1 and axes_box.y0 <= box.y0 and box.y1 <= axes_box.y1):
+            raise ValueError("power-Pareto label leaves the plot: " + labels[i].get_text())
+        for other in boxes[i + 1:] + keep_out:
+            if box.overlaps(other):
+                raise ValueError("power-Pareto label bounding boxes overlap: " + labels[i].get_text())
+    hidden = set()
+    for axes in (ax, megawatt):
+        # Matplotlib keeps Text objects for logarithmic ticks it does not draw.
+        for axis in (axes.xaxis, axes.yaxis):
+            low, high = sorted(axis.get_view_interval())
+            for tick in axis.get_major_ticks() + axis.get_minor_ticks():
+                if not low <= tick.get_loc() <= high:
+                    hidden.update((tick.label1, tick.label2))
+    for text in fig.findobj(matplotlib.text.Text):
+        if text in hidden or not text.get_visible() or not text.get_text():
+            continue
+        box = text.get_window_extent(renderer)
+        if box.x0 < -1 or box.y0 < -1 or box.x1 > fig.bbox.x1 + 1 or box.y1 > fig.bbox.y1 + 1:
+            raise ValueError("text extends beyond the canvas: " + text.get_text())
+    fig.label_boxes = len(boxes)
+    return fig, "Power-Pareto of six next-generation rack designs"
+
+
+def save_vector(figure, path, title, ledger_sha):
+    subject = "HAT guide figure generated from projected public metrics; ledger SHA-256 " + ledger_sha
+    with plt.rc_context({"pdf.fonttype": 42}):
+        figure.savefig(path.with_suffix(".pdf"), bbox_inches="tight", facecolor=PAPER,
+                       metadata={"Title": title, "Author": None, "Creator": "HAT guide evidence charts",
+                                 "Subject": subject, "CreationDate": None, "ModDate": None})
+    with plt.rc_context({"svg.hashsalt": "hat-guide-" + path.stem, "svg.fonttype": "path"}):
+        figure.savefig(path.with_suffix(".svg"), bbox_inches="tight", facecolor=PAPER,
+                       metadata={"Title": title, "Date": None, "Creator": "HAT guide evidence charts",
+                                 "Description": subject, "Format": None, "Type": None})
+    text = path.with_suffix(".svg").read_text(encoding="utf-8")
+    if "<dc:date>" in text or ledger_sha not in text:
+        raise SystemExit("SVG metadata must be undated and ledger-bound: " + path.stem)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metrics", required=True, type=Path)
@@ -380,7 +540,11 @@ def main():
     ledger = json.loads(ledger_bytes)
     metrics = json.loads(args.metrics.read_bytes())
     figures = [lambda m: fig1(m, ledger), fig2, fig3, fig4,
-               lambda m: fig5(m, ledger), fig6, lambda m: fig7(m, ledger), fig8]
+               lambda m: fig5(m, ledger), fig6, lambda m: fig7(m, ledger), fig8,
+               lambda m: fig9(m, ledger)]
+    vector = {9}
+    patterns = [re.compile(pattern) for pattern in
+                json.loads((ROOT / "guide-spec.json").read_text(encoding="utf-8"))["forbid_patterns"]]
     args.output.mkdir(parents=True, exist_ok=True)
     report = {"ledger_sha256": ledger_sha, "dpi": 300, "figures": []}
     for index, render in enumerate(figures, 1):
@@ -389,6 +553,18 @@ def main():
         figure.savefig(path, dpi=300, bbox_inches="tight", facecolor=PAPER,
                        metadata={"Title": title, "Description": "HAT guide figure generated from projected public metrics.",
                                  "figure_id": f"fig{index}", "ledger_sha256": ledger_sha})
+        extra = {}
+        if index in vector:
+            save_vector(figure, path, title, ledger_sha)
+            for suffix in (".pdf", ".svg"):
+                raw = path.with_suffix(suffix).read_bytes()
+                text = raw.decode("latin1")
+                if any(pattern.search(text) for pattern in patterns):
+                    raise SystemExit(f"forbidden public text in {path.with_suffix(suffix).name}")
+                extra[suffix[1:] + "_sha256"] = hashlib.sha256(raw).hexdigest()
+            extra["label_boxes_checked"] = figure.label_boxes
+            extra["label_bbox_overlaps"] = 0
+            extra["frontier_recomputed"] = True
         plt.close(figure)
         with Image.open(path) as image:
             dpi = image.info.get("dpi", (0, 0))
@@ -396,7 +572,7 @@ def main():
                 raise SystemExit(f"PNG metadata or resolution check failed: {path.name}")
             item = {"path": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                     "width": image.width, "height": image.height,
-                    "dpi": [round(dpi[0]), round(dpi[1])], "ledger_sha256": image.info["ledger_sha256"]}
+                    "dpi": [round(dpi[0]), round(dpi[1])], "ledger_sha256": image.info["ledger_sha256"], **extra}
         report["figures"].append(item)
     payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.report:

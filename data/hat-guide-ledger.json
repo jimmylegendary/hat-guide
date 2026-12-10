@@ -518,5 +518,5085 @@
   },
   "phase43": {
     "registered_ops": 138
+  },
+  "power_pareto_v54": {
+    "optimal": {
+      "vr200-hbm4-nvl72": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 1,
+            "ep": 64,
+            "dp": 72,
+            "pp": 1,
+            "prefill_batch": 4,
+            "decode_batch": 256,
+            "prefill_units": 5,
+            "decode_units": 1,
+            "y": 2.274329139528433,
+            "x": 120.29240502090867,
+            "record_index": 17,
+            "pd_ratio_label": "5:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 710.7233110539794
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 334.73371686293655,
+            "record_index": 17,
+            "pd_ratio_label": "5:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1893600.5936837099
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 19.666971155612835,
+            "record_index": 17,
+            "pd_ratio_label": "5:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 746.5911304987543,
+            "pp": 1,
+            "decode_batch": 1
+          }
+        }
+      },
+      "vr200-hbm5-nvl72": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 1,
+            "ep": 64,
+            "dp": 72,
+            "pp": 1,
+            "prefill_batch": 4,
+            "decode_batch": 256,
+            "prefill_units": 7,
+            "decode_units": 1,
+            "y": 1.9198528253484863,
+            "x": 212.79176812877552,
+            "record_index": 77,
+            "pd_ratio_label": "7:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 934.7410848765065
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 278.3968522197326,
+            "record_index": 77,
+            "pd_ratio_label": "7:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 2406178.947413855
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 19.578613711300154,
+            "record_index": 77,
+            "pd_ratio_label": "7:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1005.5127471805419,
+            "pp": 1,
+            "decode_batch": 1
+          }
+        }
+      },
+      "openai-zhbm-lpddr-rack72": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 8,
+            "ep": 32,
+            "dp": 4,
+            "pp": 2,
+            "prefill_batch": 4,
+            "decode_batch": 64,
+            "prefill_units": 1,
+            "decode_units": 3,
+            "y": 0.500654463428898,
+            "x": 168.48819142680944,
+            "record_index": 133,
+            "pd_ratio_label": "1:3",
+            "tier_placement": "tier0_weights_tier1_kv",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1106.1459743751793
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 169.00760494525866,
+            "record_index": 133,
+            "pd_ratio_label": "1:3",
+            "tier_placement": "tier0_weights_tier1_kv",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 2311545.7996402765
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 0.8334216542124168,
+            "record_index": 133,
+            "pd_ratio_label": "1:3",
+            "tier_placement": "tier0_weights_tier1_kv",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1188.8969798781675,
+            "pp": 4,
+            "decode_batch": 4
+          }
+        }
+      },
+      "aws-zhbm-4x3-rack72": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 1,
+            "ep": 64,
+            "dp": 72,
+            "pp": 1,
+            "prefill_batch": 4,
+            "decode_batch": 64,
+            "prefill_units": 6,
+            "decode_units": 1,
+            "y": 2.6227170178422576,
+            "x": 428.19745252662466,
+            "record_index": 191,
+            "pd_ratio_label": "6:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1173.261677685266
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 382.3428814682291,
+            "record_index": 191,
+            "pd_ratio_label": "6:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 2035539.2710917895
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 26.82304185937638,
+            "record_index": 191,
+            "pd_ratio_label": "6:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 1564.6401147641602,
+            "pp": 1,
+            "decode_batch": 1
+          }
+        }
+      },
+      "nvidia-zhbm-2x2-1h-rack256": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 2,
+            "ep": 256,
+            "dp": 128,
+            "pp": 1,
+            "prefill_batch": 4,
+            "decode_batch": 4,
+            "prefill_units": 2,
+            "decode_units": 1,
+            "y": 0.6194344587756804,
+            "x": 84.52747352140327,
+            "record_index": 229,
+            "pd_ratio_label": "2:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 226.95269618041243
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 116.37920565596744,
+            "record_index": 229,
+            "pd_ratio_label": "2:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 113024.30103794528
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 2.203435051928493,
+            "record_index": 229,
+            "pd_ratio_label": "2:1",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "vllm_dp_replicated"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 324.3413089939948,
+            "pp": 2,
+            "decode_batch": 1
+          }
+        }
+      },
+      "lpx-sram-10rack-2560lpu": {
+        "combined": {
+          "best_tok_per_w": {
+            "tp": 8,
+            "ep": 128,
+            "dp": 16,
+            "pp": 20,
+            "prefill_batch": 1,
+            "decode_batch": 64,
+            "prefill_units": 2,
+            "decode_units": 5,
+            "y": 0.23850537441847444,
+            "x": 2668.9350783705145,
+            "record_index": 343,
+            "pd_ratio_label": "2:5",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "compiler_zero_dp_sharded"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 2854.656636829352
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "y": 109.86514150986785,
+            "record_index": 389,
+            "pd_ratio_label": "1:5",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "compiler_zero_dp_sharded"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 4269912.889637133
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "y": 0.3617778704727926,
+            "record_index": 343,
+            "pd_ratio_label": "2:5",
+            "tier_placement": "tier0_only",
+            "sharding_mode": "compiler_zero_dp_sharded"
+          },
+          "max_tok_per_s_per_user": {
+            "x": 3496.8971648258334,
+            "pp": 40,
+            "decode_batch": 32
+          }
+        }
+      },
+      "global": {
+        "combined": {
+          "best_tok_per_w": {
+            "record_index": 191,
+            "hw_arch_id": "aws-zhbm-4x3-rack72"
+          }
+        },
+        "prefill_only": {
+          "best_tok_per_w": {
+            "record_index": 191,
+            "hw_arch_id": "aws-zhbm-4x3-rack72"
+          }
+        },
+        "decode_only": {
+          "best_tok_per_w": {
+            "record_index": 191,
+            "hw_arch_id": "aws-zhbm-4x3-rack72"
+          }
+        }
+      }
+    },
+    "workload": {
+      "isl_tokens": 128000,
+      "osl_tokens": 1000,
+      "prefix_hit_ratio": 0.9,
+      "mtp_enabled": false
+    },
+    "counts": {
+      "evaluated": 604,
+      "valid": 422,
+      "capacity_fail_closed": 182,
+      "global_frontier_points": 10,
+      "hw_with_valid_records": 6,
+      "by_hw": {
+        "vr200-hbm4-nvl72": {
+          "grid_points": 30,
+          "valid_records": 58,
+          "excluded": 0
+        },
+        "vr200-hbm5-nvl72": {
+          "grid_points": 30,
+          "valid_records": 58,
+          "excluded": 0
+        },
+        "openai-zhbm-lpddr-rack72": {
+          "grid_points": 80,
+          "valid_records": 60,
+          "excluded": 50
+        },
+        "aws-zhbm-4x3-rack72": {
+          "grid_points": 30,
+          "valid_records": 46,
+          "excluded": 6
+        },
+        "nvidia-zhbm-2x2-1h-rack256": {
+          "grid_points": 60,
+          "valid_records": 56,
+          "excluded": 30
+        },
+        "lpx-sram-10rack-2560lpu": {
+          "grid_points": 168,
+          "valid_records": 144,
+          "excluded": 96
+        }
+      },
+      "grid_points": 398,
+      "configs_valid": 216,
+      "sensitivity_evaluations": 962
+    },
+    "twins": {
+      "vr200-hbm4-nvl72": {
+        "rack_tdp_w": 166000.0,
+        "sip_count": 72,
+        "system_tdp_w": 166000.0,
+        "rack_idle_power_w": 58000.0,
+        "fp8_dense_flops": 1.26e+18,
+        "tier0_capacity_bytes_per_sip": 277777777778.0,
+        "tier0_bw_bytes_per_s_per_sip": 19444444444444.477,
+        "memory_access_latency_ns": {
+          "tier0": 260.0
+        },
+        "memory_energy_pj_per_byte": {
+          "tier0": 28.0
+        },
+        "fabric_hop_latency_ns": {
+          "intra_rack": 450.0
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 10.0
+        }
+      },
+      "vr200-hbm5-nvl72": {
+        "rack_tdp_w": 295000.0,
+        "memory_energy_pj_per_byte": {
+          "tier0": 34.0
+        },
+        "sip_count": 72,
+        "system_tdp_w": 295000.0,
+        "rack_idle_power_w": 98000.0,
+        "fp8_dense_flops": 1.26e+18,
+        "tier0_capacity_bytes_per_sip": 277777777778.0,
+        "tier0_bw_bytes_per_s_per_sip": 62500000000000.0,
+        "memory_access_latency_ns": {
+          "tier0": 220.0
+        },
+        "fabric_hop_latency_ns": {
+          "intra_rack": 450.0
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 10.0
+        }
+      },
+      "aws-zhbm-4x3-rack72": {
+        "rack_tdp_w": 151000.0,
+        "memory_energy_pj_per_byte": {
+          "tier0": 8.0
+        },
+        "sip_count": 72,
+        "system_tdp_w": 151000.0,
+        "rack_idle_power_w": 54000.0,
+        "fp8_dense_flops": 7.2e+17,
+        "tier0_capacity_bytes_per_sip": 138888888889.0,
+        "tier0_bw_bytes_per_s_per_sip": 194444444444444.16,
+        "memory_access_latency_ns": {
+          "tier0": 95.0
+        },
+        "fabric_hop_latency_ns": {
+          "intra_rack": 480.0
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 10.0
+        }
+      },
+      "nvidia-zhbm-2x2-1h-rack256": {
+        "fabric_hop_latency_ns": {
+          "intra_rack": 1800.0
+        },
+        "sip_count": 256,
+        "system_tdp_w": 179000.0,
+        "rack_idle_power_w": 55000.0,
+        "fp8_dense_flops": 8.7e+17,
+        "tier0_capacity_bytes_per_sip": 23437500000.0,
+        "tier0_bw_bytes_per_s_per_sip": 23437500000000.0,
+        "memory_access_latency_ns": {
+          "tier0": 65.0
+        },
+        "memory_energy_pj_per_byte": {
+          "tier0": 6.5
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 16.0
+        }
+      },
+      "lpx-sram-10rack-2560lpu": {
+        "rack_count": 10,
+        "system_tdp_w": 1540000.0,
+        "sip_count": 2560,
+        "rack_idle_power_w": 52000.0,
+        "fp8_dense_flops": 3.07e+18,
+        "tier0_capacity_bytes_per_sip": 500000000.0,
+        "tier0_bw_bytes_per_s_per_sip": 150000000000000.0,
+        "memory_access_latency_ns": {
+          "tier0": 5.0
+        },
+        "memory_energy_pj_per_byte": {
+          "tier0": 1.2
+        },
+        "fabric_hop_latency_ns": {
+          "intra_rack": 120.0,
+          "inter_rack": 1500.0
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 5.0,
+          "inter_rack": 16.0
+        },
+        "rack_tdp_w": 154000.0,
+        "inter_rack_fabric_bw_bytes_per_s_per_sip": 50000000000.0
+      },
+      "openai-zhbm-lpddr-rack72": {
+        "sip_count": 72,
+        "system_tdp_w": 158000.0,
+        "rack_idle_power_w": 48000.0,
+        "fp8_dense_flops": 1.1200000000000014e+18,
+        "tier0_capacity_bytes_per_sip": 16000000000.0,
+        "tier0_bw_bytes_per_s_per_sip": 62500000000000.0,
+        "memory_access_latency_ns": {
+          "tier0": 90.0,
+          "tier1": 130.0
+        },
+        "memory_energy_pj_per_byte": {
+          "tier0": 8.5,
+          "tier1": 16.0
+        },
+        "fabric_hop_latency_ns": {
+          "intra_rack": 500.0
+        },
+        "fabric_energy_pj_per_byte": {
+          "intra_rack": 10.0
+        },
+        "tier1_capacity_bytes_per_sip": 32610000000.0,
+        "tier1_bw_bytes_per_s_per_sip": 1200000000000.0
+      }
+    },
+    "insights": {
+      "zhbm_lpddr_split": {
+        "tier0_capacity_bytes_per_rack": 1152000000000.0,
+        "by_tier_placement": {
+          "tier0_weights_tier1_kv": {
+            "max_decode_batch": 64,
+            "records": 48,
+            "max_tok_per_s_per_user": {
+              "combined": 951.6402235378739
+            }
+          },
+          "tier0_only": {
+            "max_decode_batch": 4,
+            "best_tok_per_w": {
+              "combined": {
+                "y": 0.15207718490543662
+              }
+            },
+            "records": 12,
+            "max_tok_per_s_per_user": {
+              "combined": 1106.1459743751793
+            }
+          }
+        },
+        "tier0_only_spill_threshold_by_parallel": [
+          {
+            "max_decode_batch_in_tier0": 1,
+            "tp": 8,
+            "dp": 4,
+            "pp": 2,
+            "weights_bytes_per_rank": 15575588328.157166,
+            "decode_kv_bytes_per_sequence_per_rank": 367122918.75
+          },
+          {
+            "max_decode_batch_in_tier0": 3,
+            "tp": 16,
+            "dp": 2,
+            "pp": 2,
+            "weights_bytes_per_rank": 14790098498.157166,
+            "decode_kv_bytes_per_sequence_per_rank": 367122918.75
+          },
+          {
+            "max_decode_batch_in_tier0": 9,
+            "tp": 8,
+            "dp": 2,
+            "pp": 4,
+            "weights_bytes_per_rank": 14325927668.078583,
+            "decode_kv_bytes_per_sequence_per_rank": 183561459.375
+          }
+        ]
+      },
+      "scale_up_fabric": {
+        "by_hw": {
+          "aws-zhbm-4x3-rack72": {
+            "intra_rack_fabric_bw_bytes_per_s_per_rack": 130000000000000.2,
+            "max_decode_speed": {
+              "fabric_hops": {
+                "intra_rack": 732.0
+              },
+              "fabric_latency_s": {
+                "intra_rack": 0.00035136000000000005
+              },
+              "fabric_s": 0.00035708122190769234,
+              "memory_bound_s": 0.000282043386086096,
+              "stage_s": 0.0006391246079937884,
+              "fabric_share_of_stage": 0.5587036040257783
+            }
+          },
+          "nvidia-zhbm-2x2-1h-rack256": {
+            "intra_rack_fabric_bw_bytes_per_s_per_rack": 12800000000000.0,
+            "max_decode_speed": {
+              "fabric_share_of_stage": 0.8239363994836415,
+              "fabric_hops": {
+                "intra_rack": 675.0
+              },
+              "fabric_latency_s": {
+                "intra_rack": 0.0012150000000000002
+              },
+              "fabric_s": 0.0012684494400000002,
+              "memory_bound_s": 0.0002710497747390668,
+              "stage_s": 0.001539499214739067
+            }
+          },
+          "vr200-hbm4-nvl72": {
+            "max_decode_speed": {
+              "fabric_hops": {
+                "intra_rack": 1724.0
+              },
+              "fabric_latency_s": {
+                "intra_rack": 0.0007758000000000001
+              },
+              "fabric_s": 0.0007780055062153847,
+              "memory_bound_s": 0.0005614157099621473,
+              "stage_s": 0.001339421216177532,
+              "fabric_share_of_stage": 0.5808520104195998
+            }
+          },
+          "vr200-hbm5-nvl72": {
+            "max_decode_speed": {
+              "fabric_hops": {
+                "intra_rack": 1228.0
+              },
+              "fabric_latency_s": {
+                "intra_rack": 0.0005526
+              },
+              "fabric_s": 0.0005555489250461538,
+              "memory_bound_s": 0.00043896855153880294,
+              "stage_s": 0.0009945174765849567,
+              "fabric_share_of_stage": 0.5586115258163551
+            }
+          },
+          "openai-zhbm-lpddr-rack72": {
+            "max_decode_speed": {
+              "fabric_hops": {
+                "intra_rack": 308.0
+              },
+              "fabric_latency_s": {
+                "intra_rack": 0.00015400000000000003
+              },
+              "fabric_s": 0.00015460537378461542,
+              "memory_bound_s": 5.5169599023532905e-05,
+              "stage_s": 0.00020977497280814833,
+              "fabric_share_of_stage": 0.7370058101545374
+            }
+          },
+          "lpx-sram-10rack-2560lpu": {
+            "max_decode_speed": {
+              "fabric_hops": {
+                "intra_rack": 55.5
+              },
+              "fabric_latency_s": {
+                "intra_rack": 6.660000000000001e-06
+              },
+              "fabric_s": 6.69696588e-06,
+              "memory_bound_s": 2.9681054321609645e-07,
+              "stage_s": 7.028836678273099e-06,
+              "fabric_share_of_stage": 0.9527843918611812
+            },
+            "intra_rack_fabric_bw_bytes_per_s_per_rack": 640000000000000.0
+          }
+        },
+        "max_decode_speed_ratio_nvidia_1h_vs_aws_4x3": 0.20729451196697912,
+        "max_decode_speed_ratio_nvidia_1h_vs_vr200_hbm4": 0.43442963054934924
+      },
+      "lpx_sram": {
+        "tier0_capacity_bytes_per_lpu": 500000000.0,
+        "max_decode_tok_per_s_per_user": 3496.8971648258334,
+        "max_decode_tok_per_s_per_user_best_other": 1564.6401147641602,
+        "decode_speed_ratio_vs_best_other": 2.234953029663901,
+        "aws_zhbm_4x3_over_lpx_tok_per_w_ratio": {
+          "combined": 10.996469258761927,
+          "prefill_only": 3.4801109452345074,
+          "decode_only": 74.1422957250604
+        },
+        "vllm_dp_replicated_min_tier0_demand_bytes_per_lpu": 546651000.0,
+        "vllm_dp_replicated_max_tier0_demand_bytes_per_lpu": 1125520000.0,
+        "vllm_dp_replicated_parallel_layouts": 6,
+        "spatial_layout_at_max_decode_speed": {
+          "tp_spatial": 64,
+          "kv_split": 320,
+          "effective_dp": 1,
+          "chips_per_unit": 2560
+        },
+        "prefill_compute_share_at_best_tok_per_w": 0.6987532700132566,
+        "vllm_dp_replicated_excluded": 84,
+        "compiler_zero_dp_sharded_valid_records": 144,
+        "compiler_zero_dp_sharded_capacity_excluded": 12,
+        "max_combined_tok_per_s_per_user": 2854.656636829352,
+        "max_combined_tok_per_s_per_user_best_other": 1173.261677685266
+      },
+      "hbm5_power_wall": {
+        "best_tok_per_w_ratio_vs_hbm5": {
+          "aws-zhbm-4x3-rack72": {
+            "combined": 1.3661031633329441
+          },
+          "vr200-hbm4-nvl72": {
+            "combined": 1.184637233385639
+          },
+          "openai-zhbm-lpddr-rack72": {
+            "combined": 0.2607775225364062
+          },
+          "nvidia-zhbm-2x2-1h-rack256": {
+            "combined": 0.32264684594416365
+          }
+        },
+        "best_combined_power_shares": {
+          "vr200-hbm4-nvl72": {
+            "rack_idle": 0.412732621732937,
+            "compute_dynamic": 0.4757025350625222,
+            "memory_tier0_dynamic": 0.10832270106469613
+          },
+          "vr200-hbm5-nvl72": {
+            "rack_idle": 0.4846697635078148,
+            "compute_dynamic": 0.40155966877977173,
+            "memory_tier0_dynamic": 0.1110337449548013
+          },
+          "openai-zhbm-lpddr-rack72": {
+            "rack_idle": 0.7539448181653639,
+            "compute_dynamic": 0.18293974759798826,
+            "memory_tier0_dynamic": 0.049831037260714264
+          },
+          "aws-zhbm-4x3-rack72": {
+            "rack_idle": 0.4885795581187462,
+            "compute_dynamic": 0.46270375451109824,
+            "memory_tier0_dynamic": 0.044977905143499954
+          },
+          "nvidia-zhbm-2x2-1h-rack256": {
+            "rack_idle": 0.8248003467790365,
+            "compute_dynamic": 0.13280900375555815,
+            "memory_tier0_dynamic": 0.04044327806613697
+          }
+        },
+        "rack_tdp_ratio_vs_hbm5": {
+          "aws-zhbm-4x3-rack72": 0.511864406779661
+        }
+      },
+      "stack_1h_vs_4x3": {
+        "max_decode_batch_at_pp1": {
+          "nvidia-zhbm-2x2-1h-rack256": 16,
+          "aws-zhbm-4x3-rack72": 64
+        },
+        "min_tp_fitting_at_pp1": {
+          "nvidia-zhbm-2x2-1h-rack256": 2,
+          "aws-zhbm-4x3-rack72": 1
+        },
+        "best_tok_per_w_ratio_nvidia_vs_aws": {
+          "combined": 0.23618043981172507,
+          "decode_only": 0.08214709813600989,
+          "prefill_only": 0.304384392378541
+        },
+        "max_tok_per_s_per_user_ratio_nvidia_vs_aws": {
+          "combined": 0.19343740658790506,
+          "prefill_only": 0.055525482923905044
+        },
+        "max_decode_batch_any_pp": {
+          "nvidia-zhbm-2x2-1h-rack256": 64,
+          "aws-zhbm-4x3-rack72": 64
+        }
+      }
+    },
+    "sla_global": {
+      "combined": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "min_tokens_per_s_per_user": 500.0,
+          "best_tok_per_w": {
+            "x": 589.2852296726109,
+            "y": 2.6193561119727264,
+            "hw_arch_id": "aws-zhbm-4x3-rack72"
+          },
+          "band": ">=500",
+          "architectures": [
+            "aws-zhbm-4x3-rack72",
+            "lpx-sram-10rack-2560lpu",
+            "openai-zhbm-lpddr-rack72",
+            "vr200-hbm4-nvl72",
+            "vr200-hbm5-nvl72"
+          ]
+        },
+        {
+          "min_tokens_per_s_per_user": 1000.0,
+          "best_tok_per_w": {
+            "x": 1113.690042535082,
+            "y": 1.7694641692100077,
+            "hw_arch_id": "aws-zhbm-4x3-rack72"
+          },
+          "band": ">=1000",
+          "architectures": [
+            "aws-zhbm-4x3-rack72",
+            "lpx-sram-10rack-2560lpu",
+            "openai-zhbm-lpddr-rack72"
+          ]
+        },
+        {
+          "min_tokens_per_s_per_user": 2000.0,
+          "best_tok_per_w": {
+            "x": 2668.9350783705145,
+            "y": 0.23850537441847444,
+            "hw_arch_id": "lpx-sram-10rack-2560lpu"
+          },
+          "band": ">=2000",
+          "architectures": [
+            "lpx-sram-10rack-2560lpu"
+          ]
+        }
+      ]
+    },
+    "claim_tier": "analytical_dse",
+    "evidence_boundary": "Uncalibrated forward prediction of the canonical evaluator on declared next-generation twins; no silicon of these systems was measured, and the Stage B errors are not an error band for these predictions (L32).",
+    "model_id": "deepseek-ai/DeepSeek-V4-Pro",
+    "hw_order": [
+      "vr200-hbm4-nvl72",
+      "vr200-hbm5-nvl72",
+      "openai-zhbm-lpddr-rack72",
+      "aws-zhbm-4x3-rack72",
+      "nvidia-zhbm-2x2-1h-rack256",
+      "lpx-sram-10rack-2560lpu"
+    ],
+    "views": [
+      "combined",
+      "prefill_only",
+      "decode_only"
+    ],
+    "enumerations": {
+      "tier_placement": [
+        "tier0_only",
+        "tier0_weights_tier1_kv"
+      ],
+      "sharding_mode": [
+        "vllm_dp_replicated",
+        "compiler_zero_dp_sharded"
+      ]
+    },
+    "points": [
+      {
+        "index": 0,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 393.7250259262709,
+            "y": 0.20123762495230305
+          }
+        }
+      },
+      {
+        "index": 1,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 393.7250259262709,
+            "y": 0.3019666296522948
+          }
+        }
+      },
+      {
+        "index": 2,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 353.4882300351206,
+            "y": 0.6323866650111684
+          }
+        }
+      },
+      {
+        "index": 3,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 353.4882300351206,
+            "y": 0.8151568119348125
+          }
+        }
+      },
+      {
+        "index": 4,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 325.22856221965674,
+            "y": 1.6023262962212437
+          }
+        }
+      },
+      {
+        "index": 5,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 249.3848963297557,
+            "y": 1.7405976272584955
+          }
+        }
+      },
+      {
+        "index": 6,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 249.3848963297557,
+            "y": 2.1120307752044947
+          }
+        }
+      },
+      {
+        "index": 7,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 129.0274866464901,
+            "y": 1.7789764286845293
+          }
+        }
+      },
+      {
+        "index": 8,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 129.0274866464901,
+            "y": 2.2682106887505262
+          }
+        }
+      },
+      {
+        "index": 9,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 322.3068063464688,
+            "y": 0.20126975345588252
+          }
+        }
+      },
+      {
+        "index": 10,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 322.3068063464688,
+            "y": 0.30203897735469837
+          }
+        }
+      },
+      {
+        "index": 11,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 294.83403307465227,
+            "y": 0.6327040498071159
+          }
+        }
+      },
+      {
+        "index": 12,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 294.83403307465227,
+            "y": 0.8156842434008975
+          }
+        }
+      },
+      {
+        "index": 13,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 274.91024328721045,
+            "y": 1.6060524374857807
+          }
+        }
+      },
+      {
+        "index": 14,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 218.69127529236923,
+            "y": 1.744995486548658
+          }
+        }
+      },
+      {
+        "index": 15,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 218.69127529236923,
+            "y": 2.1175303550330917
+          }
+        }
+      },
+      {
+        "index": 16,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 120.29240502090867,
+            "y": 1.783570620655716
+          }
+        }
+      },
+      {
+        "index": 17,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 120.29240502090867,
+            "y": 2.274329139528433
+          }
+        }
+      },
+      {
+        "index": 18,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 653.52339530529,
+            "y": 0.09145815953751515
+          }
+        }
+      },
+      {
+        "index": 19,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 653.52339530529,
+            "y": 0.1468124018799742
+          }
+        }
+      },
+      {
+        "index": 20,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 542.2278171028041,
+            "y": 0.2697952749862567
+          }
+        }
+      },
+      {
+        "index": 21,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 542.2278171028041,
+            "y": 0.3777633616734849
+          }
+        }
+      },
+      {
+        "index": 22,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 445.4684150422311,
+            "y": 0.6951616396734805
+          }
+        }
+      },
+      {
+        "index": 23,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 445.4684150422311,
+            "y": 0.7676885014187843
+          }
+        }
+      },
+      {
+        "index": 24,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 340.53450764347156,
+            "y": 0.9545352631339313
+          }
+        }
+      },
+      {
+        "index": 25,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 340.53450764347156,
+            "y": 1.1095156270238604
+          }
+        }
+      },
+      {
+        "index": 26,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 176.82390261544762,
+            "y": 0.9803351362375949
+          }
+        }
+      },
+      {
+        "index": 27,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 176.82390261544762,
+            "y": 1.249132978123342
+          }
+        }
+      },
+      {
+        "index": 28,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 555.4521820545973,
+            "y": 0.09147298497849916
+          }
+        }
+      },
+      {
+        "index": 29,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 555.4521820545973,
+            "y": 0.14685060781243958
+          }
+        }
+      },
+      {
+        "index": 30,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 472.94491296508323,
+            "y": 0.2699243281571882
+          }
+        }
+      },
+      {
+        "index": 31,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 472.94491296508323,
+            "y": 0.3780164212705297
+          }
+        }
+      },
+      {
+        "index": 32,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 397.61495362824854,
+            "y": 0.6960190708087693
+          }
+        }
+      },
+      {
+        "index": 33,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 397.61495362824854,
+            "y": 0.7715052002672793
+          }
+        }
+      },
+      {
+        "index": 34,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 311.8443618591354,
+            "y": 0.9595819210492506
+          }
+        }
+      },
+      {
+        "index": 35,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 311.8443618591354,
+            "y": 1.115176700355202
+          }
+        }
+      },
+      {
+        "index": 36,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 168.76179060582348,
+            "y": 0.9856590512748431
+          }
+        }
+      },
+      {
+        "index": 37,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 168.76179060582348,
+            "y": 1.2555760793059225
+          }
+        }
+      },
+      {
+        "index": 38,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 710.7233110539794,
+            "y": 0.02376147685395687
+          }
+        }
+      },
+      {
+        "index": 39,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 710.7233110539794,
+            "y": 0.04064135415915753
+          }
+        }
+      },
+      {
+        "index": 40,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 644.4445499118576,
+            "y": 0.0791315851885521
+          }
+        }
+      },
+      {
+        "index": 41,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 644.4445499118576,
+            "y": 0.12000180021654383
+          }
+        }
+      },
+      {
+        "index": 42,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 505.743170988821,
+            "y": 0.20349970302217735
+          }
+        }
+      },
+      {
+        "index": 43,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 505.743170988821,
+            "y": 0.23686867013155077
+          }
+        }
+      },
+      {
+        "index": 44,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 354.12952240731187,
+            "y": 0.3134433149118664
+          }
+        }
+      },
+      {
+        "index": 45,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 354.12952240731187,
+            "y": 0.349204066717446
+          }
+        }
+      },
+      {
+        "index": 46,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 188.70175509626105,
+            "y": 0.3221929214645971
+          }
+        }
+      },
+      {
+        "index": 47,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 188.70175509626105,
+            "y": 0.4081130226025804
+          }
+        }
+      },
+      {
+        "index": 48,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 622.467201451869,
+            "y": 0.02376468915221832
+          }
+        }
+      },
+      {
+        "index": 49,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 622.467201451869,
+            "y": 0.04065075241045223
+          }
+        }
+      },
+      {
+        "index": 50,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 571.0314849135608,
+            "y": 0.07916722255223944
+          }
+        }
+      },
+      {
+        "index": 51,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 571.0314849135608,
+            "y": 0.1200837753985199
+          }
+        }
+      },
+      {
+        "index": 52,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 459.3938912516848,
+            "y": 0.20373555574956453
+          }
+        }
+      },
+      {
+        "index": 53,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 459.3938912516848,
+            "y": 0.23718827333966563
+          }
+        }
+      },
+      {
+        "index": 54,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 330.7623607452291,
+            "y": 0.31637656264809294
+          }
+        }
+      },
+      {
+        "index": 55,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 330.7623607452291,
+            "y": 0.35235365450005507
+          }
+        }
+      },
+      {
+        "index": 56,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 181.85584866507654,
+            "y": 0.3252930248328701
+          }
+        }
+      },
+      {
+        "index": 57,
+        "hw_arch_id": "vr200-hbm4-nvl72",
+        "views": {
+          "combined": {
+            "x": 181.85584866507654,
+            "y": 0.4117452852507548
+          }
+        }
+      },
+      {
+        "index": 58,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 776.882768298041,
+            "y": 0.22474289881881593
+          }
+        }
+      },
+      {
+        "index": 59,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 776.882768298041,
+            "y": 0.31007752464422506
+          }
+        }
+      },
+      {
+        "index": 60,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 719.9615348999016,
+            "y": 0.7051987440848096
+          }
+        }
+      },
+      {
+        "index": 61,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 719.9615348999016,
+            "y": 0.8015929191112209
+          }
+        }
+      },
+      {
+        "index": 62,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 661.0550014323787,
+            "y": 1.2700892257755625
+          }
+        }
+      },
+      {
+        "index": 63,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 661.0550014323787,
+            "y": 1.450969605230779
+          }
+        }
+      },
+      {
+        "index": 64,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 501.79723754920974,
+            "y": 1.375241031566479
+          }
+        }
+      },
+      {
+        "index": 65,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 501.79723754920974,
+            "y": 1.8179793957599781
+          }
+        }
+      },
+      {
+        "index": 66,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 237.3663513606532,
+            "y": 1.4043069861185469
+          }
+        }
+      },
+      {
+        "index": 67,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 237.3663513606532,
+            "y": 1.91438073472529
+          }
+        }
+      },
+      {
+        "index": 68,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 563.7841853170304,
+            "y": 0.22479156078665039
+          }
+        }
+      },
+      {
+        "index": 69,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 563.7841853170304,
+            "y": 0.31017016367314093
+          }
+        }
+      },
+      {
+        "index": 70,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 533.1922976670305,
+            "y": 0.7056780820690576
+          }
+        }
+      },
+      {
+        "index": 71,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 533.1922976670305,
+            "y": 0.8031012881348495
+          }
+        }
+      },
+      {
+        "index": 72,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 500.183492924368,
+            "y": 1.2731342066541187
+          }
+        }
+      },
+      {
+        "index": 73,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 500.183492924368,
+            "y": 1.4530003143053176
+          }
+        }
+      },
+      {
+        "index": 74,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 403.3283193508277,
+            "y": 1.3788117857966058
+          }
+        }
+      },
+      {
+        "index": 75,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 403.3283193508277,
+            "y": 1.823000884553303
+          }
+        }
+      },
+      {
+        "index": 76,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 212.79176812877552,
+            "y": 1.4080304767242007
+          }
+        }
+      },
+      {
+        "index": 77,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 212.79176812877552,
+            "y": 1.9198528253484863
+          }
+        }
+      },
+      {
+        "index": 78,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 934.7410848765065,
+            "y": 0.07829187931406602
+          }
+        }
+      },
+      {
+        "index": 79,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 934.7410848765065,
+            "y": 0.12445634334239902
+          }
+        }
+      },
+      {
+        "index": 80,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 852.0631053689069,
+            "y": 0.2506062558916905
+          }
+        }
+      },
+      {
+        "index": 81,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 852.0631053689069,
+            "y": 0.33403529966449336
+          }
+        }
+      },
+      {
+        "index": 82,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 756.0715443562804,
+            "y": 0.6792955153551117
+          }
+        }
+      },
+      {
+        "index": 83,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 611.4926040206229,
+            "y": 0.7626506709707989
+          }
+        }
+      },
+      {
+        "index": 84,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 611.4926040206229,
+            "y": 0.9634706642289538
+          }
+        }
+      },
+      {
+        "index": 85,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 347.4090330675093,
+            "y": 0.782633454091088
+          }
+        }
+      },
+      {
+        "index": 86,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 347.4090330675093,
+            "y": 1.0528809829166699
+          }
+        }
+      },
+      {
+        "index": 87,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 772.9931221345712,
+            "y": 0.07830507159241365
+          }
+        }
+      },
+      {
+        "index": 88,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 772.9931221345712,
+            "y": 0.12448968318887327
+          }
+        }
+      },
+      {
+        "index": 89,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 715.5739515292471,
+            "y": 0.2507414728859705
+          }
+        }
+      },
+      {
+        "index": 90,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 715.5739515292471,
+            "y": 0.33427557556096943
+          }
+        }
+      },
+      {
+        "index": 91,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 646.628192243674,
+            "y": 0.680289926503732
+          }
+        }
+      },
+      {
+        "index": 92,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 537.8656437093979,
+            "y": 0.7671505345663046
+          }
+        }
+      },
+      {
+        "index": 93,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 537.8656437093979,
+            "y": 0.968926920047894
+          }
+        }
+      },
+      {
+        "index": 94,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 322.34055792684455,
+            "y": 0.7873729483150269
+          }
+        }
+      },
+      {
+        "index": 95,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 322.34055792684455,
+            "y": 1.058986036336776
+          }
+        }
+      },
+      {
+        "index": 96,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 854.7910479177673,
+            "y": 0.01709867825947458
+          }
+        }
+      },
+      {
+        "index": 97,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 854.7910479177673,
+            "y": 0.029532278209163786
+          }
+        }
+      },
+      {
+        "index": 98,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 820.0388516581218,
+            "y": 0.06098846644394089
+          }
+        }
+      },
+      {
+        "index": 99,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 820.0388516581218,
+            "y": 0.09361649358983946
+          }
+        }
+      },
+      {
+        "index": 100,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 729.8820494394461,
+            "y": 0.17770456373548174
+          }
+        }
+      },
+      {
+        "index": 101,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 729.8820494394461,
+            "y": 0.20180999739067634
+          }
+        }
+      },
+      {
+        "index": 102,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 586.0358294539316,
+            "y": 0.2544104952722145
+          }
+        }
+      },
+      {
+        "index": 103,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 586.0358294539316,
+            "y": 0.30497104217599513
+          }
+        }
+      },
+      {
+        "index": 104,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 361.1820589431944,
+            "y": 0.26140709117628036
+          }
+        }
+      },
+      {
+        "index": 105,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 361.1820589431944,
+            "y": 0.3511275998287978
+          }
+        }
+      },
+      {
+        "index": 106,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 753.732221034319,
+            "y": 0.01710069805571545
+          }
+        }
+      },
+      {
+        "index": 107,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 753.732221034319,
+            "y": 0.02953830399492955
+          }
+        }
+      },
+      {
+        "index": 108,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 726.5810232020941,
+            "y": 0.06101417097044247
+          }
+        }
+      },
+      {
+        "index": 109,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 726.5810232020941,
+            "y": 0.09367707185866651
+          }
+        }
+      },
+      {
+        "index": 110,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 654.9050233250015,
+            "y": 0.17792296833344579
+          }
+        }
+      },
+      {
+        "index": 111,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 654.9050233250015,
+            "y": 0.2020917204385905
+          }
+        }
+      },
+      {
+        "index": 112,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 536.7009845600428,
+            "y": 0.2570529161850481
+          }
+        }
+      },
+      {
+        "index": 113,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 536.7009845600428,
+            "y": 0.3079795789024395
+          }
+        }
+      },
+      {
+        "index": 114,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 341.81707551400183,
+            "y": 0.26419764722276706
+          }
+        }
+      },
+      {
+        "index": 115,
+        "hw_arch_id": "vr200-hbm5-nvl72",
+        "views": {
+          "combined": {
+            "x": 341.81707551400183,
+            "y": 0.35459440241766016
+          }
+        }
+      },
+      {
+        "index": 116,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1037.4375186342063,
+            "y": 0.0444198208513282
+          }
+        }
+      },
+      {
+        "index": 117,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1037.4375186342063,
+            "y": 0.07933783024142484
+          }
+        }
+      },
+      {
+        "index": 118,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 900.340461268589,
+            "y": 0.03839437151907631
+          }
+        }
+      },
+      {
+        "index": 119,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 900.340461268589,
+            "y": 0.06885774617756392
+          }
+        }
+      },
+      {
+        "index": 120,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 783.0478806386689,
+            "y": 0.12496053208914418
+          }
+        }
+      },
+      {
+        "index": 121,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 783.0478806386689,
+            "y": 0.20487275379058537
+          }
+        }
+      },
+      {
+        "index": 122,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 444.78353515086997,
+            "y": 0.2601993440130613
+          }
+        }
+      },
+      {
+        "index": 123,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 444.78353515086997,
+            "y": 0.3825441745430487
+          }
+        }
+      },
+      {
+        "index": 124,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 170.27933323727885,
+            "y": 0.37437695181626446
+          }
+        }
+      },
+      {
+        "index": 125,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 170.27933323727885,
+            "y": 0.49819500673894473
+          }
+        }
+      },
+      {
+        "index": 126,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 852.4264796328226,
+            "y": 0.038395934930147806
+          }
+        }
+      },
+      {
+        "index": 127,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 852.4264796328226,
+            "y": 0.06886277490035458
+          }
+        }
+      },
+      {
+        "index": 128,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 746.5517519219834,
+            "y": 0.12497709450415871
+          }
+        }
+      },
+      {
+        "index": 129,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 746.5517519219834,
+            "y": 0.20491727666078607
+          }
+        }
+      },
+      {
+        "index": 130,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 432.7664039363866,
+            "y": 0.26027116520805965
+          }
+        }
+      },
+      {
+        "index": 131,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 432.7664039363866,
+            "y": 0.38269943461625844
+          }
+        }
+      },
+      {
+        "index": 132,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 168.48819142680944,
+            "y": 0.3745256518426749
+          }
+        }
+      },
+      {
+        "index": 133,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 168.48819142680944,
+            "y": 0.500654463428898
+          }
+        }
+      },
+      {
+        "index": 134,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 956.7738320706422,
+            "y": 0.020461477228016525
+          }
+        }
+      },
+      {
+        "index": 135,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 956.7738320706422,
+            "y": 0.037113501615031734
+          }
+        }
+      },
+      {
+        "index": 136,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 838.9349083655362,
+            "y": 0.017876455365347915
+          }
+        }
+      },
+      {
+        "index": 137,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 838.9349083655362,
+            "y": 0.032510658468414576
+          }
+        }
+      },
+      {
+        "index": 138,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 742.4329306431912,
+            "y": 0.06020825292455674
+          }
+        }
+      },
+      {
+        "index": 139,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 742.4329306431912,
+            "y": 0.10174609056890294
+          }
+        }
+      },
+      {
+        "index": 140,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 440.72441366458065,
+            "y": 0.13263390154534582
+          }
+        }
+      },
+      {
+        "index": 141,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 440.72441366458065,
+            "y": 0.19804996377819273
+          }
+        }
+      },
+      {
+        "index": 142,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 170.59306470937508,
+            "y": 0.1932243788501693
+          }
+        }
+      },
+      {
+        "index": 143,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 170.59306470937508,
+            "y": 0.268550228766739
+          }
+        }
+      },
+      {
+        "index": 144,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 802.2460540055773,
+            "y": 0.01787710242055977
+          }
+        }
+      },
+      {
+        "index": 145,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 802.2460540055773,
+            "y": 0.03251279861205153
+          }
+        }
+      },
+      {
+        "index": 146,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 713.5539195169785,
+            "y": 0.06021559346099509
+          }
+        }
+      },
+      {
+        "index": 147,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 713.5539195169785,
+            "y": 0.10176705522494088
+          }
+        }
+      },
+      {
+        "index": 148,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 430.38438111112816,
+            "y": 0.13266952930679887
+          }
+        }
+      },
+      {
+        "index": 149,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 430.38438111112816,
+            "y": 0.19812941242808277
+          }
+        }
+      },
+      {
+        "index": 150,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 169.02125133698888,
+            "y": 0.19330000231676228
+          }
+        }
+      },
+      {
+        "index": 151,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 169.02125133698888,
+            "y": 0.2686963287148721
+          }
+        }
+      },
+      {
+        "index": 152,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.02422971679103808
+          }
+        }
+      },
+      {
+        "index": 153,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.04439163200260824
+          }
+        }
+      },
+      {
+        "index": 154,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.09097967374311491
+          }
+        }
+      },
+      {
+        "index": 155,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.15207718490543662
+          }
+        }
+      },
+      {
+        "index": 156,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.02422971679103808
+          }
+        }
+      },
+      {
+        "index": 157,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.04439163200260824
+          }
+        }
+      },
+      {
+        "index": 158,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.09097967374311491
+          }
+        }
+      },
+      {
+        "index": 159,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 1106.1459743751793,
+            "y": 0.15207718490543662
+          }
+        }
+      },
+      {
+        "index": 160,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.020692149436838326
+          }
+        }
+      },
+      {
+        "index": 161,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.038170110095446845
+          }
+        }
+      },
+      {
+        "index": 162,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.07835119637954728
+          }
+        }
+      },
+      {
+        "index": 163,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.13343584657800184
+          }
+        }
+      },
+      {
+        "index": 164,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 644.7428175978766,
+            "y": 0.19631357010066497
+          }
+        }
+      },
+      {
+        "index": 165,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 644.7428175978766,
+            "y": 0.30228075043385505
+          }
+        }
+      },
+      {
+        "index": 166,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 286.26424297801697,
+            "y": 0.320800348823749
+          }
+        }
+      },
+      {
+        "index": 167,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 286.26424297801697,
+            "y": 0.44255355945361763
+          }
+        }
+      },
+      {
+        "index": 168,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.020692149436838326
+          }
+        }
+      },
+      {
+        "index": 169,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.038170110095446845
+          }
+        }
+      },
+      {
+        "index": 170,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.07835119637954728
+          }
+        }
+      },
+      {
+        "index": 171,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 951.6402235378739,
+            "y": 0.13343584657800184
+          }
+        }
+      },
+      {
+        "index": 172,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 644.7428175978766,
+            "y": 0.19631357010066497
+          }
+        }
+      },
+      {
+        "index": 173,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 644.7428175978766,
+            "y": 0.30228075043385505
+          }
+        }
+      },
+      {
+        "index": 174,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 286.26424297801697,
+            "y": 0.320800348823749
+          }
+        }
+      },
+      {
+        "index": 175,
+        "hw_arch_id": "openai-zhbm-lpddr-rack72",
+        "views": {
+          "combined": {
+            "x": 286.26424297801697,
+            "y": 0.44255355945361763
+          }
+        }
+      },
+      {
+        "index": 176,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1173.261677685266,
+            "y": 0.7074032324412015
+          }
+        }
+      },
+      {
+        "index": 177,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1173.261677685266,
+            "y": 0.9136303988421435
+          }
+        }
+      },
+      {
+        "index": 178,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1113.690042535082,
+            "y": 1.7082921654849816
+          }
+        }
+      },
+      {
+        "index": 179,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1113.690042535082,
+            "y": 1.7694641692100077
+          }
+        }
+      },
+      {
+        "index": 180,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 986.2698116310405,
+            "y": 1.889686666083685
+          }
+        }
+      },
+      {
+        "index": 181,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 986.2698116310405,
+            "y": 2.4434155982570513
+          }
+        }
+      },
+      {
+        "index": 182,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 589.2852296726109,
+            "y": 1.9416596505504546
+          }
+        }
+      },
+      {
+        "index": 183,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 589.2852296726109,
+            "y": 2.6193561119727264
+          }
+        }
+      },
+      {
+        "index": 184,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 670.8145861560037,
+            "y": 0.7075166651935872
+          }
+        }
+      },
+      {
+        "index": 185,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 670.8145861560037,
+            "y": 0.9142172031398528
+          }
+        }
+      },
+      {
+        "index": 186,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 650.9077501512055,
+            "y": 1.7102695013994564
+          }
+        }
+      },
+      {
+        "index": 187,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 650.9077501512055,
+            "y": 1.7701740615692945
+          }
+        }
+      },
+      {
+        "index": 188,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 605.2091165389916,
+            "y": 1.8921065199228526
+          }
+        }
+      },
+      {
+        "index": 189,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 605.2091165389916,
+            "y": 2.4464521692566787
+          }
+        }
+      },
+      {
+        "index": 190,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 428.19745252662466,
+            "y": 1.9442145337190464
+          }
+        }
+      },
+      {
+        "index": 191,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 428.19745252662466,
+            "y": 2.6227170178422576
+          }
+        }
+      },
+      {
+        "index": 192,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1169.0629908839164,
+            "y": 0.19117468687367906
+          }
+        }
+      },
+      {
+        "index": 193,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1169.0629908839164,
+            "y": 0.30070476230955656
+          }
+        }
+      },
+      {
+        "index": 194,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1116.5120353801751,
+            "y": 0.6098410928143353
+          }
+        }
+      },
+      {
+        "index": 195,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1116.5120353801751,
+            "y": 0.7468933826883345
+          }
+        }
+      },
+      {
+        "index": 196,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1021.6845614955902,
+            "y": 1.102473508673811
+          }
+        }
+      },
+      {
+        "index": 197,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 1021.6845614955902,
+            "y": 1.2288270203019418
+          }
+        }
+      },
+      {
+        "index": 198,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 801.5939062765815,
+            "y": 1.1415398325443482
+          }
+        }
+      },
+      {
+        "index": 199,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 801.5939062765815,
+            "y": 1.5011435953308774
+          }
+        }
+      },
+      {
+        "index": 200,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 882.4044856777203,
+            "y": 0.19119319349258135
+          }
+        }
+      },
+      {
+        "index": 201,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 882.4044856777203,
+            "y": 0.3007505523478604
+          }
+        }
+      },
+      {
+        "index": 202,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 852.1316099003734,
+            "y": 0.6100294541479743
+          }
+        }
+      },
+      {
+        "index": 203,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 852.1316099003734,
+            "y": 0.7471759394841722
+          }
+        }
+      },
+      {
+        "index": 204,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 795.76214731119,
+            "y": 1.1066048700306395
+          }
+        }
+      },
+      {
+        "index": 205,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 795.76214731119,
+            "y": 1.2332313826935768
+          }
+        }
+      },
+      {
+        "index": 206,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 655.567599729003,
+            "y": 1.145969760580723
+          }
+        }
+      },
+      {
+        "index": 207,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 655.567599729003,
+            "y": 1.506358834814942
+          }
+        }
+      },
+      {
+        "index": 208,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 970.7788985735592,
+            "y": 0.0363744057250276
+          }
+        }
+      },
+      {
+        "index": 209,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 970.7788985735592,
+            "y": 0.06295151519766244
+          }
+        }
+      },
+      {
+        "index": 210,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 951.0974246990249,
+            "y": 0.1305528721172166
+          }
+        }
+      },
+      {
+        "index": 211,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 951.0974246990249,
+            "y": 0.19114245304267133
+          }
+        }
+      },
+      {
+        "index": 212,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 885.7275958969715,
+            "y": 0.37524556792536407
+          }
+        }
+      },
+      {
+        "index": 213,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 737.8949382799381,
+            "y": 0.39999211328320344
+          }
+        }
+      },
+      {
+        "index": 214,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 737.8949382799381,
+            "y": 0.5170347702272148
+          }
+        }
+      },
+      {
+        "index": 215,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 822.2914564650251,
+            "y": 0.03637655632551625
+          }
+        }
+      },
+      {
+        "index": 216,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 822.2914564650251,
+            "y": 0.06295795687643192
+          }
+        }
+      },
+      {
+        "index": 217,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 808.1264305415351,
+            "y": 0.13058058025094677
+          }
+        }
+      },
+      {
+        "index": 218,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 808.1264305415351,
+            "y": 0.19284115969161567
+          }
+        }
+      },
+      {
+        "index": 219,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 760.4398331686398,
+            "y": 0.3754745694373198
+          }
+        }
+      },
+      {
+        "index": 220,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 648.8367976299724,
+            "y": 0.4031217729909629
+          }
+        }
+      },
+      {
+        "index": 221,
+        "hw_arch_id": "aws-zhbm-4x3-rack72",
+        "views": {
+          "combined": {
+            "x": 648.8367976299724,
+            "y": 0.5206639540420955
+          }
+        }
+      },
+      {
+        "index": 222,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 193.59619367334622,
+            "y": 0.3229606305214099
+          }
+        }
+      },
+      {
+        "index": 223,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 193.59619367334622,
+            "y": 0.3766157987037501
+          }
+        }
+      },
+      {
+        "index": 224,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 177.479289555272,
+            "y": 0.4854771945092608
+          }
+        }
+      },
+      {
+        "index": 225,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 177.479289555272,
+            "y": 0.618957428377367
+          }
+        }
+      },
+      {
+        "index": 226,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 88.01729350121921,
+            "y": 0.3229767923450069
+          }
+        }
+      },
+      {
+        "index": 227,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 88.01729350121921,
+            "y": 0.3768954825478954
+          }
+        }
+      },
+      {
+        "index": 228,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 84.52747352140327,
+            "y": 0.48585630826246046
+          }
+        }
+      },
+      {
+        "index": 229,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 84.52747352140327,
+            "y": 0.6194344587756804
+          }
+        }
+      },
+      {
+        "index": 230,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 208.1386338568394,
+            "y": 0.07721340811896403
+          }
+        }
+      },
+      {
+        "index": 231,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 208.1386338568394,
+            "y": 0.10746821673020228
+          }
+        }
+      },
+      {
+        "index": 232,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 194.50180414575357,
+            "y": 0.2028187915346662
+          }
+        }
+      },
+      {
+        "index": 233,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 194.50180414575357,
+            "y": 0.22466668510997437
+          }
+        }
+      },
+      {
+        "index": 234,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 158.00529150746104,
+            "y": 0.20571645893416962
+          }
+        }
+      },
+      {
+        "index": 235,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 158.00529150746104,
+            "y": 0.31004636622056064
+          }
+        }
+      },
+      {
+        "index": 236,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 116.25428655653826,
+            "y": 0.07721519283867294
+          }
+        }
+      },
+      {
+        "index": 237,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 116.25428655653826,
+            "y": 0.10747167412197046
+          }
+        }
+      },
+      {
+        "index": 238,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 111.87329429933321,
+            "y": 0.20316611144255495
+          }
+        }
+      },
+      {
+        "index": 239,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 111.87329429933321,
+            "y": 0.2246817956887986
+          }
+        }
+      },
+      {
+        "index": 240,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 98.75328665896643,
+            "y": 0.20607378278150096
+          }
+        }
+      },
+      {
+        "index": 241,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 98.75328665896643,
+            "y": 0.3105644328285095
+          }
+        }
+      },
+      {
+        "index": 242,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 198.81678110750957,
+            "y": 0.03564433915228678
+          }
+        }
+      },
+      {
+        "index": 243,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 198.81678110750957,
+            "y": 0.05229104741159185
+          }
+        }
+      },
+      {
+        "index": 244,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 187.50755265029937,
+            "y": 0.11463316014172402
+          }
+        }
+      },
+      {
+        "index": 245,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 155.56346103748788,
+            "y": 0.11594857566087986
+          }
+        }
+      },
+      {
+        "index": 246,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 155.56346103748788,
+            "y": 0.16585945797253068
+          }
+        }
+      },
+      {
+        "index": 247,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 118.81474869040186,
+            "y": 0.0356449562335871
+          }
+        }
+      },
+      {
+        "index": 248,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 118.81474869040186,
+            "y": 0.05229237547693874
+          }
+        }
+      },
+      {
+        "index": 249,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 114.68119358375532,
+            "y": 0.11488384364159866
+          }
+        }
+      },
+      {
+        "index": 250,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 101.88537084257482,
+            "y": 0.11620505179199869
+          }
+        }
+      },
+      {
+        "index": 251,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 101.88537084257482,
+            "y": 0.16621376354409437
+          }
+        }
+      },
+      {
+        "index": 252,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 215.94863835663244,
+            "y": 0.08924700942377656
+          }
+        }
+      },
+      {
+        "index": 253,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 215.94863835663244,
+            "y": 0.1381149908613638
+          }
+        }
+      },
+      {
+        "index": 254,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 207.77398078955952,
+            "y": 0.3036218804850825
+          }
+        }
+      },
+      {
+        "index": 255,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 178.27709585524184,
+            "y": 0.3301361399202251
+          }
+        }
+      },
+      {
+        "index": 256,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 178.27709585524184,
+            "y": 0.4663016007655476
+          }
+        }
+      },
+      {
+        "index": 257,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 161.92214020822504,
+            "y": 0.08924851956614839
+          }
+        }
+      },
+      {
+        "index": 258,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 161.92214020822504,
+            "y": 0.13822033116614071
+          }
+        }
+      },
+      {
+        "index": 259,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 157.2821858309753,
+            "y": 0.30363935939452696
+          }
+        }
+      },
+      {
+        "index": 260,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 139.77563988605945,
+            "y": 0.33038929466402006
+          }
+        }
+      },
+      {
+        "index": 261,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 139.77563988605945,
+            "y": 0.46665204701575697
+          }
+        }
+      },
+      {
+        "index": 262,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.022769445647218767
+          }
+        }
+      },
+      {
+        "index": 263,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.03927718430194643
+          }
+        }
+      },
+      {
+        "index": 264,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.08608629912723492
+          }
+        }
+      },
+      {
+        "index": 265,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.11794154861436791
+          }
+        }
+      },
+      {
+        "index": 266,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 206.08989494456188,
+            "y": 0.2005349259622556
+          }
+        }
+      },
+      {
+        "index": 267,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 206.08989494456188,
+            "y": 0.22368038547773864
+          }
+        }
+      },
+      {
+        "index": 268,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 159.00428839681206,
+            "y": 0.2038871683420746
+          }
+        }
+      },
+      {
+        "index": 269,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 159.00428839681206,
+            "y": 0.3058398077356137
+          }
+        }
+      },
+      {
+        "index": 270,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.022769445647218767
+          }
+        }
+      },
+      {
+        "index": 271,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.03927718430194643
+          }
+        }
+      },
+      {
+        "index": 272,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.08608629912723492
+          }
+        }
+      },
+      {
+        "index": 273,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 226.95269618041243,
+            "y": 0.11794154861436791
+          }
+        }
+      },
+      {
+        "index": 274,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 206.08989494456188,
+            "y": 0.2005349259622556
+          }
+        }
+      },
+      {
+        "index": 275,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 206.08989494456188,
+            "y": 0.22368038547773864
+          }
+        }
+      },
+      {
+        "index": 276,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 159.00428839681206,
+            "y": 0.2038871683420746
+          }
+        }
+      },
+      {
+        "index": 277,
+        "hw_arch_id": "nvidia-zhbm-2x2-1h-rack256",
+        "views": {
+          "combined": {
+            "x": 159.00428839681206,
+            "y": 0.3058398077356137
+          }
+        }
+      },
+      {
+        "index": 278,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.002532767135823284
+          }
+        }
+      },
+      {
+        "index": 279,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.004779294122277277
+          }
+        }
+      },
+      {
+        "index": 280,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.005059791643971088
+          }
+        }
+      },
+      {
+        "index": 281,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.009468324963688839
+          }
+        }
+      },
+      {
+        "index": 282,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.010096690723222017
+          }
+        }
+      },
+      {
+        "index": 283,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.018568956028757282
+          }
+        }
+      },
+      {
+        "index": 284,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.020102429840422334
+          }
+        }
+      },
+      {
+        "index": 285,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.03592547859043005
+          }
+        }
+      },
+      {
+        "index": 286,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2431.1083891803173,
+            "y": 0.03966671026920349
+          }
+        }
+      },
+      {
+        "index": 287,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2431.1083891803173,
+            "y": 0.06719612657327137
+          }
+        }
+      },
+      {
+        "index": 288,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2406.1082533053727,
+            "y": 0.07726766360373079
+          }
+        }
+      },
+      {
+        "index": 289,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2406.1082533053727,
+            "y": 0.12132645025342566
+          }
+        }
+      },
+      {
+        "index": 290,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2369.3461233077287,
+            "y": 0.14751251230675935
+          }
+        }
+      },
+      {
+        "index": 291,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2369.3461233077287,
+            "y": 0.19281608000708
+          }
+        }
+      },
+      {
+        "index": 292,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.002532767135823284
+          }
+        }
+      },
+      {
+        "index": 293,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.004779294122277277
+          }
+        }
+      },
+      {
+        "index": 294,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.005059791643971088
+          }
+        }
+      },
+      {
+        "index": 295,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.009468324963688839
+          }
+        }
+      },
+      {
+        "index": 296,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.010096690723222017
+          }
+        }
+      },
+      {
+        "index": 297,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.018568956028757282
+          }
+        }
+      },
+      {
+        "index": 298,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.020102429840422334
+          }
+        }
+      },
+      {
+        "index": 299,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2443.834468217435,
+            "y": 0.03592547859043005
+          }
+        }
+      },
+      {
+        "index": 300,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2431.1083891803173,
+            "y": 0.03966671026920349
+          }
+        }
+      },
+      {
+        "index": 301,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2431.1083891803173,
+            "y": 0.06719612657327137
+          }
+        }
+      },
+      {
+        "index": 302,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2406.1082533053727,
+            "y": 0.07726766360373079
+          }
+        }
+      },
+      {
+        "index": 303,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2406.1082533053727,
+            "y": 0.12132645025342566
+          }
+        }
+      },
+      {
+        "index": 304,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2369.3461233077287,
+            "y": 0.14751251230675935
+          }
+        }
+      },
+      {
+        "index": 305,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2369.3461233077287,
+            "y": 0.19281608000708
+          }
+        }
+      },
+      {
+        "index": 306,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.0025249731729243357
+          }
+        }
+      },
+      {
+        "index": 307,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.00474575167565815
+          }
+        }
+      },
+      {
+        "index": 308,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.0050413515179548824
+          }
+        }
+      },
+      {
+        "index": 309,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.00938284277850618
+          }
+        }
+      },
+      {
+        "index": 310,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.010048498665918571
+          }
+        }
+      },
+      {
+        "index": 311,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.01831867435015511
+          }
+        }
+      },
+      {
+        "index": 312,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.019961562879409443
+          }
+        }
+      },
+      {
+        "index": 313,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.035119071432606584
+          }
+        }
+      },
+      {
+        "index": 314,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2385.793630555065,
+            "y": 0.03919430162540538
+          }
+        }
+      },
+      {
+        "index": 315,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2385.793630555065,
+            "y": 0.06425433839038379
+          }
+        }
+      },
+      {
+        "index": 316,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2357.064245380893,
+            "y": 0.07562988905993015
+          }
+        }
+      },
+      {
+        "index": 317,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2357.064245380893,
+            "y": 0.1108550441631833
+          }
+        }
+      },
+      {
+        "index": 318,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.0025249731729243357
+          }
+        }
+      },
+      {
+        "index": 319,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.00474575167565815
+          }
+        }
+      },
+      {
+        "index": 320,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.0050413515179548824
+          }
+        }
+      },
+      {
+        "index": 321,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.00938284277850618
+          }
+        }
+      },
+      {
+        "index": 322,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.010048498665918571
+          }
+        }
+      },
+      {
+        "index": 323,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.01831867435015511
+          }
+        }
+      },
+      {
+        "index": 324,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.019961562879409443
+          }
+        }
+      },
+      {
+        "index": 325,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2400.45167549877,
+            "y": 0.035119071432606584
+          }
+        }
+      },
+      {
+        "index": 326,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2385.793630555065,
+            "y": 0.03919430162540538
+          }
+        }
+      },
+      {
+        "index": 327,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2385.793630555065,
+            "y": 0.06425433839038379
+          }
+        }
+      },
+      {
+        "index": 328,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2357.064245380893,
+            "y": 0.07562988905993015
+          }
+        }
+      },
+      {
+        "index": 329,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2357.064245380893,
+            "y": 0.1108550441631833
+          }
+        }
+      },
+      {
+        "index": 330,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.002962260407103587
+          }
+        }
+      },
+      {
+        "index": 331,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.00558887830009688
+          }
+        }
+      },
+      {
+        "index": 332,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.005916776351274029
+          }
+        }
+      },
+      {
+        "index": 333,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.011111828573418393
+          }
+        }
+      },
+      {
+        "index": 334,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.011802696015679678
+          }
+        }
+      },
+      {
+        "index": 335,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.02182174718347064
+          }
+        }
+      },
+      {
+        "index": 336,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.0234829258022484
+          }
+        }
+      },
+      {
+        "index": 337,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.04233680805284147
+          }
+        }
+      },
+      {
+        "index": 338,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.04648353273747258
+          }
+        }
+      },
+      {
+        "index": 339,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.08011210754396382
+          }
+        }
+      },
+      {
+        "index": 340,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2712.5802208336772,
+            "y": 0.09051099010807069
+          }
+        }
+      },
+      {
+        "index": 341,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2712.5802208336772,
+            "y": 0.14161839021695619
+          }
+        }
+      },
+      {
+        "index": 342,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2668.9350783705145,
+            "y": 0.1719090952010127
+          }
+        }
+      },
+      {
+        "index": 343,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2668.9350783705145,
+            "y": 0.23850537441847444
+          }
+        }
+      },
+      {
+        "index": 344,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.002962260407103587
+          }
+        }
+      },
+      {
+        "index": 345,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.00558887830009688
+          }
+        }
+      },
+      {
+        "index": 346,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.005916776351274029
+          }
+        }
+      },
+      {
+        "index": 347,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.011111828573418393
+          }
+        }
+      },
+      {
+        "index": 348,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.011802696015679678
+          }
+        }
+      },
+      {
+        "index": 349,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.02182174718347064
+          }
+        }
+      },
+      {
+        "index": 350,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.0234829258022484
+          }
+        }
+      },
+      {
+        "index": 351,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.04233680805284147
+          }
+        }
+      },
+      {
+        "index": 352,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.04648353273747258
+          }
+        }
+      },
+      {
+        "index": 353,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2734.683188734113,
+            "y": 0.08011210754396382
+          }
+        }
+      },
+      {
+        "index": 354,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2712.5802208336772,
+            "y": 0.09051099010807069
+          }
+        }
+      },
+      {
+        "index": 355,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2712.5802208336772,
+            "y": 0.14161839021695619
+          }
+        }
+      },
+      {
+        "index": 356,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2668.9350783705145,
+            "y": 0.1719090952010127
+          }
+        }
+      },
+      {
+        "index": 357,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2668.9350783705145,
+            "y": 0.23850537441847444
+          }
+        }
+      },
+      {
+        "index": 358,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.002942871782519275
+          }
+        }
+      },
+      {
+        "index": 359,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.005549043389262846
+          }
+        }
+      },
+      {
+        "index": 360,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.005874174501178892
+          }
+        }
+      },
+      {
+        "index": 361,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.010976320690668348
+          }
+        }
+      },
+      {
+        "index": 362,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.011702344561273637
+          }
+        }
+      },
+      {
+        "index": 363,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.021462103879944332
+          }
+        }
+      },
+      {
+        "index": 364,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.023222816302091717
+          }
+        }
+      },
+      {
+        "index": 365,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.04128772840927592
+          }
+        }
+      },
+      {
+        "index": 366,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.04573484131450608
+          }
+        }
+      },
+      {
+        "index": 367,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.07672518329302208
+          }
+        }
+      },
+      {
+        "index": 368,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.002942871782519275
+          }
+        }
+      },
+      {
+        "index": 369,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.005549043389262846
+          }
+        }
+      },
+      {
+        "index": 370,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.005874174501178892
+          }
+        }
+      },
+      {
+        "index": 371,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.010976320690668348
+          }
+        }
+      },
+      {
+        "index": 372,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.011702344561273637
+          }
+        }
+      },
+      {
+        "index": 373,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.021462103879944332
+          }
+        }
+      },
+      {
+        "index": 374,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.023222816302091717
+          }
+        }
+      },
+      {
+        "index": 375,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.04128772840927592
+          }
+        }
+      },
+      {
+        "index": 376,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.04573484131450608
+          }
+        }
+      },
+      {
+        "index": 377,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2627.1406435566155,
+            "y": 0.07672518329302208
+          }
+        }
+      },
+      {
+        "index": 378,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.0033575909455996686
+          }
+        }
+      },
+      {
+        "index": 379,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.006353618696072281
+          }
+        }
+      },
+      {
+        "index": 380,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.006705589028331878
+          }
+        }
+      },
+      {
+        "index": 381,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.012590545200358204
+          }
+        }
+      },
+      {
+        "index": 382,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.013372970581424315
+          }
+        }
+      },
+      {
+        "index": 383,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.024840213935708226
+          }
+        }
+      },
+      {
+        "index": 384,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.026594410065462478
+          }
+        }
+      },
+      {
+        "index": 385,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.048300336602465105
+          }
+        }
+      },
+      {
+        "index": 386,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.052592882441350665
+          }
+        }
+      },
+      {
+        "index": 387,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.09051630140417723
+          }
+        }
+      },
+      {
+        "index": 388,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.10288038202165688
+          }
+        }
+      },
+      {
+        "index": 389,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.166598786697038
+          }
+        }
+      },
+      {
+        "index": 390,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.0033575909455996686
+          }
+        }
+      },
+      {
+        "index": 391,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.006353618696072281
+          }
+        }
+      },
+      {
+        "index": 392,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.006705589028331878
+          }
+        }
+      },
+      {
+        "index": 393,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.012590545200358204
+          }
+        }
+      },
+      {
+        "index": 394,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.013372970581424315
+          }
+        }
+      },
+      {
+        "index": 395,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.024840213935708226
+          }
+        }
+      },
+      {
+        "index": 396,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.026594410065462478
+          }
+        }
+      },
+      {
+        "index": 397,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.048300336602465105
+          }
+        }
+      },
+      {
+        "index": 398,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.052592882441350665
+          }
+        }
+      },
+      {
+        "index": 399,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.09051630140417723
+          }
+        }
+      },
+      {
+        "index": 400,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.10288038202165688
+          }
+        }
+      },
+      {
+        "index": 401,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2854.656636829352,
+            "y": 0.166598786697038
+          }
+        }
+      },
+      {
+        "index": 402,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.003310524072020818
+          }
+        }
+      },
+      {
+        "index": 403,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.0062412082717046595
+          }
+        }
+      },
+      {
+        "index": 404,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.0066067528535016865
+          }
+        }
+      },
+      {
+        "index": 405,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.012341032633776915
+          }
+        }
+      },
+      {
+        "index": 406,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.01315669332637906
+          }
+        }
+      },
+      {
+        "index": 407,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.024113823135949
+          }
+        }
+      },
+      {
+        "index": 408,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.02608904336421713
+          }
+        }
+      },
+      {
+        "index": 409,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.04632829901971834
+          }
+        }
+      },
+      {
+        "index": 410,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.05130328129270428
+          }
+        }
+      },
+      {
+        "index": 411,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.08589129214797052
+          }
+        }
+      },
+      {
+        "index": 412,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.003310524072020818
+          }
+        }
+      },
+      {
+        "index": 413,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.0062412082717046595
+          }
+        }
+      },
+      {
+        "index": 414,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.0066067528535016865
+          }
+        }
+      },
+      {
+        "index": 415,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.012341032633776915
+          }
+        }
+      },
+      {
+        "index": 416,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.01315669332637906
+          }
+        }
+      },
+      {
+        "index": 417,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.024113823135949
+          }
+        }
+      },
+      {
+        "index": 418,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.02608904336421713
+          }
+        }
+      },
+      {
+        "index": 419,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.04632829901971834
+          }
+        }
+      },
+      {
+        "index": 420,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.05130328129270428
+          }
+        }
+      },
+      {
+        "index": 421,
+        "hw_arch_id": "lpx-sram-10rack-2560lpu",
+        "views": {
+          "combined": {
+            "x": 2628.6663911487512,
+            "y": 0.08589129214797052
+          }
+        }
+      }
+    ],
+    "frontier": {
+      "global": {
+        "combined": [
+          191,
+          183,
+          189,
+          181,
+          179,
+          177,
+          343,
+          357,
+          389,
+          401
+        ],
+        "prefill_only": [
+          191,
+          183,
+          8,
+          67,
+          199,
+          27,
+          155,
+          159,
+          167,
+          175,
+          135,
+          143,
+          343,
+          357,
+          291,
+          305
+        ],
+        "decode_only": [
+          191,
+          189,
+          187,
+          185,
+          343,
+          389
+        ]
+      }
+    }
   }
 }
