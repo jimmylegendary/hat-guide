@@ -34,6 +34,7 @@ for image in \
   "$repo_root/docs/assets/charts/fig6.png" \
   "$repo_root/docs/assets/charts/fig7.png" \
   "$repo_root/docs/assets/charts/fig8.png" \
+  "$repo_root/docs/assets/charts/fig9.png" \
   "$repo_root/docs/assets/illustrations/hero-digital-twin.png" \
   "$repo_root/docs/assets/illustrations/multi-fidelity-funnel.png" \
   "$repo_root/docs/assets/illustrations/tiered-memory-hierarchy.png"; do

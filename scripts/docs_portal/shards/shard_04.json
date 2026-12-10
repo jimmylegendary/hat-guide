@@ -2384,6 +2384,838 @@
               }
             }
           ]
+        },
+        {
+          "id": "pp-scale-up-latency-wall",
+          "title": {
+            "ko": "MoE 집합통신의 지연 벽: 스케일업 패브릭과 공간 샤딩",
+            "en": "The MoE collective latency wall: scale-up fabrics and spatial sharding"
+          },
+          "paragraphs": [
+            {
+              "ko": "앞 절들은 연산의 소유 관계에서 메시지를 유도하고 α-β 모형으로 시간을 매겼다. 이 절은 같은 틀을 차세대 랙 설계 [[VDParetoDesigns]]종의 디코드 스텝에 적용한다. 대상은 Stage 6A 전력 Pareto 연구이고, 모델은 `deepseek-ai/DeepSeek-V4-Pro`, 워크로드는 ISL [[VDParetoIslK]]K 토큰, OSL [[VDParetoOslK]]K 토큰, prefix 적중 [[VDParetoPrefixHit]]%, MTP 끔이다. 연구의 전체 결과와 그림 9, 다섯 가지 설계 교훈은 'Co-design 사례와 Stage C 로드맵' 페이지에 있다. 여기서는 그중 병렬화와 맞닿은 부분, 곧 스케일업 패브릭과 SRAM 전용 LPX의 샤딩만 따라간다. 전문가 병렬(EP)이 MoE 레이어마다 all-to-all을 요구하는 디코드에서, 스케일업 패브릭의 대역폭과 홉 지연 가운데 한 스텝의 시간을 정하는 쪽은 어느 것인가.",
+              "en": "The earlier sections derive messages from ownership and price them with an alpha-beta model. This section applies the same frame to the decode step of [[VDParetoDesigns]] next-generation rack designs. The subject is the Stage 6A power-Pareto study: the model is `deepseek-ai/DeepSeek-V4-Pro` and the workload has an ISL of [[VDParetoIslK]]K tokens, an OSL of [[VDParetoOslK]]K tokens, a [[VDParetoPrefixHit]]% prefix hit and MTP off. The study's full results, Figure 9 and its five design insights are on the Co-design studies and Stage C roadmap page. Here we follow the parts that concern parallelism: the scale-up fabric and the sharding of the SRAM-only LPX design. In decode, where expert parallelism (EP) demands an all-to-all on every MoE layer, which of the two properties of a scale-up fabric, bandwidth or hop latency, sets the time of a step?"
+            },
+            {
+              "ko": "수치를 읽는 범위부터 정한다. 아래 값은 모두 `analytical_dse` 등급이다. 선언된 트윈에 정준 평가기를 보정 없이 돌려 얻은 전방 예측이고, 사양 자체가 가설 등급이며, 이 랙들의 실리콘은 하나도 측정하지 않았다. Stage B에서 A100·H100·L40S로 얻은 물리 오차는 이 값들의 오차 대역이 아니다. 보정에 쓰지 않은 설계로 외삽하지 않는다는 L32의 규칙이 그대로 적용된다. 그래서 이 절의 어떤 비교도 '이 랙이 실제로 그만큼 빠르다'는 주장이 아니고, 선언한 입력이 평가기 하나를 통과하면 이렇게 분해된다는 뜻이다.",
+              "en": "First the reading range. Every value below carries the `analytical_dse` grade: it is a forward prediction obtained by running the canonical evaluator on declared twins without calibration. The specifications are themselves hypothesis-grade, and no silicon of these racks was measured. Stage B's physical error figures from A100, H100 and L40S are no error band for these values, and the L32 rule against extrapolating a calibration to a design it has never seen applies unchanged. No comparison in this section should therefore be read as a claim that one rack is faster in practice; each shows how the declared inputs decompose once they pass through a single evaluator."
+            }
+          ],
+          "subsections": [
+            {
+              "id": "pp-fabric-inventory",
+              "title": {
+                "ko": "설계마다 어떤 패브릭이 선언되었는가",
+                "en": "Which fabric each design declares"
+              },
+              "paragraphs": [
+                {
+                  "ko": "스케일업 패브릭은 한 랙 안에서 TP와 EP의 집합통신이 건너는 링크다. 설계 #1~#4는 NVLink 계열 패브릭을 쓰고 랙당 대역폭은 [[VDParetoScaleUpTbs]] TB/s로 같다. 설계 #5는 이더넷 스위치를 거치며 랙당 [[VDParetoEthernetTbs]] TB/s다. 설계 #6(LPX)은 랙 안에서 칩 간 직결(C2C) 링크를 쓰고 랙당 [[VDParetoLpxFabricTbs]] TB/s이며, 랙 사이는 USFP 링크로 잇는다. 이 링크는 랙 합계가 아니라 LPU 하나당 [[VDParetoLpxInterGbs]] GB/s로 선언되어 있어 아래 표의 마지막 행만 단위가 다르다.",
+                  "en": "A scale-up fabric is the set of links that TP and EP collectives cross inside a rack. Designs #1 to #4 use an NVLink-class fabric with the same per-rack bandwidth of [[VDParetoScaleUpTbs]] TB/s. Design #5 goes through an Ethernet switch at [[VDParetoEthernetTbs]] TB/s per rack. Design #6 (LPX) uses direct chip-to-chip (C2C) links inside a rack at [[VDParetoLpxFabricTbs]] TB/s per rack and USFP links between racks. Those links are declared per LPU, [[VDParetoLpxInterGbs]] GB/s, rather than as a rack total, so only the last row of the table below uses a different unit."
+                },
+                {
+                  "ko": "아래 표에서 눈에 띄는 것은 대역폭 열보다 홉 지연 열이다. #5의 홉 지연 [[VDParetoEthernetHopNs]] ns는 #1·#2의 [[VDParetoVrHbmFourHopNs]] ns의 [[VDParetoEthernetOverNvlinkHop]]배이고, 랙당 대역폭은 NVLink 계열이 이더넷의 [[VDParetoScaleUpOverEthernet]]배다. LPX는 랙 안 홉이 [[VDParetoLpxTenRackHopNs]] ns로 가장 짧지만 랙을 건너는 홉은 [[VDParetoLpxInterHopNs]] ns여서 랙 안 홉의 [[VDParetoLpxInterOverIntraHop]]배다. 링크 에너지는 NVLink 계열이 [[VDParetoVrHbmFourFabricPj]] pJ/B이고 이더넷은 [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B로 더 높다. 이 열들이 디코드 한 스텝의 시간으로 어떻게 바뀌는지는 다음 소절부터 분해한다.",
+                  "en": "What stands out in the table below is the hop-latency column, not the bandwidth column. The Ethernet hop of design #5, [[VDParetoEthernetHopNs]] ns, is [[VDParetoEthernetOverNvlinkHop]] times the [[VDParetoVrHbmFourHopNs]] ns of designs #1 and #2, while the NVLink-class fabric offers [[VDParetoScaleUpOverEthernet]] times the per-rack bandwidth of the Ethernet switch. LPX has the shortest in-rack hop, [[VDParetoLpxTenRackHopNs]] ns, but a hop between racks costs [[VDParetoLpxInterHopNs]] ns, which is [[VDParetoLpxInterOverIntraHop]] times the in-rack figure. Link energy is [[VDParetoVrHbmFourFabricPj]] pJ/B on the NVLink-class fabric and higher on Ethernet, at [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B. The next subsections decompose how these columns turn into the time of one decode step."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "패브릭",
+                    "랙당 대역폭",
+                    "홉 지연",
+                    "링크 에너지"
+                  ],
+                  "en": [
+                    "Design",
+                    "Fabric",
+                    "Bandwidth per rack",
+                    "Hop latency",
+                    "Link energy"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "NVLink 계열 스케일업",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoVrHbmFourHopNs]] ns",
+                      "[[VDParetoVrHbmFourFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "NVLink-class scale-up",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoVrHbmFourHopNs]] ns",
+                      "[[VDParetoVrHbmFourFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "NVLink 계열 스케일업",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoVrHbmFiveHopNs]] ns",
+                      "[[VDParetoVrHbmFiveFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "NVLink-class scale-up",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoVrHbmFiveHopNs]] ns",
+                      "[[VDParetoVrHbmFiveFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "NVLink 계열 스케일업",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoOpenAiHopNs]] ns",
+                      "[[VDParetoOpenAiFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "NVLink-class scale-up",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoOpenAiHopNs]] ns",
+                      "[[VDParetoOpenAiFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "NVLink 계열 스케일업",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoAwsFourByThreeHopNs]] ns",
+                      "[[VDParetoAwsFourByThreeFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "NVLink-class scale-up",
+                      "[[VDParetoScaleUpTbs]] TB/s",
+                      "[[VDParetoAwsFourByThreeHopNs]] ns",
+                      "[[VDParetoAwsFourByThreeFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "이더넷 스위치 스케일업",
+                      "[[VDParetoEthernetTbs]] TB/s",
+                      "[[VDParetoEthernetHopNs]] ns",
+                      "[[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "Ethernet-switch scale-up",
+                      "[[VDParetoEthernetTbs]] TB/s",
+                      "[[VDParetoEthernetHopNs]] ns",
+                      "[[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu` · 랙 안",
+                      "칩 간 직결(C2C)",
+                      "[[VDParetoLpxFabricTbs]] TB/s",
+                      "[[VDParetoLpxTenRackHopNs]] ns",
+                      "[[VDParetoLpxTenRackFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu` · in rack",
+                      "Direct chip-to-chip (C2C)",
+                      "[[VDParetoLpxFabricTbs]] TB/s",
+                      "[[VDParetoLpxTenRackHopNs]] ns",
+                      "[[VDParetoLpxTenRackFabricPj]] pJ/B"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu` · 랙 사이",
+                      "USFP 링크",
+                      "[[VDParetoLpxInterGbs]] GB/s (LPU당)",
+                      "[[VDParetoLpxInterHopNs]] ns",
+                      "[[VDParetoLpxInterFabricPj]] pJ/B"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu` · between racks",
+                      "USFP links",
+                      "[[VDParetoLpxInterGbs]] GB/s (per LPU)",
+                      "[[VDParetoLpxInterHopNs]] ns",
+                      "[[VDParetoLpxInterFabricPj]] pJ/B"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "선언된 트윈의 스케일업 패브릭: 랙당 대역폭, 홉 지연, 링크 에너지 (`analytical_dse`, 가설 등급 사양)",
+                  "en": "Scale-up fabrics declared by the twins: per-rack bandwidth, hop latency and link energy (`analytical_dse`, hypothesis-grade specification)"
+                }
+              }
+            },
+            {
+              "id": "pp-hop-product",
+              "title": {
+                "ko": "홉 수에 홉 지연을 곱하면 패브릭 지연이 된다",
+                "en": "Hops multiplied by hop latency give the fabric latency"
+              },
+              "paragraphs": [
+                {
+                  "ko": "연구는 설계마다 디코드 전용 뷰에서 tokens/s/user가 가장 큰 기록, 곧 max-decode 기록을 골라 한 스텝을 분해해 싣는다. 항목은 스텝이 직렬로 건너는 패브릭 홉 수, 홉 수에 홉 지연을 곱한 패브릭 지연, 대역폭 항까지 더한 패브릭 시간, 메모리 바운드 시간, 이 둘을 합친 스테이지 시간(원장의 `stage_s`), 스테이지에서 패브릭이 차지하는 몫이다. 이 항목들에서 식 네 개가 나온다. 각 식이 어느 설계에서 성립하는지가 이 절의 핵심 구분이다.",
+                  "en": "For each design the study publishes a decomposition of one step at its max-decode record, the record with the highest tokens/s/user in the decode-only view. The entries are the number of fabric hops the step crosses in series, the fabric latency obtained by multiplying that count by the hop latency, the fabric time that adds the bandwidth term, the memory-bound time, the stage time (`stage_s` in the ledger) that combines those last two, and the share of the stage that the fabric occupies. Four identities follow from these entries, and which of them holds for which design is the central distinction of this section."
+                },
+                {
+                  "ko": "첫 식은 여섯 설계 모두에서 성립한다. 아래 표의 홉 수에 홉 지연을 곱하면 원장의 패브릭 지연과 같다. LPX의 홉 수는 평균값이라 [[VDParetoLpxTenRackDecodeHops]]처럼 정수가 아니다. 홉 수의 차이도 눈여겨볼 만하다. #1과 #2는 패브릭과 홉 지연이 같은데 홉 수는 각각 [[VDParetoVrHbmFourDecodeHops]]홉과 [[VDParetoVrHbmFiveDecodeHops]]홉으로 다르다. 홉 수는 패브릭 사양이 아니라 운영점, 곧 병렬 레이아웃과 알고리즘이 정하는 값이다. 두 설계의 max-decode 기록이 서로 다른 운영점이라는 점도 여기서 읽힌다.",
+                  "en": "The first identity holds for all designs: multiplying the hop count in the table below by the hop latency reproduces the fabric latency in the ledger. The LPX hop count, [[VDParetoLpxTenRackDecodeHops]], is an average and therefore not an integer. The spread in hop counts is also worth a look. Designs #1 and #2 share one fabric and one hop latency but report [[VDParetoVrHbmFourDecodeHops]] and [[VDParetoVrHbmFiveDecodeHops]] hops. A hop count belongs to the operating point, that is, to the parallel layout and the algorithm, rather than to the fabric specification, and the difference also shows that the two max-decode records are different operating points."
+                }
+              ],
+              "math": {
+                "formula": "L_fab = N_hop × t_hop ; T_stage = T_fab + T_mem ; φ = T_fab / T_stage ; u = 1 / T_stage",
+                "caption": {
+                  "ko": "max-decode 기록의 한 스텝을 분해하는 네 식과 각각의 적용 범위",
+                  "en": "Four identities for one decode step at the max-decode record, each with its own scope"
+                },
+                "derivation": [
+                  {
+                    "ko": "N_hop은 한 스텝이 직렬로 건너는 패브릭 홉 수이고 t_hop은 트윈이 선언한 홉 지연이다. L_fab = N_hop × t_hop는 여섯 설계 모두에서 원장의 패브릭 지연과 일치한다. 앞 절의 α-β 읽기에서 라운드 하나가 α 하나를 더하듯, 여기서는 홉 하나가 t_hop 하나를 더한다.",
+                    "en": "N_hop is the number of fabric hops that the step crosses in series and t_hop is the hop latency declared by the twin. L_fab = N_hop × t_hop agrees with the ledger's fabric latency for all designs. As one round adds one alpha in the alpha-beta reading earlier on this page, one hop adds one t_hop here."
+                  },
+                  {
+                    "ko": "T_fab는 L_fab에 대역폭 항이 얹힌 패브릭 시간이고 T_mem은 메모리 바운드 시간이다. T_stage = T_fab + T_mem은 #1~#5에서 성립한다. LPX의 스테이지에는 이 두 항 말고 다른 항이 들어 있어 합이 맞지 않으므로 LPX 행에는 이 식을 적용하지 않는다.",
+                    "en": "T_fab is the fabric time, that is L_fab plus a bandwidth term, and T_mem is the memory-bound time. T_stage = T_fab + T_mem holds for #1 to #5. The LPX stage contains a further term, so the sum does not close and the identity is not applied to the LPX row."
+                  },
+                  {
+                    "ko": "φ는 스테이지에서 패브릭이 차지하는 몫으로, T_fab / T_stage라는 정의 그대로 여섯 설계 모두에 성립한다. 몫이 가장 큰 설계가 스테이지도 가장 짧아서 몫을 속도의 지표로 쓸 수는 없다.",
+                    "en": "φ is the fabric's share of the stage and holds by its definition, T_fab / T_stage, for all designs. The design with the largest share also has the shortest stage, so the share cannot serve as a speed indicator."
+                  },
+                  {
+                    "ko": "u는 사용자 한 명의 토큰 속도다. u = 1 / T_stage는 디코드 pp가 1인 설계(#1, #2, #4)에서만 성립한다. pp가 1보다 크면 토큰 하나가 여러 파이프라인 stage를 지나므로 u는 1 / T_stage보다 작아지고, 이 안내는 그 경우의 닫힌 식을 주지 않는다.",
+                    "en": "u is the token rate of one user. u = 1 / T_stage holds only for designs whose decode pp is 1, which are #1, #2 and #4. With pp above 1 a token passes through several pipeline stages, so u falls below 1 / T_stage, and this guide gives no closed form for that case."
+                  }
+                ]
+              },
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "decode batch",
+                    "홉 수",
+                    "홉 지연",
+                    "패브릭 지연"
+                  ],
+                  "en": [
+                    "Design",
+                    "Decode batch",
+                    "Hops",
+                    "Hop latency",
+                    "Fabric latency"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourDecodeMaxBatch]]",
+                      "[[VDParetoVrHbmFourDecodeHops]]",
+                      "[[VDParetoVrHbmFourHopNs]] ns",
+                      "[[VDParetoVrHbmFourFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourDecodeMaxBatch]]",
+                      "[[VDParetoVrHbmFourDecodeHops]]",
+                      "[[VDParetoVrHbmFourHopNs]] ns",
+                      "[[VDParetoVrHbmFourFabricLatUs]] µs"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveDecodeMaxBatch]]",
+                      "[[VDParetoVrHbmFiveDecodeHops]]",
+                      "[[VDParetoVrHbmFiveHopNs]] ns",
+                      "[[VDParetoVrHbmFiveFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveDecodeMaxBatch]]",
+                      "[[VDParetoVrHbmFiveDecodeHops]]",
+                      "[[VDParetoVrHbmFiveHopNs]] ns",
+                      "[[VDParetoVrHbmFiveFabricLatUs]] µs"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiDecodeMaxBatch]]",
+                      "[[VDParetoOpenAiDecodeHops]]",
+                      "[[VDParetoOpenAiHopNs]] ns",
+                      "[[VDParetoOpenAiFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiDecodeMaxBatch]]",
+                      "[[VDParetoOpenAiDecodeHops]]",
+                      "[[VDParetoOpenAiHopNs]] ns",
+                      "[[VDParetoOpenAiFabricLatUs]] µs"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeDecodeMaxBatch]]",
+                      "[[VDParetoAwsFourByThreeDecodeHops]]",
+                      "[[VDParetoAwsFourByThreeHopNs]] ns",
+                      "[[VDParetoAwsFourByThreeFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeDecodeMaxBatch]]",
+                      "[[VDParetoAwsFourByThreeDecodeHops]]",
+                      "[[VDParetoAwsFourByThreeHopNs]] ns",
+                      "[[VDParetoAwsFourByThreeFabricLatUs]] µs"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoDecodeMaxBatch]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeHops]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]] ns",
+                      "[[VDParetoNvidiaTwoByTwoFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoDecodeMaxBatch]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeHops]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]] ns",
+                      "[[VDParetoNvidiaTwoByTwoFabricLatUs]] µs"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu` (랙 안)",
+                      "[[VDParetoLpxTenRackDecodeMaxBatch]]",
+                      "[[VDParetoLpxTenRackDecodeHops]] (평균)",
+                      "[[VDParetoLpxTenRackHopNs]] ns",
+                      "[[VDParetoLpxTenRackFabricLatUs]] µs"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu` (in rack)",
+                      "[[VDParetoLpxTenRackDecodeMaxBatch]]",
+                      "[[VDParetoLpxTenRackDecodeHops]] (average)",
+                      "[[VDParetoLpxTenRackHopNs]] ns",
+                      "[[VDParetoLpxTenRackFabricLatUs]] µs"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "홉 수 × 홉 지연 = 패브릭 지연: max-decode 기록, 여섯 설계 모두에서 성립",
+                  "en": "Hops × hop latency = fabric latency at the max-decode records, which holds for every design"
+                }
+              },
+              "callout": {
+                "kind": "note",
+                "title": {
+                  "ko": "분해하는 기록은 상호작용성의 끝에 있다",
+                  "en": "The decomposed record sits at the interactive end"
+                },
+                "body": {
+                  "ko": "분해 대상은 효율이 가장 높은 기록이 아니라 사용자 속도가 가장 큰 기록이다. 표의 decode batch 열이 보여 주듯 batch가 대체로 작은 구간이어서, 여기서 읽은 지연 우세는 그 구간에 한정된 결론이다. batch가 커지면 메시지가 커져 대역폭 항이 자란다.",
+                  "en": "The decomposed record is the one with the largest user rate, not the one with the highest efficiency. As the decode-batch column shows, the batch is mostly small there, so the latency dominance read here is a conclusion limited to that region. With a larger batch the messages grow and so does the bandwidth term."
+                }
+              }
+            },
+            {
+              "id": "pp-stage-composition",
+              "title": {
+                "ko": "스테이지 시간과 사용자 속도: 어느 행에서 어느 식이 맞는가",
+                "en": "Stage time and user rate: which identity holds in which row"
+              },
+              "paragraphs": [
+                {
+                  "ko": "아래 표는 같은 기록의 나머지 항이다. 패브릭 시간과 메모리 바운드 시간을 더하면 #1~#5에서 스테이지 시간이 된다. 표시한 값은 반올림되어 있어서 마지막 자리가 하나 어긋나 보일 수 있다. #5의 두 항을 더하면 스테이지보다 마지막 자리가 하나 작게 보이는 것이 그 예다. 마지막 열은 각 행에서 성립하는 식을 적었다. #3과 #5는 스테이지 합만 맞고, LPX는 스테이지 합이 맞지 않는 데다 pp가 1보다 커서 두 식이 모두 적용되지 않는다.",
+                  "en": "The table below lists the remaining entries of the same records. Adding the fabric time and the memory-bound time gives the stage time for #1 to #5. The displayed values are rounded, so the last digit can look off by one; the two terms of #5 add up to a value that appears one unit lower in the last digit than its stage. The final column names the identities that hold in each row. Designs #3 and #5 satisfy the stage sum only, and LPX satisfies neither: its stage sum does not close and its pp exceeds one."
+                },
+                {
+                  "ko": "성립하는 행으로 한 번 계산해 보자. #4에서는 [[VDParetoAwsFourByThreeFabricUs]] µs와 [[VDParetoAwsFourByThreeMemBoundUs]] µs를 더해 스테이지 [[VDParetoAwsFourByThreeStageUs]] µs를 얻고, pp가 [[VDParetoAwsFourByThreeDecodeMaxPp]]이므로 1 / [[VDParetoAwsFourByThreeStageUs]] µs가 최대 decode 속도 [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user다. 같은 계산을 #3에 적용하면 틀린다. #3의 스테이지 [[VDParetoOpenAiStageUs]] µs는 #1~#5 가운데 가장 짧은데 최대 decode 속도는 [[VDParetoOpenAiDecodeUser]] tokens/s/user로 #4의 [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user보다 낮다. 이 기록의 pp는 [[VDParetoOpenAiDecodeMaxPp]]이므로 토큰 하나가 여러 stage를 지난다. 스테이지 시간만으로 순위를 매기면 파이프라인을 나눈 설계의 사용자 속도를 과대평가한다.",
+                  "en": "A row where the identities hold makes a good worked example. For #4, [[VDParetoAwsFourByThreeFabricUs]] µs plus [[VDParetoAwsFourByThreeMemBoundUs]] µs gives a stage of [[VDParetoAwsFourByThreeStageUs]] µs, and because pp is [[VDParetoAwsFourByThreeDecodeMaxPp]], 1 / [[VDParetoAwsFourByThreeStageUs]] µs is the maximum decode rate of [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user. The same arithmetic fails for #3. Its stage of [[VDParetoOpenAiStageUs]] µs is the shortest among #1 to #5, yet its maximum decode rate of [[VDParetoOpenAiDecodeUser]] tokens/s/user is lower than the [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user of #4. The record has pp [[VDParetoOpenAiDecodeMaxPp]], so a token passes through several stages. Ranking designs by stage time alone would overestimate the user rate of a pipelined design."
+                },
+                {
+                  "ko": "패브릭 몫은 구성을 말할 뿐 속도를 말하지 않는다. 몫이 가장 큰 설계는 LPX로 [[VDParetoLpxTenRackFabricShare]]%인데 스테이지는 [[VDParetoLpxTenRackStageUs]] µs로 가장 짧다. 그다음이 #5의 [[VDParetoNvidiaTwoByTwoFabricShare]]%이고, #5는 스테이지가 [[VDParetoNvidiaTwoByTwoStageUs]] µs로 가장 길다. 두 설계 모두 몫이 크지만 패브릭 시간의 절대값은 크게 다르다. 스테이지에서 패브릭이 차지하는 몫이 클수록 메모리 항을 줄여 얻을 수 있는 몫은 작다.",
+                  "en": "The fabric share describes composition, not speed. LPX has the largest share, [[VDParetoLpxTenRackFabricShare]]%, and the shortest stage, [[VDParetoLpxTenRackStageUs]] µs. Next comes #5 at [[VDParetoNvidiaTwoByTwoFabricShare]]%, which also has the longest stage, [[VDParetoNvidiaTwoByTwoStageUs]] µs. Both shares are large, yet the absolute fabric times differ enormously. The larger the fabric share of a stage, the less a reduction of the memory term can gain."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "패브릭 µs",
+                    "메모리 바운드 µs",
+                    "스테이지 µs",
+                    "패브릭 몫",
+                    "디코드 pp",
+                    "최대 decode tokens/s/user",
+                    "성립하는 식"
+                  ],
+                  "en": [
+                    "Design",
+                    "Fabric µs",
+                    "Memory-bound µs",
+                    "Stage µs",
+                    "Fabric share",
+                    "Decode pp",
+                    "Max decode tokens/s/user",
+                    "Identities that hold"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourFabricUs]]",
+                      "[[VDParetoVrHbmFourMemBoundUs]]",
+                      "[[VDParetoVrHbmFourStageUs]]",
+                      "[[VDParetoVrHbmFourFabricShare]]%",
+                      "[[VDParetoVrHbmFourDecodeMaxPp]]",
+                      "[[VDParetoVrHbmFourDecodeUser]]",
+                      "스테이지 합 · 1/스테이지"
+                    ],
+                    "en": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourFabricUs]]",
+                      "[[VDParetoVrHbmFourMemBoundUs]]",
+                      "[[VDParetoVrHbmFourStageUs]]",
+                      "[[VDParetoVrHbmFourFabricShare]]%",
+                      "[[VDParetoVrHbmFourDecodeMaxPp]]",
+                      "[[VDParetoVrHbmFourDecodeUser]]",
+                      "Stage sum · 1/stage"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveFabricUs]]",
+                      "[[VDParetoVrHbmFiveMemBoundUs]]",
+                      "[[VDParetoVrHbmFiveStageUs]]",
+                      "[[VDParetoVrHbmFiveFabricShare]]%",
+                      "[[VDParetoVrHbmFiveDecodeMaxPp]]",
+                      "[[VDParetoVrHbmFiveDecodeUser]]",
+                      "스테이지 합 · 1/스테이지"
+                    ],
+                    "en": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveFabricUs]]",
+                      "[[VDParetoVrHbmFiveMemBoundUs]]",
+                      "[[VDParetoVrHbmFiveStageUs]]",
+                      "[[VDParetoVrHbmFiveFabricShare]]%",
+                      "[[VDParetoVrHbmFiveDecodeMaxPp]]",
+                      "[[VDParetoVrHbmFiveDecodeUser]]",
+                      "Stage sum · 1/stage"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiFabricUs]]",
+                      "[[VDParetoOpenAiMemBoundUs]]",
+                      "[[VDParetoOpenAiStageUs]]",
+                      "[[VDParetoOpenAiFabricShare]]%",
+                      "[[VDParetoOpenAiDecodeMaxPp]]",
+                      "[[VDParetoOpenAiDecodeUser]]",
+                      "스테이지 합만 (pp > 1)"
+                    ],
+                    "en": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiFabricUs]]",
+                      "[[VDParetoOpenAiMemBoundUs]]",
+                      "[[VDParetoOpenAiStageUs]]",
+                      "[[VDParetoOpenAiFabricShare]]%",
+                      "[[VDParetoOpenAiDecodeMaxPp]]",
+                      "[[VDParetoOpenAiDecodeUser]]",
+                      "Stage sum only (pp > 1)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeFabricUs]]",
+                      "[[VDParetoAwsFourByThreeMemBoundUs]]",
+                      "[[VDParetoAwsFourByThreeStageUs]]",
+                      "[[VDParetoAwsFourByThreeFabricShare]]%",
+                      "[[VDParetoAwsFourByThreeDecodeMaxPp]]",
+                      "[[VDParetoAwsFourByThreeDecodeUser]]",
+                      "스테이지 합 · 1/스테이지"
+                    ],
+                    "en": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeFabricUs]]",
+                      "[[VDParetoAwsFourByThreeMemBoundUs]]",
+                      "[[VDParetoAwsFourByThreeStageUs]]",
+                      "[[VDParetoAwsFourByThreeFabricShare]]%",
+                      "[[VDParetoAwsFourByThreeDecodeMaxPp]]",
+                      "[[VDParetoAwsFourByThreeDecodeUser]]",
+                      "Stage sum · 1/stage"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoFabricUs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemBoundUs]]",
+                      "[[VDParetoNvidiaTwoByTwoStageUs]]",
+                      "[[VDParetoNvidiaTwoByTwoFabricShare]]%",
+                      "[[VDParetoNvidiaTwoByTwoDecodeMaxPp]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeUser]]",
+                      "스테이지 합만 (pp > 1)"
+                    ],
+                    "en": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoFabricUs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemBoundUs]]",
+                      "[[VDParetoNvidiaTwoByTwoStageUs]]",
+                      "[[VDParetoNvidiaTwoByTwoFabricShare]]%",
+                      "[[VDParetoNvidiaTwoByTwoDecodeMaxPp]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeUser]]",
+                      "Stage sum only (pp > 1)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "[[VDParetoLpxTenRackFabricUs]]",
+                      "[[VDParetoLpxTenRackMemBoundUs]]",
+                      "[[VDParetoLpxTenRackStageUs]]",
+                      "[[VDParetoLpxTenRackFabricShare]]%",
+                      "[[VDParetoLpxTenRackDecodeMaxPp]]",
+                      "[[VDParetoLpxTenRackDecodeUser]]",
+                      "둘 다 아님 (스테이지에 추가 항 · pp > 1)"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "[[VDParetoLpxTenRackFabricUs]]",
+                      "[[VDParetoLpxTenRackMemBoundUs]]",
+                      "[[VDParetoLpxTenRackStageUs]]",
+                      "[[VDParetoLpxTenRackFabricShare]]%",
+                      "[[VDParetoLpxTenRackDecodeMaxPp]]",
+                      "[[VDParetoLpxTenRackDecodeUser]]",
+                      "Neither (extra stage term · pp > 1)"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "max-decode 기록의 스테이지 분해: 표시 값은 반올림, 마지막 열이 식의 적용 범위 (`analytical_dse`)",
+                  "en": "Stage decomposition at the max-decode records: displayed values are rounded and the last column gives each identity's scope (`analytical_dse`)"
+                }
+              },
+              "callout": {
+                "kind": "contract",
+                "title": {
+                  "ko": "각 식을 어디까지 쓸 수 있는가",
+                  "en": "How far each identity may be used"
+                },
+                "body": {
+                  "ko": "패브릭 지연 = 홉 수 × 홉 지연과 몫 = 패브릭 시간 / 스테이지는 모든 행에서 써도 된다. 스테이지 = 패브릭 + 메모리 바운드는 LPX를 뺀 #1~#5에서만 쓴다. 사용자 속도 = 1 / 스테이지는 디코드 pp가 1인 #1, #2, #4에서만 쓴다. 범위 밖의 행에 같은 식을 넣으면 틀린 숫자가 나온다.",
+                  "en": "Fabric latency as hops times hop latency, and the share as fabric time over stage, may be used in every row. Stage as fabric plus memory-bound time is for #1 to #5 only, without LPX. User rate as one over stage is for #1, #2 and #4, whose decode pp is one. Putting any of these into a row outside its scope produces a wrong number."
+                }
+              }
+            },
+            {
+              "id": "pp-fabric-code",
+              "title": {
+                "ko": "공개 원장에서 패브릭 항을 다시 계산하기",
+                "en": "Recomputing the fabric term from the public ledger"
+              },
+              "paragraphs": [
+                {
+                  "ko": "아래 코드는 연구 숫자를 코드에 적지 않고 저장소의 공개 원장 `data/hat-guide-ledger.json`의 `power_pareto_v54` 키에서 읽는다. 홉 수는 `insights/scale_up_fabric/by_hw/<hw>/max_decode_speed/fabric_hops/intra_rack`, 홉 지연은 `twins/<hw>/fabric_hop_latency_ns/intra_rack`에서 가져온다. 둘의 곱을 원장이 싣는 `fabric_latency_s`와 대조하고, 스테이지 합과 사용자 속도 식이 어느 설계에서 닫히는지도 코드가 판정한다.",
+                  "en": "The code below reads every study number from the public ledger `data/hat-guide-ledger.json`, under the key `power_pareto_v54`, instead of writing it into the source. The hop count comes from `insights/scale_up_fabric/by_hw/<hw>/max_decode_speed/fabric_hops/intra_rack` and the hop latency from `twins/<hw>/fabric_hop_latency_ns/intra_rack`. The script compares their product with the `fabric_latency_s` stored in the ledger and also decides for which designs the stage sum and the user-rate identity close."
+                }
+              ],
+              "steps": [
+                {
+                  "ko": "`hw_order`가 나열한 설계마다 max-decode 기록의 홉 수와 트윈의 홉 지연을 읽는다.",
+                  "en": "For each design in `hw_order`, read the hop count of the max-decode record and the hop latency of the twin."
+                },
+                {
+                  "ko": "홉 수 × 홉 지연(ns를 초로 환산)을 원장의 `fabric_latency_s`와 비교한다. 모든 설계가 일치해야 통과한다.",
+                  "en": "Compare hops times hop latency, converted from nanoseconds to seconds, with the ledger's `fabric_latency_s`. Every design must agree."
+                },
+                {
+                  "ko": "`fabric_s + memory_bound_s`가 `stage_s`와 같은지 본다. 같지 않은 설계는 스테이지에 남는 항이 있다고 표시한다.",
+                  "en": "Check whether `fabric_s + memory_bound_s` equals `stage_s`. A design where it does not has a remaining term in its stage."
+                },
+                {
+                  "ko": "decode-only 최대 기록의 `pp`가 1이면 `1 / stage_s`가 원장의 최대 decode 속도와 같은지 본다. pp가 1보다 크면 이 식은 시도하지 않는다.",
+                  "en": "If the `pp` of the decode-only maximum record is one, check that `1 / stage_s` equals the ledger's maximum decode rate. For pp above one the identity is not attempted."
+                }
+              ],
+              "code_block": {
+                "label": "Python · pp_fabric_latency",
+                "lang": "python",
+                "code": "import json\nimport math\n\nLEDGER = \"data/hat-guide-ledger.json\"      # public projection of the study ledger\n\nwith open(LEDGER, encoding=\"utf-8\") as handle:\n    study = json.load(handle)[\"power_pareto_v54\"]\n\n\ndef follow(pointer):\n    \"\"\"Resolve a slash-separated pointer below power_pareto_v54.\"\"\"\n    node = study\n    for part in pointer.strip(\"/\").split(\"/\"):\n        node = node[part]\n    return node\n\n\nreport = []\nfor hw in study[\"hw_order\"]:\n    step = f\"insights/scale_up_fabric/by_hw/{hw}/max_decode_speed\"\n    hops = follow(f\"{step}/fabric_hops/intra_rack\")\n    hop_ns = follow(f\"twins/{hw}/fabric_hop_latency_ns/intra_rack\")\n    latency_s = hops * hop_ns * 1e-9\n    published = follow(f\"{step}/fabric_latency_s/intra_rack\")\n    assert math.isclose(latency_s, published, rel_tol=1e-9), hw\n\n    fabric_s = follow(f\"{step}/fabric_s\")\n    memory_s = follow(f\"{step}/memory_bound_s\")\n    stage_s = follow(f\"{step}/stage_s\")\n    stage_closes = math.isclose(fabric_s + memory_s, stage_s, rel_tol=1e-9)\n\n    best = follow(f\"optimal/{hw}/decode_only/max_tok_per_s_per_user\")\n    rate_closes = best[\"pp\"] == 1 and math.isclose(1.0 / stage_s, best[\"x\"], rel_tol=1e-9)\n    report.append((hw, latency_s * 1e6, fabric_s / stage_s, stage_closes, best[\"pp\"], rate_closes))\n\nfor hw, latency_us, share, stage_closes, pp, rate_closes in report:\n    print(f\"{hw:28s} fabric latency {latency_us:8.1f} us  share {share:5.1%}  \"\n          f\"stage sum {stage_closes!s:5}  pp {pp:2d}  1/stage {rate_closes}\")\n"
+              }
+            },
+            {
+              "id": "pp-ethernet-versus-nvlink",
+              "title": {
+                "ko": "설계 #5와 #4 비교: 시간이 어디서 늘어나는가",
+                "en": "Design #5 against design #4: where the time goes"
+              },
+              "paragraphs": [
+                {
+                  "ko": "패브릭이 스텝을 지배하는 방식은 #5와 #4를 맞대면 가장 선명하다. #5의 최대 decode 속도는 [[VDParetoNvidiaMaxDecode]] tokens/s/user로 #4의 [[VDParetoNvidiaOverAwsSpeed]]배다. 뒤집으면 #4가 [[VDParetoAwsOverNvidiaDecode]]배 빠르다. #1과 견주면 [[VDParetoNvidiaOverHbmFourSpeed]]배다. 패브릭이 스테이지에서 차지하는 몫은 #5가 [[VDParetoNvidiaFabricShare]]%, #4가 [[VDParetoAwsFourByThreeFabricShare]]%다.",
+                  "en": "The way the fabric dominates a step is clearest when #5 and #4 are set side by side. The maximum decode rate of #5, [[VDParetoNvidiaMaxDecode]] tokens/s/user, is [[VDParetoNvidiaOverAwsSpeed]] times that of #4; turned around, #4 is [[VDParetoAwsOverNvidiaDecode]]× faster. Against #1 the figure is [[VDParetoNvidiaOverHbmFourSpeed]] times. The fabric occupies [[VDParetoNvidiaFabricShare]]% of the stage in #5 and [[VDParetoAwsFourByThreeFabricShare]]% in #4."
+                },
+                {
+                  "ko": "원인은 곱셈의 두 인수에 있다. #5는 홉 수가 #4보다 적은데도([[VDParetoNvidiaTwoByTwoDecodeHops]]홉 대 [[VDParetoAwsFourByThreeDecodeHops]]홉) 홉 하나가 [[VDParetoEthernetHopNs]] ns여서 패브릭 지연이 [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs로 #4의 [[VDParetoAwsFourByThreeFabricLatUs]] µs보다 훨씬 길다. 랙당 대역폭이 [[VDParetoScaleUpOverEthernet]]배 작다는 사실만으로는 이 차이가 설명되지 않는다. 두 설계 모두 패브릭 시간이 지연 항을 조금 웃돌 뿐이어서(앞 소절의 두 표에서 패브릭 µs 열과 패브릭 지연 µs 열을 견주어 보라) 이 기록에서 대역폭 항이 시간을 늘릴 여지는 작다. 이 모형에서는 홉 지연을 그대로 두고 링크 폭만 넓혀도 홉 수 × 홉 지연은 변하지 않는다.",
+                  "en": "The cause lies in the two factors of the product. Design #5 crosses fewer hops than #4 ([[VDParetoNvidiaTwoByTwoDecodeHops]] against [[VDParetoAwsFourByThreeDecodeHops]] hops), but each hop costs [[VDParetoEthernetHopNs]] ns, so its fabric latency of [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs is far longer than the [[VDParetoAwsFourByThreeFabricLatUs]] µs of #4. The fact that its per-rack bandwidth is [[VDParetoScaleUpOverEthernet]] times smaller does not explain the gap by itself: in both designs the fabric time exceeds the latency term only slightly (compare the fabric µs column with the fabric latency µs column in the two tables of the preceding subsections), so the bandwidth term has little room to lengthen the step at these records. In this model, widening the links while keeping the hop latency leaves hops times hop latency unchanged."
+                },
+                {
+                  "ko": "스테이지만 견주면 #5는 #4보다 길지만 사용자 속도의 차이는 스테이지의 차이보다 더 크다. #5의 기록은 pp가 [[VDParetoNvidiaTwoByTwoDecodeMaxPp]]이므로 토큰 하나가 그만큼의 stage를 지난다. 사용자가 체감하는 격차는 패브릭 지연과 파이프라인 깊이가 함께 만든 결과다.",
+                  "en": "Compared by stage alone, #5 is longer than #4, but the gap in user rate is larger than the gap in stage time. The record of #5 has pp [[VDParetoNvidiaTwoByTwoDecodeMaxPp]], so each token traverses that many stages. The gap a user perceives is the joint product of the fabric latency and the pipeline depth."
+                },
+                {
+                  "ko": "지연이 이렇게 많이 곱해지는 이유는 EP의 통신이 MoE 레이어마다 있기 때문이다. 앞 절의 교통 행렬에서 보았듯 토큰은 MoE 레이어마다 라우터가 고른 전문가의 rank로 보내졌다가(dispatch) 돌아온다(combine). 같은 rank에 남는 복제본은 패브릭을 건너지 않지만 나머지는 레이어마다 건넌다. decode batch가 작으면 한 번에 오가는 바이트가 작아서 collective 한 번의 시간은 바이트를 링크 속도로 나눈 값이 아니라 라운드 수와 홉 지연의 곱에 가까워진다. 이 곱이 여러 레이어에 걸쳐 쌓여 스텝의 대부분이 된다. 병목은 링크의 폭이 아니라 링크를 한 번 건너는 데 드는 고정 시간이다. 앞 절 α-β 모형의 α가 이 자리에 선언값으로 들어간다고 읽으면 된다.",
+                  "en": "Latency is multiplied so many times because EP communicates on every MoE layer. As the traffic matrix earlier on this page shows, on each MoE layer a token is sent to the rank of the expert chosen by the router (dispatch) and returned afterwards (combine). Copies that stay on the same rank do not cross the fabric, but all others do, layer after layer. With a small decode batch the bytes per exchange are small, so the time of one collective approaches the product of the round count and the hop latency rather than bytes divided by link speed. That product accumulates over many layers until it makes up most of the step. The bottleneck is not the width of the link but the fixed time of crossing it once. The alpha of the alpha-beta model above is the quantity that enters this position as a declared value."
+                }
+              ]
+            },
+            {
+              "id": "pp-lpx-spatial-sharding",
+              "title": {
+                "ko": "LPX의 공간 샤딩: 가중치를 움직이지 않는다",
+                "en": "LPX spatial sharding: the weights do not move"
+              },
+              "paragraphs": [
+                {
+                  "ko": "LPX는 LPU [[VDParetoLpxTenRackSips]]개를 랙 [[VDParetoLpxRacks]]개에 나눠 담고 LPU마다 SRAM [[VDParetoLpxSramMb]] MB만 가진다. HBM이나 DRAM 계층이 없다. 트윈은 가중치가 SRAM에 상주하는 `weight_stationary` 데이터플로를 선언하고, 연구는 샤딩 모드 두 가지를 비교한다. `vllm_dp_replicated`는 vLLM처럼 DP 복제본이 각자 가중치를 두는 모드다. 이 모드에서는 decode batch를 가장 작게 잡아도 LPU 하나의 tier-0 수요가 [[VDParetoReplicatedLow]]–[[VDParetoReplicatedHigh]] MB로 [[VDParetoLpxSramMb]] MB를 넘어, 병렬 레이아웃 [[VDParetoReplicatedLayouts]]개가 모두 fail-closed로 제외되고 제외된 기록은 [[VDParetoReplicatedExcluded]]건이다.",
+                  "en": "LPX spreads [[VDParetoLpxTenRackSips]] LPUs over [[VDParetoLpxRacks]] racks and gives each LPU only [[VDParetoLpxSramMb]] MB of SRAM, with no HBM or DRAM tier. The twin declares a `weight_stationary` dataflow in which weights stay resident in SRAM, and the study compares two sharding modes. `vllm_dp_replicated` is the vLLM-style mode in which each DP replica keeps its own copy of the weights. There, even at the smallest possible decode batch, the tier-0 demand of one LPU is [[VDParetoReplicatedLow]]–[[VDParetoReplicatedHigh]] MB, above the [[VDParetoLpxSramMb]] MB of SRAM, so all [[VDParetoReplicatedLayouts]] parallel layouts fail closed and [[VDParetoReplicatedExcluded]] records are excluded."
+                },
+                {
+                  "ko": "`compiler_zero_dp_sharded`는 컴파일러가 가중치를 칩 배열에 공간적으로 나눠 SRAM에 상주시키는 모드다. 유효 기록은 [[VDParetoShardedValid]]건이고 용량 때문에 제외된 것은 [[VDParetoShardedExcluded]]건이다. max-decode 기록에서 한 unit은 [[VDParetoLpxChipsPerUnit]]개 칩에 걸치는데, 이는 시스템 전체의 LPU 수 [[VDParetoLpxTenRackSips]]개와 같다. 공간 그룹의 `tp_spatial`은 [[VDParetoLpxTpSpatial]]이고 KV는 [[VDParetoLpxKvSplit]]개 칩에 나뉘며 effective DP는 [[VDParetoLpxEffectiveDp]]이고 디코드 pp는 [[VDParetoLpxTenRackDecodeMaxPp]]이다. effective DP가 [[VDParetoLpxEffectiveDp]]이므로 가중치 한 벌이 unit 전체에 펼쳐지고 복제본은 없다.",
+                  "en": "`compiler_zero_dp_sharded` is the mode in which the compiler distributes the weights spatially over the chip array and keeps them resident in SRAM. It has [[VDParetoShardedValid]] valid records and [[VDParetoShardedExcluded]] records excluded for capacity. At the max-decode record one unit spans [[VDParetoLpxChipsPerUnit]] chips, which equals the [[VDParetoLpxTenRackSips]] LPUs of the whole system. The spatial group has `tp_spatial` [[VDParetoLpxTpSpatial]], the KV is split over [[VDParetoLpxKvSplit]] chips, the effective DP is [[VDParetoLpxEffectiveDp]] and the decode pp is [[VDParetoLpxTenRackDecodeMaxPp]]. With an effective DP of [[VDParetoLpxEffectiveDp]], one copy of the weights is spread across the unit and there is no replica."
+                },
+                {
+                  "ko": "가중치가 칩에 고정되어 있으면 스텝마다 오가는 것은 활성값뿐이다. 활성값은 공간 그룹 안에서 all-reduce되고 가중치를 모으는 gather는 없다. 그래서 LPX의 스텝에서는 메모리 바운드 시간이 [[VDParetoLpxTenRackMemBoundUs]] µs로 거의 사라지고 패브릭이 스테이지의 [[VDParetoLpxTenRackFabricShare]]%를 차지한다. 그래도 패브릭 시간은 [[VDParetoLpxTenRackFabricUs]] µs에 그친다. 홉 지연이 [[VDParetoLpxTenRackHopNs]] ns로 짧고 홉 수가 [[VDParetoLpxTenRackDecodeHops]]홉에 머물기 때문이다. 최대 decode 속도 [[VDParetoLpxMaxDecode]] tokens/s/user는 비SRAM 설계 가운데 가장 빠른 #4의 [[VDParetoBestOtherMaxDecode]] tokens/s/user의 [[VDParetoLpxSpeedGain]]배이고, 두 항이 함께 줄어든 결과로 읽을 수 있다. 이 값도 `analytical_dse` 예측이다.",
+                  "en": "When the weights are pinned to the chips, only activations move during a step. Activations are all-reduced inside the spatial group and nothing gathers weights. In an LPX step the memory-bound time therefore nearly vanishes, [[VDParetoLpxTenRackMemBoundUs]] µs, and the fabric takes [[VDParetoLpxTenRackFabricShare]]% of the stage. Even so, the fabric time is only [[VDParetoLpxTenRackFabricUs]] µs, because the hop latency is short, [[VDParetoLpxTenRackHopNs]] ns, and the hop count stays at [[VDParetoLpxTenRackDecodeHops]] hops. The maximum decode rate of [[VDParetoLpxMaxDecode]] tokens/s/user is [[VDParetoLpxSpeedGain]] times the [[VDParetoBestOtherMaxDecode]] tokens/s/user of #4, the fastest non-SRAM design, and it can be read as the effect of both terms shrinking together. That value is likewise an `analytical_dse` prediction."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "항목",
+                    "`vllm_dp_replicated`",
+                    "`compiler_zero_dp_sharded`"
+                  ],
+                  "en": [
+                    "Item",
+                    "`vllm_dp_replicated`",
+                    "`compiler_zero_dp_sharded`"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "가중치",
+                      "DP 복제본마다 한 벌씩 둔다",
+                      "칩 배열에 공간적으로 나눠 SRAM에 상주시킨다"
+                    ],
+                    "en": [
+                      "Weights",
+                      "One copy per DP replica",
+                      "Spread spatially over the chip array and kept resident in SRAM"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "LPU당 tier-0 수요",
+                      "가장 작은 decode batch에서 [[VDParetoReplicatedLow]]–[[VDParetoReplicatedHigh]] MB (병렬 레이아웃 [[VDParetoReplicatedLayouts]]개)",
+                      "SRAM [[VDParetoLpxSramMb]] MB 안에 들어가는 레이아웃만 유효"
+                    ],
+                    "en": [
+                      "Tier-0 demand per LPU",
+                      "[[VDParetoReplicatedLow]]–[[VDParetoReplicatedHigh]] MB at the smallest decode batch ([[VDParetoReplicatedLayouts]] parallel layouts)",
+                      "Only layouts that fit in [[VDParetoLpxSramMb]] MB of SRAM are valid"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "결과",
+                      "전부 fail-closed, 제외 [[VDParetoReplicatedExcluded]]건",
+                      "유효 [[VDParetoShardedValid]]건, 용량 제외 [[VDParetoShardedExcluded]]건"
+                    ],
+                    "en": [
+                      "Outcome",
+                      "All fail closed, [[VDParetoReplicatedExcluded]] records excluded",
+                      "[[VDParetoShardedValid]] valid records, [[VDParetoShardedExcluded]] excluded for capacity"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "max-decode 기록의 형태",
+                      "유효 기록 없음",
+                      "unit [[VDParetoLpxChipsPerUnit]]칩, `tp_spatial` [[VDParetoLpxTpSpatial]], KV 분할 [[VDParetoLpxKvSplit]]칩, effective DP [[VDParetoLpxEffectiveDp]]"
+                    ],
+                    "en": [
+                      "Shape of the max-decode record",
+                      "No valid record",
+                      "Unit of [[VDParetoLpxChipsPerUnit]] chips, `tp_spatial` [[VDParetoLpxTpSpatial]], KV split over [[VDParetoLpxKvSplit]] chips, effective DP [[VDParetoLpxEffectiveDp]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "스텝 중 오가는 것",
+                      "해당 없음",
+                      "활성값 all-reduce(공간 그룹 안), 가중치 gather 없음"
+                    ],
+                    "en": [
+                      "What moves during a step",
+                      "Not applicable",
+                      "Activation all-reduce inside the spatial group, no weight gather"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "LPX의 두 샤딩 모드: SRAM 용량 기준 판정 (`analytical_dse`)",
+                  "en": "The two LPX sharding modes, judged against SRAM capacity (`analytical_dse`)"
+                }
+              }
+            },
+            {
+              "id": "pp-rack-boundary-layout",
+              "title": {
+                "ko": "TP와 EP는 랙 안에, PP는 랙 사이에",
+                "en": "TP and EP inside a rack, PP across racks"
+              },
+              "paragraphs": [
+                {
+                  "ko": "설계 #1~#5는 패브릭 한 종류에 홉 지연 한 값만 선언한다. 레이아웃을 어떻게 짜도 통신이 건너는 링크의 종류가 바뀌지 않는다는 뜻이다. LPX는 다르다. 랙 안은 C2C, 랙 사이는 USFP이고 두 홉 지연은 [[VDParetoLpxInterOverIntraHop]]배 벌어진다. 그래서 트윈의 레이아웃 규칙은 TP와 EP를 랙 안에 두고 PP와 그 위의 샤딩이 랙 경계를 건너게 한다. max-decode 기록은 디코드 pp가 [[VDParetoLpxTenRackDecodeMaxPp]]이고 unit이 시스템 전체에 걸치므로 파이프라인 stage는 랙 [[VDParetoLpxRacks]]개에 걸쳐 놓인다.",
+                  "en": "Designs #1 to #5 declare one kind of fabric and one hop latency each, so no choice of layout changes the kind of link a message crosses. LPX is different: C2C inside a rack, USFP between racks, with the two hop latencies [[VDParetoLpxInterOverIntraHop]] times apart. The layout rule of the twin therefore keeps TP and EP inside a rack and lets PP, and any sharding layered above it, cross rack boundaries. The max-decode record has a decode pp of [[VDParetoLpxTenRackDecodeMaxPp]] and a unit spanning the whole system, so its pipeline stages are spread over [[VDParetoLpxRacks]] racks."
+                },
+                {
+                  "ko": "이 규칙은 통신의 빈도로 설명된다. TP의 all-reduce는 레이어마다, EP의 dispatch와 combine은 MoE 레이어마다 일어나서 홉 지연이 그 횟수만큼 곱해진다. 파이프라인 경계는 한 스텝에서 stage마다 한 번 활성값을 넘기는 지점이라, 느린 링크의 홉 지연을 레이어마다 치르지 않고 경계마다 치른다. 같은 홉 지연도 곱해지는 횟수가 다르면 비용이 다르므로 느린 링크는 횟수가 적은 차원에 맡기는 편이 낫다.",
+                  "en": "The rule can be explained by communication frequency. The all-reduce of TP occurs on every layer and the dispatch and combine of EP on every MoE layer, so their hop latency is multiplied by those counts. A pipeline boundary is the point where activations are handed over once per stage in a step, so a slow link pays its hop latency per boundary rather than per layer. The same hop latency costs differently depending on how often it is multiplied, which argues for giving the slow link to the dimension that crosses it least often."
+                },
+                {
+                  "ko": "다만 원장이 싣는 홉 분해에는 `intra_rack` 항목만 있다. 랙 사이 홉 지연은 트윈에 선언되어 있지만 그것이 한 스텝의 얼마를 차지하는지는 공개 항목으로 나뉘어 있지 않다. 이 안내는 LPX 스테이지의 어떤 부분도 USFP 링크 탓으로 돌리지 않는다. 비슷한 경계가 prefill에서 decode로 압축 KV를 옮기는 일에도 있다. 랙 사이 계층을 선언한 트윈은 LPX뿐이어서 그 이동에 시간이 매겨지는 설계도 LPX뿐이고, #1~#5는 그 이동이 요구하는 대역폭만 보고한다.",
+                  "en": "The hop decomposition in the ledger, however, has an `intra_rack` entry only. The inter-rack hop latency is declared in the twin, but how much of a step it accounts for is not separated in the public entries, so this guide attributes no part of the LPX stage to the USFP links. A similar boundary applies to moving compressed KV from prefill to decode. Only the LPX twin declares a tier between racks, so only LPX gets a time for that move, while #1 to #5 report just the bandwidth the move would require."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "병렬 차원",
+                    "스텝 안의 통신",
+                    "LPX에서 쓰는 링크",
+                    "홉 지연"
+                  ],
+                  "en": [
+                    "Parallel dimension",
+                    "Communication inside a step",
+                    "Link used on LPX",
+                    "Hop latency"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "TP (공간 그룹)",
+                      "레이어마다 활성값 all-reduce",
+                      "랙 안 C2C",
+                      "[[VDParetoLpxTenRackHopNs]] ns"
+                    ],
+                    "en": [
+                      "TP (spatial group)",
+                      "Activation all-reduce on every layer",
+                      "C2C inside the rack",
+                      "[[VDParetoLpxTenRackHopNs]] ns"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "EP",
+                      "MoE 레이어마다 dispatch와 combine",
+                      "랙 안 C2C",
+                      "[[VDParetoLpxTenRackHopNs]] ns"
+                    ],
+                    "en": [
+                      "EP",
+                      "Dispatch and combine on every MoE layer",
+                      "C2C inside the rack",
+                      "[[VDParetoLpxTenRackHopNs]] ns"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "PP",
+                      "stage 경계마다 활성값 인계",
+                      "랙 안 C2C 또는 랙 사이 USFP",
+                      "[[VDParetoLpxTenRackHopNs]] ns 또는 [[VDParetoLpxInterHopNs]] ns"
+                    ],
+                    "en": [
+                      "PP",
+                      "Activation hand-over at every stage boundary",
+                      "C2C inside a rack or USFP between racks",
+                      "[[VDParetoLpxTenRackHopNs]] ns or [[VDParetoLpxInterHopNs]] ns"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "LPX에서 병렬 차원이 쓰는 링크: 트윈이 선언한 레이아웃 규칙",
+                  "en": "Links used by each parallel dimension on LPX: the layout rule declared by the twin"
+                }
+              }
+            },
+            {
+              "id": "pp-latency-wall-limits",
+              "title": {
+                "ko": "한계와 읽는 법",
+                "en": "Limits and how to read the section"
+              },
+              "paragraphs": [
+                {
+                  "ko": "정리하면 이 절의 결론은 둘이다. 선언된 입력 아래에서 사용자 속도가 큰 끝의 디코드 스텝은 패브릭의 홉 지연이 대부분을 정한다. 가중치를 칩에 고정하는 공간 샤딩은 메모리 항을 지워 그 지연만 남긴다. 둘 다 `analytical_dse` 등급의 가설이고, 실리콘 실측이나 보정된 세대 간 전이로 확인되기 전에는 설계 가설로 남는다. 아래 항목은 읽을 때 지켜야 할 한계다.",
+                  "en": "Two conclusions follow. Under the declared inputs, a decode step at the high-user-rate end is dominated by fabric hop latency, and spatial sharding that pins weights to the chips removes the memory term and leaves that latency. Both are `analytical_dse` hypotheses and remain design hypotheses until silicon measurements or a calibrated cross-generation transfer confirm them. The items below are the limits to keep in mind."
+                }
+              ],
+              "bullets": [
+                {
+                  "ko": "입력의 등급: 홉 지연과 대역폭은 모두 선언된 가설 등급 사양이다. 값 하나도 스위치나 링크를 재서 얻은 것이 아니며, 부하에 따라 지연이 달라지는 현상은 이 연구가 다루지 않는다.",
+                  "en": "Grade of the inputs: hop latencies and bandwidths are declared, hypothesis-grade specifications. No value was obtained by measuring a switch or a link, and load-dependent latency is outside the study."
+                },
+                {
+                  "ko": "분해의 범위: 분해는 설계마다 max-decode 기록 하나에 한정된다. 효율이 가장 높은 기록처럼 batch가 큰 곳에서는 메시지가 커져 대역폭 항의 비중이 달라질 수 있으나 원장은 그 기록을 분해해 싣지 않는다.",
+                  "en": "Scope of the decomposition: it covers one max-decode record per design. At records with a large batch, such as the most efficient one, the messages are larger and the weight of the bandwidth term may change, but the ledger does not decompose those records."
+                },
+                {
+                  "ko": "EP 나눗셈 관례: 라우팅되는 전문가를 EP 차수로 고르게 나눌 수 없는 레이아웃에서는 가중치를 rank당 평균으로 세고, MoE 커널에는 로컬 전문가 수를 내림한 값을 적용한다. 평가기가 정한 관례이므로 그런 레이아웃의 숫자를 읽을 때 염두에 둔다.",
+                  "en": "EP divisibility convention: where the routed experts cannot be shared out evenly by the EP degree, the evaluator counts weights per rank as an average and hands the MoE kernel a rounded-down number of local experts. This is bookkeeping by convention, so keep it in mind when reading the numbers of such layouts."
+                },
+                {
+                  "ko": "chunked prefill: 이 평가기에는 prefill을 청크로 쪼개 돌리는 시간 구조가 없다. 활성값이 가용 메모리에 들어가지 않는 기록에는 표지가 붙고, 그 prefill 속도는 추정이 아니라 천장으로 읽는다. decode 분해에 직접 닿지는 않지만 P/D 결합 지표는 이 주의를 이어받는다.",
+                  "en": "Chunked prefill: the evaluator has no timing for prefill that runs in chunks. A record whose activations exceed the memory available to them is flagged, and its prefill rate is to be read as a ceiling rather than an estimate. The decode decomposition is not touched directly, but the combined P/D metrics inherit the caution."
+                },
+                {
+                  "ko": "사용자 속도 식: 1 / 스테이지 식은 pp가 1인 설계에만 쓴다. #3, #5, LPX의 사용자 속도는 원장 값을 그대로 인용한다.",
+                  "en": "User-rate identity: use 1 / stage only for designs with pp equal to one. For #3, #5 and LPX quote the ledger value as it stands."
+                }
+              ],
+              "callout": {
+                "kind": "warning",
+                "title": {
+                  "ko": "분해는 하드웨어에 대한 증거가 아니다",
+                  "en": "A decomposition is not evidence about hardware"
+                },
+                "body": {
+                  "ko": "홉 수 × 홉 지연이 패브릭 지연을 정확히 재현한다는 것은 평가기 안의 산술 항등식이다. 실제 스위치가 선언한 지연을 낸다는 근거가 되지 않으며, 이 연구가 어느 하드웨어의 사양을 확인해 주는 것도 아니다.",
+                  "en": "That hops times hop latency reproduces the fabric latency exactly is an arithmetic identity inside the evaluator. It is no evidence that a real switch delivers the declared latency, and the study confirms no hardware specification."
+                }
+              }
+            }
+          ]
         }
       ],
       "title": {

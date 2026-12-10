@@ -435,18 +435,58 @@ PLATES = [
    "PCIe 호스트 스필 실측으로는 HBF 접근 시간을 보정할 수 없다.",
    "PCIe host-spill observations do not calibrate HBF access time."
   ]
+ ],
+ [
+  [
+   "차세대 랙 여섯 종의 전력 Pareto",
+   "Power-Pareto of six next-generation racks"
+  ],
+  [
+   "결합 뷰의 최고 전성비는 AWS zHBM 4×3의 [[VDParetoAwsFourByThreeCombEff]] tokens/s/W이고, [[VDParetoSlaBand]] tokens/s/user 이상은 LPX만 닿는다.",
+   "AWS zHBM 4×3 tops the combined view at [[VDParetoAwsFourByThreeCombEff]] tokens/s/W, and only LPX reaches [[VDParetoSlaBand]] tokens/s/user."
+  ],
+  [
+   "DeepSeek-V4-Pro를 ISL [[VDParetoIslK]]K, OSL [[VDParetoOslK]]K, prefix 적중 [[VDParetoPrefixHit]]%로 서빙하는 [[VDParetoEvaluated]]개 운영점 가운데 [[VDParetoValid]]개가 용량 검사를 통과했다. 점선은 사용자당 속도와 와트당 처리량을 함께 최대화하는 전역 프런티어 [[VDParetoFrontierPoints]]개 기록이고, 라벨은 설계별 최고 tokens/s/W다. LPX는 [[VDParetoSlaUser]] tokens/s/user에서 [[VDParetoSlaEff]] tokens/s/W로 가장 빠르지만 결합 효율은 AWS 4×3보다 [[VDParetoLpxGapComb]]배 낮다.",
+   "Of [[VDParetoEvaluated]] operating points serving DeepSeek-V4-Pro at ISL [[VDParetoIslK]]K, OSL [[VDParetoOslK]]K and a [[VDParetoPrefixHit]]% prefix hit, [[VDParetoValid]] pass the capacity check. The dashed line holds the [[VDParetoFrontierPoints]] records of the global frontier that maximizes per-user speed and tokens per watt together; labels mark each design's best tokens/s/W. LPX is fastest, at [[VDParetoSlaUser]] tokens/s/user and [[VDParetoSlaEff]] tokens/s/W, but its combined efficiency trails AWS 4×3 by [[VDParetoLpxGapComb]]×."
+  ],
+  [
+   "선언 트윈에 대한 무보정 분석 예측이며 실리콘 실측이 아니다. Stage B 오차는 이 예측의 오차 범위가 아니다.",
+   "This is an uncalibrated analytical prediction on declared twins, not a silicon measurement; Stage B errors are not its error band."
+  ]
  ]
 ]
 PUBLIC_CHART_TITLES = {i: P(*row[0]) for i, row in enumerate(PLATES, 1)}
 EVIDENCE_SLIDES = []
 for number, (title, claim, note, boundary) in enumerate(PLATES, 1):
     heading = P("그림 " + str(number) + " · " + title[0], "Figure " + str(number) + " · " + title[1])
-    slide = S(f"public-figure-{number}", "Z3", P("공개 실증 도표", "Public evidence"), heading,
+    kicker = P("공개 분석 예측", "Public analytical prediction") if number == 9 else P("공개 실증 도표", "Public evidence")
+    slide = S(f"public-figure-{number}", "Z3", kicker, heading,
               P(*claim), [P(*boundary)], P(*note), P(*boundary), P("", ""),
               f"image:fig{number}", ("ledger",))
     slide["public_figure"] = number
     EVIDENCE_SLIDES.append(slide)
-SLIDES = SLIDES[:-3] + EVIDENCE_SLIDES + SLIDES[-3:]
+# Stage 6A power-Pareto: one operating-point table and one insight panel (analytical_dse).
+PARETO_SLIDES = [
+ S("pareto-optima","Z3",P("차세대 설계 공간","Next-generation design space"),P("설계별 최고 전성비 운영점","Best-efficiency operating point per design"),
+   P("같은 워크로드에서도 최적 병렬화와 메모리 배치는 설계마다 다르다.","One workload, six designs: the best parallel layout and memory placement differ by design."),
+   [P("P/D 분리 서빙 · ISL [[VDParetoIslK]]K · OSL [[VDParetoOslK]]K · prefix 적중 [[VDParetoPrefixHit]]%.","Disaggregated P/D · ISL [[VDParetoIslK]]K · OSL [[VDParetoOslK]]K · [[VDParetoPrefixHit]]% prefix hit."),
+    P("HBM5 랙 [[VDParetoHbmFiveRackKw]] kW는 AWS 4×3보다 효율이 [[VDParetoAwsOverHbmFive]]배 낮다.","The [[VDParetoHbmFiveRackKw]] kW HBM5 rack trails AWS 4×3 by [[VDParetoAwsOverHbmFive]]× in efficiency."),
+    P("OpenAI 2계층 배치는 zHBM 단독보다 [[VDParetoSplitGain]]배 효율적이다.","OpenAI's two-tier placement is [[VDParetoSplitGain]]× as efficient as zHBM alone.")],
+   P("표의 각 행은 설계마다 결합 뷰 tokens/s/W가 가장 높은 운영점이다. HBM4·HBM5·AWS 랙은 좁은 TP와 넓은 EP·DP에 모이지만 OpenAI는 zHBM 용량이 작아 TP를 키우고 decode KV를 LPDDR로 보낸다. NVIDIA 1H는 SiP가 많아 EP를 넓히고, LPX는 컴파일러가 가중치를 SRAM에 고정한 공간 샤딩으로만 유효하다. 배치 위치와 샤딩 열은 공개 원장의 열거 셀을 그대로 대조해 표시한다.","Each row is the operating point with the highest combined tokens/s/W for that design. The HBM4, HBM5 and AWS racks settle on narrow TP with wide EP and DP; OpenAI raises TP because zHBM is small and moves decode KV to LPDDR. NVIDIA 1H spreads EP over more SiPs, and LPX is valid only with the compiler's weight-stationary spatial sharding. Placement and sharding cells are checked against the enumerated cells of the public ledger."),
+   P("운영점은 선언 트윈 위 무보정 예측이며 실측 최적점이 아니다.","These operating points are uncalibrated predictions on declared twins, not measured optima."),
+   P("다음 장은 이 표가 가리키는 다섯 가지 설계 교훈이다.","Next: the five design lessons behind this table."),
+   "table:pareto",("ledger",)),
+ S("pareto-insights","Z3",P("차세대 설계 공간","Next-generation design space"),P("zHBM 코디자인 인사이트","zHBM co-design insights"),P("",""),
+   [P("HBM5 [[VDParetoHbmFivePj]] pJ/B · [[VDParetoHbmFiveRackKw]] kW 대 zHBM 4×3 [[VDParetoAwsPj]] pJ/B · [[VDParetoAwsRackKw]] kW.","HBM5 [[VDParetoHbmFivePj]] pJ/B · [[VDParetoHbmFiveRackKw]] kW versus zHBM 4×3 [[VDParetoAwsPj]] pJ/B · [[VDParetoAwsRackKw]] kW."),
+    P("KV를 LPDDR로 옮기면 decode 배치가 [[VDParetoTierZeroDecodeBatch]]에서 [[VDParetoSplitDecodeBatch]]로 커진다.","Moving KV to LPDDR raises the decode batch from [[VDParetoTierZeroDecodeBatch]] to [[VDParetoSplitDecodeBatch]]."),
+    P("이더넷 홉 [[VDParetoEthernetHopNs]] ns에서 NVIDIA 1H의 최대 decode는 [[VDParetoNvidiaMaxDecode]] tokens/s/user다.","With [[VDParetoEthernetHopNs]] ns Ethernet hops, NVIDIA 1H peaks at [[VDParetoNvidiaMaxDecode]] tokens/s/user in decode."),
+    P("LPX는 [[VDParetoLpxMaxDecode]] tokens/s/user지만 decode 효율은 AWS 4×3보다 [[VDParetoLpxGapDecode]]배 낮다.","LPX reaches [[VDParetoLpxMaxDecode]] tokens/s/user, yet its decode efficiency trails AWS 4×3 by [[VDParetoLpxGapDecode]]×.")],
+   P("첫째, HBM5는 대역폭을 [[VDParetoHbmFiveOverFourBw]]배 늘렸지만 PHY 전력 때문에 결합 효율이 HBM4보다도 낮다. 둘째, zHBM과 LPDDR5X를 용량과 대역폭 역할로 나누면 배치가 커지고 효율이 오른다. 셋째, 스위치 홉이 길면 전문가 병렬 통신이 decode 단계의 [[VDParetoNvidiaFabricShare]]%를 차지한다. 넷째, 파이프라인을 나누지 않으면 1H 단층 적층은 배치 [[VDParetoNvidiaPpOneBatch]]에 묶이지만 4×3 적층은 [[VDParetoAwsPpOneBatch]]까지 담는다. 다섯째, LPX는 [[VDParetoSlaBand]] tokens/s/user 이상을 유일하게 충족하는 대신 [[VDParetoLpxMw]] MW를 쓴다. 적층 열저항은 평가기가 다루지 않는다.","First, HBM5 multiplies bandwidth by [[VDParetoHbmFiveOverFourBw]]×, yet PHY power leaves its combined efficiency below HBM4. Second, assigning capacity and bandwidth roles to zHBM and LPDDR5X enlarges the batch and raises efficiency. Third, long switch hops make expert-parallel traffic [[VDParetoNvidiaFabricShare]]% of the decode stage. Fourth, without pipeline splitting the single-high stack caps the batch at [[VDParetoNvidiaPpOneBatch]], while the 4×3 stack holds [[VDParetoAwsPpOneBatch]]. Fifth, LPX alone clears [[VDParetoSlaBand]] tokens/s/user but draws [[VDParetoLpxMw]] MW. The evaluator does not model stack thermal resistance."),
+   P("인사이트는 무보정 전방 예측(L32)에서 나온 설계 가설이며, 실리콘 실측이나 보정된 세대 간 전이가 있어야 결과로 올라간다.","These insights are design hypotheses from an uncalibrated forward prediction (L32); silicon measurements or a calibrated cross-generation transfer are needed to promote them."),
+   P("이제 회귀 분모로 돌아간다.","Return to the regression denominators."),
+   "text",("ledger",)),
+]
+SLIDES = SLIDES[:-3] + EVIDENCE_SLIDES + PARETO_SLIDES + SLIDES[-3:]
 
 
 # The new panels reuse the same labelled cells in the editable and web editions.
@@ -581,6 +621,7 @@ DIAGRAMS = {
 
 TABLE_HEADERS = {
  "compare-a":{"ko":["도구/시스템","작업 입력","스케줄링 위치","장치 비용","하드웨어 기술"],"en":["System","Work input","Scheduling locus","Device cost","Hardware description"]},
+ "pareto":{"ko":["설계","TP · EP · DP · PP","배치 P / D","유닛 P:D","배치 위치","샤딩","tokens/s/W (P+D)"],"en":["Design","TP · EP · DP · PP","Batch P / D","Units P:D","Placement","Sharding","tokens/s/W (P+D)"]},
  "compare-b":{"ko":["도구/시스템","관심 상태","호스트 경계","시간 출력","검증 단위","설계 변수"],"en":["System","State of interest","Host boundary","Timing output","Validation unit","Design variable"]},
 }
 
@@ -600,7 +641,7 @@ CHARTS = {
 }
 
 ASSETS = {"hero":"hero-digital-twin.png","funnel":"multi-fidelity-funnel.png","tier":"tiered-memory-hierarchy.png"}
-ASSETS.update({"fig"+str(i):"fig"+str(i)+".png" for i in range(1,9)})
+ASSETS.update({"fig"+str(i):"fig"+str(i)+".png" for i in range(1,10)})
 PALETTE = {"ink":"#202E2C","mute":"#53625D","paper":"#FAF9F4","panel":"#FFFEFA","brand":"#185E50","green":"#4F8168","gold":"#9D6B31","red":"#9D462D","lav":"#6E6882","rule":"#B6C1BA","dark":"#182420","darkpanel":"#202E29","lightink":"#EFECE0","lightmute":"#BCC9C0","lightbrand":"#9BD6BC","lightaccent":"#F3AC89"}
 
 # For each grid, cells read across the first row, then across the second.
@@ -618,6 +659,8 @@ PANELS = {
     "regression-scope": [P("L1 · 논리량", "L1 · logical bytes"), P("64 · 물리", "64 · physical"), P("72 · 회귀", "72 · regression"), P("28 · 전이", "28 · transfer")],
     "limits": [P("1 · 동일 조건 비교", "1 · matched comparison"), P("2 · 단일 요인 분리", "2 · isolate each factor"), P("3 · 사건 재생", "3 · event replay")],
     "closing": [P("호출", "Invocation"), P("트윈", "Twin"), P("독립 관측", "Observation"), P("판정", "Verdict")],
+    "pareto-insights": [P("① 2.5D HBM5 전력벽", "① 2.5D HBM5 power wall"), P("② zHBM·LPDDR 역할 분리", "② zHBM/LPDDR role split"),
+                        P("③ 스케일업 홉 지연 벽", "③ Scale-up hop-latency wall"), P("④ 1H 적층 · ⑤ LPX SRAM", "④ 1H stack · ⑤ LPX SRAM")],
 }
 for slide in SLIDES:
     key = slide["id"]
@@ -690,6 +733,9 @@ QUESTIONS = {
  "public-figure-6":P("어느 state 변화가 simulated intervention과 별개인가?","Which state changes are separate from the simulated intervention?"),
  "public-figure-7":P("7 observed assembly/lineage cells와 2 unobserved Qwen cells는 어디인가?","Where are the seven observed cells and two unobserved Qwen cells?"),
  "public-figure-8":P("D2H·H2D throughput과 공식·진단 HBM 분모는 어떻게 다르게 읽는가?","How should D2H/H2D throughput and official/diagnostic HBM denominators be read?"),
+ "public-figure-9":P("전역 프런티어에 남은 운영점은 연산·메모리·패브릭 중 무엇 때문에 남았는가?","Which of compute, memory or fabric keeps each operating point on the global frontier?"),
+ "pareto-optima":P("어느 설계가 용량 때문에 병렬화 선택지를 잃었는가?","Which designs lose parallel-layout options because of capacity?"),
+ "pareto-insights":P("어떤 실리콘 실측이 다섯 가설 가운데 무엇을 먼저 확인하거나 반증할 수 있는가?","Which silicon measurement would confirm or refute which of the five hypotheses first?"),
  "regression-scope":P("zero-bit 검증이 덮는 섹션과 덮지 않는 범위는 무엇인가?","Which sections does the zero-bit check cover, and what scope does it not cover?"),
  "limits":P("어떤 증거를 추가해야 L3를 roadmap에서 결과로 올릴 수 있는가?","What evidence would move L3 from roadmap to a supported result?"),
  "closing":P("다음 matched experiment에서 먼저 고정할 조건은 무엇인가?","What should the next matched experiment freeze first?")
@@ -738,7 +784,32 @@ def transfer_matrix(lang, metrics):
     return rows
 
 
+PARETO_DESIGNS = (("vr200-hbm4-nvl72","VrHbmFour","VR200 + HBM4"),("vr200-hbm5-nvl72","VrHbmFive","VR200 + HBM5"),
+                  ("openai-zhbm-lpddr-rack72","OpenAi","OpenAI zHBM + LPDDR"),("aws-zhbm-4x3-rack72","AwsFourByThree","AWS zHBM 4×3"),
+                  ("nvidia-zhbm-2x2-1h-rack256","NvidiaTwoByTwo","NVIDIA zHBM 2×2 1H"),("lpx-sram-10rack-2560lpu","LpxTenRack","LPX SRAM"))
+# Short labels for the ledger's enumerated cells; an unknown cell raises instead of guessing.
+PARETO_CELLS = {"tier0_only":P("Tier-0 단독","Tier-0 only"),"tier0_weights_tier1_kv":P("가중치 T0 · KV T1","Weights T0 · KV T1"),
+                "vllm_dp_replicated":P("vLLM DP 복제","vLLM DP replicated"),"compiler_zero_dp_sharded":P("컴파일러 공간 샤딩","Compiler spatial sharding")}
+
+def pareto_rows(lang,metrics):
+    ledger=json.loads((ROOT/"data"/"hat-guide-ledger.json").read_text(encoding="utf-8"))["power_pareto_v54"]
+    if ledger["claim_tier"]!="analytical_dse" or ledger["hw_order"]!=[hw for hw,_,_ in PARETO_DESIGNS]:
+        raise ValueError("power-Pareto grade or design order differs from the public ledger")
+    rows=[]
+    for hw,stem,name in PARETO_DESIGNS:
+        best=ledger["optimal"][hw]["combined"]["best_tok_per_w"]
+        for cell in ("tier_placement","sharding_mode"):
+            if best[cell] not in ledger["enumerations"][cell]:
+                raise ValueError("enumerated cell outside the public ledger: "+best[cell])
+        m=lambda field: macro(metrics,"VDPareto"+stem+field)
+        rows.append([name, m("Tp")+" · "+m("Ep")+" · "+m("Dp")+" · "+m("Pp"), m("PrefillBatch")+" / "+m("DecodeBatch"),
+                     m("PrefillUnits")+":"+m("DecodeUnits"), PARETO_CELLS[best["tier_placement"]][lang],
+                     PARETO_CELLS[best["sharding_mode"]][lang], m("CombEff")])
+    return rows
+
 def table_rows(key,lang,metrics):
+    if key=="pareto":
+        return pareto_rows(lang,metrics)
     rows=TABLE_A if key=="compare-a" else TABLE_B
     return [[expand(cell[lang],metrics) for cell in row] for row in rows]
 
@@ -803,7 +874,7 @@ def make_objects(slide,lang,metrics,job):
         objs.append({"id": "transfer-matrix", "kind": "table", "frame": {"x":359,"y":177,"w":570,"h":210},
                      "z":1,"rotation":0,"visible":True,"content":{"rows":4,"cols":4,"cells":cells},
                      "style":{"header":True,"size":14}})
-    elif visual=="table:compare-a" or visual=="table:compare-b":
+    elif visual.startswith("table:"):
         key=visual.split(":")[1]
         heads=TABLE_HEADERS[key][lang]
         rows=table_rows(key,lang,metrics)
@@ -1034,7 +1105,7 @@ def prepare_public_chart_assets(job_roots):
             directory = job / "assets"
             directory.mkdir(parents=True, exist_ok=True)
             (directory / source.name).write_bytes(source.read_bytes())
-    for number in range(1,9):
+    for number in range(1,10):
         source=chart_root/("fig"+str(number)+".png")
         raw,dimensions,dpi,metadata=png_public_metadata(source)
         if metadata.get("figure_id")!="fig"+str(number):

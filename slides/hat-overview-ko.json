@@ -92,57 +92,64 @@
       "id": "fig1.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig1.png",
-      "sha256": "a53b49b8dc8f1ce7e71ea54810d8a24aa9b9c5e485cb0fca222f96b265a19986",
+      "sha256": "ae80b5bc2d1f478d3c6250124a1d6887cf41f380db64c2e0eceb814a912fa816",
       "bytes": 145910
     },
     {
       "id": "fig2.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig2.png",
-      "sha256": "a159c8fb64c3781fd966ef377190288374559578d35dd9963c942f26cc49ec5b",
+      "sha256": "fe9bbe3a58f93d7ee2d155f8d35fddf6870345c2b7b9cd0512f1a45f977d0887",
       "bytes": 141569
     },
     {
       "id": "fig3.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig3.png",
-      "sha256": "bc316af04827d655d699c8a42e52301eea5dcab0403e7ec481f90b63e86935f0",
+      "sha256": "4a829977639f12430ea11bad4f4021cca96fe9f79c70586c9a281b3e3d373686",
       "bytes": 158169
     },
     {
       "id": "fig4.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig4.png",
-      "sha256": "0bb69abd25786bd8aa1edd0b418dd7082ec010a667553add0e5307a511ecbf1a",
+      "sha256": "5968e247fe6516b8bab8e6cf177543211c2d065ebeaf896d5f83b24b5e3d6d37",
       "bytes": 148951
     },
     {
       "id": "fig5.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig5.png",
-      "sha256": "4d8b6006489a0d6441d8b68f26bba5bf64c08303bc1061b072635146aec67bbb",
+      "sha256": "5c6ce52e8b4faa1b941b9b4af55dab2f60bdd9613f9ef3bec4bbc6bd2ab89070",
       "bytes": 119830
     },
     {
       "id": "fig6.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig6.png",
-      "sha256": "4291465eeb0ac15b6424cc2601b7debecfa06a3e56ea0e7ff0848a555a58fbd6",
+      "sha256": "7ee70377c255e1829f8275ea1c6119678b938264adb546b6fc47663020986873",
       "bytes": 159573
     },
     {
       "id": "fig7.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig7.png",
-      "sha256": "fdc19ed91f05af676a17861a977ca6d3f145c28c159e06e3f1fc86279a41989b",
+      "sha256": "3e3450e4a63b4e4726fec2c9c3dfa5e672f9fd498939fc3a7175e64b3f81cb23",
       "bytes": 213904
     },
     {
       "id": "fig8.png",
       "mime": "image/png",
       "pathWithinJob": "assets/fig8.png",
-      "sha256": "67d3dbc638e87cd6389cfb0a53dfb63cd51f0e78fe5d5177ffa7812cd168ee7e",
+      "sha256": "5531db1e5f31259342c73854e1662db50bcd84db0e2f11d0a37dc0b775fece45",
       "bytes": 269616
+    },
+    {
+      "id": "fig9.png",
+      "mime": "image/png",
+      "pathWithinJob": "assets/fig9.png",
+      "sha256": "5fca279de628ff05de586849a2d1f37ba14976bcb14edbe2bcd931ae27c0dbdc",
+      "bytes": 355041
     }
   ],
   "pages": [
@@ -159,7 +166,7 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -449,7 +456,7 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -895,7 +902,7 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -1398,7 +1405,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -1777,7 +1784,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -2209,7 +2216,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -4449,7 +4456,7 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -8706,7 +8713,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -9742,7 +9749,7 @@
         },
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -10255,7 +10262,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -10634,7 +10641,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -11059,7 +11066,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -11479,7 +11486,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -11901,7 +11908,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -12326,7 +12333,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -12750,7 +12757,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -13175,7 +13182,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -13591,7 +13598,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -14025,7 +14032,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -14279,7 +14286,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -14533,7 +14540,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -14787,7 +14794,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -15041,7 +15048,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -15295,7 +15302,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -15549,7 +15556,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -15803,7 +15810,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         }
       ],
@@ -16050,6 +16057,1177 @@
       "background": "paper"
     },
     {
+      "id": "public-figure-9",
+      "title": "그림 9 · 차세대 랙 여섯 종의 전력 Pareto",
+      "section": "공개 분석 예측",
+      "notes": "그림 9 · 차세대 랙 여섯 종의 전력 Pareto. 결합 뷰의 최고 전성비는 AWS zHBM 4×3의 2.623 tokens/s/W이고, 2000 tokens/s/user 이상은 LPX만 닿는다.\n\n선언 트윈에 대한 무보정 분석 예측이며 실리콘 실측이 아니다. Stage B 오차는 이 예측의 오차 범위가 아니다.\n\nDeepSeek-V4-Pro를 ISL 128K, OSL 1K, prefix 적중 90%로 서빙하는 604개 운영점 가운데 422개가 용량 검사를 통과했다. 점선은 사용자당 속도와 와트당 처리량을 함께 최대화하는 전역 프런티어 10개 기록이고, 라벨은 설계별 최고 tokens/s/W다. LPX는 2669 tokens/s/user에서 0.239 tokens/s/W로 가장 빠르지만 결합 효율은 AWS 4×3보다 11.0배 낮다.\n\n전역 프런티어에 남은 운영점은 연산·메모리·패브릭 중 무엇 때문에 남았는가?\n\n선언 트윈에 대한 무보정 분석 예측이며 실리콘 실측이 아니다. Stage B 오차는 이 예측의 오차 범위가 아니다.",
+      "citations": [
+        {
+          "id": "ledger",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
+          "source": "HAT public evidence through v5.3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "public-figure-9-kicker",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 24,
+            "w": 850,
+            "h": 20
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "공개 분석 예측",
+                "size": 11,
+                "bold": true,
+                "italic": false,
+                "mono": true,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-title",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 50,
+            "w": 860,
+            "h": 50
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "그림 9 · 차세대 랙 여섯 종의 전력 Pareto",
+                "size": 30,
+                "bold": true,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-claim",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 106,
+            "w": 864,
+            "h": 56
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "결합 뷰의 최고 전성비는 AWS zHBM 4×3의 2.623 tokens/s/W이고, 2000 tokens/s/user 이상은 LPX만 닿는다.",
+                "size": 20,
+                "bold": true,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-image",
+          "kind": "image",
+          "frame": {
+            "x": 359,
+            "y": 176,
+            "w": 570,
+            "h": 307
+          },
+          "z": 1,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "asset": "fig9.png",
+            "fit": "contain",
+            "alt": "차세대 랙 여섯 종의 전력 Pareto"
+          },
+          "style": {}
+        },
+        {
+          "id": "public-figure-9-mark-0",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 176,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-bullet-0",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 176,
+            "w": 276,
+            "h": 90
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "선언 트윈에 대한 무보정 분석 예측이며 실리콘 실측이 아니다. Stage B 오차는 이 예측의 오차 범위가 아니다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-caption",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 506,
+            "w": 864,
+            "h": 20
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "Public Figure 9 · 차세대 랙 여섯 종의 전력 Pareto",
+                "size": 9,
+                "bold": false,
+                "italic": true,
+                "mono": false,
+                "color": "#53625D",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "public-figure-9-footer",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 528,
+            "w": 864,
+            "h": 10
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "HAT  ·  KO",
+                "size": 8,
+                "bold": false,
+                "italic": false,
+                "mono": true,
+                "color": "#53625D",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        }
+      ],
+      "template": "presenter-mode-reveal",
+      "accent": "brand",
+      "background": "paper"
+    },
+    {
+      "id": "pareto-optima",
+      "title": "설계별 최고 전성비 운영점",
+      "section": "차세대 설계 공간",
+      "notes": "설계별 최고 전성비 운영점. 같은 워크로드에서도 최적 병렬화와 메모리 배치는 설계마다 다르다.\n\nP/D 분리 서빙 · ISL 128K · OSL 1K · prefix 적중 90%. HBM5 랙 295 kW는 AWS 4×3보다 효율이 1.37배 낮다. OpenAI 2계층 배치는 zHBM 단독보다 3.3배 효율적이다.\n\n표의 각 행은 설계마다 결합 뷰 tokens/s/W가 가장 높은 운영점이다. HBM4·HBM5·AWS 랙은 좁은 TP와 넓은 EP·DP에 모이지만 OpenAI는 zHBM 용량이 작아 TP를 키우고 decode KV를 LPDDR로 보낸다. NVIDIA 1H는 SiP가 많아 EP를 넓히고, LPX는 컴파일러가 가중치를 SRAM에 고정한 공간 샤딩으로만 유효하다. 배치 위치와 샤딩 열은 공개 원장의 열거 셀을 그대로 대조해 표시한다.\n\n어느 설계가 용량 때문에 병렬화 선택지를 잃었는가?\n\n운영점은 선언 트윈 위 무보정 예측이며 실측 최적점이 아니다.\n\n다음 장은 이 표가 가리키는 다섯 가지 설계 교훈이다.",
+      "citations": [
+        {
+          "id": "ledger",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
+          "source": "HAT public evidence through v5.3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "pareto-optima-kicker",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 24,
+            "w": 850,
+            "h": 20
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "차세대 설계 공간",
+                "size": 11,
+                "bold": true,
+                "italic": false,
+                "mono": true,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-title",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 50,
+            "w": 860,
+            "h": 50
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "설계별 최고 전성비 운영점",
+                "size": 30,
+                "bold": true,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-claim",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 106,
+            "w": 864,
+            "h": 56
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "같은 워크로드에서도 최적 병렬화와 메모리 배치는 설계마다 다르다.",
+                "size": 20,
+                "bold": true,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-table",
+          "kind": "table",
+          "frame": {
+            "x": 333,
+            "y": 157,
+            "w": 602,
+            "h": 325
+          },
+          "z": 1,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "rows": 7,
+            "cols": 7,
+            "cells": [
+              [
+                "설계",
+                "TP · EP · DP · PP",
+                "배치 P / D",
+                "유닛 P:D",
+                "배치 위치",
+                "샤딩",
+                "tokens/s/W (P+D)"
+              ],
+              [
+                "VR200 + HBM4",
+                "1 · 64 · 72 · 1",
+                "4 / 256",
+                "5:1",
+                "Tier-0 단독",
+                "vLLM DP 복제",
+                "2.274"
+              ],
+              [
+                "VR200 + HBM5",
+                "1 · 64 · 72 · 1",
+                "4 / 256",
+                "7:1",
+                "Tier-0 단독",
+                "vLLM DP 복제",
+                "1.920"
+              ],
+              [
+                "OpenAI zHBM + LPDDR",
+                "8 · 32 · 4 · 2",
+                "4 / 64",
+                "1:3",
+                "가중치 T0 · KV T1",
+                "vLLM DP 복제",
+                "0.501"
+              ],
+              [
+                "AWS zHBM 4×3",
+                "1 · 64 · 72 · 1",
+                "4 / 64",
+                "6:1",
+                "Tier-0 단독",
+                "vLLM DP 복제",
+                "2.623"
+              ],
+              [
+                "NVIDIA zHBM 2×2 1H",
+                "2 · 256 · 128 · 1",
+                "4 / 4",
+                "2:1",
+                "Tier-0 단독",
+                "vLLM DP 복제",
+                "0.619"
+              ],
+              [
+                "LPX SRAM",
+                "8 · 128 · 16 · 20",
+                "1 / 64",
+                "2:5",
+                "Tier-0 단독",
+                "컴파일러 공간 샤딩",
+                "0.239"
+              ]
+            ]
+          },
+          "style": {
+            "header": true,
+            "size": 9.5
+          }
+        },
+        {
+          "id": "pareto-optima-mark-0",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 176,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-bullet-0",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 176,
+            "w": 248,
+            "h": 90
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "P/D 분리 서빙 · ISL 128K · OSL 1K · prefix 적중 90%.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-mark-1",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 269,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-bullet-1",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 269,
+            "w": 248,
+            "h": 90
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "HBM5 랙 295 kW는 AWS 4×3보다 효율이 1.37배 낮다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-mark-2",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 362,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-bullet-2",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 362,
+            "w": 248,
+            "h": 90
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "OpenAI 2계층 배치는 zHBM 단독보다 3.3배 효율적이다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-optima-footer",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 528,
+            "w": 864,
+            "h": 10
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "HAT  ·  KO",
+                "size": 8,
+                "bold": false,
+                "italic": false,
+                "mono": true,
+                "color": "#53625D",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        }
+      ],
+      "template": "presenter-mode-reveal",
+      "accent": "brand",
+      "background": "paper"
+    },
+    {
+      "id": "pareto-insights",
+      "title": "zHBM 코디자인 인사이트",
+      "section": "차세대 설계 공간",
+      "notes": "zHBM 코디자인 인사이트\n\nHBM5 34 pJ/B · 295 kW 대 zHBM 4×3 8 pJ/B · 151 kW. KV를 LPDDR로 옮기면 decode 배치가 4에서 64로 커진다. 이더넷 홉 1800 ns에서 NVIDIA 1H의 최대 decode는 324 tokens/s/user다. LPX는 3497 tokens/s/user지만 decode 효율은 AWS 4×3보다 74.1배 낮다.\n\n첫째, HBM5는 대역폭을 3.2배 늘렸지만 PHY 전력 때문에 결합 효율이 HBM4보다도 낮다. 둘째, zHBM과 LPDDR5X를 용량과 대역폭 역할로 나누면 배치가 커지고 효율이 오른다. 셋째, 스위치 홉이 길면 전문가 병렬 통신이 decode 단계의 82%를 차지한다. 넷째, 파이프라인을 나누지 않으면 1H 단층 적층은 배치 16에 묶이지만 4×3 적층은 64까지 담는다. 다섯째, LPX는 2000 tokens/s/user 이상을 유일하게 충족하는 대신 1.54 MW를 쓴다. 적층 열저항은 평가기가 다루지 않는다.\n\n어떤 실리콘 실측이 다섯 가설 가운데 무엇을 먼저 확인하거나 반증할 수 있는가?\n\n인사이트는 무보정 전방 예측(L32)에서 나온 설계 가설이며, 실리콘 실측이나 보정된 세대 간 전이가 있어야 결과로 올라간다.\n\n이제 회귀 분모로 돌아간다.",
+      "citations": [
+        {
+          "id": "ledger",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
+          "source": "HAT public evidence through v5.3"
+        }
+      ],
+      "objects": [
+        {
+          "id": "pareto-insights-kicker",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 24,
+            "w": 850,
+            "h": 20
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "차세대 설계 공간",
+                "size": 11,
+                "bold": true,
+                "italic": false,
+                "mono": true,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-title",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 50,
+            "w": 860,
+            "h": 50
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "zHBM 코디자인 인사이트",
+                "size": 30,
+                "bold": true,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-node-0",
+          "kind": "shape",
+          "frame": {
+            "x": 370.48,
+            "y": 229.06,
+            "w": 263.07,
+            "h": 69.52000000000001
+          },
+          "z": 2,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "text": {
+              "runs": [
+                {
+                  "text": "① 2.5D HBM5 전력벽",
+                  "size": 11,
+                  "bold": true,
+                  "italic": false,
+                  "mono": false,
+                  "color": "#FAF9F4",
+                  "align": "center",
+                  "space_after": 0
+                }
+              ]
+            }
+          },
+          "style": {
+            "fill": "#185E50",
+            "edge": "#B6C1BA",
+            "line_width": 0.8,
+            "rounded": false,
+            "anchor": "middle"
+          }
+        },
+        {
+          "id": "pareto-insights-node-1",
+          "kind": "shape",
+          "frame": {
+            "x": 650.9300000000001,
+            "y": 229.06,
+            "w": 263.07,
+            "h": 69.52000000000001
+          },
+          "z": 2,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "text": {
+              "runs": [
+                {
+                  "text": "② zHBM·LPDDR 역할 분리",
+                  "size": 11,
+                  "bold": true,
+                  "italic": false,
+                  "mono": false,
+                  "color": "#202E2C",
+                  "align": "center",
+                  "space_after": 0
+                }
+              ]
+            }
+          },
+          "style": {
+            "fill": "#E9EEE7",
+            "edge": "#B6C1BA",
+            "line_width": 0.8,
+            "rounded": false,
+            "anchor": "middle"
+          }
+        },
+        {
+          "id": "pareto-insights-node-2",
+          "kind": "shape",
+          "frame": {
+            "x": 370.48,
+            "y": 314.38,
+            "w": 263.07,
+            "h": 69.52000000000001
+          },
+          "z": 2,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "text": {
+              "runs": [
+                {
+                  "text": "③ 스케일업 홉 지연 벽",
+                  "size": 11,
+                  "bold": true,
+                  "italic": false,
+                  "mono": false,
+                  "color": "#202E2C",
+                  "align": "center",
+                  "space_after": 0
+                }
+              ]
+            }
+          },
+          "style": {
+            "fill": "#E9EEE7",
+            "edge": "#B6C1BA",
+            "line_width": 0.8,
+            "rounded": false,
+            "anchor": "middle"
+          }
+        },
+        {
+          "id": "pareto-insights-node-3",
+          "kind": "shape",
+          "frame": {
+            "x": 650.9300000000001,
+            "y": 314.38,
+            "w": 263.07,
+            "h": 69.52000000000001
+          },
+          "z": 2,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "text": {
+              "runs": [
+                {
+                  "text": "④ 1H 적층 · ⑤ LPX SRAM",
+                  "size": 11,
+                  "bold": true,
+                  "italic": false,
+                  "mono": false,
+                  "color": "#202E2C",
+                  "align": "center",
+                  "space_after": 0
+                }
+              ]
+            }
+          },
+          "style": {
+            "fill": "#E9EEE7",
+            "edge": "#B6C1BA",
+            "line_width": 0.8,
+            "rounded": false,
+            "anchor": "middle"
+          }
+        },
+        {
+          "id": "pareto-insights-mark-0",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 176,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-bullet-0",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 176,
+            "w": 276,
+            "h": 73
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "HBM5 34 pJ/B · 295 kW 대 zHBM 4×3 8 pJ/B · 151 kW.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-mark-1",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 252,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-bullet-1",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 252,
+            "w": 276,
+            "h": 73
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "KV를 LPDDR로 옮기면 decode 배치가 4에서 64로 커진다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-mark-2",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 328,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-bullet-2",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 328,
+            "w": 276,
+            "h": 73
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "이더넷 홉 1800 ns에서 NVIDIA 1H의 최대 decode는 324 tokens/s/user다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-mark-3",
+          "kind": "text",
+          "frame": {
+            "x": 47,
+            "y": 404,
+            "w": 14,
+            "h": 25
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "•",
+                "size": 14,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#185E50",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-bullet-3",
+          "kind": "text",
+          "frame": {
+            "x": 65,
+            "y": 404,
+            "w": 276,
+            "h": 73
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "LPX는 3497 tokens/s/user지만 decode 효율은 AWS 4×3보다 74.1배 낮다.",
+                "size": 15,
+                "bold": false,
+                "italic": false,
+                "mono": false,
+                "color": "#202E2C",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        },
+        {
+          "id": "pareto-insights-footer",
+          "kind": "text",
+          "frame": {
+            "x": 48,
+            "y": 528,
+            "w": 864,
+            "h": 10
+          },
+          "z": 0,
+          "rotation": 0,
+          "visible": true,
+          "content": {
+            "runs": [
+              {
+                "text": "HAT  ·  KO",
+                "size": 8,
+                "bold": false,
+                "italic": false,
+                "mono": true,
+                "color": "#53625D",
+                "align": "left",
+                "space_after": 0
+              }
+            ]
+          },
+          "style": {
+            "anchor": "top",
+            "wrap": true
+          }
+        }
+      ],
+      "template": "presenter-mode-reveal",
+      "accent": "brand",
+      "background": "paper"
+    },
+    {
       "id": "regression-scope",
       "title": "64-case accuracy와 4xA100 72-case bit regression은 다른 질문에 답한다.",
       "section": "회귀 분모 분리",
@@ -16057,7 +17235,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {
@@ -16923,7 +18101,7 @@
       "citations": [
         {
           "id": "ledger",
-          "text": "HAT public-safe ledger · SHA-256 c3c85f04849d264f1808ba8b1c0959285e3582e832e988c5fa382109a672be7a",
+          "text": "HAT public-safe ledger · SHA-256 93c7e4181e28607e0c62b1f39985516f6596d3ac49c2f32c97870bbe4203e469",
           "source": "HAT public evidence through v5.3"
         },
         {

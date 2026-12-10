@@ -320,6 +320,42 @@ Workload 계열별 비교는 같은 source revision, 시나리오, 측정 구간
 \checkpoint{모델의 최적 후보는 물리 검증 대상으로 넘길 안이지 제조 판정이 아니다.}
 \illustration{multi-fidelity-funnel.png}{Workload 요구에서 하드웨어 후보까지의 공동 설계 흐름. PPA와 제조 승인 과정은 생략했다.}
 
+\wpsection{Z3}{차세대 랙 여섯 종의 전력 Pareto}
+Stage 6A 연구는 후보 시스템이 아직 존재하지 않는 시점에 공동 설계 질문을 던진다. 긴 문맥을 다루는 서빙 워크로드 하나에서, 요구하는 사용자당 속도를 지키면서 와트당 토큰을 가장 많이 내는 랙 설계는 무엇인가? HAT는 DeepSeek-V4-Pro를 같은 설계로 만든 prefill 풀과 decode 풀로 나누어 서빙하고, 입력 \VDVal{VDParetoIslK}K 토큰, 출력 \VDVal{VDParetoOslK}K 토큰, prefix 적중 \VDVal{VDParetoPrefixHit}\%를 조건으로 둔다. 평가 대상은 선언된 트윈 여섯 종이다. 2.5D HBM4 또는 HBM5를 붙인 VR200, LPDDR5X 계층을 더한 3D zHBM 랙, 4$\times$3 zHBM 적층, 이더넷 스위치에 묶인 단층(1H) 2$\times$2 zHBM 랙, 그리고 \VDVal{VDParetoLpxRacks}개 랙의 SRAM 전용 LPX 시스템이다. 운영점 \VDVal{VDParetoEvaluated}개 가운데 \VDVal{VDParetoValid}개가 용량에 들어맞았고, \VDVal{VDParetoFailClosed}개는 값을 매기지 않고 용량 부족으로 거절했다. 이 절의 모든 값은 정준 평가기의 무보정 전방 예측(등급 \code{analytical_dse})이다. 이 시스템들의 실리콘은 측정하지 않았고, Stage B 오차를 이 수치의 오차 범위로 옮겨 쓸 수 없다.
+\chart{9}{차세대 랙 설계 여섯 종의 prefill+decode 결합 전력 Pareto. 사용자당 tokens/s와 W당 tokens/s, 전역 프런티어, 설계별 최고 효율을 함께 표시한다. 분석적 전방 예측이며 실리콘 실측이 아니다.}
+그림은 두 축을 동시에 읽어야 한다. 사용자당 속도와 효율이 모두 같거나 높고 둘 중 하나는 분명히 높은 다른 점이 없을 때에만 그 점이 점선의 전역 프런티어에 남는다. 프런티어 기록 \VDVal{VDParetoFrontierPoints}개에는 좌표가 완전히 같은 동률도 그대로 들어 있다. 결합 효율이 가장 높은 설계는 4$\times$3 zHBM 랙으로, \VDVal{VDParetoAwsFourByThreeCombEffUser} tokens/s/user에서 \VDVal{VDParetoAwsFourByThreeCombEff} tokens/s/W를 낸다. \VDVal{VDParetoSlaBand} tokens/s/user를 넘는 구간에는 LPX만 남으며, 그 점은 \VDVal{VDParetoSlaUser} tokens/s/user, \VDVal{VDParetoSlaEff} tokens/s/W다.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}X l l l l r r r@{}}
+\toprule
+설계 & TP/EP/DP/PP & 배치 P/D & 유닛 & 배치 위치 & P+D & Prefill & Decode \\
+\midrule
+VR200 + HBM4 & \VDVal{VDParetoVrHbmFourTp}/\VDVal{VDParetoVrHbmFourEp}/\VDVal{VDParetoVrHbmFourDp}/\VDVal{VDParetoVrHbmFourPp} & \VDVal{VDParetoVrHbmFourPrefillBatch}/\VDVal{VDParetoVrHbmFourDecodeBatch} & \VDVal{VDParetoVrHbmFourPrefillUnits}:\VDVal{VDParetoVrHbmFourDecodeUnits} & T0 · 복제 & \VDVal{VDParetoVrHbmFourCombEff} & \VDVal{VDParetoVrHbmFourPrefillEff} & \VDVal{VDParetoVrHbmFourDecodeEff} \\
+VR200 + HBM5 & \VDVal{VDParetoVrHbmFiveTp}/\VDVal{VDParetoVrHbmFiveEp}/\VDVal{VDParetoVrHbmFiveDp}/\VDVal{VDParetoVrHbmFivePp} & \VDVal{VDParetoVrHbmFivePrefillBatch}/\VDVal{VDParetoVrHbmFiveDecodeBatch} & \VDVal{VDParetoVrHbmFivePrefillUnits}:\VDVal{VDParetoVrHbmFiveDecodeUnits} & T0 · 복제 & \VDVal{VDParetoVrHbmFiveCombEff} & \VDVal{VDParetoVrHbmFivePrefillEff} & \VDVal{VDParetoVrHbmFiveDecodeEff} \\
+OpenAI zHBM + LPDDR & \VDVal{VDParetoOpenAiTp}/\VDVal{VDParetoOpenAiEp}/\VDVal{VDParetoOpenAiDp}/\VDVal{VDParetoOpenAiPp} & \VDVal{VDParetoOpenAiPrefillBatch}/\VDVal{VDParetoOpenAiDecodeBatch} & \VDVal{VDParetoOpenAiPrefillUnits}:\VDVal{VDParetoOpenAiDecodeUnits} & T0+T1 · 복제 & \VDVal{VDParetoOpenAiCombEff} & \VDVal{VDParetoOpenAiPrefillEff} & \VDVal{VDParetoOpenAiDecodeEff} \\
+AWS zHBM 4$\times$3 & \VDVal{VDParetoAwsFourByThreeTp}/\VDVal{VDParetoAwsFourByThreeEp}/\VDVal{VDParetoAwsFourByThreeDp}/\VDVal{VDParetoAwsFourByThreePp} & \VDVal{VDParetoAwsFourByThreePrefillBatch}/\VDVal{VDParetoAwsFourByThreeDecodeBatch} & \VDVal{VDParetoAwsFourByThreePrefillUnits}:\VDVal{VDParetoAwsFourByThreeDecodeUnits} & T0 · 복제 & \VDVal{VDParetoAwsFourByThreeCombEff} & \VDVal{VDParetoAwsFourByThreePrefillEff} & \VDVal{VDParetoAwsFourByThreeDecodeEff} \\
+NVIDIA zHBM 2$\times$2 1H & \VDVal{VDParetoNvidiaTwoByTwoTp}/\VDVal{VDParetoNvidiaTwoByTwoEp}/\VDVal{VDParetoNvidiaTwoByTwoDp}/\VDVal{VDParetoNvidiaTwoByTwoPp} & \VDVal{VDParetoNvidiaTwoByTwoPrefillBatch}/\VDVal{VDParetoNvidiaTwoByTwoDecodeBatch} & \VDVal{VDParetoNvidiaTwoByTwoPrefillUnits}:\VDVal{VDParetoNvidiaTwoByTwoDecodeUnits} & T0 · 복제 & \VDVal{VDParetoNvidiaTwoByTwoCombEff} & \VDVal{VDParetoNvidiaTwoByTwoPrefillEff} & \VDVal{VDParetoNvidiaTwoByTwoDecodeEff} \\
+LPX SRAM & \VDVal{VDParetoLpxTenRackTp}/\VDVal{VDParetoLpxTenRackEp}/\VDVal{VDParetoLpxTenRackDp}/\VDVal{VDParetoLpxTenRackPp} & \VDVal{VDParetoLpxTenRackPrefillBatch}/\VDVal{VDParetoLpxTenRackDecodeBatch} & \VDVal{VDParetoLpxTenRackPrefillUnits}:\VDVal{VDParetoLpxTenRackDecodeUnits} & T0 · 공간 & \VDVal{VDParetoLpxTenRackCombEff} & \VDVal{VDParetoLpxTenRackPrefillEff} & \VDVal{VDParetoLpxTenRackDecodeEff} \\
+\bottomrule
+\end{tabularx}}
+\captionof{table}{설계별로 결합 tokens/s/W가 가장 높은 운영점과, 뷰마다의 최고 tokens/s/W. 배치 위치는 원장 셀 \code{tier0_only}(T0)와 \code{tier0_weights_tier1_kv}(T0+T1)를, 샤딩은 \code{vllm_dp_replicated}(복제)와 \code{compiler_zero_dp_sharded}(공간)를 줄여 적었다.}
+\end{minipage}\par\medskip
+
+표와 프런티어에서 공동 설계 가설 다섯 가지가 나온다.
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{HBM5 전력벽.} HBM5는 SiP당 대역폭을 HBM4의 \VDVal{VDParetoHbmFiveOverFourBw}배로 늘리지만 랙 전력이 \VDVal{VDParetoHbmFiveRackKw} kW, 메모리 에너지가 \VDVal{VDParetoHbmFivePj} pJ/B에 이른다. 결합 뷰 효율에서 HBM4는 HBM5의 \VDVal{VDParetoHbmFourOverHbmFive}배, 4$\times$3 zHBM 랙은 \VDVal{VDParetoAwsOverHbmFive}배다.
+\item \textbf{용량과 대역폭의 역할 분리.} 가중치는 zHBM에, decode KV는 LPDDR5X에 두면 decode 배치가 \VDVal{VDParetoTierZeroDecodeBatch}에서 \VDVal{VDParetoSplitDecodeBatch}로 커지고 효율은 \VDVal{VDParetoSplitGain}배가 된다. 모두 zHBM에 두면 병렬 배치에 따라 decode 시퀀스 \VDVal{VDParetoSpillBatchLow}--\VDVal{VDParetoSpillBatchHigh}개만 들어가고 그 뒤로는 KV가 넘친다.
+\item \textbf{스케일업 지연 벽.} 이더넷 스위치 랙은 랙당 \VDVal{VDParetoEthernetTbs} TB/s와 \VDVal{VDParetoEthernetHopNs} ns 홉을 쓰고, 스케일업 랙은 \VDVal{VDParetoScaleUpTbs} TB/s를 쓴다. 패브릭 시간이 decode 단계의 \VDVal{VDParetoNvidiaFabricShare}\%를 차지하며, 최대 decode 속도는 4$\times$3 랙의 \VDVal{VDParetoNvidiaOverAwsSpeed}배에 머문다.
+\item \textbf{단층 적층과 4$\times$3 적층.} 파이프라인을 나누지 않으면 단층 랙의 decode 배치는 \VDVal{VDParetoNvidiaPpOneBatch}, 4$\times$3 적층은 \VDVal{VDParetoAwsPpOneBatch}이고, 결합 효율은 4$\times$3 적층의 \VDVal{VDParetoNvidiaOverAwsEff}배다. 적층 열저항은 비용 모델 밖에 있으므로 이 절충의 열 측면은 아직 열려 있다.
+\item \textbf{SRAM 전용 LPX.} LPX는 decode에서 최대 \VDVal{VDParetoLpxMaxDecode} tokens/s/user로 메모리 적층 설계 가운데 가장 빠른 쪽의 \VDVal{VDParetoLpxSpeedGain}배다. 대신 \VDVal{VDParetoLpxMw} MW를 쓰고, 효율은 4$\times$3 랙보다 결합 \VDVal{VDParetoLpxGapComb}배, decode \VDVal{VDParetoLpxGapDecode}배, prefill \VDVal{VDParetoLpxGapPrefill}배 낮다. DP 복제형 vLLM 배치는 LPU당 SRAM \VDVal{VDParetoReplicatedLow}--\VDVal{VDParetoReplicatedHigh} MB가 필요해 \VDVal{VDParetoLpxSramMb} MB를 넘으므로 fail-closed로 거절되고, 가중치를 고정한 공간 샤딩만 들어맞는다.
+\end{itemize}
+
+\begin{takeaway}{전방 예측의 경계}
+이 결과는 대상 하드웨어에서 보정하지 않은 채 선언 트윈으로 얻은 가설이다. 다음에 측정할 후보의 순서를 정하는 데 쓰며 성능 보장이 아니다. Stage B의 오차 범위도 여기로 옮겨 오지 않는다.
+\end{takeaway}
+\checkpoint{전력 Pareto의 최적점은 다음에 측정할 설계를 가리킬 뿐, 아직 없는 실리콘에 대한 판정이 아니다.}
+
+\clearpage
 \wpflowsection{Z3}{한계, 신뢰도, fail-closed 동작}
 현재 공개 주장의 경계는 분명하다. Meta 캡처는 frontend가 0 B로 동작했다는 점을 증명하지만 실제 하드웨어의 수치 정확성을 증명하지 않는다. L2 빌더는 source-closed 연산과 트윈 값에서 비용을 도출하지만 표현하지 못하는 통신 본체의 비용을 계산할 수 없다. 보정 집합은 포함된 case에서의 일치도를 말할 뿐 모든 prompt·모델·batch·가속기에 일반화되지 않는다. 가상 메모리 계층은 정책 입력이지 물리 장치 측정이 아니다.
 

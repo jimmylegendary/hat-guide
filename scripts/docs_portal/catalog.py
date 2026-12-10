@@ -7,4 +7,5 @@ CHARTS = {1: ('4×A100 실측, 전이 실측, 정준 회귀의 서로 다른 표
  5: ('고동시성 구간에서 실행 방식과 prefix 재사용의 상호작용', 'Execution mode and prefix reuse at high concurrency'),
  6: ('MLA 상태 폭 변경과 결합 설계점의 분석 결과', 'MLA width and the joint design intervention'),
  7: ('같은 Stage B.1 표본의 블라인드 예측과 사후 수정', 'Blind and repaired estimates on matched Stage B.1 cases'),
- 8: ('방향별 PCIe 실측과 HBM 시작 점유 진단', 'Directional PCIe measurements and HBM startup diagnostics')}
+ 8: ('방향별 PCIe 실측과 HBM 시작 점유 진단', 'Directional PCIe measurements and HBM startup diagnostics'),
+ 9: ('차세대 랙 설계 여섯 종의 전력 Pareto · 분석 예측', 'Power-Pareto of six next-generation rack designs · analytical prediction')}

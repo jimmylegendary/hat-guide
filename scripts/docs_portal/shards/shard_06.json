@@ -1076,6 +1076,531 @@
               }
             }
           ]
+        },
+        {
+          "id": "pp-nextgen-twins",
+          "title": {
+            "ko": "차세대 랙 트윈 여섯 종의 모델링",
+            "en": "Modeling six next-generation rack twins"
+          },
+          "paragraphs": [
+            {
+              "ko": "이 페이지의 앞 절들은 카탈로그 보드와 가상 실리콘을 장치 하나의 단위로 읽었습니다. 이 절은 같은 선언과 검산의 습관을 랙 규모로 넓힌 사례입니다. Stage 6A power-Pareto 연구가 DeepSeek-V4-Pro를 올려 본 여섯 가지 차세대 랙 트윈을 다루며, 결과가 아니라 입력을 설명합니다. 곧 각 트윈이 어떤 값으로 선언되는지, 그 값이 evaluator의 어느 단계에 묶이는지, 선언한 전력이 얼마나 닫히는지입니다.",
+              "en": "The earlier sections of this page read catalog boards and virtual silicon one device at a time. This section extends the same habit of declaring and cross-checking to rack scale. It covers the six next-generation rack twins on which the Stage 6A power-Pareto study placed DeepSeek-V4-Pro, and it explains inputs rather than results: which values each twin declares, which step of the evaluator each value binds into, and how well the declared power closes."
+            },
+            {
+              "ko": "여섯 트윈은 모두 선언된 사양입니다. 이 사양으로 만든 실리콘은 없고, 연구의 수치는 선언값 위에서 canonical evaluator가 낸 `analytical_dse` 등급의 예측입니다. A100, H100, L40S에서 잰 Stage B의 물리 오차는 이 예측의 오차 범위가 아닙니다. 보정을 본 적 없는 설계로 외삽하지 않는다는 원칙(L32) 때문입니다. 연구의 결과표와 해석은 co-design 사례 페이지에서 읽고, 여기서는 그 결과가 기대는 입력을 읽습니다.",
+              "en": "All six twins are declared specifications. No silicon was built to them, and the study's numbers are `analytical_dse` predictions that the canonical evaluator produced from the declared values. The physical errors recorded in Stage B on A100, H100 and L40S do not transfer to those predictions as an error band, because a calibration is never extrapolated to a design it has not seen (L32). Read the result tables and their interpretation on the co-design studies page; this section reads the inputs those results rest on."
+            }
+          ],
+          "subsections": [
+            {
+              "id": "pp-twin-catalog",
+              "title": {
+                "ko": "여섯 트윈의 선언 카탈로그",
+                "en": "The declared catalog of the six twins"
+              },
+              "paragraphs": [
+                {
+                  "ko": "트윈은 Figure 9와 같은 번호 #1~#6과 `hw_arch_id`로 부른다. #1 `vr200-hbm4-nvl72`와 #2 `vr200-hbm5-nvl72`는 2.5D 집적의 HBM4와 HBM5를 쓰는 랙이고, #3 `openai-zhbm-lpddr-rack72`는 3D zHBM을 tier-0, LPDDR5X를 tier-1로 둔 두 계층 메모리 랙이다. #4 `aws-zhbm-4x3-rack72`는 3D zHBM을 여러 층으로 쌓은 4×3 스택이고 #5 `nvidia-zhbm-2x2-1h-rack256`은 2×2 단일 높이(1H) 스택을 쓴다. #6 `lpx-sram-10rack-2560lpu`는 SRAM만 가진 LPU로 [[VDParetoLpxRacks]]개 랙을 묶은 시스템이다. 이 문자열은 선언한 사양의 이름표일 뿐 어느 회사의 제품에 대한 진술이 아니다. 트윈이 가속기 패키지 하나를 부르는 단위는 SiP다.",
+                  "en": "The twins are named by the same numbers #1 to #6 as in Figure 9, and by `hw_arch_id`. #1 `vr200-hbm4-nvl72` and #2 `vr200-hbm5-nvl72` are racks with 2.5D-integrated HBM4 and HBM5, and #3 `openai-zhbm-lpddr-rack72` is a two-tier memory rack with 3D zHBM as tier 0 and LPDDR5X as tier 1. #4 `aws-zhbm-4x3-rack72` stacks 3D zHBM in multiple layers (4×3), and #5 `nvidia-zhbm-2x2-1h-rack256` uses a 2×2 single-high (1H) stack. #6 `lpx-sram-10rack-2560lpu` is a system of [[VDParetoLpxRacks]] racks of SRAM-only LPUs. These strings label declared specifications and say nothing about any company's product. The unit that a twin calls one accelerator package is the SiP."
+                },
+                {
+                  "ko": "표를 읽을 때 지킬 규칙이 셋 있다. 첫째, 단위의 범위가 열마다 다르다. FP8 값은 트윈 전체의 dense 연산 성능이고 tier-0 용량과 대역폭은 SiP 하나의 값이다. 둘째, LPX 행은 시스템과 랙의 범위를 한 행에 섞는다. 시스템 TDP는 [[VDParetoLpxRacks]]개 랙의 합이고 idle과 그 비율은 랙 하나의 값이다. 셋째, 모든 칸은 선언값이므로 한 칸의 차이를 곧바로 성능 차이로 읽지 않는다. 같은 칸이 evaluator의 어느 항에 들어가는지는 아래 절들에서 따라간다.",
+                  "en": "Three rules apply when reading the table. First, the scope of the unit differs by column: the FP8 value is the dense rate of the whole twin, while tier-0 capacity and bandwidth belong to one SiP. Second, the LPX row mixes system and rack scopes: the system TDP sums [[VDParetoLpxRacks]] racks, while idle power and its fraction describe one rack. Third, every cell is a declaration, so a difference in one cell must not be read directly as a performance difference. The following subsections trace where each cell enters the evaluator."
+                },
+                {
+                  "ko": "#3은 표의 tier-0 값에 더해 tier-1을 선언한다. LPDDR5X는 SiP당 [[VDParetoOpenAiTierOneGb]] GB와 [[VDParetoOpenAiTierOneTbs]] TB/s를 주고 접근 지연은 [[VDParetoOpenAiTierOneNs]] ns, 바이트당 에너지는 [[VDParetoOpenAiTierOnePj]] pJ/B다. 반면 tier-0 zHBM은 SiP당 [[VDParetoOpenAiTierZeroGb]] GB뿐이라 랙 전체로 [[VDParetoTierZeroTb]] TB이므로, 가중치와 KV를 어느 계층에 둘지가 모델링의 핵심 선택이 된다. 이 선택은 `tier0_only`와 `tier0_weights_tier1_kv`라는 두 열거값으로 나타나고 그 비교는 co-design 사례 페이지의 몫이다. 표의 모든 칸은 공개 원장의 `power_pareto_v54` 아래 `twins/<hw_arch_id>`에 `sip_count`, `fp8_dense_flops`, `tier0_capacity_bytes_per_sip`, `tier0_bw_bytes_per_s_per_sip`, `memory_access_latency_ns`, `memory_energy_pj_per_byte`, `fabric_hop_latency_ns`, `system_tdp_w`, `rack_idle_power_w`, `idle_fraction`이라는 이름으로 들어 있다.",
+                  "en": "Besides the tier-0 values in the table, #3 declares a tier 1. Its LPDDR5X offers [[VDParetoOpenAiTierOneGb]] GB and [[VDParetoOpenAiTierOneTbs]] TB/s per SiP, with an access latency of [[VDParetoOpenAiTierOneNs]] ns and [[VDParetoOpenAiTierOnePj]] pJ/B. The tier-0 zHBM holds only [[VDParetoOpenAiTierZeroGb]] GB per SiP, which is [[VDParetoTierZeroTb]] TB for the whole rack, so deciding which tier holds weights and which holds KV becomes the central modeling choice. The choice appears as two enumerated values, `tier0_only` and `tier0_weights_tier1_kv`, and their comparison belongs to the co-design studies page. Every cell of the table sits in the public ledger under `power_pareto_v54`, in `twins/<hw_arch_id>`, as `sip_count`, `fp8_dense_flops`, `tier0_capacity_bytes_per_sip`, `tier0_bw_bytes_per_s_per_sip`, `memory_access_latency_ns`, `memory_energy_pj_per_byte`, `fabric_hop_latency_ns`, `system_tdp_w`, `rack_idle_power_w` and `idle_fraction`."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "SiP 수",
+                    "FP8 PFLOP/s(트윈 전체)",
+                    "SiP당 tier-0 GB · TB/s",
+                    "메모리 ns · pJ/B",
+                    "scale-up hop ns",
+                    "시스템 TDP kW",
+                    "idle kW (비율)"
+                  ],
+                  "en": [
+                    "Design",
+                    "SiPs",
+                    "FP8 PFLOP/s (whole twin)",
+                    "Tier-0 GB · TB/s per SiP",
+                    "Memory ns · pJ/B",
+                    "Scale-up hop ns",
+                    "System TDP kW",
+                    "Idle kW (fraction)"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourSips]]",
+                      "[[VDParetoVrHbmFourFpEightPf]]",
+                      "[[VDParetoVrHbmFourTierZeroGb]] · [[VDParetoVrHbmFourTierZeroTbs]]",
+                      "[[VDParetoVrHbmFourMemNs]] · [[VDParetoVrHbmFourMemPj]]",
+                      "[[VDParetoVrHbmFourHopNs]]",
+                      "[[VDParetoVrHbmFourTdpKw]]",
+                      "[[VDParetoVrHbmFourIdleKw]] ([[VDParetoVrHbmFourIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourSips]]",
+                      "[[VDParetoVrHbmFourFpEightPf]]",
+                      "[[VDParetoVrHbmFourTierZeroGb]] · [[VDParetoVrHbmFourTierZeroTbs]]",
+                      "[[VDParetoVrHbmFourMemNs]] · [[VDParetoVrHbmFourMemPj]]",
+                      "[[VDParetoVrHbmFourHopNs]]",
+                      "[[VDParetoVrHbmFourTdpKw]]",
+                      "[[VDParetoVrHbmFourIdleKw]] ([[VDParetoVrHbmFourIdleFraction]]%)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveSips]]",
+                      "[[VDParetoVrHbmFiveFpEightPf]]",
+                      "[[VDParetoVrHbmFiveTierZeroGb]] · [[VDParetoVrHbmFiveTierZeroTbs]]",
+                      "[[VDParetoVrHbmFiveMemNs]] · [[VDParetoVrHbmFiveMemPj]]",
+                      "[[VDParetoVrHbmFiveHopNs]]",
+                      "[[VDParetoVrHbmFiveTdpKw]]",
+                      "[[VDParetoVrHbmFiveIdleKw]] ([[VDParetoVrHbmFiveIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveSips]]",
+                      "[[VDParetoVrHbmFiveFpEightPf]]",
+                      "[[VDParetoVrHbmFiveTierZeroGb]] · [[VDParetoVrHbmFiveTierZeroTbs]]",
+                      "[[VDParetoVrHbmFiveMemNs]] · [[VDParetoVrHbmFiveMemPj]]",
+                      "[[VDParetoVrHbmFiveHopNs]]",
+                      "[[VDParetoVrHbmFiveTdpKw]]",
+                      "[[VDParetoVrHbmFiveIdleKw]] ([[VDParetoVrHbmFiveIdleFraction]]%)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiSips]]",
+                      "[[VDParetoOpenAiFpEightPf]]",
+                      "[[VDParetoOpenAiTierZeroGb]] · [[VDParetoOpenAiTierZeroTbs]]",
+                      "[[VDParetoOpenAiMemNs]] · [[VDParetoOpenAiMemPj]]",
+                      "[[VDParetoOpenAiHopNs]]",
+                      "[[VDParetoOpenAiTdpKw]]",
+                      "[[VDParetoOpenAiIdleKw]] ([[VDParetoOpenAiIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiSips]]",
+                      "[[VDParetoOpenAiFpEightPf]]",
+                      "[[VDParetoOpenAiTierZeroGb]] · [[VDParetoOpenAiTierZeroTbs]]",
+                      "[[VDParetoOpenAiMemNs]] · [[VDParetoOpenAiMemPj]]",
+                      "[[VDParetoOpenAiHopNs]]",
+                      "[[VDParetoOpenAiTdpKw]]",
+                      "[[VDParetoOpenAiIdleKw]] ([[VDParetoOpenAiIdleFraction]]%)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoAwsFourByThreeFpEightPf]]",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]] · [[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoAwsFourByThreeMemNs]] · [[VDParetoAwsFourByThreeMemPj]]",
+                      "[[VDParetoAwsFourByThreeHopNs]]",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoAwsFourByThreeIdleKw]] ([[VDParetoAwsFourByThreeIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoAwsFourByThreeFpEightPf]]",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]] · [[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoAwsFourByThreeMemNs]] · [[VDParetoAwsFourByThreeMemPj]]",
+                      "[[VDParetoAwsFourByThreeHopNs]]",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoAwsFourByThreeIdleKw]] ([[VDParetoAwsFourByThreeIdleFraction]]%)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoSips]]",
+                      "[[VDParetoNvidiaTwoByTwoFpEightPf]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]] · [[VDParetoNvidiaTwoByTwoTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]] · [[VDParetoNvidiaTwoByTwoMemPj]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoIdleKw]] ([[VDParetoNvidiaTwoByTwoIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoSips]]",
+                      "[[VDParetoNvidiaTwoByTwoFpEightPf]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]] · [[VDParetoNvidiaTwoByTwoTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]] · [[VDParetoNvidiaTwoByTwoMemPj]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoIdleKw]] ([[VDParetoNvidiaTwoByTwoIdleFraction]]%)"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "[[VDParetoLpxTenRackSips]]",
+                      "[[VDParetoLpxTenRackFpEightPf]]",
+                      "[[VDParetoLpxTenRackTierZeroGb]] · [[VDParetoLpxTenRackTierZeroTbs]]",
+                      "[[VDParetoLpxTenRackMemNs]] · [[VDParetoLpxTenRackMemPj]]",
+                      "[[VDParetoLpxTenRackHopNs]] / [[VDParetoLpxInterHopNs]]",
+                      "[[VDParetoLpxTenRackTdpKw]]",
+                      "[[VDParetoLpxTenRackIdleKw]] ([[VDParetoLpxTenRackIdleFraction]]%)"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "[[VDParetoLpxTenRackSips]]",
+                      "[[VDParetoLpxTenRackFpEightPf]]",
+                      "[[VDParetoLpxTenRackTierZeroGb]] · [[VDParetoLpxTenRackTierZeroTbs]]",
+                      "[[VDParetoLpxTenRackMemNs]] · [[VDParetoLpxTenRackMemPj]]",
+                      "[[VDParetoLpxTenRackHopNs]] / [[VDParetoLpxInterHopNs]]",
+                      "[[VDParetoLpxTenRackTdpKw]]",
+                      "[[VDParetoLpxTenRackIdleKw]] ([[VDParetoLpxTenRackIdleFraction]]%)"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "여섯 트윈의 선언값. LPX 행에서 시스템 TDP는 [[VDParetoLpxRacks]]개 랙의 합이고 idle과 그 비율은 랙 하나의 값이며, hop은 랙 안 / 랙 사이 순이다.",
+                  "en": "Declared values of the six twins. In the LPX row the system TDP sums [[VDParetoLpxRacks]] racks, idle power and its fraction describe one rack, and the hop column lists intra-rack / inter-rack."
+                }
+              }
+            },
+            {
+              "id": "pp-integration-styles",
+              "title": {
+                "ko": "집적 방식이 선언값으로 드러나는 모습",
+                "en": "How integration style shows up in declared values"
+              },
+              "paragraphs": [
+                {
+                  "ko": "여섯 트윈을 모델링한다는 것은 집적 방식마다 다른 값을 같은 스키마의 같은 칸에 적는다는 뜻이다. 2.5D는 메모리 스택을 연산 다이 옆의 인터포저에 놓는 방식이고, 3D는 메모리를 연산 다이와 수직으로 쌓는 방식이다. 두 2.5D 트윈은 연산 선언(FP8 [[VDParetoVrHbmFourFpEightPf]] PFLOP/s)과 SiP당 용량 [[VDParetoVrHbmFourTierZeroGb]] GB가 같고, 메모리 세대와 거기에 딸린 값이 다르다. HBM4에서 HBM5로 가면 SiP당 대역폭은 [[VDParetoVrHbmFourTierZeroTbs]] TB/s에서 [[VDParetoVrHbmFiveTierZeroTbs]] TB/s로, 접근 지연은 [[VDParetoVrHbmFourMemNs]] ns에서 [[VDParetoVrHbmFiveMemNs]] ns로 선언되고, 바이트당 에너지는 [[VDParetoVrHbmFourMemPj]] pJ/B에서 [[VDParetoVrHbmFiveMemPj]] pJ/B로, 시스템 TDP는 [[VDParetoVrHbmFourTdpKw]] kW에서 [[VDParetoVrHbmFiveTdpKw]] kW로 오른다. 대역폭을 크게 올린 이득과 전력 비용을 함께 선언한 쌍이며, 연구에서 HBM5 전력 벽이라 부르는 비교의 입력이다. 그 비교가 결과로 어떻게 나타나는지는 co-design 사례 페이지에서 읽는다.",
+                  "en": "Modeling the six twins amounts to writing the values of each integration style into the same fields of one schema. A 2.5D design places the memory stacks beside the compute die on an interposer, and a 3D design stacks memory vertically with the compute die. The two 2.5D twins share their compute declaration (FP8 [[VDParetoVrHbmFourFpEightPf]] PFLOP/s) and their capacity of [[VDParetoVrHbmFourTierZeroGb]] GB per SiP, and differ in the memory generation and the values that come with it. From HBM4 to HBM5 the declared bandwidth per SiP rises from [[VDParetoVrHbmFourTierZeroTbs]] TB/s to [[VDParetoVrHbmFiveTierZeroTbs]] TB/s and the access latency goes from [[VDParetoVrHbmFourMemNs]] ns to [[VDParetoVrHbmFiveMemNs]] ns, while the energy per byte rises from [[VDParetoVrHbmFourMemPj]] pJ/B to [[VDParetoVrHbmFiveMemPj]] pJ/B and the system TDP from [[VDParetoVrHbmFourTdpKw]] kW to [[VDParetoVrHbmFiveTdpKw]] kW. The pair declares a large bandwidth gain together with its power cost, and it is the input of the comparison that the study calls the HBM5 power wall; how that comparison appears in the results is read on the co-design studies page."
+                },
+                {
+                  "ko": "세 가지 3D zHBM 트윈은 스택의 모양으로 갈린다. 여러 층을 쌓은 #4는 SiP당 [[VDParetoAwsFourByThreeTierZeroGb]] GB와 [[VDParetoAwsFourByThreeTierZeroTbs]] TB/s를 선언하고, 단일 높이 2×2인 #5는 SiP당 [[VDParetoNvidiaTwoByTwoTierZeroGb]] GB와 [[VDParetoNvidiaTwoByTwoTierZeroTbs]] TB/s를 선언한다. 접근 지연은 #5가 [[VDParetoNvidiaTwoByTwoMemNs]] ns, #4가 [[VDParetoAwsFourByThreeMemNs]] ns, #3이 [[VDParetoOpenAiMemNs]] ns다. SiP 하나가 가진 용량은 가중치를 몇 개의 SiP에 나눠 올려야 하는지를 정하므로, 같은 모델이라도 용량이 작은 트윈은 더 큰 TP나 PP를 요구하고 병렬화 선택 공간 자체가 달라진다. 2.5D 트윈과 3D 트윈의 바이트당 에너지가 서로 다른 구간에 선언된 것도 선언값 사이의 차이일 뿐, 어느 공정이 실제로 더 낫다는 근거가 아니다.",
+                  "en": "The three 3D zHBM twins are told apart by stack shape. #4, with multiple layers, declares [[VDParetoAwsFourByThreeTierZeroGb]] GB and [[VDParetoAwsFourByThreeTierZeroTbs]] TB/s per SiP, while #5, the single-high 2×2 stack, declares [[VDParetoNvidiaTwoByTwoTierZeroGb]] GB and [[VDParetoNvidiaTwoByTwoTierZeroTbs]] TB/s per SiP. The access latency is [[VDParetoNvidiaTwoByTwoMemNs]] ns for #5, [[VDParetoAwsFourByThreeMemNs]] ns for #4 and [[VDParetoOpenAiMemNs]] ns for #3. The capacity of one SiP determines over how many SiPs the weights must be spread, so for the same model a twin with less capacity demands a larger TP or PP and its space of parallelization choices differs. That the energy per byte of the 2.5D and 3D twins is declared in separate ranges is likewise a difference between declarations, not evidence that one process is better in practice."
+                },
+                {
+                  "ko": "LPX는 이 구도를 끝까지 밀어붙인 트윈이다. tier-0가 SRAM뿐이어서 LPU 하나는 [[VDParetoLpxSramMb]] MB([[VDParetoLpxTenRackTierZeroGb]] GB)와 [[VDParetoLpxTenRackTierZeroTbs]] TB/s, 지연 [[VDParetoLpxTenRackMemNs]] ns, [[VDParetoLpxTenRackMemPj]] pJ/B를 선언한다. 이렇게 작은 메모리에 가중치를 상주시키려면 많은 칩이 필요하므로 [[VDParetoLpxRacks]]개 랙, LPU [[VDParetoLpxTenRackSips]]개, 시스템 [[VDParetoLpxMw]] MW(랙당 [[VDParetoLpxRackTdpKw]] kW)로 선언된다. 랙 안의 LPU는 C2C 직결 링크로 이어져 랙당 [[VDParetoLpxFabricTbs]] TB/s에 hop [[VDParetoLpxTenRackHopNs]] ns이고, 랙 사이는 USFP 링크로 LPU당 [[VDParetoLpxInterGbs]] GB/s에 hop [[VDParetoLpxInterHopNs]] ns다. TP와 EP는 랙 안에 두고 PP 이상의 분할이 랙을 건넌다.",
+                  "en": "LPX pushes this picture to the end. Its tier 0 is SRAM only, so one LPU declares [[VDParetoLpxSramMb]] MB ([[VDParetoLpxTenRackTierZeroGb]] GB) at [[VDParetoLpxTenRackTierZeroTbs]] TB/s, with [[VDParetoLpxTenRackMemNs]] ns latency and [[VDParetoLpxTenRackMemPj]] pJ/B. Keeping weights resident in such small memories takes many chips, so the twin declares [[VDParetoLpxRacks]] racks, [[VDParetoLpxTenRackSips]] LPUs and a system of [[VDParetoLpxMw]] MW ([[VDParetoLpxRackTdpKw]] kW per rack). Inside a rack the LPUs are joined by direct chip-to-chip (C2C) links at [[VDParetoLpxFabricTbs]] TB/s per rack and a hop of [[VDParetoLpxTenRackHopNs]] ns; between racks, USFP links offer [[VDParetoLpxInterGbs]] GB/s per LPU with a hop of [[VDParetoLpxInterHopNs]] ns. TP and EP stay inside a rack, and PP or higher-level sharding crosses racks."
+                },
+                {
+                  "ko": "나머지 다섯 트윈의 scale-up 선언은 둘로 갈린다. #1~#4는 랙당 [[VDParetoScaleUpTbs]] TB/s, 바이트당 링크 에너지 [[VDParetoAwsFourByThreeFabricPj]] pJ/B의 scale-up fabric을 선언한다(#1과 #2는 NVLink 계열이다). hop 지연은 #1과 #2가 [[VDParetoVrHbmFourHopNs]] ns, #4가 [[VDParetoAwsFourByThreeHopNs]] ns, #3이 [[VDParetoOpenAiHopNs]] ns다. #5는 SiP [[VDParetoNvidiaTwoByTwoSips]]개를 이더넷 스위치 fabric으로 묶어 랙당 [[VDParetoEthernetTbs]] TB/s, hop [[VDParetoEthernetHopNs]] ns, [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B로 선언한다. 랙당 대역폭은 #1~#4보다 [[VDParetoScaleUpOverEthernet]]배 작고, hop 지연은 NVLink 계열인 #1의 hop보다 [[VDParetoEthernetOverNvlinkHop]]배 길다. 대역폭만이 아니라 hop 지연이 선언 단계에서 이미 갈린다는 점이 중요한데, 다음 절에서 보듯 hop 지연은 모든 step에서 hop 수만큼 곱해지기 때문이다.",
+                  "en": "The scale-up declarations of the other five twins fall into two groups. #1 to #4 declare a scale-up fabric of [[VDParetoScaleUpTbs]] TB/s per rack at [[VDParetoAwsFourByThreeFabricPj]] pJ/B (#1 and #2 are NVLink-class), with hop latencies of [[VDParetoVrHbmFourHopNs]] ns for #1 and #2, [[VDParetoAwsFourByThreeHopNs]] ns for #4 and [[VDParetoOpenAiHopNs]] ns for #3. #5 joins its [[VDParetoNvidiaTwoByTwoSips]] SiPs through an Ethernet switch fabric and declares [[VDParetoEthernetTbs]] TB/s per rack, a hop of [[VDParetoEthernetHopNs]] ns and [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B; its per-rack bandwidth is smaller than that of #1 to #4 by a factor of [[VDParetoScaleUpOverEthernet]], and its hop latency is [[VDParetoEthernetOverNvlinkHop]] times as long as the NVLink-class hop of #1. What matters is that the hop latency, not only the bandwidth, already differs at the declaration stage, because the next subsections show it multiplied by the hop count in every step."
+                }
+              ]
+            },
+            {
+              "id": "pp-fp4-and-dataflow",
+              "title": {
+                "ko": "FP4 실행 방식과 엔진 dataflow",
+                "en": "FP4 execution mode and engine dataflow"
+              },
+              "paragraphs": [
+                {
+                  "ko": "트윈의 선언에는 연산 성능 말고도 숫자 형식을 어떻게 실행하는지가 들어 있다. LPX를 뺀 다섯 트윈은 FP4를 native로 실행하는 것으로 선언해서 FP4 피연산자가 FP8과 별도의 연산 경로로 계산된다. 반면 LPX는 FP4를 저장 형식으로만 쓴다. FP4로 저장한 가중치를 FP8로 풀어서(dequantize) 계산하므로 FP4 연산 가속이 없고, 연산 roofline은 FP8 성능(트윈 전체 [[VDParetoLpxTenRackFpEightPf]] PFLOP/s) 하나로만 만들어진다.",
+                  "en": "A twin's declaration covers not only compute rate but also how a number format is executed. The five twins other than LPX are declared to execute FP4 natively, so FP4 operands are computed on a path separate from FP8. LPX, in contrast, uses FP4 only as a storage format: weights stored in FP4 are dequantized to FP8 before use, so there is no FP4 compute speedup, and the compute roofline is built from a single FP8 rate, [[VDParetoLpxTenRackFpEightPf]] PFLOP/s for the whole twin."
+                },
+                {
+                  "ko": "이 차이는 연산 시간이 어디서 정해지는지를 바꾼다. LPX의 Prefill 단독 최고 효율 점에서 한 단계 시간 가운데 연산이 차지하는 몫은 [[VDParetoLpxPrefillComputeShare]]%이고, 이 연산 시간은 FP8 전용 roofline 위에서 계산된다. FP4 전용 연산 경로가 있었다면 줄었을 수 있는 시간은 이 모델에 들어 있지 않다. 이것은 선언의 범위이며 하드웨어가 할 수 있는 일에 대한 진술이 아니다. 같은 모델을 두 트윈에 올려 비교할 때는 가중치가 저장되는 형식과 연산되는 형식을 따로 적어 두어야 한다.",
+                  "en": "The difference changes where compute time is decided. At LPX's best prefill-only efficiency point, compute accounts for [[VDParetoLpxPrefillComputeShare]]% of the stage time, and that compute time is derived from the FP8-only roofline. Any time that a dedicated FP4 compute path could have saved is not in this model. That is the scope of the declaration, not a statement about what the hardware could do. When the same model is placed on two twins, record separately the format in which weights are stored and the format in which they are computed."
+                },
+                {
+                  "ko": "엔진의 dataflow도 선언 항목이다. #4와 LPX는 `weight_stationary`로 선언되어 가중치는 자리에 두고 활성값이 흐르는 구조로 모델링되고, LPX에는 결정론적 정적 스케줄이 더해진다. 이 선언은 두 가지로 드러난다. 가중치 상주가 용량 검사의 대상이 되고, 토큰마다 가중치를 모으는 단계가 없어서 활성값만 공간 그룹 안에서 all-reduce된다. 그래서 LPX에서는 `compiler_zero_dp_sharded`와 weight-stationary 공간 배치의 조합이 유효 레코드 [[VDParetoShardedValid]]개를 내고 [[VDParetoShardedExcluded]]개가 용량으로 제외되는 반면, `vllm_dp_replicated`는 병렬 배치 [[VDParetoReplicatedLayouts]]개가 모두 fail-closed다. 배치 크기 1에서도 LPU당 tier-0 수요가 [[VDParetoReplicatedLow]]~[[VDParetoReplicatedHigh]] MB로 [[VDParetoLpxSramMb]] MB를 넘기 때문이다.",
+                  "en": "The engine dataflow is a declared item as well. #4 and LPX are declared `weight_stationary`, so they are modeled with weights left in place while activations flow, and LPX adds a deterministic static schedule. The declaration shows up in two ways. Weight residency becomes a subject of the capacity check, and because no step gathers weights per token, only activations are all-reduced inside the spatial group. On LPX the combination of `compiler_zero_dp_sharded` and the weight-stationary spatial layout therefore yields [[VDParetoShardedValid]] valid records with [[VDParetoShardedExcluded]] excluded for capacity, whereas `vllm_dp_replicated` fails closed in all [[VDParetoReplicatedLayouts]] parallel layouts, since even at batch 1 the tier-0 demand per LPU of [[VDParetoReplicatedLow]] to [[VDParetoReplicatedHigh]] MB exceeds [[VDParetoLpxSramMb]] MB."
+                }
+              ]
+            },
+            {
+              "id": "pp-declared-latency",
+              "title": {
+                "ko": "선언된 지연은 모든 step에 묶인다",
+                "en": "Declared latencies bind into every step"
+              },
+              "paragraphs": [
+                {
+                  "ko": "evaluator는 트윈이 선언한 지연을 step마다 가격에 넣는다. step이 건드리는 메모리 계층은 그 계층의 선언된 접근 지연을 치르고, step이 지나는 fabric hop은 선언된 hop 지연을 치른다. 활성 상태인데 선언되지 않은 지연은 0으로 간주하지 않고 fail-closed로 거절한다. 예컨대 tier-1을 쓰지 않는 트윈은 tier-1 지연을 선언할 필요가 없지만, 분할이 랙을 건너는 트윈은 랙 사이 hop 지연이 선언돼 있어야 가격이 매겨진다. 이 지연들을 0으로 둔 초기 스윕은 #4의 배치 1 decode를 물리적으로 비현실적인 속도로 만들었고, 이 페이지의 수치는 모두 그것을 바로잡은 스윕에서 나왔다.",
+                  "en": "The evaluator charges the declared latencies into the price of every step. A memory tier that a step touches pays that tier's declared access latency, and a fabric hop that a step traverses pays its declared hop latency. A latency that is active but undeclared is not treated as zero; the point fails closed. A twin that uses no tier 1 need not declare a tier-1 latency, for example, but a twin whose sharding crosses racks must declare an inter-rack hop latency before a price can be set. A first sweep that set these latencies to zero made the batch-1 decode of #4 unrealistically fast; every number on this page comes from the corrected sweep that replaced it."
+                },
+                {
+                  "ko": "아래 식은 #4의 최대 decode 속도 레코드에서 선언값이 한 step의 시간으로 이어지는 길을 보여 준다. 첫 식은 여섯 트윈 모두에서 성립하고, 둘째 식은 #1~#5에서만 성립하며, 셋째 식은 그 레코드의 pp가 1일 때만 쓴다. 어느 식이 어느 트윈에서 성립하는지를 먼저 확인하고 예제를 옮겨 쓰면, 한 트윈에서만 맞는 항등식을 다른 트윈으로 일반화하는 실수를 피한다.",
+                  "en": "The identities below follow, at the max-decode-speed record of #4, how declared values lead to the time of one step. The first holds for all six twins, the second only for #1 to #5, and the third only when the record's pp equals 1. Checking which identity holds on which twin before carrying the example over avoids the mistake of generalizing an identity that is true on one twin only."
+                }
+              ],
+              "math": {
+                "formula": "t_fabric = H · τ_hop,   t_stage = t_fabric,total + t_mem,   v_user = 1 / t_stage  (pp = 1)",
+                "caption": {
+                  "ko": "한 decode step의 지연 항등식",
+                  "en": "Latency identities of one decode step"
+                },
+                "derivation": [
+                  {
+                    "ko": "#4 `aws-zhbm-4x3-rack72`의 최대 decode 속도 레코드에서 fabric hop 수 [[VDParetoAwsFourByThreeDecodeHops]]와 선언된 hop 지연 [[VDParetoAwsFourByThreeHopNs]] ns의 곱이 fabric 지연 [[VDParetoAwsFourByThreeFabricLatUs]] µs다(표시 자릿수 안에서).",
+                    "en": "At the max-decode-speed record of #4 `aws-zhbm-4x3-rack72`, the hop count of [[VDParetoAwsFourByThreeDecodeHops]] times the declared hop latency of [[VDParetoAwsFourByThreeHopNs]] ns gives a fabric latency of [[VDParetoAwsFourByThreeFabricLatUs]] µs, to the displayed precision."
+                  },
+                  {
+                    "ko": "fabric 전체 시간 [[VDParetoAwsFourByThreeFabricUs]] µs에 메모리 바운드 시간 [[VDParetoAwsFourByThreeMemBoundUs]] µs를 더하면 step 시간 [[VDParetoAwsFourByThreeStageUs]] µs이고, fabric이 그 [[VDParetoAwsFourByThreeFabricShare]]%를 차지한다.",
+                    "en": "Adding the memory-bound time of [[VDParetoAwsFourByThreeMemBoundUs]] µs to the total fabric time of [[VDParetoAwsFourByThreeFabricUs]] µs gives a stage time of [[VDParetoAwsFourByThreeStageUs]] µs, of which fabric takes [[VDParetoAwsFourByThreeFabricShare]]%."
+                  },
+                  {
+                    "ko": "이 레코드의 pp는 [[VDParetoAwsFourByThreeDecodeMaxPp]]이므로 사용자당 속도는 step 시간의 역수인 [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user다. pp가 1보다 큰 레코드와 LPX에서는 이 역수 공식을 쓰지 않는다.",
+                    "en": "The pp of this record is [[VDParetoAwsFourByThreeDecodeMaxPp]], so the per-user speed is the inverse of the stage time, [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user. For records with pp above 1 and for LPX that reciprocal formula does not apply."
+                  },
+                  {
+                    "ko": "LPX에서는 첫 식과 fabric의 몫은 그대로 성립하지만 둘째 식에 추가 항이 있다. LPX의 hop 수는 평균이라서 [[VDParetoLpxTenRackDecodeHops]]처럼 정수가 아닌 값이 나온다. #3과 #5의 최대 decode 속도 레코드는 pp가 1보다 커서, 두 트윈에 같은 역수 공식을 쓰는 것은 맞지 않는다.",
+                    "en": "On LPX the first identity and the fabric share still hold, but the second identity gains an extra term. The hop count of LPX is an average, which is why it comes out as a non-integer such as [[VDParetoLpxTenRackDecodeHops]]. The max-decode-speed records of #3 and #5 have a pp above 1, so applying the same reciprocal formula to those two twins would be wrong."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pp-rack-power-closure",
+              "title": {
+                "ko": "랙 전력 분해가 닫히는지 확인하기",
+                "en": "Checking that the rack power breakdown closes"
+              },
+              "paragraphs": [
+                {
+                  "ko": "트윈은 시스템 TDP와 idle 전력을 선언하고, 여기서 TDP 대비 idle 비율이 나온다(카탈로그 표의 마지막 두 칸). evaluator는 각 설계의 합산 뷰 최고 tokens/s/W 점에서 평균 전력을 idle, 연산, tier-0 메모리, 랙 안 링크로 나누고, #3은 tier-1 메모리 항을 더한다. 이 몫들이 전체로 닫히는지는 모델이 전력을 빠뜨리거나 두 번 세지 않았는지 확인하는 가장 싼 검산이다. 값은 표시 자릿수 안에서 닫히며, LPX는 이 몫 기록이 없어 검산할 수 없다.",
+                  "en": "A twin declares its system TDP and idle power, and the idle fraction of TDP follows from them (the last two columns of the catalog table). At each design's best combined tokens/s/W point, the evaluator splits the average power into idle, compute, tier-0 memory and intra-rack links, and #3 adds a tier-1 memory term. Whether these shares close to the whole is the cheapest check that the model neither dropped nor double-counted power. The shares close to within display rounding, and LPX has no share record, so it cannot be checked this way."
+                },
+                {
+                  "ko": "분해에는 랙 idle, 연산, tier-0 메모리, tier-1 메모리, 랙 안 fabric에 더해 랙 밖과 P/D 사이 fabric 항도 있다. 이 몫 기록은 마지막 항을 따로 싣지 않으며 #1~#5는 그 항 없이도 닫힌다. 이 다섯 트윈에서는 prefill에서 decode로 가는 KV 전달 링크가 트윈 밖에 있어 그 전력이 가격에 들어오지 않기 때문이다. 같은 닫힘 조건을 HAT Plane의 적재 계약이 `power_breakdown_w`의 합으로 다시 검사하는데, 그쪽 이야기는 워크벤치 페이지에 있다.",
+                  "en": "The breakdown also has a term for fabric outside the rack and between the prefill and decode pools, in addition to rack idle, compute, tier-0 memory, tier-1 memory and intra-rack fabric. The share record does not list that last term, and #1 to #5 close without it, because for those five twins the link that carries KV from prefill to decode lies outside the twin and its power never enters the price. The HAT Plane ingest contract re-checks the same closure as the sum of `power_breakdown_w`; that side of the story is on the workbench page."
+                }
+              ],
+              "math": {
+                "formula": "s_idle + s_compute + s_mem0 + s_link (+ s_mem1) = 100 %",
+                "caption": {
+                  "ko": "최고 합산 점의 전력 몫 닫힘(표시 반올림 안에서)",
+                  "en": "Closure of the power shares at the best combined point (within display rounding)"
+                },
+                "derivation": [
+                  {
+                    "ko": "#4의 몫은 idle [[VDParetoAwsFourByThreeIdleShare]]%, 연산 [[VDParetoAwsFourByThreeComputeShare]]%, tier-0 메모리 [[VDParetoAwsFourByThreeMemShare]]%, 링크 [[VDParetoAwsFourByThreeLinkShare]]%이고, 넷이 합쳐 전체를 이룬다.",
+                    "en": "The shares of #4 are idle [[VDParetoAwsFourByThreeIdleShare]]%, compute [[VDParetoAwsFourByThreeComputeShare]]%, tier-0 memory [[VDParetoAwsFourByThreeMemShare]]% and links [[VDParetoAwsFourByThreeLinkShare]]%, and the four together make up the whole."
+                  },
+                  {
+                    "ko": "#3은 같은 네 항에 tier-1 메모리 몫 [[VDParetoOpenAiTierOneShare]]%를 더해야 닫힌다. tier-1 항을 빼고 더하면 전체에 모자란다.",
+                    "en": "#3 closes only when its tier-1 memory share of [[VDParetoOpenAiTierOneShare]]% is added to the same four terms; without that term the sum falls short of the whole."
+                  },
+                  {
+                    "ko": "#1, #2, #5도 같은 네 항으로 닫힌다. 아래 표의 값을 직접 더해 확인할 수 있다.",
+                    "en": "#1, #2 and #5 close with the same four terms; the values in the table below can be added by hand to check this."
+                  }
+                ]
+              },
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "idle %",
+                    "연산 %",
+                    "tier-0 메모리 %",
+                    "링크 %",
+                    "tier-1 메모리 %"
+                  ],
+                  "en": [
+                    "Design",
+                    "Idle %",
+                    "Compute %",
+                    "Tier-0 memory %",
+                    "Links %",
+                    "Tier-1 memory %"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourIdleShare]]",
+                      "[[VDParetoVrHbmFourComputeShare]]",
+                      "[[VDParetoVrHbmFourMemShare]]",
+                      "[[VDParetoVrHbmFourLinkShare]]",
+                      "—"
+                    ],
+                    "en": [
+                      "#1 `vr200-hbm4-nvl72`",
+                      "[[VDParetoVrHbmFourIdleShare]]",
+                      "[[VDParetoVrHbmFourComputeShare]]",
+                      "[[VDParetoVrHbmFourMemShare]]",
+                      "[[VDParetoVrHbmFourLinkShare]]",
+                      "—"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveIdleShare]]",
+                      "[[VDParetoVrHbmFiveComputeShare]]",
+                      "[[VDParetoVrHbmFiveMemShare]]",
+                      "[[VDParetoVrHbmFiveLinkShare]]",
+                      "—"
+                    ],
+                    "en": [
+                      "#2 `vr200-hbm5-nvl72`",
+                      "[[VDParetoVrHbmFiveIdleShare]]",
+                      "[[VDParetoVrHbmFiveComputeShare]]",
+                      "[[VDParetoVrHbmFiveMemShare]]",
+                      "[[VDParetoVrHbmFiveLinkShare]]",
+                      "—"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiIdleShare]]",
+                      "[[VDParetoOpenAiComputeShare]]",
+                      "[[VDParetoOpenAiMemShare]]",
+                      "[[VDParetoOpenAiLinkShare]]",
+                      "[[VDParetoOpenAiTierOneShare]]"
+                    ],
+                    "en": [
+                      "#3 `openai-zhbm-lpddr-rack72`",
+                      "[[VDParetoOpenAiIdleShare]]",
+                      "[[VDParetoOpenAiComputeShare]]",
+                      "[[VDParetoOpenAiMemShare]]",
+                      "[[VDParetoOpenAiLinkShare]]",
+                      "[[VDParetoOpenAiTierOneShare]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeIdleShare]]",
+                      "[[VDParetoAwsFourByThreeComputeShare]]",
+                      "[[VDParetoAwsFourByThreeMemShare]]",
+                      "[[VDParetoAwsFourByThreeLinkShare]]",
+                      "—"
+                    ],
+                    "en": [
+                      "#4 `aws-zhbm-4x3-rack72`",
+                      "[[VDParetoAwsFourByThreeIdleShare]]",
+                      "[[VDParetoAwsFourByThreeComputeShare]]",
+                      "[[VDParetoAwsFourByThreeMemShare]]",
+                      "[[VDParetoAwsFourByThreeLinkShare]]",
+                      "—"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoIdleShare]]",
+                      "[[VDParetoNvidiaTwoByTwoComputeShare]]",
+                      "[[VDParetoNvidiaTwoByTwoMemShare]]",
+                      "[[VDParetoNvidiaTwoByTwoLinkShare]]",
+                      "—"
+                    ],
+                    "en": [
+                      "#5 `nvidia-zhbm-2x2-1h-rack256`",
+                      "[[VDParetoNvidiaTwoByTwoIdleShare]]",
+                      "[[VDParetoNvidiaTwoByTwoComputeShare]]",
+                      "[[VDParetoNvidiaTwoByTwoMemShare]]",
+                      "[[VDParetoNvidiaTwoByTwoLinkShare]]",
+                      "—"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "기록 없음",
+                      "기록 없음",
+                      "기록 없음",
+                      "기록 없음",
+                      "—"
+                    ],
+                    "en": [
+                      "#6 `lpx-sram-10rack-2560lpu`",
+                      "not recorded",
+                      "not recorded",
+                      "not recorded",
+                      "not recorded",
+                      "—"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "각 설계의 합산 뷰 최고 tokens/s/W 점에서 평균 전력이 나뉘는 몫. 줄표는 그 계층이 선언되지 않았다는 뜻이다.",
+                  "en": "Shares into which the average power splits at each design's best combined tokens/s/W point. A dash means the tier is not declared."
+                }
+              }
+            },
+            {
+              "id": "pp-idle-floor",
+              "title": {
+                "ko": "idle 비율과 idle 몫을 구별하기",
+                "en": "Telling the idle fraction from the idle share"
+              },
+              "paragraphs": [
+                {
+                  "ko": "idle 몫은 선언한 idle 바닥과 그 점에서 랙이 얼마나 바쁜지가 함께 정한다. #5는 선언한 idle이 시스템 TDP의 [[VDParetoNvidiaTwoByTwoIdleFraction]]%지만 최고 점에서는 평균 전력의 [[VDParetoNvidiaTwoByTwoIdleShare]]%가 idle이다. 평균 전력이 TDP에 한참 못 미치는 점이라는 뜻이다. #1은 선언한 idle 비율이 [[VDParetoVrHbmFourIdleFraction]]%이고 최고 점의 idle 몫은 [[VDParetoVrHbmFourIdleShare]]%다. 앞의 비율은 입력이고 뒤의 몫은 결과이므로 둘을 구별해서 읽어야 한다. 표에서 idle 비율이 비슷한 두 트윈이 최고 점의 idle 몫에서는 크게 갈리는 까닭도 여기에 있다.",
+                  "en": "The idle share is set jointly by the declared idle floor and by how busy the rack is at that point. #5 declares idle at [[VDParetoNvidiaTwoByTwoIdleFraction]]% of its system TDP, yet at its best point idle is [[VDParetoNvidiaTwoByTwoIdleShare]]% of the average power, which means the point sits far below TDP. #1 declares an idle fraction of [[VDParetoVrHbmFourIdleFraction]]% and has an idle share of [[VDParetoVrHbmFourIdleShare]]% at its best point. The first figure is an input and the second a result, so they must be read apart. That is also why two twins with similar idle fractions in the catalog can differ widely in the idle share at their best points."
+                },
+                {
+                  "ko": "이 구별은 이 페이지가 앞에서 강조한 단독 변경의 원칙과 이어진다. idle 칸을 고쳐 보는 what-if는 그 한 칸만 바꾼 파생 트윈에서 같은 운영점을 다시 평가하고, 효율과 몫 표를 함께 읽어야 한다. 선언한 idle을 줄이면 효율이 오른다는 방향은 분명하지만 그 크기는 그 점에서 idle이 평균 전력의 얼마를 차지하는지(앞 표의 idle 몫)에 달려 있으므로, 한 트윈에서 얻은 민감도를 다른 트윈에 옮기지 않는다.",
+                  "en": "This distinction follows the single-change principle that the page stressed earlier. A what-if on the idle cell re-evaluates the same operating point on a derived twin that changes that one cell only, and both the efficiency and the share table should be read. The direction is clear, since a lower declared idle raises efficiency, but its size depends on how much of the average power idle makes up at that point (the idle share in the preceding table), so a sensitivity obtained on one twin is not carried over to another."
+                }
+              ]
+            },
+            {
+              "id": "pp-twin-boundary",
+              "title": {
+                "ko": "가설 등급 모델의 경계",
+                "en": "The boundary of a hypothesis-grade model"
+              },
+              "paragraphs": [
+                {
+                  "ko": "여섯 트윈은 선언된 사양이고 그 위에서 얻은 수치는 모델링 결과다. 이 구분은 문장 하나로 끝나지 않고 세 곳에서 구체적인 제약이 된다. 첫째, 어떤 값도 실리콘에서 측정한 적이 없다. 둘째, 같은 evaluator가 A100, H100, L40S에서 낸 Stage B의 오차는 이 트윈들로 외삽할 수 없다. 보정은 그 보정을 만든 설계 안에서만 의미가 있다. 셋째, 민감도 재평가 [[VDParetoSensitivities]]건은 같은 운영점을 파생 트윈에서 다시 평가한 것이고 새 격자점이 아니다. 파생 트윈은 선언값 몇 칸만 바꾼 변형이라서 민감도는 보여 주지만 선언값 자체가 맞는지는 확인해 주지 않는다.",
+                  "en": "The six twins are declared specifications, and the numbers obtained on them are modeling results. The distinction is more than one sentence; it becomes a concrete constraint in three places. First, no value was ever measured on silicon. Second, the Stage B errors that the same evaluator produced on A100, H100 and L40S cannot be extrapolated to these twins, because a calibration means something only inside the designs that produced it. Third, the [[VDParetoSensitivities]] sensitivity re-evaluations re-run the same operating points on derived twins and are not new grid points; a derived twin is a variant with a few declared cells changed, so it shows sensitivity but does not confirm that the declared values themselves are right."
+                },
+                {
+                  "ko": "evaluator에도 이 모델링이 알려 두는 한계가 있다. 아래 네 가지는 수치가 아니라 적용 범위에 관한 한계다.",
+                  "en": "The evaluator also has limits that this modeling discloses. The four below concern the scope of validity rather than numbers."
+                }
+              ],
+              "bullets": [
+                {
+                  "ko": "EP가 라우팅 전문가 수를 나누지 못하면 가중치는 rank당 평균으로 계산하고, MoE kernel은 지역 전문가 수의 내림으로 가격을 매긴다. evaluator의 관례이며 실제 배치를 뜻하지 않는다.",
+                  "en": "When EP does not evenly divide the routed experts, weights are averaged over the ranks while the MoE kernel prices the rounded-down number of local experts. That is a convention of the evaluator rather than a picture of a real placement."
+                },
+                {
+                  "ko": "prefill에서 decode로 넘기는 압축 KV 전달은 랙 사이 계층을 선언한 트윈(LPX)에서만 가격이 매겨진다. #1~#5는 그 링크가 트윈 밖에 있어서 전달에 필요한 대역폭만 보고한다.",
+                  "en": "Only a twin that declares an inter-rack tier (LPX) gets the compressed-KV transfer from prefill to decode priced. For #1 to #5 that link is outside the twin, so the evaluator reports the bandwidth the transfer would need and nothing more."
+                },
+                {
+                  "ko": "chunked prefill의 타이밍은 모델링에 없다. 활성화 작업 집합이 들어가지 않는 레코드에는 주의 표시가 붙고, 그 레코드의 prefill 속도는 상한으로만 읽는다.",
+                  "en": "The evaluator does not model the timing of chunked prefill. A record whose activation working set cannot fit is flagged with a caveat, and its prefill rate serves only as an upper bound."
+                },
+                {
+                  "ko": "스택의 열 저항은 비용 모델에 들어오지 않는다. 그래서 1H 스택과 4×3 스택 사이의 열 trade-off는 정량화되지 않은 채로 남는다.",
+                  "en": "The thermal resistance of a stack does not enter the cost model, so the thermal trade-off between the 1H stack and the 4×3 stack stays unquantified."
+                }
+              ],
+              "callout": {
+                "kind": "important",
+                "title": {
+                  "ko": "트윈 값을 인용할 때의 상한",
+                  "en": "The ceiling when quoting twin values"
+                },
+                "body": {
+                  "ko": "선언된 가설 등급 트윈에서 나온 `analytical_dse` 값은 보정 없는 순방향 예측이다. 인용할 때는 그 값이 나온 칸(위의 카탈로그)과 묶인 항(지연과 전력 절)을 함께 적고, 실측 성능이나 제품 간 순위로 옮겨 쓰지 않는다.",
+                  "en": "An `analytical_dse` value from a declared, hypothesis-grade twin is an uncalibrated forward prediction. Quote it together with the cell it came from (the catalog above) and the term it binds into (the latency and power subsections), and do not restate it as measured performance or as a ranking of products."
+                }
+              }
+            }
+          ]
         }
       ]
     },

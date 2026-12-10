@@ -24,6 +24,12 @@ def scope(record, metrics, en):
         if key in {"PreStageNew", "PreStageTotal"}:
             basis = tr("확장된 감사 원장", "Expanded audit ledger")
         return cohort, basis, tr("감사 집계","Audit count")
+    if pointer.startswith("/power_pareto_v54/"):
+        if "/twins/" in pointer:
+            return (tr("차세대 랙 트윈 여섯 종","Six next-generation rack twins"), tr("선언된 트윈 값","Declared twin value"),
+                    tr("가설 등급 사양 · 실리콘 실측 없음","Hypothesis-grade specification · no silicon measured"))
+        return ("DeepSeek-V4-Pro · Stage 6A", "n = "+value("ParetoValid")+tr(" 유효 운영점"," valid operating points"),
+                tr("분석 DSE · 무보정 전방 예측","Analytical DSE · uncalibrated forward prediction"))
     if pointer.startswith("/phase43/"):
         return "Phase 4.3 · HATIR", "iter_registered_ops()", tr("내장 연산 명세","Built-in operation specs")
     if pointer.startswith("/dse_evidence/"):

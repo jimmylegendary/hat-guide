@@ -27,6 +27,34 @@ python3 scripts/docs_portal/build.py "$BUILD_DIR/bootstrap/metrics.json" --shard
 python3 -m veridraft compile-guide guide-spec.json --data-dir "$BUILD_DIR/sealed"
 ```
 
+### Stage 6A power-Pareto (analytical)
+
+The guide also projects the Stage 6A design-space study under `power_pareto_v54`: DeepSeek-V4-Pro served on six declared next-generation rack twins. These values carry the `analytical_dse` grade. They are uncalibrated forward predictions of the canonical evaluator, not silicon measurements, and the Stage B errors are not their error band. `scripts/pareto_guide_spec.py` declares the `VDPareto…` metrics (the paper's declarations plus the guide's twin, per-view and decode-step values); `--check` fails if `guide-spec.json` differs from the generator. Figure 9 (`docs/assets/charts/fig9.png`, with vector `fig9.pdf` and undated `fig9.svg`) plots the combined prefill+decode view with the recomputed global frontier.
+
+### Regenerate evidence, charts and downloads
+
+`PAPER_LEDGER` is the paper ledger exported with `git show` at the approved commit, and `PAPER_LEDGER_SHA256` is its approved digest. Point the five cache variables `PYTHONPYCACHEPREFIX`, `TMPDIR`, `TEXMFVAR`, `TEXMFCACHE` and `MPLCONFIGDIR` outside the checkout; the whitepaper build refuses to run without them.
+
+```sh
+python3 scripts/evidence_project.py --source "$PAPER_LEDGER" --spec guide-spec.json \
+  --output data/hat-guide-ledger.json --expected-source-sha256 "$PAPER_LEDGER_SHA256"
+python3 scripts/pareto_guide_spec.py --check
+python3 -m veridraft compile-guide guide-spec.json --data-dir "$BUILD_DIR/bootstrap" --worktree --emit-metrics-only
+python3 scripts/evidence_charts.py --metrics "$BUILD_DIR/bootstrap/metrics.json" \
+  --ledger data/hat-guide-ledger.json --output docs/assets/charts
+HAT_GUIDE_METRICS_TEX="$BUILD_DIR/bootstrap/metrics.tex" HAT_GUIDE_PDF_BUILD_DIR="$BUILD_DIR/pdf" \
+  scripts/whitepaper-build.sh
+python3 scripts/deck_build.py --metrics "$BUILD_DIR/bootstrap/metrics.json" \
+  --job-ko "$BUILD_DIR/job-ko" --job-en "$BUILD_DIR/job-en"
+for lang in ko en; do
+  slidesmith render-document "slides/hat-overview-$lang.json" --assets "$BUILD_DIR/job-$lang" \
+    --out "$BUILD_DIR/deck-$lang" --name "hat-overview-$lang" --deadline-ms 900000
+  cp "$BUILD_DIR/deck-$lang/hat-overview-$lang.pptx" "$BUILD_DIR/deck-$lang/hat-overview-$lang.pdf" docs/downloads/
+done
+```
+
+The whitepaper build copies both PDFs into `docs/downloads/` after checking page counts, Overfull boxes and the publication filters. The deck builder refuses chart PNGs whose embedded ledger digest differs from `data/hat-guide-ledger.json`.
+
 Run `python3 scripts/publication_check.py` to inspect decoded text, PNG metadata, PDF text and metadata, and Office XML including embedded workbooks. The scanner distinguishes the original illustration’s signed C2PA manifest and Office template fields from cloud instance identifiers. It checks the location of every permitted Office GUID.
 
 The sealed build checks local navigation, zoom transitions, bilingual evidence parity, publication filters and the length of each downloadable edition. It writes the provenance report and an offline gallery into the build directory.

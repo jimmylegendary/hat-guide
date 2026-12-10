@@ -4738,15 +4738,17 @@
       "package": "hat-plane-rp2",
       "fidelity": "L1 / L2",
       "diagram_id": "plane_pareto_cohorts",
-      "charts": [],
+      "charts": [
+        9
+      ],
       "walkthrough": null,
       "title": {
         "ko": "Co-design 사례와 Stage C 로드맵",
         "en": "Co-design studies and the Stage C roadmap"
       },
       "lead": {
-        "ko": "SWE-Bench Pro의 로컬 Pareto front와 12/02-A1의 결합 민감도를 읽고, 독립 효과와 L3 재생을 검증하는 데 필요한 데이터를 정리합니다.",
-        "en": "Read a local SWE-Bench Pro frontier and the joint 12/02-A1 sensitivity, then identify the missing evidence for main effects and L3 replay."
+        "ko": "SWE-Bench Pro의 로컬 Pareto front와 12/02-A1의 결합 민감도를 읽고, 독립 효과와 L3 재생을 검증하는 데 필요한 데이터를 정리합니다. 마지막 두 절에서는 Stage 6A의 전력 Pareto 연구, 곧 DeepSeek-V4-Pro를 [[VDParetoDesigns]]개 차세대 랙 설계에 올린 분석 예측을 읽는 방법과 그 한계를 다룹니다.",
+        "en": "Read a local SWE-Bench Pro frontier and the joint 12/02-A1 sensitivity, then identify the missing evidence for main effects and L3 replay. The final two sections read the Stage 6A power-Pareto study, an analytical prediction that places DeepSeek-V4-Pro on [[VDParetoDesigns]] declared next-generation rack designs, and mark where its claims stop."
       },
       "sections": [
         {
@@ -5870,6 +5872,1550 @@
               }
             ]
           }
+        },
+        {
+          "id": "pp-six-design-pareto",
+          "title": {
+            "ko": "DeepSeek-V4-Pro × 여섯 차세대 랙: 전력 Pareto 읽기",
+            "en": "DeepSeek-V4-Pro on six next-generation racks: reading the power-Pareto"
+          },
+          "paragraphs": [
+            {
+              "ko": "Stage 6A는 같은 모델을 같은 요청 모양으로 서빙할 때, 선언된 차세대 랙 설계 [[VDParetoDesigns]]종이 사용자 한 명이 받는 응답 속도(tokens/s/user)와 전력당 처리량(tokens/s/W)을 어떻게 맞바꾸는지 묻습니다. 어느 설계가 이기는지를 가리는 연구가 아닙니다. 메모리 계층, stack 구조, scale-up fabric, SRAM 같은 설계 선택이 두 축 위에서 어디에 값을 치르게 하는지를 그림 한 장과 표 몇 장으로 펼쳐, co-design 논의가 같은 그림에서 출발하게 하는 것이 목적입니다.",
+              "en": "Stage 6A asks how [[VDParetoDesigns]] declared next-generation rack designs trade the response speed one user receives (tokens/s/user) against throughput per watt (tokens/s/W) when the same model is served with the same request shape. It does not crown a winner. Its purpose is to spread out, in one figure and a handful of tables, where design choices such as the memory hierarchy, the stack structure, the scale-up fabric and on-chip SRAM make a design pay on those two axes, so that co-design arguments can start from a common picture."
+            },
+            {
+              "ko": "결과의 등급은 `analytical_dse`입니다. 모든 값은 HAT의 정준 평가기가 가설 등급으로 선언된 twin 위에서 계산한, 보정하지 않은 전방 예측입니다. 이 여섯 시스템의 실리콘은 측정된 적이 없고, Stage B의 물리 오차(A100·H100·L40S에서의 v5.x MAPE)는 이 값들의 오차 범위가 아닙니다. 한 번도 본 적 없는 설계에 기존 보정을 외삽하지 않는다는 교훈 L32 때문입니다. 아래 그림 9와 이 절의 표는 모두 그 한도 안에서 읽어야 합니다.",
+              "en": "The grade is `analytical_dse`. Every value is an uncalibrated forward prediction that HAT's canonical evaluator produced on twins declared at hypothesis grade. No silicon of these six systems was measured, and the Stage B physical errors (v5.x MAPE on A100, H100 and L40S) are not an error band for them, because lesson L32 forbids extrapolating a calibration to a design it never saw. Figure 9 below and every table in this section have to be read within that limit."
+            },
+            {
+              "ko": "절은 연구 질문, 선언된 twin, 세 view와 두 축, 센서스, frontier의 정의, 설계별 표, 그림 읽기, 재계산 코드의 순서로 진행합니다. 표의 숫자는 모두 공개 원장 `power_pareto_v54`에서 오며, 재계산 코드는 숫자를 한 줄도 적지 않고 원장의 값끼리 대조합니다.",
+              "en": "The section moves from the research question through the declared twins, the views and axes, the census and the definition of the frontier to the per-design tables, a reading order for the figure, and a recomputation script. Every number in the tables comes from the public ledger key `power_pareto_v54`, and the script writes down no study number: it only cross-checks ledger values against each other."
+            }
+          ],
+          "subsections": [
+            {
+              "id": "pp-question-workload",
+              "title": {
+                "ko": "연구가 묻는 것과 고정한 workload",
+                "en": "What the study asks and the workload it fixes"
+              },
+              "paragraphs": [
+                {
+                  "ko": "서빙 대상은 deepseek-ai/DeepSeek-V4-Pro이고 요청 모양은 하나로 고정한다. 입력은 [[VDParetoIslK]]K token, 출력은 [[VDParetoOslK]]K token이며 입력의 [[VDParetoPrefixHit]]%가 prefix cache에 적중한다고 둔다. 긴 문맥이 이어지는 코드 작업을 흉내 낸 값이라 프롬프트 KV의 대부분이 이미 데워져 있다. 그래서 prefill은 새로 들어온 부분에만 계산을 쓰고, decode는 그 긴 KV를 끝까지 들고 있어야 한다. MTP는 끈다. 결과에 multi-token prediction의 이득이 들어 있지 않다는 뜻이다.",
+                  "en": "The model is deepseek-ai/DeepSeek-V4-Pro and the request shape is a single fixed one: [[VDParetoIslK]]K input tokens, [[VDParetoOslK]]K output tokens, and a prefix-cache hit on [[VDParetoPrefixHit]]% of the input. The values imitate a long-context coding session, so most of the prompt KV is already warm. Prefill therefore spends compute only on what is new, while decode has to keep the long KV resident until the end. MTP is off, which means no multi-token-prediction gain is built into any result."
+                },
+                {
+                  "ko": "서빙은 prefill과 decode를 나눈 disaggregated 방식이다. 같은 설계로 prefill pool과 decode pool을 따로 만들고, 두 pool의 unit 수 비율(P:D)이 평가 변수가 된다. 여기서 unit은 선언된 twin 한 벌이다. #1–#5에서는 랙 한 대이고 #6에서는 [[VDParetoLpxRacks]]개 랙으로 이루어진 시스템 전체다. 같은 비율 표기가 #6에서는 훨씬 큰 시스템을 가리키는 이유다. combined view의 전력은 두 pool에 놓인 모든 unit의 평균 전력을 더해서 센다.",
+                  "en": "Serving is disaggregated. A prefill pool and a decode pool are built from the same design, and the ratio of their unit counts (P:D) is one of the evaluated variables. A unit is one instance of the declared twin: a single rack for #1 through #5 and the whole [[VDParetoLpxRacks]]-rack system for #6, which is why an identical ratio notation points at a much larger system for #6. Power in the combined view sums the average power of every unit in both pools."
+                },
+                {
+                  "ko": "질문을 co-design의 말로 옮기면 이렇다. 요구하는 응답 속도가 정해졌을 때 어느 설계가 가장 적은 전력으로 그 속도를 내는가, 그리고 그 답은 설계의 어느 부분에서 나오는가. 앞의 물음은 뒤에 나오는 frontier와 SLA 대역이, 뒤의 물음은 다음 절의 인사이트 다섯 가지가 다룬다.",
+                  "en": "In co-design terms the question reads: once the required response speed is fixed, which design reaches it with the least power, and which part of that design produces the answer? The frontier and the SLA bands below address the first half; the five insights of the next section address the second."
+                }
+              ]
+            },
+            {
+              "id": "pp-six-designs",
+              "title": {
+                "ko": "여섯 설계: 선언된 twin 한눈에 보기",
+                "en": "The six designs: the declared twins at a glance"
+              },
+              "paragraphs": [
+                {
+                  "ko": "여섯 설계는 그림 9의 번호를 그대로 쓴다. #1과 #2는 compute와 NVLink급 scale-up이 같고 메모리 세대(와 그에 딸린 랙 전력)만 HBM4와 HBM5로 다르다. #3은 zHBM을 tier-0, LPDDR5X를 tier-1로 둔 2단 메모리다. #4는 4×3 다층 zHBM stack이고, #5는 2×2 single-high(1H) zHBM stack에 Ethernet 스위치 scale-up을 붙인 구성이다. #6은 SRAM만 가진 LPU를 [[VDParetoLpxRacks]]개 랙에 묶은 시스템이다. 아래 표는 각 twin이 선언한 값을 옮겨 적은 것이다.",
+                  "en": "The six designs keep the numbering of Figure 9. #1 and #2 share compute and an NVLink-class scale-up and differ only in memory generation, HBM4 versus HBM5, together with the rack power that comes with it. #3 uses a two-tier memory with zHBM as tier-0 and LPDDR5X as tier-1. #4 is a multi-layer 4×3 zHBM stack, and #5 is a 2×2 single-high (1H) zHBM stack with an Ethernet-switch scale-up. #6 ties SRAM-only LPUs into [[VDParetoLpxRacks]] racks. The table below copies the values each twin declares."
+                },
+                {
+                  "ko": "표를 읽을 때 두 가지를 기억한다. 값은 모두 가설 등급의 선언이다. 그리고 TDP 열은 범위가 섞여 있다. #1–#5는 랙 한 대의 값이고 #6은 [[VDParetoLpxRacks]]개 랙 전체의 값이며, #6의 랙당 값은 [[VDParetoLpxRackTdpKw]] kW다.",
+                  "en": "Two cautions apply to this table. The values are all hypothesis-grade declarations, and the TDP column mixes scopes: it is one rack for #1 through #5 but the whole [[VDParetoLpxRacks]]-rack system for #6, whose per-rack value is [[VDParetoLpxRackTdpKw]] kW."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "구성",
+                    "SiP 수",
+                    "TDP (kW)",
+                    "tier-0 용량 (GB/SiP)",
+                    "tier-0 대역폭 (TB/s/SiP)",
+                    "메모리 지연 (ns)",
+                    "fabric hop (ns)"
+                  ],
+                  "en": [
+                    "Design",
+                    "Integration",
+                    "SiPs",
+                    "TDP (kW)",
+                    "Tier-0 capacity (GB/SiP)",
+                    "Tier-0 bandwidth (TB/s/SiP)",
+                    "Memory latency (ns)",
+                    "Fabric hop (ns)"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 VR200 + HBM4 (`vr200-hbm4-nvl72`)",
+                      "2.5D HBM4 · NVLink급 scale-up",
+                      "[[VDParetoVrHbmFourSips]]",
+                      "[[VDParetoVrHbmFourTdpKw]]",
+                      "[[VDParetoVrHbmFourTierZeroGb]]",
+                      "[[VDParetoVrHbmFourTierZeroTbs]]",
+                      "[[VDParetoVrHbmFourMemNs]]",
+                      "[[VDParetoVrHbmFourHopNs]]"
+                    ],
+                    "en": [
+                      "#1 VR200 + HBM4 (`vr200-hbm4-nvl72`)",
+                      "2.5D HBM4 · NVLink-class scale-up",
+                      "[[VDParetoVrHbmFourSips]]",
+                      "[[VDParetoVrHbmFourTdpKw]]",
+                      "[[VDParetoVrHbmFourTierZeroGb]]",
+                      "[[VDParetoVrHbmFourTierZeroTbs]]",
+                      "[[VDParetoVrHbmFourMemNs]]",
+                      "[[VDParetoVrHbmFourHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 VR200 + HBM5 (`vr200-hbm5-nvl72`)",
+                      "2.5D HBM5 · NVLink급 scale-up",
+                      "[[VDParetoVrHbmFiveSips]]",
+                      "[[VDParetoVrHbmFiveTdpKw]]",
+                      "[[VDParetoVrHbmFiveTierZeroGb]]",
+                      "[[VDParetoVrHbmFiveTierZeroTbs]]",
+                      "[[VDParetoVrHbmFiveMemNs]]",
+                      "[[VDParetoVrHbmFiveHopNs]]"
+                    ],
+                    "en": [
+                      "#2 VR200 + HBM5 (`vr200-hbm5-nvl72`)",
+                      "2.5D HBM5 · NVLink-class scale-up",
+                      "[[VDParetoVrHbmFiveSips]]",
+                      "[[VDParetoVrHbmFiveTdpKw]]",
+                      "[[VDParetoVrHbmFiveTierZeroGb]]",
+                      "[[VDParetoVrHbmFiveTierZeroTbs]]",
+                      "[[VDParetoVrHbmFiveMemNs]]",
+                      "[[VDParetoVrHbmFiveHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 OpenAI zHBM + LPDDR (`openai-zhbm-lpddr-rack72`)",
+                      "3D zHBM tier-0 + LPDDR5X tier-1",
+                      "[[VDParetoOpenAiSips]]",
+                      "[[VDParetoOpenAiTdpKw]]",
+                      "[[VDParetoOpenAiTierZeroGb]] (tier-1 [[VDParetoOpenAiTierOneGb]])",
+                      "[[VDParetoOpenAiTierZeroTbs]] (tier-1 [[VDParetoOpenAiTierOneTbs]])",
+                      "[[VDParetoOpenAiMemNs]] (tier-1 [[VDParetoOpenAiTierOneNs]])",
+                      "[[VDParetoOpenAiHopNs]]"
+                    ],
+                    "en": [
+                      "#3 OpenAI zHBM + LPDDR (`openai-zhbm-lpddr-rack72`)",
+                      "3D zHBM tier-0 + LPDDR5X tier-1",
+                      "[[VDParetoOpenAiSips]]",
+                      "[[VDParetoOpenAiTdpKw]]",
+                      "[[VDParetoOpenAiTierZeroGb]] (tier-1 [[VDParetoOpenAiTierOneGb]])",
+                      "[[VDParetoOpenAiTierZeroTbs]] (tier-1 [[VDParetoOpenAiTierOneTbs]])",
+                      "[[VDParetoOpenAiMemNs]] (tier-1 [[VDParetoOpenAiTierOneNs]])",
+                      "[[VDParetoOpenAiHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 AWS zHBM 4×3 (`aws-zhbm-4x3-rack72`)",
+                      "3D zHBM 4×3 다층 stack",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]]",
+                      "[[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoAwsFourByThreeMemNs]]",
+                      "[[VDParetoAwsFourByThreeHopNs]]"
+                    ],
+                    "en": [
+                      "#4 AWS zHBM 4×3 (`aws-zhbm-4x3-rack72`)",
+                      "3D zHBM multi-layer 4×3 stack",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]]",
+                      "[[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoAwsFourByThreeMemNs]]",
+                      "[[VDParetoAwsFourByThreeHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 NVIDIA zHBM 2×2 1H (`nvidia-zhbm-2x2-1h-rack256`)",
+                      "3D zHBM 2×2 single-high · Ethernet scale-up",
+                      "[[VDParetoNvidiaTwoByTwoSips]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]"
+                    ],
+                    "en": [
+                      "#5 NVIDIA zHBM 2×2 1H (`nvidia-zhbm-2x2-1h-rack256`)",
+                      "3D zHBM 2×2 single-high · Ethernet scale-up",
+                      "[[VDParetoNvidiaTwoByTwoSips]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 LPX SRAM (`lpx-sram-10rack-2560lpu`)",
+                      "SRAM 전용 LPU · [[VDParetoLpxRacks]]개 랙",
+                      "[[VDParetoLpxTenRackSips]]",
+                      "[[VDParetoLpxTenRackTdpKw]] (시스템 전체)",
+                      "[[VDParetoLpxTenRackTierZeroGb]]",
+                      "[[VDParetoLpxTenRackTierZeroTbs]]",
+                      "[[VDParetoLpxTenRackMemNs]]",
+                      "[[VDParetoLpxTenRackHopNs]] (랙 내부) · [[VDParetoLpxInterHopNs]] (랙 사이)"
+                    ],
+                    "en": [
+                      "#6 LPX SRAM (`lpx-sram-10rack-2560lpu`)",
+                      "SRAM-only LPUs · [[VDParetoLpxRacks]] racks",
+                      "[[VDParetoLpxTenRackSips]]",
+                      "[[VDParetoLpxTenRackTdpKw]] (system)",
+                      "[[VDParetoLpxTenRackTierZeroGb]]",
+                      "[[VDParetoLpxTenRackTierZeroTbs]]",
+                      "[[VDParetoLpxTenRackMemNs]]",
+                      "[[VDParetoLpxTenRackHopNs]] (intra-rack) · [[VDParetoLpxInterHopNs]] (inter-rack)"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "선언된 twin 값 · 가설 등급 입력",
+                  "en": "Declared twin values · hypothesis-grade inputs"
+                }
+              }
+            },
+            {
+              "id": "pp-views-axes",
+              "title": {
+                "ko": "세 view와 두 축",
+                "en": "Three views and two axes"
+              },
+              "paragraphs": [
+                {
+                  "ko": "각 운영점은 세 view로 기록된다. `combined`는 prefill과 decode를 함께 서빙할 때의 값이고, `prefill_only`와 `decode_only`는 한쪽 pool만 떼어 본 값이다. X축은 사용자 한 명이 받는 tokens/s로 상호작용성을, Y축은 전력 1 W당 tokens/s로 효율을 뜻한다. tokens/s per MW는 같은 Y에 10⁶을 곱한 값이며, 데이터센터 전력 예산의 단위로 다시 읽을 때만 쓴다.",
+                  "en": "Each operating point is recorded in three views. `combined` serves prefill and decode together, while `prefill_only` and `decode_only` isolate one pool. X is the tokens per second one user receives, the interactivity axis, and Y is tokens per second per watt, the efficiency axis. Tokens per second per MW is the same Y multiplied by 10⁶ and serves only to re-read the axis in data-center power units."
+                },
+                {
+                  "ko": "view를 셋으로 나누는 까닭은 병목과 세는 일이 view마다 다르기 때문이다. `combined`의 X는 요청 하나가 내는 출력 token을 prefill 시간까지 포함한 전체 지연으로 나눈 값이라 `decode_only`의 X보다 낮게 나온다. `prefill_only`는 요청이 담은 입력 token을 세므로 X가 십만에서 수백만 단위로 나타나(아래 세 view 요약표), 출력 token을 세는 `decode_only`의 X와 같은 눈금에 놓을 수 없다. chunked prefill의 시간을 모델링하지 않아 일부 기록의 prefill 속도는 상한값이기도 하다. 그래서 설계는 같은 view 안에서만 견주고, X와 효율을 view 사이에서 직접 비교하지 않는다. 그림 9는 `combined`만 그리고, 나머지 둘은 표로 읽는다.",
+                  "en": "The views are separate because both the bottleneck and the work being counted differ from view to view. The X of `combined` is the output tokens of one request divided by its end-to-end latency, prefill time included, so it comes out lower than the X of `decode_only`. `prefill_only` counts the input tokens a request carries, so its X lands on a scale of hundreds of thousands to millions (see the three-view summary below) and cannot share a ruler with the X of `decode_only`, which counts output tokens. Chunked-prefill timing is not modeled either, so the prefill rate of some records is an upper bound. Designs are therefore compared inside one view, and neither X nor efficiency is compared across views. Figure 9 plots `combined` only; the other two views are read from tables."
+                },
+                {
+                  "ko": "그림의 두 축은 로그 눈금이다. 점이 여러 자릿수에 걸쳐 흩어지기 때문이며, 그림에서 두 점 사이의 거리는 차이가 아니라 배율을 뜻한다.",
+                  "en": "Both axes of the figure are logarithmic because the points scatter across many orders of magnitude; a distance between two points on the plot is a ratio, not a difference."
+                }
+              ]
+            },
+            {
+              "id": "pp-census-grid",
+              "title": {
+                "ko": "격자 점에서 유효 기록까지의 센서스",
+                "en": "The census from grid points to valid records"
+              },
+              "paragraphs": [
+                {
+                  "ko": "격자의 한 점은 설계, TP·EP·DP·PP, prefill batch와 decode batch, 그리고 있으면 tier 배치와 sharding 방식의 조합이다. 격자 전체는 [[VDParetoGridPoints]]점이고 그중 [[VDParetoConfigsValid]]점이 유효한 구성으로 남았다. 나머지 격자 점은 용량이 모자라 fail-closed로 거절됐다. 유효한 구성은 1:1 비교 분할과, 두 pool의 처리량이 거의 맞는 가장 작은 unit 수의 균형 분할로 각각 값이 매겨지며 두 분할이 같으면 한 번만 센다. 이렇게 평가한 운영점이 [[VDParetoEvaluated]]개이고 그중 [[VDParetoValid]]개가 유효, [[VDParetoFailClosed]]개가 fail-closed다.",
+                  "en": "A grid point is a combination of design, TP, EP, DP and PP, prefill batch and decode batch, and where they exist a tier placement and a sharding mode. The full grid has [[VDParetoGridPoints]] points, of which [[VDParetoConfigsValid]] survive as valid configurations; the remaining grid points were rejected fail-closed for lack of capacity. A valid configuration is priced under a 1:1 reference split and under a balanced split, the smallest unit count at which the two pools nearly match in throughput, and counted once when both coincide. The operating points evaluated this way number [[VDParetoEvaluated]], of which [[VDParetoValid]] are valid and [[VDParetoFailClosed]] fail closed."
+                },
+                {
+                  "ko": "fail-closed는 값을 낮게 매기는 것이 아니라 거절하는 것이다. 가중치나 KV가 선언된 용량에 들어가지 않는 점은 낮은 점수를 받는 대신 그림에서 사라진다. 그림 9에서 점이 없는 영역은 '나쁜 점이 있는 영역'이 아니라 '선언된 twin이 받아 주지 못하는 영역'일 수 있다는 뜻이다. 제외 건수는 설계가 격자 어디까지 버티는지를 보여 주는 용량 신호이지 성능 신호가 아니다.",
+                  "en": "Fail-closed means rejection, not a low price. A point whose weights or KV do not fit the declared capacity vanishes from the plot instead of receiving a poor score. An empty region of Figure 9 can therefore mean 'a region the declared twin cannot accept' rather than 'a region full of bad points'. The exclusion counts are a capacity signal about how far a design holds up across the grid, not a performance signal."
+                },
+                {
+                  "ko": "설계마다 점의 수가 다르다는 점도 기억한다. 격자는 설계별로 병렬화 조합, batch 값, 배치 선택지를 달리 가진다. #6의 격자 점과 제외 건수가 가장 많고 #3과 #5가 그 뒤를 잇는다. 점의 개수는 설계의 우열이 아니라 격자를 짠 방식의 결과다.",
+                  "en": "The point counts also differ by design, because each design carries its own parallelism combinations, batch values and placement choices in the grid. #6 has the most grid points and the most exclusions, followed by #3 and #5. A point count reflects how the grid was built, not how good a design is."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "격자 점",
+                    "유효 기록",
+                    "용량 제외 (fail-closed)"
+                  ],
+                  "en": [
+                    "Design",
+                    "Grid points",
+                    "Valid records",
+                    "Capacity-excluded (fail-closed)"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourGridPoints]]",
+                      "[[VDParetoVrHbmFourValidRecords]]",
+                      "[[VDParetoVrHbmFourExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourGridPoints]]",
+                      "[[VDParetoVrHbmFourValidRecords]]",
+                      "[[VDParetoVrHbmFourExcludedRecords]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveGridPoints]]",
+                      "[[VDParetoVrHbmFiveValidRecords]]",
+                      "[[VDParetoVrHbmFiveExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveGridPoints]]",
+                      "[[VDParetoVrHbmFiveValidRecords]]",
+                      "[[VDParetoVrHbmFiveExcludedRecords]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiGridPoints]]",
+                      "[[VDParetoOpenAiValidRecords]]",
+                      "[[VDParetoOpenAiExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiGridPoints]]",
+                      "[[VDParetoOpenAiValidRecords]]",
+                      "[[VDParetoOpenAiExcludedRecords]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeGridPoints]]",
+                      "[[VDParetoAwsFourByThreeValidRecords]]",
+                      "[[VDParetoAwsFourByThreeExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeGridPoints]]",
+                      "[[VDParetoAwsFourByThreeValidRecords]]",
+                      "[[VDParetoAwsFourByThreeExcludedRecords]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoGridPoints]]",
+                      "[[VDParetoNvidiaTwoByTwoValidRecords]]",
+                      "[[VDParetoNvidiaTwoByTwoExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoGridPoints]]",
+                      "[[VDParetoNvidiaTwoByTwoValidRecords]]",
+                      "[[VDParetoNvidiaTwoByTwoExcludedRecords]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackGridPoints]]",
+                      "[[VDParetoLpxTenRackValidRecords]]",
+                      "[[VDParetoLpxTenRackExcludedRecords]]"
+                    ],
+                    "en": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackGridPoints]]",
+                      "[[VDParetoLpxTenRackValidRecords]]",
+                      "[[VDParetoLpxTenRackExcludedRecords]]"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "설계별 센서스 · 유효 기록과 제외 기록의 합이 그 설계의 평가 운영점이다",
+                  "en": "Census per design · valid plus excluded records make up the evaluated operating points of that design"
+                }
+              }
+            },
+            {
+              "id": "pp-frontier-def",
+              "title": {
+                "ko": "frontier의 정의와 동률 처리",
+                "en": "Defining the frontier and handling ties"
+              },
+              "paragraphs": [
+                {
+                  "ko": "frontier는 두 축을 함께 키우는 방향으로 더 나은 점이 없는 점들의 모임이다. 점 p의 상호작용성을 x, 효율을 y라 할 때, 다른 점 q가 두 축에서 모두 p 이상이고 한 축에서는 엄격하게 크면 q가 p를 지배한다. 어떤 점에도 지배당하지 않는 점만 남긴 것이 frontier다. 좌표가 완전히 같은 두 점은 서로를 엄격하게 앞서지 못하므로 지배 관계가 아니고 둘 다 남는다.",
+                  "en": "The frontier is the set of points for which nothing is better in the direction that raises both axes together. Write x for the interactivity of a point p and y for its efficiency. Another point q dominates p if q is at least as high on both axes and strictly higher on one. The frontier keeps only the points that nothing dominates. Two points with exactly equal coordinates cannot be strictly ahead of one another, so neither dominates the other and both stay."
+                },
+                {
+                  "ko": "frontier는 설계의 집합이 아니라 운영점의 집합이다. 한 설계가 어떤 상호작용성 구간에서는 frontier를 차지하고 다른 구간에서는 한 점도 올리지 못할 수 있다. 원장에서 확인하면 combined view의 frontier에는 #4와 #6의 기록만 오른다. frontier는 전역 최고 효율 점인 #4의 점에서 시작해 #4의 기록들을 따라가다가 더 빠른 구간에서 #6의 기록들로 넘어간다. #1, #2, #3, #5는 윤곽을 두른 최고 효율 점조차 #4나 #6의 어떤 점에 지배된다.",
+                  "en": "The frontier is a set of operating points, not a set of designs. One design can own the frontier over one stretch of interactivity and contribute no point at all over another. Checking the ledger shows that only records of #4 and #6 reach the combined-view frontier: it starts at the global best-efficiency point, which belongs to #4, continues along #4 records and hands over to #6 records in the faster stretch. For #1, #2, #3 and #5, even the outlined best-efficiency point is dominated by some point of #4 or #6."
+                },
+                {
+                  "ko": "frontier만으로는 하나의 설계를 고를 수 없다. frontier 위의 점들은 서로 trade-off 관계라서 요구하는 상호작용성의 하한이 먼저 정해져야 그 오른쪽에서 가장 효율이 높은 점이 정해진다. 그 선택 규칙을 표로 만든 것이 뒤의 SLA 대역이다.",
+                  "en": "The frontier alone cannot select a design. Its points trade against one another, so a lower bound on interactivity has to be fixed first; the most efficient point to the right of that bound then decides. The SLA bands below tabulate exactly that selection rule."
+                }
+              ],
+              "math": {
+                "formula": "F = { p ∈ V : ¬∃ q ∈ V ( x_q ≥ x_p ∧ y_q ≥ y_p ∧ ( x_q > x_p ∨ y_q > y_p ) ) }",
+                "caption": {
+                  "ko": "V는 유효한 기록 전체, x는 tokens/s/user, y는 tokens/s/W다. 좌표가 같은 점은 서로를 지배하지 않으므로 함께 F에 속한다.",
+                  "en": "V is the set of valid records, x is tokens/s/user and y is tokens/s/W. Records with identical coordinates do not dominate each other, so they belong to F together."
+                },
+                "derivation": [
+                  {
+                    "ko": "q가 p를 지배한다는 것은 q가 두 축 모두에서 p보다 낮지 않고 적어도 한 축에서 더 높다는 뜻이다.",
+                    "en": "Saying that q dominates p means that q is not lower than p on either axis and higher on at least one."
+                  },
+                  {
+                    "ko": "F는 어떤 q에도 지배되지 않는 p의 모임이다. 두 축의 최대화가 동시에 걸려 있으므로 F 위의 점들은 서로 trade-off 관계다.",
+                    "en": "F collects every p that no q dominates. Because both axes are maximized together, the points of F trade against one another."
+                  },
+                  {
+                    "ko": "x와 y가 모두 같으면 '더 높다'는 조건이 어느 쪽에서도 성립하지 않아 두 기록이 모두 F에 남는다.",
+                    "en": "If x and y are both equal, the clause 'higher on one axis' fails in both directions and both records remain in F."
+                  },
+                  {
+                    "ko": "combined view의 전역 frontier는 [[VDParetoFrontierPoints]]개 기록이고, 일부 기록은 좌표가 같아 그림에서 한 점으로 겹쳐 보인다.",
+                    "en": "The global combined-view frontier consists of [[VDParetoFrontierPoints]] records, and some of them share coordinates and overlap as a single point in the figure."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pp-best-points",
+              "title": {
+                "ko": "설계별 최고 효율 지점의 운영 조건",
+                "en": "Operating conditions at each design's best-efficiency point"
+              },
+              "paragraphs": [
+                {
+                  "ko": "아래 표는 설계마다 combined 효율이 가장 높은 운영점의 조건이다. P:D 칸은 prefill unit 수 대 decode unit 수이고, 병렬화와 batch, 열거형 칸, 그 지점의 효율과 상호작용성이 한 줄에 놓여 있다.",
+                  "en": "The table below lists, for each design, the operating point at which combined efficiency peaks. The P:D cell is the number of prefill units against the number of decode units, and each row carries parallelism, batches, the enumerated cells, and the efficiency and interactivity of that point."
+                },
+                {
+                  "ko": "표에서 세 가지가 읽힌다. 첫째, #1·#2·#4는 같은 병렬화를 고른다. TP [[VDParetoVrHbmFourTp]], DP [[VDParetoVrHbmFourDp]], EP [[VDParetoVrHbmFourEp]], PP [[VDParetoVrHbmFourPp]]이므로 attention은 SiP마다 독립된 replica로 돌고 expert만 랙 안에서 나뉜다. 둘째, decode batch는 대체로 용량이 허락하거나 격자가 제공하는 최댓값에 놓인다. #1과 #2가 고른 batch는 격자의 가장 큰 값인 [[VDParetoVrHbmFourDecodeBatch]]이다. #3과 #4가 고른 batch는 [[VDParetoAwsFourByThreeDecodeBatch]]이며 각 설계가 선언한 용량에서 담을 수 있는 최대치와 같다. #6의 batch [[VDParetoLpxTenRackDecodeBatch]]도 격자의 가장 큰 값이다. #5만 예외로, 용량이 더 큰 batch를 허락하는데도 최고점이 decode batch [[VDParetoNvidiaTwoByTwoDecodeBatch]]에 머문다. 공개된 값만으로는 그 이유를 알 수 없고, fabric 항만 바꾼 평가의 결과가 따로 있어야 가릴 수 있다. 셋째, P:D 비율은 병목 pool을 가리킨다. #1·#2·#4·#5에서는 prefill unit이 더 많아 prefill 쪽이 병목이고, #3과 #6에서는 decode unit이 더 많아 decode 쪽이 병목이다.",
+                  "en": "Three things can be read from the table. First, #1, #2 and #4 choose the same parallelism: TP [[VDParetoVrHbmFourTp]], DP [[VDParetoVrHbmFourDp]], EP [[VDParetoVrHbmFourEp]] and PP [[VDParetoVrHbmFourPp]], so attention runs as an independent replica on every SiP and only the experts are divided across the rack. Second, the decode batch usually sits at the largest value that capacity allows or that the grid offers. #1 and #2 take the largest grid value, [[VDParetoVrHbmFourDecodeBatch]]; the [[VDParetoAwsFourByThreeDecodeBatch]] of #3 and #4 equals the largest batch each design can hold at its declared capacity; and the [[VDParetoLpxTenRackDecodeBatch]] of #6 is the largest value of its grid. Only #5 is an exception: its best point sits at [[VDParetoNvidiaTwoByTwoDecodeBatch]] although capacity would admit a larger batch. The published values do not reveal why; a result that varies only the fabric term would be needed to tell. Third, the P:D ratio points at the bottleneck pool: #1, #2, #4 and #5 hold more prefill units, so prefill limits them, while #3 and #6 hold more decode units, so decode limits them."
+                },
+                {
+                  "ko": "열거형 칸은 예외가 둘뿐이다. `tier_placement`는 #3만 `tier0_weights_tier1_kv`이고 나머지는 `tier0_only`다. `sharding_mode`는 #6만 `compiler_zero_dp_sharded`이고 나머지는 `vllm_dp_replicated`다. 두 예외는 인사이트 I2와 I5에서 각각 따로 다룬다.",
+                  "en": "The enumerated cells have only two exceptions. `tier_placement` is `tier0_weights_tier1_kv` for #3 alone and `tier0_only` for the rest, and `sharding_mode` is `compiler_zero_dp_sharded` for #6 alone and `vllm_dp_replicated` for the rest. Insights I2 and I5 treat the two exceptions separately."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "TP · EP · DP · PP",
+                    "batch (prefill / decode)",
+                    "P:D unit",
+                    "`tier_placement`",
+                    "`sharding_mode`",
+                    "combined 효율 (tokens/s/W)",
+                    "그 지점의 tokens/s/user"
+                  ],
+                  "en": [
+                    "Design",
+                    "TP · EP · DP · PP",
+                    "Batch (prefill / decode)",
+                    "P:D units",
+                    "`tier_placement`",
+                    "`sharding_mode`",
+                    "Combined efficiency (tokens/s/W)",
+                    "tokens/s/user at that point"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourTp]] · [[VDParetoVrHbmFourEp]] · [[VDParetoVrHbmFourDp]] · [[VDParetoVrHbmFourPp]]",
+                      "[[VDParetoVrHbmFourPrefillBatch]] / [[VDParetoVrHbmFourDecodeBatch]]",
+                      "[[VDParetoVrHbmFourPrefillUnits]]:[[VDParetoVrHbmFourDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoVrHbmFourCombEff]]",
+                      "[[VDParetoVrHbmFourCombEffUser]]"
+                    ],
+                    "en": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourTp]] · [[VDParetoVrHbmFourEp]] · [[VDParetoVrHbmFourDp]] · [[VDParetoVrHbmFourPp]]",
+                      "[[VDParetoVrHbmFourPrefillBatch]] / [[VDParetoVrHbmFourDecodeBatch]]",
+                      "[[VDParetoVrHbmFourPrefillUnits]]:[[VDParetoVrHbmFourDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoVrHbmFourCombEff]]",
+                      "[[VDParetoVrHbmFourCombEffUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveTp]] · [[VDParetoVrHbmFiveEp]] · [[VDParetoVrHbmFiveDp]] · [[VDParetoVrHbmFivePp]]",
+                      "[[VDParetoVrHbmFivePrefillBatch]] / [[VDParetoVrHbmFiveDecodeBatch]]",
+                      "[[VDParetoVrHbmFivePrefillUnits]]:[[VDParetoVrHbmFiveDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoVrHbmFiveCombEff]]",
+                      "[[VDParetoVrHbmFiveCombEffUser]]"
+                    ],
+                    "en": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveTp]] · [[VDParetoVrHbmFiveEp]] · [[VDParetoVrHbmFiveDp]] · [[VDParetoVrHbmFivePp]]",
+                      "[[VDParetoVrHbmFivePrefillBatch]] / [[VDParetoVrHbmFiveDecodeBatch]]",
+                      "[[VDParetoVrHbmFivePrefillUnits]]:[[VDParetoVrHbmFiveDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoVrHbmFiveCombEff]]",
+                      "[[VDParetoVrHbmFiveCombEffUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiTp]] · [[VDParetoOpenAiEp]] · [[VDParetoOpenAiDp]] · [[VDParetoOpenAiPp]]",
+                      "[[VDParetoOpenAiPrefillBatch]] / [[VDParetoOpenAiDecodeBatch]]",
+                      "[[VDParetoOpenAiPrefillUnits]]:[[VDParetoOpenAiDecodeUnits]]",
+                      "`tier0_weights_tier1_kv`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoOpenAiCombEff]]",
+                      "[[VDParetoOpenAiCombEffUser]]"
+                    ],
+                    "en": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiTp]] · [[VDParetoOpenAiEp]] · [[VDParetoOpenAiDp]] · [[VDParetoOpenAiPp]]",
+                      "[[VDParetoOpenAiPrefillBatch]] / [[VDParetoOpenAiDecodeBatch]]",
+                      "[[VDParetoOpenAiPrefillUnits]]:[[VDParetoOpenAiDecodeUnits]]",
+                      "`tier0_weights_tier1_kv`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoOpenAiCombEff]]",
+                      "[[VDParetoOpenAiCombEffUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeTp]] · [[VDParetoAwsFourByThreeEp]] · [[VDParetoAwsFourByThreeDp]] · [[VDParetoAwsFourByThreePp]]",
+                      "[[VDParetoAwsFourByThreePrefillBatch]] / [[VDParetoAwsFourByThreeDecodeBatch]]",
+                      "[[VDParetoAwsFourByThreePrefillUnits]]:[[VDParetoAwsFourByThreeDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoAwsFourByThreeCombEff]]",
+                      "[[VDParetoAwsFourByThreeCombEffUser]]"
+                    ],
+                    "en": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeTp]] · [[VDParetoAwsFourByThreeEp]] · [[VDParetoAwsFourByThreeDp]] · [[VDParetoAwsFourByThreePp]]",
+                      "[[VDParetoAwsFourByThreePrefillBatch]] / [[VDParetoAwsFourByThreeDecodeBatch]]",
+                      "[[VDParetoAwsFourByThreePrefillUnits]]:[[VDParetoAwsFourByThreeDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoAwsFourByThreeCombEff]]",
+                      "[[VDParetoAwsFourByThreeCombEffUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoTp]] · [[VDParetoNvidiaTwoByTwoEp]] · [[VDParetoNvidiaTwoByTwoDp]] · [[VDParetoNvidiaTwoByTwoPp]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillBatch]] / [[VDParetoNvidiaTwoByTwoDecodeBatch]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillUnits]]:[[VDParetoNvidiaTwoByTwoDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoNvidiaTwoByTwoCombEff]]",
+                      "[[VDParetoNvidiaTwoByTwoCombEffUser]]"
+                    ],
+                    "en": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoTp]] · [[VDParetoNvidiaTwoByTwoEp]] · [[VDParetoNvidiaTwoByTwoDp]] · [[VDParetoNvidiaTwoByTwoPp]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillBatch]] / [[VDParetoNvidiaTwoByTwoDecodeBatch]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillUnits]]:[[VDParetoNvidiaTwoByTwoDecodeUnits]]",
+                      "`tier0_only`",
+                      "`vllm_dp_replicated`",
+                      "[[VDParetoNvidiaTwoByTwoCombEff]]",
+                      "[[VDParetoNvidiaTwoByTwoCombEffUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackTp]] · [[VDParetoLpxTenRackEp]] · [[VDParetoLpxTenRackDp]] · [[VDParetoLpxTenRackPp]]",
+                      "[[VDParetoLpxTenRackPrefillBatch]] / [[VDParetoLpxTenRackDecodeBatch]]",
+                      "[[VDParetoLpxTenRackPrefillUnits]]:[[VDParetoLpxTenRackDecodeUnits]]",
+                      "`tier0_only`",
+                      "`compiler_zero_dp_sharded`",
+                      "[[VDParetoLpxTenRackCombEff]]",
+                      "[[VDParetoLpxTenRackCombEffUser]]"
+                    ],
+                    "en": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackTp]] · [[VDParetoLpxTenRackEp]] · [[VDParetoLpxTenRackDp]] · [[VDParetoLpxTenRackPp]]",
+                      "[[VDParetoLpxTenRackPrefillBatch]] / [[VDParetoLpxTenRackDecodeBatch]]",
+                      "[[VDParetoLpxTenRackPrefillUnits]]:[[VDParetoLpxTenRackDecodeUnits]]",
+                      "`tier0_only`",
+                      "`compiler_zero_dp_sharded`",
+                      "[[VDParetoLpxTenRackCombEff]]",
+                      "[[VDParetoLpxTenRackCombEffUser]]"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "설계별 최고 combined 효율 지점의 운영 조건",
+                  "en": "Operating conditions at each design's best combined-efficiency point"
+                }
+              },
+              "callout": {
+                "kind": "tip",
+                "title": {
+                  "ko": "unit의 크기를 같게 읽지 않는다",
+                  "en": "Do not read a unit as the same size everywhere"
+                },
+                "body": {
+                  "ko": "P:D 비율의 unit은 #1–#5에서 랙 한 대, #6에서 [[VDParetoLpxRacks]]개 랙의 시스템 전체다. #6의 최고 효율 지점은 prefill unit [[VDParetoLpxTenRackPrefillUnits]]개와 decode unit [[VDParetoLpxTenRackDecodeUnits]]개를 세우는 구성이므로, 같은 모양의 비율도 설계에 따라 다른 규모의 설비를 뜻한다.",
+                  "en": "A P:D unit is one rack for #1 to #5 and the whole [[VDParetoLpxRacks]]-rack system for #6. The best-efficiency point of #6 stands up [[VDParetoLpxTenRackPrefillUnits]] prefill units and [[VDParetoLpxTenRackDecodeUnits]] decode units of that system, so a ratio written in the same form describes a deployment of a different scale for each design."
+                }
+              }
+            },
+            {
+              "id": "pp-three-view-summary",
+              "title": {
+                "ko": "세 view에서 본 설계별 요약",
+                "en": "Per-design summary across the three views"
+              },
+              "paragraphs": [
+                {
+                  "ko": "아래 표는 설계마다 세 view의 최고 효율과 최대 상호작용성을 한 줄에 모은다. 앞의 세 수치 열은 tokens/s/W, 뒤의 세 열은 tokens/s/user다. #4는 세 view 모두에서 가장 높은 효율을 내고, #6은 세 view 모두에서 가장 높은 상호작용성을 낸다. 두 축을 한 설계가 함께 이기지 못한다는 것이 이 연구의 기본 모양이다.",
+                  "en": "The table below gathers each design's best efficiency and maximum interactivity in the three views on one row. The first three numeric columns are tokens/s/W and the last three are tokens/s/user. #4 reaches the highest efficiency in all three views and #6 the highest interactivity in all three. That no single design wins both axes is the basic shape of this study."
+                },
+                {
+                  "ko": "view끼리 견주면 모든 설계에서 `prefill_only` 효율이 `decode_only` 효율보다 훨씬 높다. 다만 앞쪽은 입력 token을, 뒤쪽은 출력 token을 세므로 이 격차를 물리적 효율의 차이로만 읽을 수는 없다. `combined` 효율은 두 단독 값보다 모두 낮다. `decode_only`보다 낮은 이유는 따로 있다. combined는 두 pool에 놓인 모든 unit의 전력을 함께 치르고 처리량은 더 느린 pool에 묶이기 때문이다.",
+                  "en": "Across views, `prefill_only` efficiency is far above `decode_only` efficiency for every design. The former counts input tokens and the latter output tokens, so the gap cannot be read as a physical efficiency difference alone. `combined` efficiency is lower than both single-pool values, and its position below `decode_only` has a separate reason: combined pays for the power of every unit in both pools, and its throughput is tied to the slower pool."
+                },
+                {
+                  "ko": "순서도 다르다. 속도 1위인 #6은 세 view 모두에서 효율이 가장 낮고, 효율 1위인 #4는 속도에서 둘째다. 한 표 안에 속도를 택한 설계와 효율을 택한 설계가 함께 있는 셈이다.",
+                  "en": "The orderings differ as well. #6, first in speed, has the lowest efficiency in all three views, and #4, first in efficiency, is second in speed. One table thus holds a design that chose speed and a design that chose efficiency."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "설계",
+                    "효율 `combined` (tokens/s/W)",
+                    "효율 `prefill_only`",
+                    "효율 `decode_only`",
+                    "최대 tokens/s/user `combined`",
+                    "최대 tokens/s/user `prefill_only`",
+                    "최대 tokens/s/user `decode_only`"
+                  ],
+                  "en": [
+                    "Design",
+                    "Efficiency `combined` (tokens/s/W)",
+                    "Efficiency `prefill_only`",
+                    "Efficiency `decode_only`",
+                    "Max tokens/s/user `combined`",
+                    "Max tokens/s/user `prefill_only`",
+                    "Max tokens/s/user `decode_only`"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourCombEff]]",
+                      "[[VDParetoVrHbmFourPrefillEff]]",
+                      "[[VDParetoVrHbmFourDecodeEff]]",
+                      "[[VDParetoVrHbmFourCombUser]]",
+                      "[[VDParetoVrHbmFourPrefillUser]]",
+                      "[[VDParetoVrHbmFourDecodeUser]]"
+                    ],
+                    "en": [
+                      "#1 VR200 + HBM4",
+                      "[[VDParetoVrHbmFourCombEff]]",
+                      "[[VDParetoVrHbmFourPrefillEff]]",
+                      "[[VDParetoVrHbmFourDecodeEff]]",
+                      "[[VDParetoVrHbmFourCombUser]]",
+                      "[[VDParetoVrHbmFourPrefillUser]]",
+                      "[[VDParetoVrHbmFourDecodeUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveCombEff]]",
+                      "[[VDParetoVrHbmFivePrefillEff]]",
+                      "[[VDParetoVrHbmFiveDecodeEff]]",
+                      "[[VDParetoVrHbmFiveCombUser]]",
+                      "[[VDParetoVrHbmFivePrefillUser]]",
+                      "[[VDParetoVrHbmFiveDecodeUser]]"
+                    ],
+                    "en": [
+                      "#2 VR200 + HBM5",
+                      "[[VDParetoVrHbmFiveCombEff]]",
+                      "[[VDParetoVrHbmFivePrefillEff]]",
+                      "[[VDParetoVrHbmFiveDecodeEff]]",
+                      "[[VDParetoVrHbmFiveCombUser]]",
+                      "[[VDParetoVrHbmFivePrefillUser]]",
+                      "[[VDParetoVrHbmFiveDecodeUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiCombEff]]",
+                      "[[VDParetoOpenAiPrefillEff]]",
+                      "[[VDParetoOpenAiDecodeEff]]",
+                      "[[VDParetoOpenAiCombUser]]",
+                      "[[VDParetoOpenAiPrefillUser]]",
+                      "[[VDParetoOpenAiDecodeUser]]"
+                    ],
+                    "en": [
+                      "#3 OpenAI zHBM + LPDDR",
+                      "[[VDParetoOpenAiCombEff]]",
+                      "[[VDParetoOpenAiPrefillEff]]",
+                      "[[VDParetoOpenAiDecodeEff]]",
+                      "[[VDParetoOpenAiCombUser]]",
+                      "[[VDParetoOpenAiPrefillUser]]",
+                      "[[VDParetoOpenAiDecodeUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeCombEff]]",
+                      "[[VDParetoAwsFourByThreePrefillEff]]",
+                      "[[VDParetoAwsFourByThreeDecodeEff]]",
+                      "[[VDParetoAwsFourByThreeCombUser]]",
+                      "[[VDParetoAwsFourByThreePrefillUser]]",
+                      "[[VDParetoAwsFourByThreeDecodeUser]]"
+                    ],
+                    "en": [
+                      "#4 AWS zHBM 4×3",
+                      "[[VDParetoAwsFourByThreeCombEff]]",
+                      "[[VDParetoAwsFourByThreePrefillEff]]",
+                      "[[VDParetoAwsFourByThreeDecodeEff]]",
+                      "[[VDParetoAwsFourByThreeCombUser]]",
+                      "[[VDParetoAwsFourByThreePrefillUser]]",
+                      "[[VDParetoAwsFourByThreeDecodeUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoCombEff]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillEff]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeEff]]",
+                      "[[VDParetoNvidiaTwoByTwoCombUser]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillUser]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeUser]]"
+                    ],
+                    "en": [
+                      "#5 NVIDIA zHBM 2×2 1H",
+                      "[[VDParetoNvidiaTwoByTwoCombEff]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillEff]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeEff]]",
+                      "[[VDParetoNvidiaTwoByTwoCombUser]]",
+                      "[[VDParetoNvidiaTwoByTwoPrefillUser]]",
+                      "[[VDParetoNvidiaTwoByTwoDecodeUser]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackCombEff]]",
+                      "[[VDParetoLpxTenRackPrefillEff]]",
+                      "[[VDParetoLpxTenRackDecodeEff]]",
+                      "[[VDParetoLpxTenRackCombUser]]",
+                      "[[VDParetoLpxTenRackPrefillUser]]",
+                      "[[VDParetoLpxTenRackDecodeUser]]"
+                    ],
+                    "en": [
+                      "#6 LPX SRAM",
+                      "[[VDParetoLpxTenRackCombEff]]",
+                      "[[VDParetoLpxTenRackPrefillEff]]",
+                      "[[VDParetoLpxTenRackDecodeEff]]",
+                      "[[VDParetoLpxTenRackCombUser]]",
+                      "[[VDParetoLpxTenRackPrefillUser]]",
+                      "[[VDParetoLpxTenRackDecodeUser]]"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "세 view에서 설계별 최고 효율과 최대 상호작용성",
+                  "en": "Best efficiency and maximum interactivity per design in the three views"
+                }
+              },
+              "callout": {
+                "kind": "warning",
+                "title": {
+                  "ko": "읽을 때 붙일 단서",
+                  "en": "Caveats to attach when reading"
+                },
+                "body": {
+                  "ko": "#6의 `decode_only` 최고 효율 [[VDParetoLpxTenRackDecodeEff]] tokens/s/W는 한 layout에서만 나온다. combined 최고 효율과 같은 지점으로 TP [[VDParetoLpxTenRackTp]], DP [[VDParetoLpxTenRackDp]], PP [[VDParetoLpxTenRackPp]], decode batch [[VDParetoLpxTenRackDecodeBatch]]이며 다른 layout은 이보다 낮다. `prefill_only` 열은 chunked prefill을 모델링하지 않은 값이라 일부 기록은 상한으로 읽는다. 어느 열도 실리콘에서 얻은 값이 아니다.",
+                  "en": "The `decode_only` best efficiency of #6, [[VDParetoLpxTenRackDecodeEff]] tokens/s/W, comes from one layout only. It is the same point as its best combined efficiency, with TP [[VDParetoLpxTenRackTp]], DP [[VDParetoLpxTenRackDp]], PP [[VDParetoLpxTenRackPp]] and decode batch [[VDParetoLpxTenRackDecodeBatch]], and any other layout is lower. The `prefill_only` columns come from a model without chunked-prefill timing, so some records read as upper bounds. No column holds a value obtained on silicon."
+                }
+              }
+            },
+            {
+              "id": "pp-sla-bands",
+              "title": {
+                "ko": "SLA 대역별 최고 효율",
+                "en": "Best efficiency within each SLA band"
+              },
+              "paragraphs": [
+                {
+                  "ko": "SLA 대역은 상호작용성의 하한을 정해 놓고 그 하한 이상의 점 가운데 가장 효율이 높은 점을 찾는 규칙이다. 아래 표는 ≥[[VDParetoSlaFiveHundredBand]], ≥[[VDParetoSlaThousandBand]], ≥[[VDParetoSlaBand]] tokens/s/user 세 대역에서 combined view의 답을 모았다. 대역은 tokens/s/user 하한 하나만 뜻하며 다른 지연 지표를 요구하지 않는다.",
+                  "en": "An SLA band fixes a floor on interactivity and looks for the most efficient point at or above it. The table below collects the combined-view answers for the bands at or above [[VDParetoSlaFiveHundredBand]], [[VDParetoSlaThousandBand]] and [[VDParetoSlaBand]] tokens/s/user. A band stands for one tokens/s/user floor only and demands no other latency metric."
+                },
+                {
+                  "ko": "하한이 오를수록 만족하는 설계가 줄고 대역 안의 최고 효율도 내려간다. 낮은 두 대역에서는 #4의 점이 효율 1위지만 ≥[[VDParetoSlaBand]] 대역에서는 #6만 남는다. 이 하한은 #4의 최대 combined 상호작용성([[VDParetoAwsFourByThreeCombUser]] tokens/s/user)보다 높아서 #4는 선택지에 오르지 못한다. #6은 그 대역에서 [[VDParetoSlaUser]] tokens/s/user의 점으로 [[VDParetoSlaEff]] tokens/s/W를 낸다.",
+                  "en": "As the floor rises, fewer designs qualify and the best efficiency inside the band falls. In the two lower bands the best point belongs to #4, but the band at or above [[VDParetoSlaBand]] leaves only #6. That floor lies above the maximum combined interactivity of #4 ([[VDParetoAwsFourByThreeCombUser]] tokens/s/user), so #4 is not an option there. #6 delivers [[VDParetoSlaEff]] tokens/s/W in that band at a point of [[VDParetoSlaUser]] tokens/s/user."
+                },
+                {
+                  "ko": "대역은 설계의 범주를 가르는 문턱으로도 읽힌다. ≥[[VDParetoSlaThousandBand]]에서 #1과 #2가, ≥[[VDParetoSlaBand]]에서 #3과 #4가 선택지에서 떨어진다. 그래서 목표 상호작용성이 어느 문턱 위에 있느냐가 설계의 범주(HBM 계열, zHBM 계열, SRAM)를 먼저 정하고, 그 범주 안에서 효율이 설계를 다시 정한다.",
+                  "en": "The bands also act as thresholds between families of design. At or above [[VDParetoSlaThousandBand]], #1 and #2 drop out, and at or above [[VDParetoSlaBand]], #3 and #4 drop out as well. Which threshold the target interactivity sits above therefore settles the family first (HBM, zHBM or SRAM), and efficiency then settles the design inside that family."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "tokens/s/user 하한",
+                    "하한을 만족하는 설계",
+                    "대역 안 최고 효율 (tokens/s/W)",
+                    "그 지점의 tokens/s/user",
+                    "효율 1위 설계"
+                  ],
+                  "en": [
+                    "tokens/s/user floor",
+                    "Designs meeting the floor",
+                    "Best efficiency in the band (tokens/s/W)",
+                    "tokens/s/user at that point",
+                    "Most efficient design"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "≥[[VDParetoSlaFiveHundredBand]]",
+                      "#1, #2, #3, #4, #6",
+                      "[[VDParetoSlaFiveHundredEff]]",
+                      "[[VDParetoSlaFiveHundredUser]]",
+                      "#4 `aws-zhbm-4x3-rack72`"
+                    ],
+                    "en": [
+                      "≥[[VDParetoSlaFiveHundredBand]]",
+                      "#1, #2, #3, #4, #6",
+                      "[[VDParetoSlaFiveHundredEff]]",
+                      "[[VDParetoSlaFiveHundredUser]]",
+                      "#4 `aws-zhbm-4x3-rack72`"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "≥[[VDParetoSlaThousandBand]]",
+                      "#3, #4, #6",
+                      "[[VDParetoSlaThousandEff]]",
+                      "[[VDParetoSlaThousandUser]]",
+                      "#4 `aws-zhbm-4x3-rack72`"
+                    ],
+                    "en": [
+                      "≥[[VDParetoSlaThousandBand]]",
+                      "#3, #4, #6",
+                      "[[VDParetoSlaThousandEff]]",
+                      "[[VDParetoSlaThousandUser]]",
+                      "#4 `aws-zhbm-4x3-rack72`"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "≥[[VDParetoSlaBand]]",
+                      "#6",
+                      "[[VDParetoSlaEff]]",
+                      "[[VDParetoSlaUser]]",
+                      "#6 `lpx-sram-10rack-2560lpu`"
+                    ],
+                    "en": [
+                      "≥[[VDParetoSlaBand]]",
+                      "#6",
+                      "[[VDParetoSlaEff]]",
+                      "[[VDParetoSlaUser]]",
+                      "#6 `lpx-sram-10rack-2560lpu`"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "combined view의 SLA 대역별 답 · 상호작용성 하한 이상의 점 가운데 효율 최고",
+                  "en": "Combined-view answer per SLA band · the most efficient point at or above the interactivity floor"
+                }
+              }
+            },
+            {
+              "id": "pp-reading-fig9",
+              "title": {
+                "ko": "그림 9를 읽는 순서",
+                "en": "How to read Figure 9"
+              },
+              "paragraphs": [
+                {
+                  "ko": "그림 9는 combined view 전체를 한 장에 올린다. 가로축은 상호작용성(tokens/s/user), 왼쪽 세로축은 효율(tokens/s/W)이고 오른쪽 세로축은 같은 효율을 tokens/s per MW로 다시 적은 것이다. 두 축 모두 로그 눈금이다. 유효한 점은 설계마다 색과 모양을 달리해 모두 그렸고, 점선으로 이은 선이 전역 frontier다. 설계마다 효율이 가장 높은 점은 크게 윤곽을 두르고 번호와 값을 붙였으며, 세로 점선은 ≥[[VDParetoSlaBand]] tokens/s/user 대역의 하한이다. 그림 아래 주석은 이 그림이 선언된 twin 위의 분석 예측이라고 다시 밝힌다.",
+                  "en": "Figure 9 puts the whole combined view on one canvas. The horizontal axis is interactivity (tokens/s/user), the left vertical axis is efficiency (tokens/s/W), and the right vertical axis restates the same efficiency as tokens/s per MW. Both axes are logarithmic. Every valid point is drawn with a colour and a marker shape per design, and the dashed line is the global frontier. Each design's most efficient point is outlined and labelled with its number and value, and the dotted vertical line marks the floor of the band at or above [[VDParetoSlaBand]] tokens/s/user. The note under the figure states once more that this is an analytical prediction on declared twins."
+                },
+                {
+                  "ko": "그림에서 눈에 띄는 모양이 셋 있다. 하나, #6의 점은 가로로 좁은 띠에 모이고 세로로 크게 퍼져 세로줄처럼 보인다. 최대 decode 속도 기록의 step 대부분이 fabric hop 지연이라는 I5의 관찰과 어긋나지 않는 모양이다. 둘, #5의 점은 가장 왼쪽에 놓이고 frontier에 한 점도 올리지 못한다. 셋, #1·#2·#3의 점은 윤곽을 두른 최고 효율 점까지 모두 frontier 아래에 있다.",
+                  "en": "Three shapes stand out. First, the points of #6 gather in a narrow horizontal band and spread widely vertically, so they look like vertical stripes, which is consistent with the I5 observation that most of the maximum-speed decode step is fabric hop latency. Second, the points of #5 sit furthest to the left and place no point on the frontier. Third, the points of #1, #2 and #3, including their outlined best-efficiency points, all lie below the frontier."
+                },
+                {
+                  "ko": "그림의 점에는 오차 막대가 없다. 막대가 없는 것은 오차가 작기 때문이 아니라 붙일 근거가 없기 때문이다(L32). 점의 위치는 선언된 twin 아래의 모델 결과로만 읽는다.",
+                  "en": "The points carry no error bars. The bars are missing not because the error is small but because nothing justifies attaching one (L32). Read each position only as a model result under the declared twins."
+                }
+              ],
+              "steps": [
+                {
+                  "ko": "요구하는 상호작용성을 가로축에서 고른다.",
+                  "en": "Pick the required interactivity on the horizontal axis."
+                },
+                {
+                  "ko": "그 값 오른쪽에 있는 점 가운데 가장 높은 점이 그 하한에서의 최고 효율이다. 점선 frontier가 이 선택을 대신 보여 준다.",
+                  "en": "The highest point to the right of that value is the best efficiency at that floor, and the dashed frontier shows this choice directly."
+                },
+                {
+                  "ko": "그 점의 색과 모양으로 설계를 알아본다. 같은 하한에서 다른 설계의 점이 얼마나 아래에 있는지가 그 설계가 치르는 효율 비용이다.",
+                  "en": "Identify the design from its colour and marker. How far below that point another design's points lie at the same floor is the efficiency cost that design pays."
+                },
+                {
+                  "ko": "같은 설계의 점이 frontier 아래로 길게 늘어져 있다면, 그 설계의 격자에 같은 상호작용성에서 효율을 크게 잃는 운영 조건(작은 batch, 어긋난 P:D 비율)이 있다는 뜻이다.",
+                  "en": "If the points of one design trail far below the frontier, that design's grid contains operating conditions, such as a small batch or a mismatched P:D ratio, that give up efficiency at the same interactivity."
+                }
+              ]
+            },
+            {
+              "id": "pp-recompute-frontier",
+              "title": {
+                "ko": "원장에서 frontier를 다시 계산하기",
+                "en": "Recomputing the frontier from the ledger"
+              },
+              "paragraphs": [
+                {
+                  "ko": "원장의 `points`에는 유효한 기록 전체의 combined 좌표가 들어 있고, `frontier/global/combined`에는 공개된 frontier의 기록 번호가 들어 있다. 아래 코드는 좌표만으로 frontier를 직접 다시 만들어 공개된 목록과 대조한다. 숫자를 코드에 적지 않으므로 원장이 갱신돼도 같은 방식으로 돈다.",
+                  "en": "The ledger's `points` holds the combined coordinates of every valid record, and `frontier/global/combined` holds the record numbers of the published frontier. The code below rebuilds the frontier from coordinates alone and compares it with the published list. It writes no number into the code, so it runs the same way when the ledger is refreshed."
+                },
+                {
+                  "ko": "대조가 통과한다는 것은 frontier의 산술이 원장 안에서 닫힌다는 뜻일 뿐, 모델 값이 하드웨어와 맞는다는 뜻이 아니다. 코드는 frontier 기록이 어느 설계의 것인지도 세어 출력하므로 앞에서 말한 'frontier에는 #4와 #6만 오른다'는 진술을 직접 확인할 수 있고, 좌표가 같은 기록의 묶음도 함께 보여 준다.",
+                  "en": "A passing comparison means only that the frontier arithmetic closes inside the ledger; it says nothing about whether the model values agree with hardware. The code also counts which design owns each frontier record, so the earlier statement that only #4 and #6 reach the frontier can be checked directly, and it prints the groups of records that share coordinates."
+                }
+              ],
+              "code_block": {
+                "label": "Python · pp-frontier-recheck",
+                "lang": "python",
+                "code": "# Run from a checkout of hat-guide: the public ledger ships with the repository.\nimport json\nfrom collections import Counter, defaultdict\n\nwith open(\"data/hat-guide-ledger.json\", encoding=\"utf-8\") as handle:\n    study = json.load(handle)[\"power_pareto_v54\"]\n\n# One (x, y) pair per valid record: x = tokens/s/user, y = tokens/s/W, combined view.\npoints = {p[\"index\"]: (p[\"views\"][\"combined\"][\"x\"], p[\"views\"][\"combined\"][\"y\"])\n          for p in study[\"points\"]}\nowner = {p[\"index\"]: p[\"hw_arch_id\"] for p in study[\"points\"]}\n\n\ndef dominates(a, b):\n    \"\"\"a dominates b: not lower on either axis and strictly higher on at least one.\"\"\"\n    return a[0] >= b[0] and a[1] >= b[1] and (a[0] > b[0] or a[1] > b[1])\n\n\n# Non-dominated set. Exact ties do not dominate each other, so both records stay.\nfrontier = {i for i, p in points.items()\n            if not any(dominates(q, p) for j, q in points.items() if j != i)}\n\npublished = set(study[\"frontier\"][\"global\"][\"combined\"])\nassert frontier == published, sorted(frontier ^ published)\nassert len(frontier) == study[\"counts\"][\"global_frontier_points\"]\n\n# Which designs own the frontier, and which records share one coordinate pair?\nprint(\"frontier records per design:\", dict(Counter(owner[i] for i in frontier)))\nties = defaultdict(list)\nfor i in sorted(frontier, key=lambda k: points[k]):\n    ties[points[i]].append(i)\nfor xy, members in ties.items():\n    if len(members) > 1:\n        print(\"identical coordinates:\", members, owner[members[0]])\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pp-zhbm-insights",
+          "title": {
+            "ko": "zHBM 코디자인 인사이트 다섯 가지와 전방 예측의 경계",
+            "en": "Five zHBM co-design insights and the forward-prediction boundary"
+          },
+          "paragraphs": [
+            {
+              "ko": "앞 절이 결과의 모양이었다면 이 절은 그 모양에서 co-design 판단으로 올라가는 길이며, 바로 아래의 그림 9가 그 모양을 다시 보여 줍니다. 다섯 인사이트(I1–I5)는 각각 하나의 설계 선택에 걸려 있습니다. HBM5의 전력, zHBM과 LPDDR의 분리, scale-up fabric, stack의 높이, SRAM 전용 구성입니다. 각 인사이트는 표에 나온 값만으로 논거를 세우고, 끝에 그 논거가 멈추는 자리를 적습니다.",
+              "en": "If the previous section described the shape of the result, this one climbs from that shape to co-design judgements, and Figure 9 right below shows the shape once more. Each of the five insights, I1 to I5, hangs on one design choice: HBM5 power, the zHBM and LPDDR split, the scale-up fabric, the stack height, and an SRAM-only configuration. Every insight builds its argument from the tabulated values alone and ends by stating where that argument stops."
+            },
+            {
+              "ko": "인사이트의 문장은 모두 '선언된 twin 아래에서는 이렇게 읽힌다'는 조건부 진술입니다. 결과가 `analytical_dse` 등급이라, 이 문장들은 하드웨어에서 확인된 결론이 아니고 어떤 배율도 오차 범위와 함께 나오지 않습니다.",
+              "en": "Each insight sentence is conditional: under the declared twins, this is how the numbers read. Because the result is graded `analytical_dse`, none of these sentences is a conclusion confirmed on hardware, and no ratio comes with an error band."
+            }
+          ],
+          "math": {
+            "formula": "η = T / P_total,   P_total = Σ_k P_k,   s_k = P_k / P_total,   R(A/B) = η*_A / η*_B",
+            "caption": {
+              "ko": "η는 view의 효율(tokens/s/W), T는 그 view의 총 tokens/s, P_k는 idle·compute·tier-0 메모리·tier-1 메모리·링크의 전력 항, η*는 설계별 최고 효율이다. 이 절의 '배'는 모두 R이다.",
+              "en": "η is the efficiency of a view (tokens/s/W), T the total tokens/s of that view, P_k the power terms (idle, compute, tier-0 memory, tier-1 memory, links) and η* the best efficiency of a design. Every 'times' in this section is an R."
+            },
+            "derivation": [
+              {
+                "ko": "η, T, P는 같은 view 안에서만 정의된다. 다른 view의 값을 섞어 R을 만들지 않는다.",
+                "en": "η, T and P are defined inside one view only, and no R is built by mixing values from different views."
+              },
+              {
+                "ko": "전력 항의 합이 총전력이므로 s_k의 합은 1이다. 원장에는 #6의 s_k 기록이 없다.",
+                "en": "The power terms add up to the total power, so the s_k sum to one. The ledger carries no s_k record for #6."
+              },
+              {
+                "ko": "R은 두 설계의 최고 효율 지점끼리의 비다. 같은 상호작용성에서 잰 비가 아니므로 두 지점의 X가 다르다. #1은 [[VDParetoVrHbmFourCombEffUser]], #2는 [[VDParetoVrHbmFiveCombEffUser]], #4는 [[VDParetoAwsFourByThreeCombEffUser]] tokens/s/user에서 최고 효율에 이른다.",
+                "en": "R is a ratio between the best-efficiency points of two designs. It is not taken at equal interactivity, so the X of the two points differs: #1 peaks at [[VDParetoVrHbmFourCombEffUser]], #2 at [[VDParetoVrHbmFiveCombEffUser]] and #4 at [[VDParetoAwsFourByThreeCombEffUser]] tokens/s/user."
+              }
+            ]
+          },
+          "table": {
+            "headers": {
+              "ko": [
+                "인사이트",
+                "핵심 값",
+                "논거를 제한하는 것"
+              ],
+              "en": [
+                "Insight",
+                "Key values",
+                "What limits it"
+              ]
+            },
+            "rows": [
+              {
+                "ko": [
+                  "I1 · HBM5 전력 벽",
+                  "랙 TDP [[VDParetoHbmFiveRackKw]] kW 대 [[VDParetoAwsRackKw]] kW (#2 대 #4), 메모리 에너지 [[VDParetoHbmFivePj]] 대 [[VDParetoAwsPj]] pJ/B, 최고 combined 효율 [[VDParetoVrHbmFiveCombEff]] 대 [[VDParetoVrHbmFourCombEff]] tokens/s/W (#2 대 #1)",
+                  "TDP, idle 전력, pJ/B가 선언값이고 두 설계의 compute가 같다는 전제 안에서만 성립한다"
+                ],
+                "en": [
+                  "I1 · HBM5 power wall",
+                  "Rack TDP [[VDParetoHbmFiveRackKw]] kW against [[VDParetoAwsRackKw]] kW (#2 against #4), memory energy [[VDParetoHbmFivePj]] against [[VDParetoAwsPj]] pJ/B, best combined efficiency [[VDParetoVrHbmFiveCombEff]] against [[VDParetoVrHbmFourCombEff]] tokens/s/W (#2 against #1)",
+                  "TDP, idle power and pJ/B are declared values, and the argument holds only while the two designs share compute"
+                ]
+              },
+              {
+                "ko": [
+                  "I2 · zHBM + LPDDR 분리",
+                  "최대 decode batch [[VDParetoSplitDecodeBatch]] 대 [[VDParetoTierZeroDecodeBatch]], 최고 combined 효율 [[VDParetoOpenAiCombEff]] 대 [[VDParetoTierZeroEff]] tokens/s/W ([[VDParetoSplitGain]]배)",
+                  "배치 선택지가 둘뿐이고 tier-1 대역폭은 선언값이다. 최대 상호작용성은 `tier0_only`가 더 높다 ([[VDParetoTierZeroMaxUser]] 대 [[VDParetoSplitMaxUser]] tokens/s/user)"
+                ],
+                "en": [
+                  "I2 · zHBM + LPDDR split",
+                  "Maximum decode batch [[VDParetoSplitDecodeBatch]] against [[VDParetoTierZeroDecodeBatch]], best combined efficiency [[VDParetoOpenAiCombEff]] against [[VDParetoTierZeroEff]] tokens/s/W ([[VDParetoSplitGain]]×)",
+                  "Only two placements exist and the tier-1 bandwidth is declared. Maximum interactivity is higher for `tier0_only` ([[VDParetoTierZeroMaxUser]] against [[VDParetoSplitMaxUser]] tokens/s/user)"
+                ]
+              },
+              {
+                "ko": [
+                  "I3 · scale-up fabric",
+                  "#5의 최대 decode [[VDParetoNvidiaMaxDecode]] tokens/s/user는 #4의 [[VDParetoNvidiaOverAwsSpeed]]배, fabric 몫 [[VDParetoNvidiaFabricShare]]%",
+                  "hop 지연과 대역폭이 선언값이다. 단계 시간의 역수 식은 pp가 [[VDParetoAwsFourByThreeDecodeMaxPp]]인 기록에서만 성립한다"
+                ],
+                "en": [
+                  "I3 · scale-up fabric",
+                  "The maximum decode speed of #5, [[VDParetoNvidiaMaxDecode]] tokens/s/user, is [[VDParetoNvidiaOverAwsSpeed]]× that of #4, and the fabric share is [[VDParetoNvidiaFabricShare]]%",
+                  "Hop latency and bandwidth are declared values. The reciprocal of the stage time holds only where pp equals [[VDParetoAwsFourByThreeDecodeMaxPp]]"
+                ]
+              },
+              {
+                "ko": [
+                  "I4 · 1H 대 4×3 stack",
+                  "pp=[[VDParetoAwsFourByThreeDecodeMaxPp]]에서 최대 decode batch [[VDParetoNvidiaPpOneBatch]] 대 [[VDParetoAwsPpOneBatch]], combined 효율비 [[VDParetoNvidiaOverAwsEff]]",
+                  "stack 열저항이 비용 모델에 없고(thermal = null), twin이 stack 말고도 fabric과 SiP 수에서 달라 stack만의 몫을 떼어 낼 수 없다"
+                ],
+                "en": [
+                  "I4 · 1H against 4×3 stack",
+                  "Maximum decode batch [[VDParetoNvidiaPpOneBatch]] against [[VDParetoAwsPpOneBatch]] at pp=[[VDParetoAwsFourByThreeDecodeMaxPp]], combined efficiency ratio [[VDParetoNvidiaOverAwsEff]]",
+                  "Stack thermal resistance is absent from the cost model (thermal = null), and the twins also differ in fabric and SiP count, so the stack's own share cannot be separated"
+                ]
+              },
+              {
+                "ko": [
+                  "I5 · LPX SRAM",
+                  "최대 decode [[VDParetoLpxMaxDecode]] tokens/s/user (SRAM 없는 최고 설계의 [[VDParetoLpxSpeedGain]]배), #4의 combined 효율 우위 [[VDParetoLpxGapComb]]배",
+                  "decode 최고 효율이 한 layout에서만 나오고, FP8 전용 roofline이며, `vllm_dp_replicated`는 모두 fail-closed다"
+                ],
+                "en": [
+                  "I5 · LPX SRAM",
+                  "Maximum decode [[VDParetoLpxMaxDecode]] tokens/s/user ([[VDParetoLpxSpeedGain]]× the best design without SRAM), combined efficiency lead of #4 [[VDParetoLpxGapComb]]×",
+                  "The best decode efficiency comes from one layout, the roofline is FP8-only, and `vllm_dp_replicated` fails closed throughout"
+                ]
+              }
+            ],
+            "caption": {
+              "ko": "다섯 인사이트의 핵심 값과 한계 · 모든 값은 `analytical_dse` 등급",
+              "en": "Key values and limits of the five insights · every value is graded `analytical_dse`"
+            }
+          },
+          "callout": {
+            "kind": "contract",
+            "title": {
+              "ko": "등급 상한 · `analytical_dse`",
+              "en": "Grade ceiling · `analytical_dse`"
+            },
+            "body": {
+              "ko": "이 절의 모든 수치는 선언된 twin 위의 보정하지 않은 전방 예측이다. 해당 시스템의 실리콘은 측정되지 않았고 Stage B의 물리 오차는 이 값의 오차 범위가 아니다(L32). 이 절은 '이 선언 아래에서는 이런 trade-off가 생긴다'까지만 말한다. 어느 설계가 실제로 이긴다거나 특정 배율이 실제로 나온다는 말은 하지 않는다.",
+              "en": "Every figure in this section is an uncalibrated forward prediction on declared twins. These systems have not been measured on silicon, and the Stage B physical errors are no error band for the values (L32). The section says only that, under these declarations, such trade-offs arise. It does not say that a design wins in practice or that a particular ratio will occur."
+            }
+          },
+          "subsections": [
+            {
+              "id": "pp-i1-hbm5-wall",
+              "title": {
+                "ko": "I1 · HBM5의 전력 벽: 대역폭이 늘어도 전력당 처리량은 오르지 않는다",
+                "en": "I1 · The HBM5 power wall: more bandwidth without more tokens per watt"
+              },
+              "paragraphs": [
+                {
+                  "ko": "#1과 #2는 compute, scale-up fabric, tier-0 용량이 같아서 메모리 세대만 따로 떼어 볼 수 있는 쌍이다. SiP당 tier-0 대역폭은 [[VDParetoVrHbmFourTierZeroTbs]] TB/s에서 [[VDParetoVrHbmFiveTierZeroTbs]] TB/s로 [[VDParetoHbmFiveOverFourBw]]배가 되고 접근 지연은 [[VDParetoVrHbmFourMemNs]] ns에서 [[VDParetoVrHbmFiveMemNs]] ns로 줄어든다. 그 대가로 메모리 에너지는 [[VDParetoVrHbmFourMemPj]] pJ/B에서 [[VDParetoVrHbmFiveMemPj]] pJ/B로 늘고, 랙 TDP는 [[VDParetoHbmFourRackKw]] kW에서 [[VDParetoHbmFiveRackKw]] kW로, 랙 idle 전력은 [[VDParetoVrHbmFourIdleKw]] kW에서 [[VDParetoVrHbmFiveIdleKw]] kW로 커진다.",
+                  "en": "#1 and #2 share compute, scale-up fabric and tier-0 capacity, so the pair isolates the memory generation. Per-SiP tier-0 bandwidth grows from [[VDParetoVrHbmFourTierZeroTbs]] TB/s to [[VDParetoVrHbmFiveTierZeroTbs]] TB/s, a factor of [[VDParetoHbmFiveOverFourBw]], and access latency falls from [[VDParetoVrHbmFourMemNs]] ns to [[VDParetoVrHbmFiveMemNs]] ns. In exchange, memory energy rises from [[VDParetoVrHbmFourMemPj]] pJ/B to [[VDParetoVrHbmFiveMemPj]] pJ/B, rack TDP from [[VDParetoHbmFourRackKw]] kW to [[VDParetoHbmFiveRackKw]] kW, and rack idle power from [[VDParetoVrHbmFourIdleKw]] kW to [[VDParetoVrHbmFiveIdleKw]] kW."
+                },
+                {
+                  "ko": "결과는 속도와 효율에서 반대 방향으로 나온다. HBM5는 상호작용성의 천장을 올려 최대 combined 상호작용성이 [[VDParetoVrHbmFourCombUser]]에서 [[VDParetoVrHbmFiveCombUser]] tokens/s/user가 된다. 그러나 최고 combined 효율은 [[VDParetoVrHbmFourCombEff]]에서 [[VDParetoVrHbmFiveCombEff]] tokens/s/W로 내려가, #1이 #2를 [[VDParetoHbmFourOverHbmFive]]배 앞선다. #4는 [[VDParetoAwsFourByThreeCombEff]] tokens/s/W로 #2를 [[VDParetoAwsOverHbmFive]]배 앞서는데, 랙 TDP는 #4가 [[VDParetoAwsRackKw]] kW, #2가 [[VDParetoHbmFiveRackKw]] kW로 #2가 [[VDParetoHbmFiveOverAwsTdp]]배이고 메모리 에너지는 #2의 [[VDParetoHbmFivePj]] pJ/B가 #4의 [[VDParetoAwsPj]] pJ/B의 [[VDParetoHbmFiveOverAwsPj]]배다. 이 배율은 모두 최고 효율 지점끼리의 비이며, 지점의 상호작용성은 설계마다 다르다.",
+                  "en": "The results point in opposite directions for speed and for efficiency. HBM5 raises the interactivity ceiling: maximum combined interactivity grows from [[VDParetoVrHbmFourCombUser]] to [[VDParetoVrHbmFiveCombUser]] tokens/s/user. Best combined efficiency, however, falls from [[VDParetoVrHbmFourCombEff]] to [[VDParetoVrHbmFiveCombEff]] tokens/s/W, so #1 leads #2 by [[VDParetoHbmFourOverHbmFive]]×. #4 leads #2 by [[VDParetoAwsOverHbmFive]]× at [[VDParetoAwsFourByThreeCombEff]] tokens/s/W while its rack TDP is [[VDParetoAwsRackKw]] kW against [[VDParetoHbmFiveRackKw]] kW, which makes #2 [[VDParetoHbmFiveOverAwsTdp]]× the TDP, and its memory energy of [[VDParetoAwsPj]] pJ/B against [[VDParetoHbmFivePj]] pJ/B makes #2 [[VDParetoHbmFiveOverAwsPj]]× the energy per byte. All of these factors compare best-efficiency points, and the interactivity of those points differs from design to design."
+                },
+                {
+                  "ko": "전력 분해가 이유를 보여 준다. 각 설계의 최고 combined 지점에서 랙 idle이 차지하는 몫은 #1에서 [[VDParetoVrHbmFourIdleShare]]%, #2에서 [[VDParetoVrHbmFiveIdleShare]]%이고, compute의 몫은 [[VDParetoVrHbmFourComputeShare]]%에서 [[VDParetoVrHbmFiveComputeShare]]%로 줄어든다. tier-0 메모리의 몫은 [[VDParetoVrHbmFourMemShare]]%와 [[VDParetoVrHbmFiveMemShare]]%로 비슷하고 링크는 [[VDParetoVrHbmFourLinkShare]]%와 [[VDParetoVrHbmFiveLinkShare]]%에 그친다. 메모리 항 자체가 효율을 깎는다기보다 더 큰 랙의 고정 전력이 같은 일 위에 얹힌 모양이다.",
+                  "en": "The power breakdown shows why. At each design's best combined point the rack-idle share is [[VDParetoVrHbmFourIdleShare]]% for #1 and [[VDParetoVrHbmFiveIdleShare]]% for #2, while the compute share drops from [[VDParetoVrHbmFourComputeShare]]% to [[VDParetoVrHbmFiveComputeShare]]%. The tier-0 memory share stays similar at [[VDParetoVrHbmFourMemShare]]% and [[VDParetoVrHbmFiveMemShare]]%, and links account for only [[VDParetoVrHbmFourLinkShare]]% and [[VDParetoVrHbmFiveLinkShare]]%. The picture is less that the memory term eats the efficiency than that the fixed power of a larger rack is stacked on the same work."
+                },
+                {
+                  "ko": "P:D 비율도 같은 방향을 가리킨다. 최고 효율 지점의 비율이 #1에서 [[VDParetoVrHbmFourPrefillUnits]]:[[VDParetoVrHbmFourDecodeUnits]], #2에서 [[VDParetoVrHbmFivePrefillUnits]]:[[VDParetoVrHbmFiveDecodeUnits]]이다. 두 설계의 compute가 같으므로 decode가 빨라진 만큼 prefill을 더 많은 랙에 맡겨야 두 pool이 맞는다고 읽을 수 있고, 그렇게 늘어난 랙은 모두 TDP가 더 큰 랙이다. 이 부분은 두 비율에서 읽어 낸 해석이며 별도의 실험으로 가른 것은 아니다.",
+                  "en": "The P:D ratio points the same way. The best-efficiency ratio is [[VDParetoVrHbmFourPrefillUnits]]:[[VDParetoVrHbmFourDecodeUnits]] for #1 and [[VDParetoVrHbmFivePrefillUnits]]:[[VDParetoVrHbmFiveDecodeUnits]] for #2. Since the compute of the two designs is identical, this can be read as follows: the faster the decode pool becomes, the more prefill racks it takes to keep both pools balanced, and every added rack is a rack of higher TDP. That is an interpretation drawn from the two ratios, not something a separate experiment isolated."
+                },
+                {
+                  "ko": "한계는 입력의 등급에 있다. HBM5의 [[VDParetoHbmFivePj]] pJ/B와 랙 TDP는 선언값이어서, 값이 바뀌면 방향이 같더라도 크기가 달라진다. 선언값 하나만 바꾼 민감도 평가가 이 질문을 직접 겨냥하지만 그 결과도 같은 등급의 예측이다.",
+                  "en": "The limit lies in the grade of the inputs. The [[VDParetoHbmFivePj]] pJ/B of HBM5 and the rack TDP are declared values, so if they change the direction may hold while the size does not. A sensitivity run that changes one declared value addresses this question directly, but its result is a prediction of the same grade."
+                }
+              ]
+            },
+            {
+              "id": "pp-i2-zhbm-lpddr",
+              "title": {
+                "ko": "I2 · zHBM과 LPDDR을 나누면 decode batch가 열린다",
+                "en": "I2 · Splitting zHBM from LPDDR opens the decode batch"
+              },
+              "paragraphs": [
+                {
+                  "ko": "#3은 메모리를 두 단으로 선언한다. tier-0 zHBM은 SiP당 [[VDParetoOpenAiTierZeroGb]] GB(랙당 [[VDParetoTierZeroTb]] TB)에 [[VDParetoOpenAiTierZeroTbs]] TB/s, [[VDParetoOpenAiMemNs]] ns, [[VDParetoOpenAiMemPj]] pJ/B이고, tier-1 LPDDR5X는 SiP당 [[VDParetoOpenAiTierOneGb]] GB에 [[VDParetoOpenAiTierOneTbs]] TB/s, [[VDParetoOpenAiTierOneNs]] ns, [[VDParetoOpenAiTierOnePj]] pJ/B다. 배치 선택지는 둘이다. `tier0_only`는 모두 zHBM에 두고, `tier0_weights_tier1_kv`는 가중치만 zHBM에 두고 decode KV를 LPDDR에 둔다.",
+                  "en": "#3 declares its memory in two tiers. Tier-0 zHBM holds [[VDParetoOpenAiTierZeroGb]] GB per SiP ([[VDParetoTierZeroTb]] TB per rack) at [[VDParetoOpenAiTierZeroTbs]] TB/s, [[VDParetoOpenAiMemNs]] ns and [[VDParetoOpenAiMemPj]] pJ/B. Tier-1 LPDDR5X holds [[VDParetoOpenAiTierOneGb]] GB per SiP at [[VDParetoOpenAiTierOneTbs]] TB/s, [[VDParetoOpenAiTierOneNs]] ns and [[VDParetoOpenAiTierOnePj]] pJ/B. The grid offers two placements: `tier0_only` keeps everything in zHBM, while `tier0_weights_tier1_kv` keeps the weights in zHBM and moves the decode KV to LPDDR."
+                },
+                {
+                  "ko": "왜 분리가 필요한지는 spill 임계가 보여 준다. rank 하나가 SiP 하나를 쓰므로, tier-0에 머무는 decode batch의 상한은 tier-0 용량에서 rank당 가중치를 뺀 여유를 시퀀스 하나의 decode KV로 나눈 몫의 내림이다. 아래 식으로 세 병렬화 조합을 계산하면 상한은 [[VDParetoSpillBatchLow]], [[VDParetoSpillBatchMid]], [[VDParetoSpillBatchHigh]]이다. 가중치가 tier-0 용량의 거의 전부를 차지하고 KV 몫이 얼마 남지 않기 때문이다.",
+                  "en": "The spill threshold shows why the split is needed. One rank occupies one SiP, so the largest decode batch that stays in tier-0 is the floor of the room left after the per-rank weights, divided by the decode KV of one sequence. Applying the formula below to three parallelism combinations yields upper limits of [[VDParetoSpillBatchLow]], [[VDParetoSpillBatchMid]] and [[VDParetoSpillBatchHigh]], because the weights occupy nearly all of tier-0 and little is left for the KV."
+                },
+                {
+                  "ko": "격자 전체에서도 같은 모양이 나온다. `tier0_only`는 decode batch가 최대 [[VDParetoTierZeroDecodeBatch]]까지이고 유효 기록이 [[VDParetoTierZeroRecords]]건이다. `tier0_weights_tier1_kv`는 [[VDParetoSplitDecodeBatch]]까지 열리고 유효 기록이 [[VDParetoSplitRecords]]건이다. 최고 combined 효율은 [[VDParetoTierZeroEff]]에서 [[VDParetoOpenAiCombEff]] tokens/s/W로 [[VDParetoSplitGain]]배가 된다.",
+                  "en": "The same pattern appears across the whole grid. `tier0_only` reaches a decode batch of at most [[VDParetoTierZeroDecodeBatch]] and has [[VDParetoTierZeroRecords]] valid records, whereas `tier0_weights_tier1_kv` opens up to [[VDParetoSplitDecodeBatch]] and has [[VDParetoSplitRecords]] valid records. Best combined efficiency goes from [[VDParetoTierZeroEff]] to [[VDParetoOpenAiCombEff]] tokens/s/W, a factor of [[VDParetoSplitGain]]."
+                },
+                {
+                  "ko": "효율이 오르는 까닭은 batch가 커지면 같은 prefill 흐름을 받치는 데 필요한 decode 랙이 줄어, token 하나당 치르는 idle 전력이 줄어들기 때문이다. #3의 최고 지점에서 idle이 [[VDParetoOpenAiIdleShare]]%를 차지하는 반면 느린 tier-1 메모리가 쓰는 전력은 [[VDParetoOpenAiTierOneShare]]%에 그친다. 값은 상호작용성에서 치른다. 최대 combined 상호작용성이 `tier0_only`에서 [[VDParetoTierZeroMaxUser]], 분리 배치에서 [[VDParetoSplitMaxUser]] tokens/s/user다. KV를 [[VDParetoOpenAiTierOneTbs]] TB/s의 더 느린 tier에서 읽는 데서 오는 차이로 읽을 수 있다.",
+                  "en": "Efficiency rises because a larger batch lets fewer decode racks keep up with the same prefill flow, so less idle power is paid for every token served. At the best point of #3 the idle share is [[VDParetoOpenAiIdleShare]]%, whereas the power drawn by the slower tier-1 memory is only [[VDParetoOpenAiTierOneShare]]%. The price is paid in interactivity: maximum combined interactivity is [[VDParetoTierZeroMaxUser]] tokens/s/user with `tier0_only` and [[VDParetoSplitMaxUser]] tokens/s/user with the split placement, a difference that can be read as the cost of fetching the KV from a slower [[VDParetoOpenAiTierOneTbs]] TB/s tier."
+                },
+                {
+                  "ko": "한계도 있다. 격자의 배치 선택지가 이 둘뿐이라 KV를 더 잘게 나눠 두는 tiering 정책은 평가하지 않았다. 또 분리한 #3의 최고 combined 효율도 #2의 [[VDParetoOpenAiOverHbmFive]]배에 머문다. 분리가 #3을 쓸 만하게 만든 것과 #3이 다른 설계를 이기는 것은 다른 질문이다.",
+                  "en": "Limits remain. The grid has only these two placements, so no finer tiering policy for the KV was evaluated, and even with the split the best combined efficiency of #3 reaches only [[VDParetoOpenAiOverHbmFive]]× that of #2. That the split made #3 viable and that #3 beats another design are different questions."
+                }
+              ],
+              "math": {
+                "formula": "B_max = ⌊ (C₀ − W_rank) / K_seq ⌋",
+                "caption": {
+                  "ko": "C₀는 SiP당 tier-0 용량, W_rank는 rank당 가중치, K_seq는 rank당 시퀀스 하나의 decode KV다. 한 rank가 SiP 하나를 쓰므로 rank당 값을 SiP 용량과 바로 견준다.",
+                  "en": "C₀ is the tier-0 capacity per SiP, W_rank the weights per rank and K_seq the decode KV of one sequence per rank. One rank occupies one SiP, so per-rank values are set directly against the SiP capacity."
+                },
+                "derivation": [
+                  {
+                    "ko": "(TP, DP, PP) = ([[VDParetoSpillTpLow]], [[VDParetoSpillDpLow]], [[VDParetoSpillPpLow]])에서 C₀ = [[VDParetoOpenAiTierZeroGb]] GB, W_rank = [[VDParetoSpillWeightsLowGb]] GB, K_seq = [[VDParetoSpillKvLowMb]] MB이고 B_max = [[VDParetoSpillBatchLow]]이다.",
+                    "en": "For (TP, DP, PP) = ([[VDParetoSpillTpLow]], [[VDParetoSpillDpLow]], [[VDParetoSpillPpLow]]), C₀ = [[VDParetoOpenAiTierZeroGb]] GB, W_rank = [[VDParetoSpillWeightsLowGb]] GB and K_seq = [[VDParetoSpillKvLowMb]] MB, giving B_max = [[VDParetoSpillBatchLow]]."
+                  },
+                  {
+                    "ko": "([[VDParetoSpillTpMid]], [[VDParetoSpillDpMid]], [[VDParetoSpillPpMid]])에서는 W_rank = [[VDParetoSpillWeightsMidGb]] GB, K_seq = [[VDParetoSpillKvMidMb]] MB이고 B_max = [[VDParetoSpillBatchMid]]이다.",
+                    "en": "For ([[VDParetoSpillTpMid]], [[VDParetoSpillDpMid]], [[VDParetoSpillPpMid]]), the same per-sequence KV of [[VDParetoSpillKvMidMb]] MB meets W_rank = [[VDParetoSpillWeightsMidGb]] GB, so B_max = [[VDParetoSpillBatchMid]]."
+                  },
+                  {
+                    "ko": "([[VDParetoSpillTpHigh]], [[VDParetoSpillDpHigh]], [[VDParetoSpillPpHigh]])에서는 W_rank = [[VDParetoSpillWeightsHighGb]] GB, K_seq = [[VDParetoSpillKvHighMb]] MB이고 B_max = [[VDParetoSpillBatchHigh]]이다. PP가 깊어질수록 rank당 KV가 줄어 batch가 늘어난다.",
+                    "en": "For ([[VDParetoSpillTpHigh]], [[VDParetoSpillDpHigh]], [[VDParetoSpillPpHigh]]), W_rank = [[VDParetoSpillWeightsHighGb]] GB and K_seq = [[VDParetoSpillKvHighMb]] MB, giving B_max = [[VDParetoSpillBatchHigh]]. A deeper PP shrinks the KV per rank and so lets the batch grow."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pp-i3-scale-up-fabric",
+              "title": {
+                "ko": "I3 · scale-up fabric: 대역폭보다 hop 지연이 벽이다",
+                "en": "I3 · The scale-up fabric: hop latency is the wall, not bandwidth alone"
+              },
+              "paragraphs": [
+                {
+                  "ko": "#5는 scale-up을 Ethernet 스위치로 구성한다. #1–#4의 [[VDParetoScaleUpTbs]] TB/s는 #5의 랙당 [[VDParetoEthernetTbs]] TB/s의 [[VDParetoScaleUpOverEthernet]]배이고, hop 지연 [[VDParetoEthernetHopNs]] ns는 NVLink급 hop([[VDParetoVrHbmFourHopNs]] ns)의 [[VDParetoEthernetOverNvlinkHop]]배이며, 링크 에너지 [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B는 [[VDParetoAwsFourByThreeFabricPj]] pJ/B보다 크다. 결과는 최대 decode 속도에 곧바로 나타난다. #5는 [[VDParetoNvidiaMaxDecode]] tokens/s/user로 #4의 [[VDParetoNvidiaOverAwsSpeed]]배(#4가 [[VDParetoAwsOverNvidiaDecode]]배 빠르다)이고 #1의 [[VDParetoNvidiaOverHbmFourSpeed]]배다.",
+                  "en": "#5 builds its scale-up from an Ethernet switch. The [[VDParetoScaleUpTbs]] TB/s of #1 through #4 is [[VDParetoScaleUpOverEthernet]]× the [[VDParetoEthernetTbs]] TB/s of #5 per rack, its hop latency of [[VDParetoEthernetHopNs]] ns is [[VDParetoEthernetOverNvlinkHop]]× an NVLink-class hop ([[VDParetoVrHbmFourHopNs]] ns), and its link energy of [[VDParetoNvidiaTwoByTwoFabricPj]] pJ/B exceeds [[VDParetoAwsFourByThreeFabricPj]] pJ/B. The effect shows up directly in the maximum decode speed: #5 reaches [[VDParetoNvidiaMaxDecode]] tokens/s/user, [[VDParetoNvidiaOverAwsSpeed]]× of #4 (#4 is [[VDParetoAwsOverNvidiaDecode]]× faster) and [[VDParetoNvidiaOverHbmFourSpeed]]× of #1."
+                },
+                {
+                  "ko": "이유는 decode step의 구성에서 읽힌다. MoE의 expert-parallel all-to-all과 all-gather 트래픽이 층마다 스위치를 건너므로 step은 많은 hop을 지난다. 최대 속도 기록에서 #4는 [[VDParetoAwsFourByThreeDecodeHops]] hop에 hop당 [[VDParetoAwsFourByThreeHopNs]] ns를 곱한 [[VDParetoAwsFourByThreeFabricLatUs]] µs를 fabric 지연으로 쓴다. #5는 더 적은 [[VDParetoNvidiaTwoByTwoDecodeHops]] hop을 지나지만 hop당 [[VDParetoNvidiaTwoByTwoHopNs]] ns라 [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs를 쓴다. 메모리 쪽 시간은 [[VDParetoAwsFourByThreeMemBoundUs]] µs와 [[VDParetoNvidiaTwoByTwoMemBoundUs]] µs로 서로 가깝다. 그래서 step 시간이 [[VDParetoAwsFourByThreeStageUs]] µs 대 [[VDParetoNvidiaTwoByTwoStageUs]] µs로 벌어지는 것은 거의 전적으로 fabric 항 때문이고, #5에서 fabric은 step의 [[VDParetoNvidiaFabricShare]]%를 차지한다. fabric 시간 [[VDParetoNvidiaTwoByTwoFabricUs]] µs 가운데 hop 지연이 [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs이므로 대역폭만 보고는 이 벽을 설명할 수 없다.",
+                  "en": "The reason shows in how a decode step is composed. The expert-parallel all-to-all and all-gather traffic of the MoE crosses the switch in every layer, so a step passes through many hops. At the maximum-speed record, #4 spends [[VDParetoAwsFourByThreeFabricLatUs]] µs of fabric latency, which is [[VDParetoAwsFourByThreeDecodeHops]] hops times [[VDParetoAwsFourByThreeHopNs]] ns per hop. #5 passes through fewer hops, [[VDParetoNvidiaTwoByTwoDecodeHops]], but at [[VDParetoNvidiaTwoByTwoHopNs]] ns per hop it spends [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs. The memory-side times are close, [[VDParetoAwsFourByThreeMemBoundUs]] µs against [[VDParetoNvidiaTwoByTwoMemBoundUs]] µs. The gap between the step times, [[VDParetoAwsFourByThreeStageUs]] µs against [[VDParetoNvidiaTwoByTwoStageUs]] µs, therefore comes almost entirely from the fabric term, which takes [[VDParetoNvidiaFabricShare]]% of the #5 step. Hop latency accounts for [[VDParetoNvidiaTwoByTwoFabricLatUs]] µs of the [[VDParetoNvidiaTwoByTwoFabricUs]] µs of fabric time, so bandwidth alone cannot explain this wall."
+                },
+                {
+                  "ko": "이 결과는 scale-up을 대역폭 표만으로 고를 수 없다는 뜻이다. 대역폭을 맞춰도 hop 지연의 몫은 사라지지 않는다. 같은 논리가 LPX에도 적용된다. 랙 내부 hop이 [[VDParetoLpxTenRackHopNs]] ns로 짧아도 최대 속도 step에서 fabric이 [[VDParetoLpxTenRackFabricShare]]%를 차지한다. SRAM이 메모리 시간을 [[VDParetoLpxTenRackMemBoundUs]] µs까지 줄여 놓았기 때문에 곧바로 fabric 지연이 벽이 된다.",
+                  "en": "The consequence is that a scale-up cannot be chosen from a bandwidth table alone: matching the bandwidth leaves the share of hop latency untouched. The same logic applies to LPX. Even with a short intra-rack hop of [[VDParetoLpxTenRackHopNs]] ns, the fabric takes [[VDParetoLpxTenRackFabricShare]]% of the maximum-speed step, because SRAM has already cut the memory time to [[VDParetoLpxTenRackMemBoundUs]] µs and the fabric latency becomes the wall at once."
+                },
+                {
+                  "ko": "한계: 비교한 hop 지연과 대역폭은 twin이 선언한 값이다. 실제 Ethernet scale-up이 이보다 짧은 hop 지연을 가질 수도 있고, 그러면 #5의 순위가 달라진다. 결론은 '선언된 값 아래에서는 hop 지연이 지배한다'이며 'Ethernet은 느리다'가 아니다. 또 #5의 최대 속도 기록은 pp가 [[VDParetoNvidiaTwoByTwoDecodeMaxPp]]이어서 아래 식의 마지막 줄이 적용되지 않는다.",
+                  "en": "Limits: the hop latencies and bandwidths compared here are values the twins declare. A real Ethernet scale-up might carry a shorter hop latency, and the position of #5 would then change. The conclusion is that hop latency dominates under the declared values, not that Ethernet is slow. The maximum-speed record of #5 also has pp equal to [[VDParetoNvidiaTwoByTwoDecodeMaxPp]], so the last line of the formula below does not apply to it."
+                }
+              ],
+              "math": {
+                "formula": "t_lat = N_hop · t_hop,   t_fabric = t_lat + t_rest,   t_stage = t_fabric + t_mem,   s_fabric = t_fabric / t_stage,   v_user = 1 / t_stage   (pp = [[VDParetoAwsFourByThreeDecodeMaxPp]])",
+                "caption": {
+                  "ko": "N_hop은 step이 지나는 hop 수, t_hop은 hop 지연, t_rest는 fabric 시간에서 hop 지연을 뺀 나머지, t_mem은 메모리 한계 시간, v_user는 사용자당 속도다.",
+                  "en": "N_hop is the number of hops a step passes through, t_hop the hop latency, t_rest what remains of the fabric time after the hop latency, t_mem the memory-bound time and v_user the speed per user."
+                },
+                "derivation": [
+                  {
+                    "ko": "첫 식 t_lat = N_hop · t_hop은 여섯 설계 모두에서 정확히 성립한다. #6의 N_hop은 평균값이다.",
+                    "en": "The first relation, t_lat = N_hop · t_hop, holds exactly for all six designs, and the N_hop of #6 is an average."
+                  },
+                  {
+                    "ko": "t_stage = t_fabric + t_mem은 #1–#5에서 성립한다. #6에는 추가 항이 있어 이 식을 쓰지 않는다.",
+                    "en": "t_stage = t_fabric + t_mem holds for #1 through #5. #6 has an extra term, so the relation is not used for it."
+                  },
+                  {
+                    "ko": "s_fabric = t_fabric / t_stage는 여섯 설계 모두에서 성립한다.",
+                    "en": "s_fabric = t_fabric / t_stage holds for all six designs."
+                  },
+                  {
+                    "ko": "v_user = 1 / t_stage는 pp가 [[VDParetoAwsFourByThreeDecodeMaxPp]]인 기록, 곧 #1, #2, #4에서만 성립한다. 예컨대 #4는 1 / [[VDParetoAwsFourByThreeStageUs]] µs = [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user다. pp가 더 큰 #3, #5, #6에는 이 식을 적용하지 않는다.",
+                    "en": "v_user = 1 / t_stage holds only for records whose pp equals [[VDParetoAwsFourByThreeDecodeMaxPp]], that is #1, #2 and #4. For #4, for instance, 1 / [[VDParetoAwsFourByThreeStageUs]] µs = [[VDParetoAwsFourByThreeDecodeUser]] tokens/s/user. The relation is not applied to #3, #5 and #6, whose pp is larger."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pp-i4-stack-height",
+              "title": {
+                "ko": "I4 · 1H와 4×3 stack: 같은 최대 batch에 이르는 서로 다른 경로",
+                "en": "I4 · 1H versus 4×3 stacks: two routes to the same maximum batch"
+              },
+              "paragraphs": [
+                {
+                  "ko": "#4는 4×3 다층 stack으로 SiP당 tier-0가 [[VDParetoAwsFourByThreeTierZeroGb]] GB, [[VDParetoAwsFourByThreeTierZeroTbs]] TB/s이고, #5는 2×2 single-high(1H) stack으로 SiP당 [[VDParetoNvidiaTwoByTwoTierZeroGb]] GB, [[VDParetoNvidiaTwoByTwoTierZeroTbs]] TB/s다. 대신 #5는 랙당 SiP가 [[VDParetoNvidiaTwoByTwoSips]]개로 #4의 [[VDParetoAwsFourByThreeSips]]개보다 많다. SiP당 용량이 작은 쪽은 가중치를 더 많은 SiP에 나눠 담아야 한다.",
+                  "en": "#4 is a multi-layer 4×3 stack with [[VDParetoAwsFourByThreeTierZeroGb]] GB of tier-0 per SiP at [[VDParetoAwsFourByThreeTierZeroTbs]] TB/s, and #5 is a 2×2 single-high (1H) stack with [[VDParetoNvidiaTwoByTwoTierZeroGb]] GB per SiP at [[VDParetoNvidiaTwoByTwoTierZeroTbs]] TB/s. In return #5 has [[VDParetoNvidiaTwoByTwoSips]] SiPs per rack against [[VDParetoAwsFourByThreeSips]] for #4. The side with the smaller capacity per SiP has to spread the weights over more SiPs."
+                },
+                {
+                  "ko": "pp=[[VDParetoAwsFourByThreeDecodeMaxPp]]에서 #5가 담는 최대 decode batch는 [[VDParetoNvidiaPpOneBatch]]이고 #4는 [[VDParetoAwsPpOneBatch]]이다. 가중치가 들어가는 최소 TP도 #5는 [[VDParetoNvidiaMinTp]]이고 #4는 [[VDParetoAwsMinTp]]이다. pp를 깊게 하면 #5의 최대 batch도 [[VDParetoNvidiaAnyPpBatch]]까지 늘어, #4의 최대 batch([[VDParetoAwsAnyPpBatch]])와 같아진다. stack이 낮아서 생긴 용량 격차를 병렬화가 메우고, 메우는 경로가 TP와 PP라는 뜻이다. 병렬화가 깊어지면 step이 지나는 fabric hop이 늘어나므로 그 비용은 I3의 fabric 항으로 돌아온다.",
+                  "en": "At pp=[[VDParetoAwsFourByThreeDecodeMaxPp]] the largest decode batch that #5 holds is [[VDParetoNvidiaPpOneBatch]] against [[VDParetoAwsPpOneBatch]] for #4, and the minimum TP at which the weights fit is [[VDParetoNvidiaMinTp]] for #5 against [[VDParetoAwsMinTp]] for #4. With a deeper pp the maximum batch of #5 also rises to [[VDParetoNvidiaAnyPpBatch]], matching the [[VDParetoAwsAnyPpBatch]] of #4. The capacity gap caused by the lower stack is thus closed by parallelism, and the routes are TP and PP. Deeper parallelism adds fabric hops to every step, so its cost returns through the fabric term of I3."
+                },
+                {
+                  "ko": "#5 대 #4의 비는 combined 효율 [[VDParetoNvidiaOverAwsEff]], decode 효율 [[VDParetoNvidiaOverAwsEffDecode]], prefill 효율 [[VDParetoNvidiaOverAwsEffPrefill]]이고, 상호작용성은 combined [[VDParetoNvidiaOverAwsUserComb]], prefill [[VDParetoNvidiaOverAwsUserPrefill]]이다. 효율 격차는 prefill에서 가장 작고 decode에서 가장 크다. 격차가 계산보다 decode의 fabric과 용량 쪽에서 난다는 I3·I4의 읽기와 어긋나지 않는다.",
+                  "en": "The #5-to-#4 ratios are [[VDParetoNvidiaOverAwsEff]] for combined efficiency, [[VDParetoNvidiaOverAwsEffDecode]] for decode efficiency and [[VDParetoNvidiaOverAwsEffPrefill]] for prefill efficiency, and for interactivity [[VDParetoNvidiaOverAwsUserComb]] combined and [[VDParetoNvidiaOverAwsUserPrefill]] prefill. The efficiency gap is smallest in prefill and largest in decode, which does not contradict the reading of I3 and I4 that the gap arises in decode fabric and capacity rather than in compute."
+                },
+                {
+                  "ko": "이 비를 stack 높이의 효과로 읽으면 안 된다. 두 twin은 stack 말고도 fabric, 랙당 SiP 수, compute가 함께 다르고, 아래 표에서 fabric 열이 이미 다르다. #5의 낮은 효율에는 I3의 Ethernet fabric이 섞여 있어서, 공개된 값만으로는 stack의 몫을 따로 뗄 수 없다. 단독 변경 셀이 없으면 주효과를 구할 수 없다는 이 페이지 앞쪽의 절('단독 변경 두 셀이 필요한 이유')의 논리가 그대로 적용된다. 또 stack 열저항은 평가기의 비용 모델에 들어 있지 않다(thermal = null). stack을 낮게 쌓는 동기가 되는 열 특성은 값을 매길 수 없는 항이어서, 이 비교는 1H의 비용 쪽만 보여 주고 이득 쪽은 비워 둔다.",
+                  "en": "These ratios must not be read as the effect of stack height. Besides the stack the two twins differ in fabric, SiPs per rack and compute, and the fabric rows of the table below already differ. The low efficiency of #5 has the Ethernet fabric of I3 mixed into it, so the published values alone cannot isolate the share of the stack. The logic of the earlier section of this page on the missing factorial cells applies unchanged: without single-change cells no main effect can be obtained. Stack thermal resistance is also absent from the evaluator's cost model (thermal = null). The thermal property that motivates a lower stack is a term that cannot be priced, so the comparison shows the cost side of 1H and leaves the benefit side empty."
+                }
+              ],
+              "table": {
+                "headers": {
+                  "ko": [
+                    "항목",
+                    "#4 `aws-zhbm-4x3-rack72`",
+                    "#5 `nvidia-zhbm-2x2-1h-rack256`"
+                  ],
+                  "en": [
+                    "Item",
+                    "#4 `aws-zhbm-4x3-rack72`",
+                    "#5 `nvidia-zhbm-2x2-1h-rack256`"
+                  ]
+                },
+                "rows": [
+                  {
+                    "ko": [
+                      "랙당 SiP 수",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoNvidiaTwoByTwoSips]]"
+                    ],
+                    "en": [
+                      "SiPs per rack",
+                      "[[VDParetoAwsFourByThreeSips]]",
+                      "[[VDParetoNvidiaTwoByTwoSips]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "tier-0 용량 (GB/SiP)",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]]"
+                    ],
+                    "en": [
+                      "Tier-0 capacity (GB/SiP)",
+                      "[[VDParetoAwsFourByThreeTierZeroGb]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroGb]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "tier-0 대역폭 (TB/s/SiP)",
+                      "[[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroTbs]]"
+                    ],
+                    "en": [
+                      "Tier-0 bandwidth (TB/s/SiP)",
+                      "[[VDParetoAwsFourByThreeTierZeroTbs]]",
+                      "[[VDParetoNvidiaTwoByTwoTierZeroTbs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "tier-0 접근 지연 (ns)",
+                      "[[VDParetoAwsFourByThreeMemNs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]]"
+                    ],
+                    "en": [
+                      "Tier-0 access latency (ns)",
+                      "[[VDParetoAwsFourByThreeMemNs]]",
+                      "[[VDParetoNvidiaTwoByTwoMemNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "tier-0 에너지 (pJ/B)",
+                      "[[VDParetoAwsFourByThreeMemPj]]",
+                      "[[VDParetoNvidiaTwoByTwoMemPj]]"
+                    ],
+                    "en": [
+                      "Tier-0 energy (pJ/B)",
+                      "[[VDParetoAwsFourByThreeMemPj]]",
+                      "[[VDParetoNvidiaTwoByTwoMemPj]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "fabric hop 지연 (ns)",
+                      "[[VDParetoAwsFourByThreeHopNs]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]"
+                    ],
+                    "en": [
+                      "Fabric hop latency (ns)",
+                      "[[VDParetoAwsFourByThreeHopNs]]",
+                      "[[VDParetoNvidiaTwoByTwoHopNs]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "fabric 에너지 (pJ/B)",
+                      "[[VDParetoAwsFourByThreeFabricPj]]",
+                      "[[VDParetoNvidiaTwoByTwoFabricPj]]"
+                    ],
+                    "en": [
+                      "Fabric energy (pJ/B)",
+                      "[[VDParetoAwsFourByThreeFabricPj]]",
+                      "[[VDParetoNvidiaTwoByTwoFabricPj]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "랙 TDP (kW)",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]"
+                    ],
+                    "en": [
+                      "Rack TDP (kW)",
+                      "[[VDParetoAwsFourByThreeTdpKw]]",
+                      "[[VDParetoNvidiaTwoByTwoTdpKw]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "pp=1에서 최대 decode batch",
+                      "[[VDParetoAwsPpOneBatch]]",
+                      "[[VDParetoNvidiaPpOneBatch]]"
+                    ],
+                    "en": [
+                      "Maximum decode batch at pp=1",
+                      "[[VDParetoAwsPpOneBatch]]",
+                      "[[VDParetoNvidiaPpOneBatch]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "pp=1에서 가중치가 들어가는 최소 TP",
+                      "[[VDParetoAwsMinTp]]",
+                      "[[VDParetoNvidiaMinTp]]"
+                    ],
+                    "en": [
+                      "Minimum TP that fits at pp=1",
+                      "[[VDParetoAwsMinTp]]",
+                      "[[VDParetoNvidiaMinTp]]"
+                    ]
+                  },
+                  {
+                    "ko": [
+                      "어떤 pp에서도 최대 decode batch",
+                      "[[VDParetoAwsAnyPpBatch]]",
+                      "[[VDParetoNvidiaAnyPpBatch]]"
+                    ],
+                    "en": [
+                      "Maximum decode batch at any pp",
+                      "[[VDParetoAwsAnyPpBatch]]",
+                      "[[VDParetoNvidiaAnyPpBatch]]"
+                    ]
+                  }
+                ],
+                "caption": {
+                  "ko": "#4와 #5의 선언값과 용량 결과 · stack 말고도 여러 항이 함께 다르다",
+                  "en": "Declared values and capacity outcomes of #4 and #5 · several terms differ besides the stack"
+                }
+              }
+            },
+            {
+              "id": "pp-i5-lpx-sram",
+              "title": {
+                "ko": "I5 · LPX의 SRAM: 속도의 천장을 올리고 효율을 내놓는다",
+                "en": "I5 · LPX SRAM: a higher speed ceiling paid for in efficiency"
+              },
+              "paragraphs": [
+                {
+                  "ko": "#6은 가중치를 SRAM에 상주시키는 설계다. [[VDParetoLpxRacks]]개 랙에 LPU가 [[VDParetoLpxTenRackSips]]개이고 시스템 전력은 [[VDParetoLpxMw]] MW(랙당 [[VDParetoLpxRackTdpKw]] kW)다. LPU당 SRAM은 [[VDParetoLpxSramMb]] MB, 대역폭은 [[VDParetoLpxTenRackTierZeroTbs]] TB/s, 접근 지연은 [[VDParetoLpxTenRackMemNs]] ns다. 랙 안에서는 chip-to-chip 직결 링크(hop [[VDParetoLpxTenRackHopNs]] ns, 랙당 [[VDParetoLpxFabricTbs]] TB/s)로 TP와 EP를 묶고, 랙 사이는 LPU당 [[VDParetoLpxInterGbs]] GB/s의 USFP 링크(hop [[VDParetoLpxInterHopNs]] ns, 랙 내부 hop의 [[VDParetoLpxInterOverIntraHop]]배)로 PP와 더 높은 sharding을 건넌다.",
+                  "en": "#6 keeps the weights resident in SRAM. It has [[VDParetoLpxTenRackSips]] LPUs in [[VDParetoLpxRacks]] racks and a system power of [[VDParetoLpxMw]] MW ([[VDParetoLpxRackTdpKw]] kW per rack). Each LPU carries [[VDParetoLpxSramMb]] MB of SRAM at [[VDParetoLpxTenRackTierZeroTbs]] TB/s and [[VDParetoLpxTenRackMemNs]] ns. Inside a rack, direct chip-to-chip links (hop [[VDParetoLpxTenRackHopNs]] ns, [[VDParetoLpxFabricTbs]] TB/s per rack) bind TP and EP, while between racks USFP links of [[VDParetoLpxInterGbs]] GB/s per LPU (hop [[VDParetoLpxInterHopNs]] ns, [[VDParetoLpxInterOverIntraHop]]× the intra-rack hop) carry PP and higher sharding."
+                },
+                {
+                  "ko": "최대 decode 속도는 [[VDParetoLpxMaxDecode]] tokens/s/user로, SRAM이 없는 설계 가운데 가장 빠른 #4([[VDParetoBestOtherMaxDecode]] tokens/s/user)의 [[VDParetoLpxSpeedGain]]배다. combined view에서 ≥[[VDParetoSlaBand]] tokens/s/user 대역을 만족하는 설계도 #6뿐이고, 그 대역 안의 최고 효율은 [[VDParetoSlaEff]] tokens/s/W([[VDParetoSlaUser]] tokens/s/user)다. step을 들여다보면 이유가 보인다. 최대 속도 기록의 step은 [[VDParetoLpxTenRackStageUs]] µs이고 메모리 한계 시간은 [[VDParetoLpxTenRackMemBoundUs]] µs에 불과하며, 평균 [[VDParetoLpxTenRackDecodeHops]] hop에 hop당 [[VDParetoLpxTenRackHopNs]] ns를 곱한 [[VDParetoLpxTenRackFabricLatUs]] µs가 fabric 지연을 이룬다.",
+                  "en": "The maximum decode speed is [[VDParetoLpxMaxDecode]] tokens/s/user, [[VDParetoLpxSpeedGain]]× that of #4 ([[VDParetoBestOtherMaxDecode]] tokens/s/user), the fastest design without SRAM. #6 is also the only design meeting the band at or above [[VDParetoSlaBand]] tokens/s/user in the combined view, with a best in-band efficiency of [[VDParetoSlaEff]] tokens/s/W (at [[VDParetoSlaUser]] tokens/s/user). The step explains why: at the maximum-speed record the step takes [[VDParetoLpxTenRackStageUs]] µs, the memory-bound time is only [[VDParetoLpxTenRackMemBoundUs]] µs, and an average of [[VDParetoLpxTenRackDecodeHops]] hops at [[VDParetoLpxTenRackHopNs]] ns each makes up [[VDParetoLpxTenRackFabricLatUs]] µs of fabric latency."
+                },
+                {
+                  "ko": "값은 효율로 치른다. #4가 #6보다 combined 효율에서 [[VDParetoLpxGapComb]]배, decode에서 [[VDParetoLpxGapDecode]]배, prefill에서 [[VDParetoLpxGapPrefill]]배 높다. prefill 쪽 격차가 가장 작다. 참고로 최고 효율 지점에서 prefill의 compute 몫은 [[VDParetoLpxPrefillComputeShare]]%이고, 이 값은 FP4 가중치를 저장용으로만 쓰고 FP8로 풀어 계산하는 FP8 전용 roofline에서 나온다. #6의 최고 combined 효율 지점은 pool마다 [[VDParetoLpxRacks]]개 랙의 시스템 전체를 unit으로 쓴다. prefill unit [[VDParetoLpxTenRackPrefillUnits]]개와 decode unit [[VDParetoLpxTenRackDecodeUnits]]개이므로 이 효율은 여러 시스템이 함께 도는 배치의 값이다. 공개 원장에는 #6의 전력 몫 기록이 없어 어느 전력 항이 지배하는지는 이 문서가 말할 수 없다. decode 최고 효율 [[VDParetoLpxTenRackDecodeEff]] tokens/s/W도 한 layout에서만 나온다.",
+                  "en": "The price is paid in efficiency. #4 is ahead of #6 by [[VDParetoLpxGapComb]]× in combined efficiency, [[VDParetoLpxGapDecode]]× in decode and [[VDParetoLpxGapPrefill]]× in prefill. The prefill gap is the smallest. For reference, the compute share of prefill at the best-efficiency point is [[VDParetoLpxPrefillComputeShare]]%, a value that comes from an FP8-only roofline in which FP4 weights serve as storage and are dequantized to FP8. The best combined point of #6 uses the whole [[VDParetoLpxRacks]]-rack system as one unit in each pool, with [[VDParetoLpxTenRackPrefillUnits]] prefill and [[VDParetoLpxTenRackDecodeUnits]] decode units, so this efficiency belongs to a deployment in which several systems run together. The public ledger has no power-share record for #6, so this document cannot say which power term dominates. The best decode efficiency of [[VDParetoLpxTenRackDecodeEff]] tokens/s/W also comes from one layout only."
+                },
+                {
+                  "ko": "용량 조건이 결과의 전제다. `vllm_dp_replicated`로 돌리면 병렬 layout [[VDParetoReplicatedLayouts]]개가 모두 fail-closed 된다. batch 1에서도 LPU당 tier-0 수요가 [[VDParetoReplicatedLow]]–[[VDParetoReplicatedHigh]] MB로 SRAM [[VDParetoLpxSramMb]] MB를 넘기 때문이며, [[VDParetoReplicatedExcluded]]건이 제외된다. weight-stationary spatial layout을 쓰는 `compiler_zero_dp_sharded`에서만 가중치를 SRAM에 나눠 담을 수 있어 [[VDParetoShardedValid]]건이 유효하고 [[VDParetoShardedExcluded]]건이 용량으로 제외된다. 최대 decode 속도 기록에서는 한 unit이 [[VDParetoLpxChipsPerUnit]]개 칩에 걸치고 `tp_spatial`이 [[VDParetoLpxTpSpatial]], KV가 [[VDParetoLpxKvSplit]]개 칩에 나뉘며 유효 DP는 [[VDParetoLpxEffectiveDp]]이다. 가중치가 SRAM에 상주하므로 token마다 가중치를 모으지 않고 activation만 spatial 그룹 안에서 all-reduce 한다. 컴파일러가 이 sharding을 만들 수 있다는 가정이 #6의 모든 값의 전제다.",
+                  "en": "The capacity condition is a premise of the result. Under `vllm_dp_replicated`, all [[VDParetoReplicatedLayouts]] parallel layouts fail closed, because even at batch 1 the tier-0 demand per LPU is [[VDParetoReplicatedLow]] to [[VDParetoReplicatedHigh]] MB, above the [[VDParetoLpxSramMb]] MB of SRAM, and [[VDParetoReplicatedExcluded]] records are excluded. Only `compiler_zero_dp_sharded`, with its weight-stationary spatial layout, can spread the weights across SRAM, leaving [[VDParetoShardedValid]] valid records and [[VDParetoShardedExcluded]] excluded for capacity. At the maximum-speed record one unit spans [[VDParetoLpxChipsPerUnit]] chips, `tp_spatial` is [[VDParetoLpxTpSpatial]], the KV is split over [[VDParetoLpxKvSplit]] chips and the effective DP is [[VDParetoLpxEffectiveDp]]. Because the weights stay resident in SRAM, no weights are gathered per token and only the activations are all-reduced inside the spatial group. The assumption that a compiler can produce this sharding underlies every value of #6."
+                }
+              ]
+            },
+            {
+              "id": "pp-cannot-say",
+              "title": {
+                "ko": "이 연구가 말할 수 없는 것",
+                "en": "What the study cannot say"
+              },
+              "paragraphs": [
+                {
+                  "ko": "다섯 인사이트가 공통으로 걸려 있는 한계를 한곳에 모은다. 숫자를 더 다듬어서 풀리는 한계가 아니라, 이 연구가 무엇을 모델링하지 않았는지의 목록이다.",
+                  "en": "This subsection gathers the limits that all five insights share. They are not limits that finer numbers would remove; they list what the study does not model."
+                }
+              ],
+              "bullets": [
+                {
+                  "ko": "보정하지 않은 전방 예측: 평가기는 A100·H100·L40S에서 물리 대조를 받았지만 이 여섯 설계는 본 적이 없다. 기존 보정을 본 적 없는 설계로 외삽하지 않는다는 교훈 L32 때문에 어떤 절대값도 어떤 배율도 오차 범위와 함께 나오지 않는다.",
+                  "en": "Uncalibrated forward prediction: the evaluator was compared with physical systems on A100, H100 and L40S, but it has never seen these six designs. Lesson L32 rules out carrying a calibration over to a design that was never observed, so neither an absolute value nor a ratio has an error band attached."
+                },
+                {
+                  "ko": "가설 등급 twin: TDP, idle 비율, pJ/B, hop 지연, 용량 같은 입력은 모두 선언값이다. 입력이 틀리면 결과도 따라 틀리고, 틀린 정도를 이 연구는 알려 주지 못한다.",
+                  "en": "Hypothesis-grade twins: TDP, idle fraction, pJ/B, hop latency and capacity are all declared values. If an input is wrong, the result is wrong with it, and the study cannot say by how much."
+                },
+                {
+                  "ko": "열은 모델에 없다: stack 열저항이 비용 모델에 들어 있지 않다. 그래서 stack 높이와 전력 밀도가 부르는 열 한계는 이 연구가 말할 수 있는 범위 밖이다.",
+                  "en": "Heat is not modeled: stack thermal resistance is absent from the cost model, so the thermal limits that stack height and power density impose lie outside what the study can say."
+                },
+                {
+                  "ko": "chunked prefill: chunked prefill의 시간을 모델링하지 않는다. activation working set이 들어가지 않는 기록은 주의 표시를 달고 있고 그 기록의 prefill 속도는 상한이다. prefill 쪽 값은 상한일 수 있다고 읽는다.",
+                  "en": "Chunked prefill: its timing is not modeled. Records whose activation working set does not fit carry a caveat, and the prefill rate of such a record is an upper bound. Prefill-side values should be read as possible upper bounds."
+                },
+                {
+                  "ko": "P→D 전달: prefill에서 decode로 넘기는 압축 KV는 twin이 랙 사이 계층을 선언한 #6에서만 값이 매겨진다. #1–#5에서는 그 링크가 twin 바깥에 있어 필요한 대역폭만 보고한다. 이 항에서 #6과 나머지의 combined 값은 같은 조건이 아니다.",
+                  "en": "Prefill-to-decode hand-off: the compressed KV that moves from prefill to decode is priced only for #6, whose twin declares an inter-rack tier. For #1 through #5 the link lies outside the twin and only the required bandwidth is reported, so in this term the combined values of #6 and of the others are not like for like."
+                },
+                {
+                  "ko": "EP와 expert 규약: EP가 routed expert 수를 나누지 못하면 가중치는 rank당 평균으로 잡고 MoE 커널은 로컬 expert 수의 내림으로 값을 매긴다. 이것은 평가기의 규약이지 물리 사실이 아니며, #5가 쓰는 EP 같은 큰 그룹에서 작동한다.",
+                  "en": "EP and the expert convention: when EP does not divide the number of routed experts, weights are charged at the per-rank average and the MoE kernel is priced for the floor of the local experts. That is an evaluator convention, not a physical fact, and it acts on large groups such as the EP that #5 uses."
+                },
+                {
+                  "ko": "민감도는 재평가다: 민감도 [[VDParetoSensitivities]]건은 같은 운영점을 파생 twin에서 다시 평가한 것이다. 새 격자 점도 관측도 아니다. 선언값이 움직일 때 결론이 얼마나 움직이는지는 보여 주지만 선언값이 맞는지는 말해 주지 않는다.",
+                  "en": "Sensitivities are re-evaluations: the [[VDParetoSensitivities]] sensitivity runs re-evaluate the same operating points on derived twins. They are neither new grid points nor observations. They show how far a conclusion moves when a declared value moves, not whether the declared value is right."
+                },
+                {
+                  "ko": "하나의 workload: 입력 길이, 출력 길이, prefix 적중률, MTP 설정이 하나로 고정되어 있다. 다른 설정이나 다른 모델에 대한 진술이 아니다.",
+                  "en": "One workload: input length, output length, prefix-hit rate and the MTP setting are fixed to a single choice. The study says nothing about other settings or other models."
+                },
+                {
+                  "ko": "격자의 최고점: 최고 효율은 격자 안에서의 최고점이다. 연속 최적이 아니므로 batch와 병렬화를 더 촘촘히 보면 값이 달라질 수 있다.",
+                  "en": "Best of a grid: a best-efficiency value is the best point of a grid, not a continuous optimum, so a finer look at batch and parallelism could change it."
+                }
+              ]
+            },
+            {
+              "id": "pp-recheck-ledger",
+              "title": {
+                "ko": "원장에서 다시 확인할 수 있는 것과 없는 것",
+                "en": "What the ledger lets you recheck, and what it does not"
+              },
+              "paragraphs": [
+                {
+                  "ko": "공개 원장만으로 다시 계산할 수 있는 것은 모델 결과의 내적 일관성이다. decode step의 항등식(hop 수와 hop 지연의 곱, 단계 시간의 합, fabric 몫), spill 임계의 내림 식, 전력 몫의 합이 1로 닫히는 것이 그 예다. 아래 코드는 이 식들을 원장의 값에서 읽어 확인한다. 숫자를 코드에 적지 않고, 식이 성립하지 않는 기록(pp가 큰 기록의 역수 식, #6의 추가 항)은 조건으로 걸러 낸다.",
+                  "en": "What the public ledger alone lets you recompute is the internal consistency of the model results: the decode-step identities (hops times hop latency, the sum that forms the stage time, the fabric share), the floor formula of the spill threshold, and the closure of the power shares to one. The code below reads these relations from ledger values and checks them. It writes no number into the code, and records for which a relation does not hold, such as the reciprocal relation at a large pp or the extra term of #6, are filtered out by condition."
+                },
+                {
+                  "ko": "이 확인이 통과해도 말할 수 있는 것은 산술이 닫힌다는 것뿐이다. 모델의 가정이 하드웨어와 맞는지는 이 코드로도 이 원장으로도 확인할 수 없다. 재현할 수 있다는 것과 타당하다는 것은 다른 질문이다.",
+                  "en": "Even when every check passes, all it shows is that the arithmetic closes. Whether the model's assumptions agree with hardware cannot be checked by this code or by this ledger. Being reproducible and being valid are different questions."
+                }
+              ],
+              "code_block": {
+                "label": "Python · pp-insight-recheck",
+                "lang": "python",
+                "code": "# Run from a checkout of hat-guide. Every value is read from the public ledger.\nimport json\nimport math\n\nwith open(\"data/hat-guide-ledger.json\", encoding=\"utf-8\") as handle:\n    study = json.load(handle)[\"power_pareto_v54\"]\ntwins = study[\"twins\"]\nsteps = study[\"insights\"][\"scale_up_fabric\"][\"by_hw\"]\n\n# I3 · decode-step identities at each design's maximum-speed decode record.\nfor hw in study[\"hw_order\"]:\n    step = steps[hw][\"max_decode_speed\"]\n    hop_s = twins[hw][\"fabric_hop_latency_ns\"][\"intra_rack\"] * 1e-9\n    latency = step[\"fabric_hops\"][\"intra_rack\"] * hop_s\n    assert math.isclose(latency, step[\"fabric_latency_s\"][\"intra_rack\"], rel_tol=1e-9)\n    assert math.isclose(step[\"fabric_s\"] / step[\"stage_s\"], step[\"fabric_share_of_stage\"], rel_tol=1e-9)\n    has_inter_rack_tier = \"inter_rack\" in twins[hw][\"fabric_hop_latency_ns\"]\n    if not has_inter_rack_tier:  # the extra inter-rack term breaks the plain sum\n        assert math.isclose(step[\"fabric_s\"] + step[\"memory_bound_s\"], step[\"stage_s\"], rel_tol=1e-9)\n    fastest = study[\"optimal\"][hw][\"decode_only\"][\"max_tok_per_s_per_user\"]\n    if fastest[\"pp\"] == 1:  # the reciprocal identity needs a single pipeline stage\n        assert math.isclose(1 / step[\"stage_s\"], fastest[\"x\"], rel_tol=1e-9)\n    print(hw, \"pp\", fastest[\"pp\"], \"fabric share\", round(step[\"fabric_share_of_stage\"], 3))\n\n# I2 · tier-0 spill threshold of the two-tier design.\ntwo_tier = next(hw for hw, twin in twins.items() if \"tier1_capacity_bytes_per_sip\" in twin)\ncapacity = twins[two_tier][\"tier0_capacity_bytes_per_sip\"]\nfor row in study[\"insights\"][\"zhbm_lpddr_split\"][\"tier0_only_spill_threshold_by_parallel\"]:\n    room = capacity - row[\"weights_bytes_per_rank\"]\n    assert math.floor(room / row[\"decode_kv_bytes_per_sequence_per_rank\"]) == row[\"max_decode_batch_in_tier0\"]\n\n# I1 · the power shares of each best combined point close to one.\nfor hw, shares in study[\"insights\"][\"hbm5_power_wall\"][\"best_combined_power_shares\"].items():\n    assert math.isclose(sum(shares.values()), 1.0, rel_tol=1e-6), hw\nprint(\"all identities hold\")\n"
+              }
+            },
+            {
+              "id": "pp-upgrade-evidence",
+              "title": {
+                "ko": "등급을 올리려면 어떤 증거가 필요한가",
+                "en": "What evidence would upgrade the grade"
+              },
+              "paragraphs": [
+                {
+                  "ko": "등급을 올리는 길은 두 갈래이고, 둘 다 지금 이 문서가 가진 것이 아니다. 하나는 결과의 입력을 바꾸는 증거이고 다른 하나는 예측의 오차를 알려 주는 증거다.",
+                  "en": "There are two routes to a higher grade, and this document holds neither. One is evidence that replaces the inputs of the result, the other is evidence that reveals the error of the prediction."
+                },
+                {
+                  "ko": "로드맵과의 관계도 정리해 둔다. 이 페이지 앞쪽에서 읽은 EXP-REQ-002와 EXP-REQ-003은 지연, 처리량, queue 같은 시간 증거를 요구하며 전력 측정을 요구하지 않는다. 두 요청이 모두 완료돼도 이 연구의 Y축이 기대는 전력 입력은 그대로 선언값이다. 감사 항목 #42가 twin의 전력·면적 추정에 건 비파운드리 탐색 범위라는 상한이 같은 이유로 이 연구에도 걸린다.",
+                  "en": "The relation to the roadmap deserves a note. EXP-REQ-002 and EXP-REQ-003, read earlier on this page, ask for timing evidence such as latency, throughput and queue observations, and they do not ask for power measurements. Even when both are completed, the power inputs on which the Y axis of this study rests remain declared values. The exploratory, non-foundry bound that audit item #42 places on twin power and area estimates applies to this study for the same reason."
+                },
+                {
+                  "ko": "사전 등록한 전이가 오차를 작게 만들어 주는 것은 아니다. 봉인 예측이 빗나간 사례를 다룬 사후 분석이 보여 주듯 사전 등록은 오차를 숨기지 못하게 하는 장치다. 오차를 안다는 것과 오차가 작다는 것은 다른 이야기이고, 이 연구가 얻을 수 있는 것은 앞쪽이다.",
+                  "en": "A pre-registered transfer does not make the error small. As the postmortem on the sealed forecast that missed shows, pre-registration is a device that stops the error from being hidden. Knowing the error and having a small error are different matters, and the former is what this study can gain."
+                }
+              ],
+              "steps": [
+                {
+                  "title": {
+                    "ko": "입력 필드를 측정으로 바꾼다",
+                    "en": "Replace input fields with silicon measurements"
+                  },
+                  "body": {
+                    "ko": "HBM5 PHY의 에너지와 랙 TDP, 스위치 hop 지연, stack의 열 특성, LPDDR 계층의 실효 대역폭처럼 결과를 좌우하는 twin 필드를 실리콘이나 프로토타입의 측정으로 바꾸고 필드마다 측정 영수증을 남긴다. 이 필드에 한해 가설이 측정으로 대체된다.",
+                    "en": "Replace the twin fields that drive the result, such as HBM5 PHY energy and rack TDP, switch hop latency, the thermal behaviour of the stack and the effective bandwidth of the LPDDR tier, with measurements on silicon or a prototype, and keep a measurement receipt for each field. Only for those fields is a hypothesis then replaced by a measurement."
+                  }
+                },
+                {
+                  "title": {
+                    "ko": "보정을 고정하고 사전 등록한 세대 간 전이를 만든다",
+                    "en": "Fix the calibration and run a pre-registered cross-generation transfer"
+                  },
+                  "body": {
+                    "ko": "측정된 세대의 twin을 보정한 뒤 보정을 고정하고, 다음 세대의 결과를 측정 전에 봉인해 예측하고, 측정이 나오면 오차를 그대로 보고한다. 이 가이드의 Stage B Complete 전이 평가 문서와 봉인 예측 사후 분석 문서는 사전에 봉인한 예측이 빗나간 사례와 그 뒤처리를 기록한다. 이런 전이가 쌓여야 외삽에 붙일 오차 범위가 생긴다.",
+                    "en": "Calibrate the twin of a measured generation, freeze that calibration, seal a prediction for the next generation before it is measured, and report the error as it comes out. The Stage B Complete transfer page and the sealed-forecast postmortem in this guide record a case in which a sealed prediction missed and what was done afterwards. Only a growing set of such transfers yields an error band that can be attached to an extrapolation."
+                  }
+                },
+                {
+                  "title": {
+                    "ko": "독립 검증자가 같은 자료로 재구성한다",
+                    "en": "Let an independent verifier rebuild it from the same material"
+                  },
+                  "body": {
+                    "ko": "봉인된 예측, 입력 revision, 사례별 잔차를 독립 검증자가 같은 자료로 다시 만들어 본 뒤에야 상태를 올릴 수 있다.",
+                    "en": "The status can be raised only after an independent verifier has rebuilt the sealed predictions, the input revisions and the case-level residuals from the same material."
+                  }
+                }
+              ],
+              "callout": {
+                "kind": "important",
+                "title": {
+                  "ko": "등급은 문서가 아니라 증거가 바꾼다",
+                  "en": "Evidence, not documentation, changes the grade"
+                },
+                "body": {
+                  "ko": "이 절의 표와 코드를 다듬는 것으로는 `analytical_dse` 등급이 오르지 않는다. 등급은 입력을 측정으로 바꾸는 증거나 보정하고 사전 등록한 전이로 오차를 알려 주는 증거가 생길 때에만 바뀐다.",
+                  "en": "Polishing the tables and code of this section does not raise the `analytical_dse` grade. The grade changes only when there is evidence that replaces inputs with measurements, or evidence from a calibrated, pre-registered transfer that reveals the error."
+                }
+              }
+            }
+          ]
         }
       ]
     }

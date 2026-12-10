@@ -4196,7 +4196,9 @@
         }
       ],
       "walkthrough": null,
-      "charts": []
+      "charts": [
+        9
+      ]
     },
     {
       "slug": "reference/python-api",
