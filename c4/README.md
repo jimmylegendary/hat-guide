@@ -54,5 +54,5 @@ LIKEC4_BIN=<likec4 1.59.0 실행 파일> bash c4/build_likec4.sh
 - 좁은 화면에서는 읽을 수 있는 배율(0.5)로 시작한다. `맞춤` 버튼이 전체 보기다.
 
 `docs/assets/widgets/`의 위젯 두 개도 같은 URL·`postMessage` 규약을 쓰고, 추가로 `hat-guide:height`로 본문 높이를 알린다.
-`docs/assets/diagrams/`의 SVG 여섯 개는 인라인 삽입을 전제로 설계했다. 문서의 `lang` 속성과 `data-theme`를 따르고,
+`docs/assets/diagrams/`의 SVG 열세 개는 인라인 삽입을 전제로 설계했다. 문서의 `lang` 속성과 `data-theme`를 따르고,
 단독으로 열면 OS 색상 스킴을 따른다. 단독 열람에서 언어·테마를 고르려면 URL 조각을 쓴다(예: `…svg#hgd01-en-dark`).

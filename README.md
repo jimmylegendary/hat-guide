@@ -23,7 +23,7 @@ A bilingual documentation portal for the Hardware Abstraction Toolkit (HAT): an 
 | Track B · Module & Data Reference | 모듈 레퍼런스(hat-schema, hattorch, HAT RP, hatir, hat-sequence, hat-validation·HAT Plane) | R1–R6 |
 | | 실측 원장 탐색기, Power-Pareto·DSE 탐색기, 아키텍처·Flow 도면 아틀라스 | R7–R9 |
 
-도면은 LikeC4 모델에서 만든 인터랙티브 뷰어(드릴다운·동적 뷰 단계 재생), SVG 흐름도 6종, 위젯 2종(5대 요소 반사실 체험기, 충실도 스위처)이다. R7·R8의 탐색기는 정준 데이터 번들을 그대로 읽어 표·필터·로그-로그 Power-Pareto 차트로 보여 준다.
+도면은 LikeC4 모델에서 만든 인터랙티브 뷰어(드릴다운·동적 뷰 단계 재생), SVG 흐름도 13종(코어 구조·흐름 6종과 생태계·인터페이스 7종), 위젯 2종(5대 요소 반사실 체험기, 충실도 스위처)이다. R7·R8의 탐색기는 정준 데이터 번들을 그대로 읽어 표·필터·로그-로그 Power-Pareto 차트로 보여 준다.
 
 ## 근거 규칙
 

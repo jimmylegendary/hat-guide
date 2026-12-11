@@ -14,7 +14,7 @@
 | `validate_shard.py` | 샤드 검증기(veridraft 본문 파서 기준 분량·구조·반복률, 심볼 실존, 한영 동치; `--self-test` 30건) |
 | `fixtures_synthetic.py` | 결정론적 합성 7샤드·픽스처 자산(리허설·자체 시험용) |
 | `rehearsal.py` | 임시 Git 저장소 봉인 리허설 조립 |
-| `svg_generators/` | SVG 흐름도 6종 생성기(`build.py`가 이 저장소의 `docs/assets/diagrams/`에 쓴다, 기하 문제 하나라도 있으면 중단) |
+| `svg_generators/` | SVG 흐름도 13종 생성기(01~06 코어 구조·흐름, 07~13 생태계·인터페이스와 공용 배치 `hub.py`, `build.py`가 이 저장소의 `docs/assets/diagrams/`에 쓴다, 기하 문제 하나라도 있으면 중단) |
 | `portal_common.py` | 읽기 전용 Git blob 읽기·provenance 헬퍼 |
 
 포털 자산은 `docs/assets/v5/docs-v5.css`, `docs/assets/v5/docs-v5.js`, `docs/assets/v5/explorer-data.js`이고, 빌드가 사이트의 `assets/v5/`로 복사한다.

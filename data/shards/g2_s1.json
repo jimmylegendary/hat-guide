@@ -3214,6 +3214,549 @@
      ]
     },
     {
+     "id": "ecosystem-contracts",
+     "title": {
+      "ko": "생태계 확장과 열 가지 인터페이스 계약",
+      "en": "The ecosystem extension and the ten interface contracts"
+     },
+     "blocks": [
+      {
+       "type": "callout",
+       "kind": "warning",
+       "title": {
+        "ko": "이 절의 대부분은 설계 계약이다",
+        "en": "Most of this section is a design contract"
+       },
+       "body": {
+        "ko": "이 절은 HAT 생태계에 더해질 세 제품(hat-trace, hat-trace-sim, hat-scheduler-sim)과 기존 모듈의 확장을 열 가지 인터페이스 계약으로 정리한다. 이 페이지가 근거로 삼는 고정 커밋에는 세 제품의 코드가 없고 확장 부분도 구현되어 있지 않다. 그래서 표마다 상태 열을 두어 고정 커밋에서 확인된 부분과 설계 계약을 나눈다. 설계 계약 행은 앞으로 구현이 지켜야 할 약속이지 동작하는 기능의 설명이 아니며, 이 절의 어떤 문장도 측정값이나 모델 결과로 인용할 수 없다.",
+        "en": "This section arranges the three products to be added to the HAT ecosystem (hat-trace, hat-trace-sim and hat-scheduler-sim) and the extensions of the existing modules into ten interface contracts. The pinned commits this page relies on hold no code for the three products, and the extensions are not implemented either. Each table therefore carries a status column that separates what is confirmed at the pinned commits from what is a design contract. A design-contract row is a promise that an implementation must keep, not a description of a working feature, and no sentence of this section may be quoted as a measurement or a model result."
+       }
+      },
+      {
+       "type": "p",
+       "ko": "앞 절까지의 네 계약 산출물은 모듈 사이를 오가는 물건이었다. 생태계가 넓어지면 물건만으로는 부족하고, 그 물건이 어느 경계를 넘어 어떤 전송 방식으로 오가는지까지 정해야 한다. 실제 GPU 노드에서 부하를 수집하는 도구, 수집한 부하를 가상 시계 위에서 다시 보내는 드라이버, 여러 vLLM 인스턴스를 거느리는 클러스터 스케줄러가 새로 들어오면, 무수정 vLLM은 더 이상 한 사람의 시험 도구가 아니라 여러 호출자가 같은 방식으로 부르는 실행 허브가 된다. 이 절은 그 허브를 중심으로 경계 열 곳을 C1부터 C10까지 번호로 묶고, 각 경계가 쓰는 전송 방식과 페이로드, 그리고 지금 어디까지 구현되어 있는지를 적는다.",
+       "en": "The four contract artifacts of the previous sections were things passed between modules. Once the ecosystem grows, things alone are not enough, and one must also fix which boundary each thing crosses and by which transport. When a tool that captures load on a real GPU node, a driver that sends the captured load again on a virtual clock, and a cluster scheduler that commands several vLLM instances join, the unmodified vLLM stops being one person's test tool and becomes an execution hub that several callers call in the same way. This section numbers the ten boundaries around that hub from C1 to C10 and records for each the transport it uses, its payload, and how much of it is implemented today."
+      }
+     ],
+     "subsections": [
+      {
+       "id": "ecosystem-overview",
+       "title": {
+        "ko": "생태계 조감도와 네 가지 실행 진입 경로",
+        "en": "The ecosystem overview and the four execution entry paths"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/07-ecosystem-overview-and-entry-paths.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "HAT Plane·CLI와 hat-trace-sim이 hat-scheduler-sim 또는 무수정 vLLM을 부르고, vLLM이 OOT 플러그인으로 hattorch·HAT RP·hat-sequence를 부르며, 그 아래에 hatir와 HAT Replay, hat-schema가 놓인 생태계 조감도",
+          "en": "An ecosystem overview in which HAT Plane or the CLI and hat-trace-sim call hat-scheduler-sim or the unmodified vLLM, vLLM calls hattorch, HAT RP and hat-sequence through OOT plugins, and hatir, HAT Replay and hat-schema sit below"
+         },
+         "caption": {
+          "ko": "생태계 조감도: 네 실행 진입 경로가 모두 무수정 vLLM에서 끝나고, 비용은 OOT 코어와 hatir를 거쳐 돌아온다. 점선 상자는 설계 계약이다.",
+          "en": "The ecosystem overview: all four execution entry paths end in the unmodified vLLM, and cost comes back through the OOT core and hatir. Dashed boxes are design contracts."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "도면은 위에서 아래로 읽는다. 맨 위 줄은 실행을 시작하는 쪽이다. 왼쪽의 HAT Plane·CLI는 사람이 실행을 지정하고 결과를 적재하는 제어 평면이고, 오른쪽의 hat-trace는 실제 GPU 컨테이너 노드에서 도는 vLLM에 부하를 보내며 전 토큰 MoE 라우팅을 기록한다. 둘째 줄의 hat-trace-sim은 hat-trace가 낸 C5 번들을 읽어 가상 시계 위에서 멀티턴 대화와 서브에이전트 생성·합류를 다시 만들고, 가운데의 hat-scheduler-sim은 그 부하를 여러 vLLM 인스턴스로 나누는 클러스터 스케줄러다. 셋째 줄의 무수정 vLLM은 모든 경로가 모이는 곳이고, 그 아래로 OOT 코어 세 모듈과 hatir, HAT Replay, 그리고 모든 모듈이 읽는 hat-schema의 `.hw` 트윈이 놓인다.",
+         "en": "The diagram reads from top to bottom. The top row is where a run starts. HAT Plane and the CLI on the left are the control plane through which a person launches runs and ingests results, and hat-trace on the right sends load to a vLLM running on a real GPU container node and records full-token MoE routing. In the second row, hat-trace-sim reads the C5 bundle that hat-trace emits and rebuilds multi-turn sessions and subagent spawning and joining on a virtual clock, and hat-scheduler-sim in the middle is the cluster scheduler that spreads that load over several vLLM instances. The unmodified vLLM in the third row is where every path meets, and below it sit the three OOT core modules, hatir, HAT Replay, and the `.hw` twin of hat-schema that every module reads."
+        },
+        {
+         "type": "list",
+         "ordered": true,
+         "items": [
+          {
+           "ko": "**Plane·CLI → 무수정 vLLM 직접 시험.** 스케줄러 없이 단일 노드나 여러 노드의 OOT vLLM 하나를 OpenAI 호환 HTTP/SSE로 직접 시험한다. 엔진 하나의 동작과 OOT 결합을 확인하는 가장 짧은 경로다.",
+           "en": "**Plane or CLI → unmodified vLLM, direct test.** Tests one OOT vLLM, on one node or on several, directly over OpenAI-compatible HTTP/SSE with no scheduler. It is the shortest path to check the behavior of one engine and its OOT coupling."
+          },
+          {
+           "ko": "**Plane·CLI → hat-scheduler-sim → vLLM.** 합성 부하나 정형 부하를 스케줄러에 넣어 여러 인스턴스의 라우팅과 배치를 시험한다. 스케줄러는 vLLM을 부르고, 비용은 vLLM과 OOT 코어를 거쳐 돌아온다.",
+           "en": "**Plane or CLI → hat-scheduler-sim → vLLM.** Puts synthetic or fixed-shape load into the scheduler to test routing and batching over several instances. The scheduler calls vLLM, and cost comes back through vLLM and the OOT core."
+          },
+          {
+           "ko": "**hat-trace-sim → vLLM 직접 재생.** C5 트레이스를 OpenAI 호환 HTTP/SSE로 실제 GPU 노드의 vLLM이나 OOT vLLM에 그대로 다시 보낸다. 한 인스턴스가 실제 부하의 모양을 어떻게 받는지 보는 경로다.",
+           "en": "**hat-trace-sim → vLLM, direct replay.** Sends a C5 trace again, as it is, over OpenAI-compatible HTTP/SSE to a vLLM on a real GPU node or to an OOT vLLM. It is the path for seeing how one instance takes the real shape of a load."
+          },
+          {
+           "ko": "**hat-trace-sim → hat-scheduler-sim → vLLM.** 멀티턴과 서브에이전트가 섞인 전체 부하를 클러스터 스케줄러와 이종 P/D 풀까지 끝에서 끝으로 시뮬레이션한다. 네 경로 가운데 가장 넓은 범위를 덮는다.",
+           "en": "**hat-trace-sim → hat-scheduler-sim → vLLM.** Simulates, end to end, a whole load that mixes multi-turn sessions and subagents through the cluster scheduler and heterogeneous P/D pools. Of the four paths it covers the widest scope."
+          }
+         ]
+        },
+        {
+         "type": "p",
+         "ko": "네 경로에는 공통점이 둘 있다. 첫째, 어느 경로도 vLLM을 건너뛰지 않는다. 스케줄러나 드라이버가 비용 엔진을 직접 부르면 실제 엔진의 결정, 곧 배치 구성과 KV 블록 할당과 프리픽스 재사용이 빠지므로, 그렇게 얻은 수치는 HAT이 지키려는 무수정 원칙 밖에 놓인다. 둘째, 모든 경로의 입구는 OpenAI 호환 HTTP/SSE 엔드포인트다. 실제 서비스가 받는 요청과 같은 모양으로 들어와야 실제 서비스와 비교할 수 있기 때문이다. 도면의 파란 실선이 이 HTTP/SSE 요청이고, 초록 점선이 응답과 완료 콜백, 결과 적재다.",
+         "en": "The four paths share two things. First, no path skips vLLM. If a scheduler or a driver called the cost engine directly, the decisions of the real engine, namely batch composition, KV block allocation and prefix reuse, would drop out, and any number obtained that way would lie outside the zero-modification principle HAT keeps. Second, the entrance of every path is the OpenAI-compatible HTTP/SSE endpoint, because a request must arrive in the same shape a real service receives before it can be compared with a real service. The solid blue lines of the diagram are these HTTP/SSE requests, and the dashed green lines are replies, completion callbacks and result ingestion."
+        },
+        {
+         "type": "p",
+         "ko": "도면에서 실선 상자로 그린 부분, 곧 무수정 vLLM과 hattorch, HAT RP, hat-sequence, hatir, hat-schema, HAT Plane은 고정 커밋에 코드가 있는 모듈이다. 점선 상자로 그린 hat-trace, hat-trace-sim, hat-scheduler-sim은 아직 코드가 없는 설계 계약이고, HAT Replay는 이 책이 처음부터 로드맵으로 다뤄 온 L3 재생기다. 그러므로 지금 실제로 도는 것은 네 경로의 끝단, 곧 vLLM이 OOT 플러그인으로 코어 세 모듈을 부르고 hatir가 비용을 계산하는 부분뿐이며, 경로 (1)부터 (4)까지의 앞부분은 구현을 기다린다.",
+         "en": "The parts drawn as solid boxes, namely the unmodified vLLM, hattorch, HAT RP, hat-sequence, hatir, hat-schema and HAT Plane, are modules with code at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim, drawn as dashed boxes, are design contracts with no code yet, and HAT Replay is the L3 replayer that this book has treated as a roadmap item from the start. What actually runs today is therefore only the tail of the four paths, where vLLM calls the three core modules through OOT plugins and hatir computes cost, and the front parts of paths (1) to (4) await implementation."
+        }
+       ]
+      },
+      {
+       "id": "contracts-c1-c4",
+       "title": {
+        "ko": "C1~C4: 네 계약 산출물이 오가는 경계",
+        "en": "C1 to C4: the boundaries the four contract artifacts cross"
+       },
+       "blocks": [
+        {
+         "type": "p",
+         "ko": "이름부터 정리한다. 앞 절의 네 계약 산출물은 경계를 넘어 오가는 **물건**이고, C1부터 C10까지는 그 물건이 넘는 **경계**에 전송 방식과 페이로드까지 붙인 인터페이스 계약의 번호다. C1부터 C4까지는 네 산출물과 하나씩 짝을 이룬다. C1은 `.hw` 트윈이 hat-schema에서 모든 모듈로 가는 경계, C2는 무수정 vLLM과 hattorch 사이에서 논리 캡처 DAG가 만들어져 hatir로 가는 경계, C3은 vLLM 안의 HatWorker와 HAT RP 사이에서 자원 상태와 KV 예산이 오가고 원장이 쌓이는 경계, C4는 hatir가 전개한 ISA 트레이스가 HAT Replay로 가는 경계다.",
+         "en": "Names first. The four contract artifacts of the previous sections are the **things** passed across boundaries, and C1 to C10 are the numbers of interface contracts that attach a transport and a payload to the **boundary** those things cross. C1 to C4 pair one to one with the four artifacts. C1 is the boundary across which the `.hw` twin goes from hat-schema to every module, C2 the boundary between the unmodified vLLM and hattorch where the Logical Capture DAG is made and sent on to hatir, C3 the boundary between the HatWorker inside vLLM and HAT RP where resource state and the KV budget travel and the ledger accumulates, and C4 the boundary across which the ISA trace unfolded by hatir goes to HAT Replay."
+        },
+        {
+         "type": "p",
+         "ko": "각 경계는 이미 있는 부분과 새로 더해질 부분으로 나뉜다. 이미 있는 부분은 이 장의 앞 절들이 고정 커밋의 심볼로 설명한 그대로다. 새로 더해질 부분은 생태계가 넓어지면서 생기는 요구다. 예를 들어 C2에서 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 정준 엔진 경로의 플랫폼은 장치들이 모두 연결되어 있다고 답하고 트윈 경로의 플랫폼은 연결되어 있지 않다고 답하지만, 어느 쪽도 장치 사이 링크와 랙 바깥 광 링크를 구분해 판정하지 않는다. 그래서 Optical 경계에서 연결되지 않음을 돌려주는 판정과 장치별 이종 프로파일은 아래 표에서 설계 계약 행으로 따로 적는다.",
+         "en": "Each boundary splits into a part that already exists and a part to be added. The existing part is exactly what the earlier sections of this chapter described through the symbols of the pinned commits. The part to be added is a requirement that arises as the ecosystem grows. In C2, for example, the connectivity answer at the pinned commits is not computed from the `.hw` link tiers. The platform on the canonical engine path answers that all devices are connected and the platform on the twin path answers that they are not, but neither decides by telling device-to-device links apart from optical links that leave the rack. The decision that returns not connected across an optical boundary, and per-device heterogeneous profiles, are therefore written as separate design-contract rows in the table below."
+        },
+        {
+         "type": "table",
+         "caption": {
+          "ko": "C1~C4: 기존 네 계약 산출물의 경계와 확장",
+          "en": "C1 to C4: the boundaries of the four existing contract artifacts and their extensions"
+         },
+         "headers": {
+          "ko": [
+           "계약",
+           "경계",
+           "전송·결합 방식",
+           "실어 나르는 것",
+           "상태",
+           "고정 커밋 근거"
+          ],
+          "en": [
+           "Contract",
+           "Boundary",
+           "Transport and binding",
+           "What it carries",
+           "Status",
+           "Pinned evidence"
+          ]
+         },
+         "rows": [
+          {
+           "ko": [
+            "C1",
+            "hat-schema → 모든 모듈",
+            "`.hw` YAML 트윈 + 검증 위원회·규칙·PPA 검증",
+            "계약 1 `.hw` 트윈: 레벨 그래프, 실행 대상, 메모리 계층, 패브릭 계층, P/D 클러스터 명세",
+            "고정 커밋에서 확인됨",
+            "{{ref:schema.level-graph}}, {{ref:schema.verify-committee}}, {{ref:schema.nextgen-power}}"
+           ],
+           "en": [
+            "C1",
+            "hat-schema → every module",
+            "`.hw` YAML twin + verification committee, rules and PPA check",
+            "Contract 1, the `.hw` twin: level graph, execution targets, memory tiers, fabric tiers, P/D cluster spec",
+            "Confirmed at the pinned commits",
+            "{{ref:schema.level-graph}}, {{ref:schema.verify-committee}}, {{ref:schema.nextgen-power}}"
+           ]
+          },
+          {
+           "ko": [
+            "C1 확장",
+            "hat-schema → hattorch · hat-scheduler-sim",
+            "같은 `.hw` 트윈의 새 필드",
+            "Optical 멀티랙 `scale_out` 링크 계층, 3축 이종(SiP 안 PIM, 가속기 혼재, 이종 P/D 풀), 연결 도메인 투영",
+            "설계 계약",
+            "없음 — 고정 커밋의 트윈에 해당 필드가 없다"
+           ],
+           "en": [
+            "C1 extension",
+            "hat-schema → hattorch · hat-scheduler-sim",
+            "New fields of the same `.hw` twin",
+            "Optical multi-rack `scale_out` link tier, three-axis heterogeneity (PIM inside the SiP, mixed accelerators, heterogeneous P/D pools), link-domain projection",
+            "Design contract",
+            "None — the twin at the pinned commits has no such fields"
+           ]
+          },
+          {
+           "ko": [
+            "C2",
+            "무수정 vLLM ↔ hattorch → hatir",
+            "`[vllm.platform_plugins]` OOT 진입점의 HatPlatform, PrivateUse1 `hat:0`, FakeStore 가상 world, 프로세스 안 DAG 전달",
+            "계약 2 논리 캡처 DAG(0바이트 실행으로 기록)",
+            "고정 커밋에서 확인됨",
+            "{{ref:torch.oot-platform}}, {{ref:torch.capture-dispatch}}, {{ref:torch.canonical-engine}}"
+           ],
+           "en": [
+            "C2",
+            "unmodified vLLM ↔ hattorch → hatir",
+            "HatPlatform behind the `[vllm.platform_plugins]` OOT entry point, PrivateUse1 `hat:0`, the FakeStore virtual world, in-process DAG hand-off",
+            "Contract 2, the Logical Capture DAG (recorded in zero-byte execution)",
+            "Confirmed at the pinned commits",
+            "{{ref:torch.oot-platform}}, {{ref:torch.capture-dispatch}}, {{ref:torch.canonical-engine}}"
+           ]
+          },
+          {
+           "ko": [
+            "C2 확장",
+            "hattorch → 무수정 vLLM",
+            "같은 OOT 플랫폼의 응답",
+            "`.hw` 링크 계층에서 계산한 연결성(Optical 경계는 연결되지 않음), 장치별 이종 프로파일, 같은 TP 그룹 안 이종 혼재 거부",
+            "설계 계약",
+            "없음 — 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산하지 않는다"
+           ],
+           "en": [
+            "C2 extension",
+            "hattorch → unmodified vLLM",
+            "Answers of the same OOT platform",
+            "Connectivity computed from the `.hw` link tiers (not connected across an optical boundary), per-device heterogeneous profiles, refusal of heterogeneous mixes inside one TP group",
+            "Design contract",
+            "None — at the pinned commits the connectivity answer is not computed from the `.hw` link tiers"
+           ]
+          },
+          {
+           "ko": [
+            "C3",
+            "vLLM의 HatWorker ↔ HAT RP → hatir",
+            "HatWorker가 가중치 바이트를 넘기고 KV 예산을 받는 호출(이 절에서는 HAT RP RPC라 부른다), 상태 스냅숏과 이벤트 원장",
+            "계약 3 HAT RP 상태·이벤트 원장",
+            "고정 커밋에서 확인됨",
+            "{{ref:torch.worker}}, {{ref:rp.kv-budget}}, {{ref:rp.resource-state}}, {{ref:rp.events}}"
+           ],
+           "en": [
+            "C3",
+            "the HatWorker of vLLM ↔ HAT RP → hatir",
+            "The call in which the HatWorker hands over the weight bytes and receives the KV budget (called the HAT RP RPC in this section), state snapshots and the event ledger",
+            "Contract 3, the HAT RP State and Event Ledger",
+            "Confirmed at the pinned commits",
+            "{{ref:torch.worker}}, {{ref:rp.kv-budget}}, {{ref:rp.resource-state}}, {{ref:rp.events}}"
+           ]
+          },
+          {
+           "ko": [
+            "C3 확장",
+            "HAT RP → hat-scheduler-sim",
+            "클러스터 상태 조회",
+            "인스턴스와 DP 순위별 메모리 압력, 수용 제어, KV 여유, KV 블록 이벤트를 원장에 적는 관찰 훅",
+            "설계 계약",
+            "없음 — 클러스터 상태 형식이 고정 커밋에 없다"
+           ],
+           "en": [
+            "C3 extension",
+            "HAT RP → hat-scheduler-sim",
+            "Cluster-state lookup",
+            "Memory pressure per instance and DP rank, admission control, KV headroom, an observation hook that writes KV block events into the ledger",
+            "Design contract",
+            "None — the cluster-state format does not exist at the pinned commits"
+           ]
+          },
+          {
+           "ko": [
+            "C4 생산",
+            "hatir → 전개된 ISA 트레이스",
+            "`unfold` 전개",
+            "계약 4 전개된 ISA 트레이스",
+            "고정 커밋에서 확인됨",
+            "{{ref:ir.unfold}}"
+           ],
+           "en": [
+            "C4 production",
+            "hatir → Unfolded ISA Trace",
+            "`unfold` expansion",
+            "Contract 4, the Unfolded ISA Trace",
+            "Confirmed at the pinned commits",
+            "{{ref:ir.unfold}}"
+           ]
+          },
+          {
+           "ko": [
+            "C4 재생",
+            "전개된 ISA 트레이스 → HAT Replay",
+            "HAT RP와 공유하는 시계 위의 마이크로 이벤트 재생",
+            "커널·메모리·패브릭 이벤트의 큐잉과 경합",
+            "설계 계약",
+            "{{ref:torch.cost-levels}} — 재생 백엔드가 없으면 실행을 거부한다"
+           ],
+           "en": [
+            "C4 replay",
+            "Unfolded ISA Trace → HAT Replay",
+            "Micro-event replay on a clock shared with HAT RP",
+            "Queueing and contention of kernel, memory and fabric events",
+            "Design contract",
+            "{{ref:torch.cost-levels}} — refuses to run when the replay backend is missing"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "p",
+         "ko": "표를 읽는 규칙은 단순하다. 상태가 '고정 커밋에서 확인됨'인 행은 오른쪽 열의 심볼이 이 가이드가 고정한 커밋에 실제로 있고, 앞 절의 설명이 그 심볼의 동작이다. '설계 계약'인 행은 앞으로 구현이 지켜야 할 약속이며 근거 칸이 비어 있거나, 계약을 어겼을 때 실행을 거부하는 기존 장치만 가리킨다. 확장 행이 구현되어도 기존 행의 계약은 바뀌지 않는다. 확장은 같은 산출물에 필드를 더하거나 같은 경계에 호출자를 더할 뿐, 이미 있는 필드의 뜻을 바꾸지 않는다.",
+         "en": "The rule for reading the table is simple. In a row whose status is 'confirmed at the pinned commits', the symbols in the right-hand column really exist at the commits this guide pins, and the explanation of the earlier sections is the behavior of those symbols. A row marked 'design contract' is a promise an implementation must keep, and its evidence cell is either empty or points only at an existing mechanism that refuses to run when the contract is broken. Implementing an extension row does not change the contract of the existing row. An extension adds fields to the same artifact or callers to the same boundary, and it never changes the meaning of a field that already exists."
+        }
+       ]
+      },
+      {
+       "id": "contracts-c5-c10",
+       "title": {
+        "ko": "C5~C10: 새 세 제품과 가상 시계의 계약",
+        "en": "C5 to C10: the contracts of the three new products and the virtual clock"
+       },
+       "blocks": [
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "C9의 적재 검증을 빼면 모두 설계 계약이다",
+          "en": "Apart from the C9 ingestion checks, all of this is a design contract"
+         },
+         "body": {
+          "ko": "이 표의 계약은 새 세 제품과 가상 시계에 관한 것이며 고정 커밋에는 해당 코드가 없다. HAT Plane의 결과 적재 검증만 이미 있는 부분으로 따로 표시했다.",
+          "en": "The contracts of this table concern the three new products and the virtual clock, and the pinned commits hold no code for them. Only the result ingestion checks of HAT Plane are marked separately as an existing part."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "C5부터 C10까지는 새 세 제품이 들어오면서 생기는 경계다. 이 경계들은 고정 커밋에 코드가 하나도 없으므로 상태 열이 모두 설계 계약이다. 다만 C9의 결과 적재는 HAT Plane에 이미 있는 적재 검증 위에 얹히므로 기존 부분을 따로 한 행으로 적는다. 아래 표는 각 계약의 경계, 전송 방식, 핵심 페이로드를 적는다.",
+         "en": "C5 to C10 are the boundaries that arise as the three new products join. These boundaries have no code at all at the pinned commits, so every status cell reads design contract. Result ingestion in C9, however, rests on the ingestion checks HAT Plane already has, so its existing part is listed on a row of its own. The table below records the boundary, the transport and the key payload of each contract."
+        },
+        {
+         "type": "table",
+         "caption": {
+          "ko": "C5~C10: 새 계약의 경계, 전송 방식, 페이로드, 상태",
+          "en": "C5 to C10: boundary, transport, payload and status of the new contracts"
+         },
+         "headers": {
+          "ko": [
+           "계약",
+           "경계",
+           "전송 방식",
+           "핵심 페이로드",
+           "상태"
+          ],
+          "en": [
+           "Contract",
+           "Boundary",
+           "Transport",
+           "Key payload",
+           "Status"
+          ]
+         },
+         "rows": [
+          {
+           "ko": [
+            "C5",
+            "hat-trace → hat-trace-sim · HAT Plane",
+            "내용 주소 번들: `manifest.json`, `sessions.jsonl`, MoE 라우팅 파일",
+            "개인정보를 걷어 낸 세션, 블록 해시, 서브에이전트 SPAWN/JOIN 그래프, 전 토큰 MoE 라우팅, 계보(측정·가져옴·합성), 정리 증거",
+            "설계 계약"
+           ],
+           "en": [
+            "C5",
+            "hat-trace → hat-trace-sim · HAT Plane",
+            "Content-addressed bundle: `manifest.json`, `sessions.jsonl`, MoE routing files",
+            "Sessions with private data removed, block hashes, the subagent SPAWN/JOIN graph, full-token MoE routing, lineage (measured, imported, synthetic), cleanup evidence",
+            "Design contract"
+           ]
+          },
+          {
+           "ko": [
+            "C6",
+            "hat-trace-sim ↔ hat-scheduler-sim 또는 무수정 vLLM",
+            "(가) 프로세스 안 또는 HTTP로 가상시간 `WorkloadEvent`와 `RequestCompletion` 콜백, (나) OpenAI 호환 HTTP/SSE(`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
+            "요청: 가상 시각, 도착·턴 준비·SPAWN·취소, 입력·출력 길이, 블록 해시, MoE 라우팅 참조 / 완료: TTFT, TPOT, 끝까지 걸린 시간, 사용량, SSE 조각",
+            "설계 계약"
+           ],
+           "en": [
+            "C6",
+            "hat-trace-sim ↔ hat-scheduler-sim or the unmodified vLLM",
+            "(a) an in-process or HTTP virtual-time `WorkloadEvent` with a `RequestCompletion` callback, (b) OpenAI-compatible HTTP/SSE (`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
+            "Request: virtual time, arrival, turn ready, SPAWN, cancel, input and output lengths, block hashes, MoE routing reference / completion: TTFT, TPOT, end-to-end time, usage, SSE chunks",
+            "Design contract"
+           ]
+          },
+          {
+           "ko": [
+            "C7",
+            "hat-scheduler-sim ↔ 무수정 vLLM P/D 인스턴스",
+            "OpenAI 호환 HTTP/SSE `/v1/*` + vLLM 자체의 KV 전송 설정(`--kv-transfer-config`)과 `kv_transfer_params`",
+            "P 인스턴스가 원격 디코드를 표시하고 블록 ID와 KV 바이트를 넘기면, hatir가 `.hw` 풀 사이 광 링크의 지연과 에너지를 매기고 D 인스턴스가 원격 프리필로 받는다",
+            "설계 계약"
+           ],
+           "en": [
+            "C7",
+            "hat-scheduler-sim ↔ the unmodified vLLM P/D instances",
+            "OpenAI-compatible HTTP/SSE `/v1/*` + vLLM's own KV transfer setting (`--kv-transfer-config`) and `kv_transfer_params`",
+            "The P instance marks remote decode and hands over block IDs and KV bytes, hatir prices the latency and energy of the optical link between `.hw` pools, and the D instance takes it as remote prefill",
+            "Design contract"
+           ]
+          },
+          {
+           "ko": [
+            "C8",
+            "hat-scheduler-sim → HAT Plane",
+            "클러스터 DES 트레이스 JSON",
+            "여러 인스턴스의 라우팅, 배치, P→D 전송, 전력, SLA 시간선 — C9 적재 경로로 합류한다",
+            "설계 계약"
+           ],
+           "en": [
+            "C8",
+            "hat-scheduler-sim → HAT Plane",
+            "Cluster DES trace JSON",
+            "The timeline of routing, batching, P→D transfer, power and SLA over several instances — it joins the C9 ingestion path",
+            "Design contract"
+           ]
+          },
+          {
+           "ko": [
+            "C9",
+            "실행 결과 → HAT Plane",
+            "결과 적재 검증",
+            "Power-Pareto 결과 항목의 형식과 근거 검증({{ref:plane.power-pareto}})",
+            "고정 커밋에서 확인됨"
+           ],
+           "en": [
+            "C9",
+            "Run results → HAT Plane",
+            "Result ingestion checks",
+            "Format and evidence checks of Power-Pareto result items ({{ref:plane.power-pareto}})",
+            "Confirmed at the pinned commits"
+           ]
+          },
+          {
+           "ko": [
+            "C9 확장",
+            "모든 실행 종류 → HAT Plane",
+            "같은 적재 경로와 결과 매니페스트",
+            "결과 하나를 열면 `.hw` 원문, 모델 설정, vLLM 실행 옵션, 커널·전력 분해, SHA-256 출처가 모두 열린다. 집계 점만 올리는 적재는 거부한다",
+            "설계 계약"
+           ],
+           "en": [
+            "C9 extension",
+            "Every kind of run → HAT Plane",
+            "The same ingestion path and a result manifest",
+            "Opening one result opens the `.hw` source, the model configuration, the vLLM run options, the kernel and power breakdown and the SHA-256 provenance. An ingestion that uploads only aggregate points is refused",
+            "Design contract"
+           ]
+          },
+          {
+           "ko": [
+            "C10",
+            "hatir → hattorch·HatWorker → hat-scheduler-sim·hat-trace-sim",
+            "스텝 시간 텔레메트리(응답 헤더 또는 곁 파일)를 SimClock이 받는다",
+            "가상시간 시뮬레이션의 TTFT, ITL, 완료 시각, 처리량은 hatir 스텝 시간으로만 전진한다. 호스트 벽시계는 실제 GPU 노드 실측에만 쓴다",
+            "설계 계약"
+           ],
+           "en": [
+            "C10",
+            "hatir → hattorch and HatWorker → hat-scheduler-sim and hat-trace-sim",
+            "Step-time telemetry (a reply header or a side file) received by the SimClock",
+            "TTFT, ITL, completion time and throughput of a virtual-time simulation advance only by hatir step time. The host wall clock is used only for measurements on a real GPU node",
+            "Design contract"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "p",
+         "ko": "세 제품의 경계가 모두 기존 경계의 바깥에 붙는다는 점이 중요하다. C5는 파일 번들이라 hat-trace와 hat-trace-sim이 서로의 코드를 몰라도 되고, C6과 C7은 OpenAI 호환 HTTP/SSE라 스케줄러가 vLLM의 내부를 몰라도 된다. C8과 C9는 HAT Plane이 이미 가진 결과 적재 경로로 모이므로 결과를 보는 화면이 둘로 갈라지지 않는다. C10은 시간의 출처를 하나로 묶는다. 가상시간 시뮬레이션에서 TTFT나 처리량을 호스트 CPU의 벽시계로 재면, 시뮬레이션을 돌린 컴퓨터의 속도가 결과에 섞여 하드웨어를 바꾼 효과와 구분할 수 없게 된다. 그래서 가상시간 결과의 시간은 언제나 hatir가 계산한 스텝 시간을 더해 가며 만든다.",
+         "en": "What matters is that every boundary of the three products attaches outside the existing boundaries. C5 is a file bundle, so hat-trace and hat-trace-sim need not know each other's code, and C6 and C7 are OpenAI-compatible HTTP/SSE, so the scheduler need not know the inside of vLLM. C8 and C9 gather into the result ingestion path HAT Plane already has, so the screens on which results are read do not split in two. C10 ties the source of time to one place. If TTFT or throughput in a virtual-time simulation were measured with the wall clock of the host CPU, the speed of the computer that ran the simulation would mix into the result and could no longer be told apart from the effect of changing the hardware. The time of a virtual-time result is therefore always built by adding up the step times hatir computes."
+        }
+       ]
+      },
+      {
+       "id": "transport-rules",
+       "title": {
+        "ko": "전송 규약 — 우회하지 않는다",
+        "en": "Transport rules — no bypasses"
+       },
+       "blocks": [
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "규약은 아직 코드로 강제되지 않는다",
+          "en": "The rules are not yet enforced in code"
+         },
+         "body": {
+          "ko": "아래 규약은 새 제품과 확장이 구현될 때 지켜야 할 약속이다. 고정 커밋에는 이 규약을 검사하는 게이트가 없으므로, 지금 이 목록을 근거로 어떤 실행이 규약을 지켰다고 말할 수는 없다.",
+          "en": "The rules below are promises that the new products and extensions must keep when they are implemented. The pinned commits have no gate that checks these rules, so no run can be said today to have kept them on the strength of this list."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "생태계가 커질수록 가장 흔한 실패는 지름길이다. 시험을 빨리 통과시키려고 엔드포인트를 건너뛰거나, 비용 엔진을 직접 부르거나, 시간을 호스트 시계로 재는 순간 결과는 실제 시스템과의 대응을 잃는다. 그래서 이 계약 묶음은 전송 방식과 함께 다음 여덟 규약을 둔다. 하나라도 어기면 그 실행의 결과는 HAT 결과로 인정하지 않는다.",
+         "en": "As the ecosystem grows, the most common failure is the shortcut. The moment one skips the endpoint, calls the cost engine directly or times a run with the host clock to make a test pass quickly, the result loses its correspondence with the real system. This set of contracts therefore lays down the following eight rules alongside the transports. If even one is broken, the result of that run is not accepted as a HAT result."
+        },
+        {
+         "type": "list",
+         "ordered": true,
+         "items": [
+          {
+           "ko": "**엔드포인트를 거친다.** 서빙 끝에서 끝 시험, 트레이스 수집, 재생, 스케줄러 시험은 vLLM의 OpenAI 호환 HTTP/SSE 엔드포인트(`/v1/completions`, `/v1/chat/completions`, `/health`)를 거친다. 내부 `LLM.generate()`나 hatir 직접 호출로 서빙 시험 통과를 주장하지 않는다.",
+           "en": "**Go through the endpoint.** End-to-end serving tests, trace capture, replay and scheduler tests go through vLLM's OpenAI-compatible HTTP/SSE endpoints (`/v1/completions`, `/v1/chat/completions`, `/health`). Nobody claims a serving test passed through an internal `LLM.generate()` or a direct call to hatir."
+          },
+          {
+           "ko": "**스케줄러는 vLLM을 부른다.** hat-scheduler-sim은 언제나 무수정 vLLM을 부르고, vLLM이 OOT 플러그인을 거쳐 hatir에 닿는다. 스케줄러가 vLLM을 건너뛰고 hatir를 직접 부르는 길은 없다.",
+           "en": "**The scheduler calls vLLM.** hat-scheduler-sim always calls the unmodified vLLM, and vLLM reaches hatir through the OOT plugins. There is no path on which the scheduler skips vLLM and calls hatir directly."
+          },
+          {
+           "ko": "**엔진과 결과 저장소는 하나다.** 정적 설계 공간 탐색과 동적 클러스터 DES는 같은 hatir 엔진과 같은 HAT Plane 결과 저장소·대시보드를 쓴다. 따로 도는 랙 시뮬레이터나 곁가지 시각화 경로를 만들지 않는다.",
+           "en": "**One engine and one result store.** Static design-space exploration and dynamic cluster DES use the same hatir engine and the same HAT Plane result store and dashboard. No separately running rack simulator or side-track visualization path is built."
+          },
+          {
+           "ko": "**연결성은 트윈에서 계산한다.** hattorch는 `.hw`의 장치 사이 링크와 랙 바깥 `scale_out` 광 링크를 구분해 연결 도메인을 계산하고, 광 경계에서는 연결되지 않음을 돌려준다. 같은 TP 그룹 안에 서로 다른 하드웨어가 섞이면 바로 실행을 거부한다.",
+           "en": "**Connectivity is computed from the twin.** hattorch computes link domains by telling the device-to-device links of the `.hw` twin apart from the `scale_out` optical links that leave the rack, and it answers not connected across an optical boundary. If different hardware is mixed inside one TP group, it refuses to run at once."
+          },
+          {
+           "ko": "**가상시간은 SimClock으로만 간다.** 가상시간 시뮬레이션의 TTFT, ITL, 처리량 계산에 호스트의 `time.perf_counter()`를 쓰지 않는다.",
+           "en": "**Virtual time moves only by the SimClock.** The TTFT, ITL and throughput of a virtual-time simulation are never computed with the host's `time.perf_counter()`."
+          },
+          {
+           "ko": "**모델 이름으로 분기하지 않는다.** 어떤 제품의 코드도 모델 이름 문자열로 경로를 가르지 않고, 선언되지 않은 에너지·지연 대체값(0이나 임의 상수)을 쓰지 않는다. 활성 계층의 지연이나 에너지가 없으면 실행을 거부한다.",
+           "en": "**No branching on model names.** No product's code splits its path on a model-name string or uses undeclared energy or latency fallbacks (zero or an arbitrary constant). If the latency or energy of an active layer is missing, the run is refused."
+          },
+          {
+           "ko": "**증거 없는 점은 올리지 않는다.** HAT Plane에 적재되는 결과는 하나하나가 `.hw` 스키마, 모델 설정, vLLM 옵션, 분해 지표, SHA-256 출처로 열려야 한다.",
+           "en": "**No point without evidence.** Every single result ingested into HAT Plane must open onto its `.hw` schema, model configuration, vLLM options, breakdown metrics and SHA-256 provenance."
+          },
+          {
+           "ko": "**수집은 보안과 계보를 지킨다.** hat-trace의 원본 자격 증명은 게이트웨이만 쓰고, 에이전트는 실행용 자격을 stdin으로 한 번 받는다. 정리는 이름공간, 키, 소유권, 권한, 경계, 심볼릭 링크를 검사한 뒤에만 하고, 실패·부분·복구 결과는 완료본과 섞지 않고 따로 보존한다. 권한이나 백엔드가 없으면 사용자에게 요청하며 흉내 낸 통과를 만들지 않는다. 합성 부하는 명시 요청 때만 만들고 별도 계보와 새 ID를 붙인다.",
+           "en": "**Capture keeps security and lineage.** Only the gateway uses hat-trace's original credential, and an agent gets a run credential once over stdin. Cleanup happens only after namespace, key, ownership, permission, boundary and symbolic-link checks, and failed, partial and recovered results are kept apart from finished ones. When a permission or a backend is missing, the user is asked and no imitation pass is produced. Synthetic load is made only on explicit request and carries its own lineage and new IDs."
+          }
+         ]
+        },
+        {
+         "type": "p",
+         "ko": "여덟 규약은 앞 절들이 지켜 온 원칙을 새 경계로 옮긴 것이다. 무수정 vLLM이라는 원칙은 첫째와 둘째 규약이 되고, 하나의 하드웨어 원천이라는 원칙은 셋째와 넷째 규약이 되며, 수치를 원장에 묶는 원칙은 다섯째부터 일곱째 규약이 된다. 여덟째 규약만이 새 영역의 것인데, 실제 서비스 트래픽을 다루는 수집 도구는 성능보다 먼저 남의 자격 증명과 데이터를 지켜야 하기 때문이다.",
+         "en": "The eight rules carry the principles the earlier sections have kept over to the new boundaries. The zero-modification principle becomes the first and second rules, the single-hardware-source principle becomes the third and fourth, and the principle of binding numbers to the ledger becomes the fifth to the seventh. Only the eighth rule belongs to new ground, because a capture tool that handles real service traffic must protect other people's credentials and data before it thinks of performance."
+        }
+       ]
+      },
+      {
+       "id": "design-status-cap",
+       "title": {
+        "ko": "정직한 상한 — 지금 성립하는 것과 아직 아닌 것",
+        "en": "The honest ceiling — what holds now and what does not yet"
+       },
+       "blocks": [
+        {
+         "type": "p",
+         "ko": "이 절을 읽고 나서 말할 수 있는 것과 말할 수 없는 것을 분명히 해 둔다. 말할 수 있는 것은 고정 커밋에서 확인되는 끝단의 동작이다. 무수정 vLLM은 `[vllm.platform_plugins]` 진입점으로 hattorch의 HatPlatform을 받아 PrivateUse1 `hat:0` 위에서 0바이트로 돌고({{ref:torch.oot-platform}}), HatWorker는 HAT RP가 트윈 용량에서 계산한 KV 예산으로 블록 수를 정하며({{ref:torch.worker}}, {{ref:rp.kv-budget}}), hat-sequence는 vLLM의 오프로드 관리자 자리에 들어가고({{ref:seq.offload-manager}}), hatir는 캡처 DAG를 비용으로 바꾼다. 이 부분은 앞 장들이 고정 커밋의 심볼과 원장 수치로 설명한 그대로다.",
+         "en": "Let us be clear about what can and cannot be said after reading this section. What can be said is the behavior of the tail confirmed at the pinned commits. The unmodified vLLM takes hattorch's HatPlatform through the `[vllm.platform_plugins]` entry point and runs at zero bytes on PrivateUse1 `hat:0` ({{ref:torch.oot-platform}}), the HatWorker sizes its blocks from the KV budget that HAT RP computes from the twin capacities ({{ref:torch.worker}}, {{ref:rp.kv-budget}}), hat-sequence takes the place of vLLM's offloading manager ({{ref:seq.offload-manager}}), and hatir turns the capture DAG into cost. This part is exactly what the earlier chapters explained through the symbols and ledger figures of the pinned commits."
+        },
+        {
+         "type": "p",
+         "ko": "말할 수 없는 것은 세 가지다. 첫째, 새 세 제품은 코드가 없으므로 어떤 처리량, 지연, 정확도도 이 제품들의 이름으로 말할 수 없다. 둘째, 기존 모듈의 확장, 곧 Optical 연결성 판정, 장치별 이종 프로파일, 인스턴스별 스텝 평가, 클러스터 자원 상태, 스케줄러가 쓰는 전역 프리픽스 조회, SimClock 훅도 아직 구현되지 않았다. 셋째, 그래서 이 절의 계약에는 번들에 묶인 수치가 하나도 없다. hat-sequence의 `PrefixHashTrie`처럼 자료 구조가 고정 커밋에 있어도({{ref:seq.policy-engine}}), 그것을 클러스터 스케줄러가 전역 친화성 조회로 쓰는 경로는 설계 계약이다.",
+         "en": "What cannot be said comes in three parts. First, the three new products have no code, so no throughput, latency or accuracy can be stated in their name. Second, the extensions of the existing modules, namely the optical connectivity decision, per-device heterogeneous profiles, per-instance step evaluation, cluster resource state, the global prefix lookup the scheduler uses, and the SimClock hooks, are not implemented yet either. Third, the contracts of this section therefore carry not a single number bound to the bundle. Even where a data structure exists at the pinned commits, like the `PrefixHashTrie` of hat-sequence ({{ref:seq.policy-engine}}), the path on which the cluster scheduler uses it as a global affinity lookup is a design contract."
+        },
+        {
+         "type": "p",
+         "ko": "이 상한은 표의 상태 열로 기계적으로 따라간다. 어떤 확장이 구현되어 고정 커밋이 앞으로 옮겨지면, 그 행의 상태가 '고정 커밋에서 확인됨'으로 바뀌고 근거 칸에 실존을 검증한 심볼이 들어온다. 그전까지 이 가이드의 다른 장은 설계 계약 행을 근거로 수치를 말하지 않으며, 생태계 도면의 점선 상자는 점선으로 남는다. 도면 07부터 13까지의 해설은 {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|R9 아틀라스의 생태계 도면 절}}에 있다.",
+         "en": "This ceiling is tracked mechanically through the status column of the tables. When an extension is implemented and the pinned commits move forward, the status of its row changes to 'confirmed at the pinned commits' and a symbol whose existence has been checked enters its evidence cell. Until then no other chapter of this guide states numbers on the strength of a design-contract row, and the dashed boxes of the ecosystem diagrams stay dashed. The commentary on diagrams 07 to 13 is in {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|the ecosystem-diagram section of the R9 atlas}}."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "round-trip",
      "title": {
       "ko": "부팅에서 스텝을 거쳐 비용으로 돌아오는 왕복",

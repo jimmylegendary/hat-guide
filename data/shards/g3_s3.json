@@ -4293,8 +4293,8 @@
     "en": "R9 · Architecture & flow atlas"
    },
    "lead": {
-    "ko": "HAT의 구조와 실행 흐름을 세 겹으로 보여 주는 도면 아틀라스다. 여섯 뷰를 가진 LikeC4 인터랙티브 뷰어, 가정을 직접 꺼 보고 바꿔 보는 상태기계 위젯 두 가지, 한 장씩 정밀하게 그린 인라인 SVG 도면 여섯 장이 같은 모듈 이름과 같은 계약 산출물을 쓰며, 각 자산은 Track A와 Track B의 짝 챕터로 이어진다.",
-    "en": "An atlas of drawings that shows the structure and execution flow of HAT in three layers. A LikeC4 interactive viewer with six views, two state-machine widgets in which you switch off and change assumptions yourself, and six precision inline SVG diagrams drawn one by one share the same module names and the same contract artifacts, and each asset leads on to its paired chapters in Track A and Track B."
+    "ko": "HAT의 구조와 실행 흐름을 세 겹으로 보여 주는 도면 아틀라스다. 여섯 뷰를 가진 LikeC4 인터랙티브 뷰어, 가정을 직접 꺼 보고 바꿔 보는 상태기계 위젯 두 가지, 한 장씩 정밀하게 그린 인라인 SVG 도면 열세 장이 같은 모듈 이름과 같은 계약 산출물을 쓰며, 각 자산은 Track A와 Track B의 짝 챕터로 이어진다.",
+    "en": "An atlas of drawings that shows the structure and execution flow of HAT in three layers. A LikeC4 interactive viewer with six views, two state-machine widgets in which you switch off and change assumptions yourself, and thirteen precision inline SVG diagrams drawn one by one share the same module names and the same contract artifacts, and each asset leads on to its paired chapters in Track A and Track B."
    },
    "sections": [
     {
@@ -4317,8 +4317,8 @@
       {
        "type": "table",
        "caption": {
-        "ko": "아틀라스 자산 아홉 가지와 짝이 되는 챕터",
-        "en": "The nine atlas assets and the chapters they pair with"
+        "ko": "아틀라스 자산 열여섯 가지와 짝이 되는 챕터",
+        "en": "The sixteen atlas assets and the chapters they pair with"
        },
        "headers": {
         "ko": [
@@ -4460,6 +4460,104 @@
           "The L1→L2→L3 funnel and the six-system Power-Pareto exploration",
           "{{page:book/19-memory-centric-codesign-dse|Ch. 19}}, {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|Ch. 20}}, {{page:reference/r8-power-pareto-and-dse-explorer|R8}}"
          ]
+        },
+        {
+         "ko": [
+          "도면 07 생태계 조감도",
+          "인라인 SVG",
+          "새 세 제품이 어디에 붙고 네 실행 진입 경로가 어디서 끝나는가",
+          "{{page:book/03-architecture-and-four-contracts|3장}}"
+         ],
+         "en": [
+          "Diagram 07, ecosystem overview",
+          "Inline SVG",
+          "Where the three new products attach and where the four execution entry paths end",
+          "{{page:book/03-architecture-and-four-contracts|Ch. 3}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 08 hat-trace 수집 경계",
+          "인라인 SVG",
+          "수집 도구가 자격 증명과 계보를 어떻게 지키는가",
+          "{{page:book/03-architecture-and-four-contracts|3장}}"
+         ],
+         "en": [
+          "Diagram 08, hat-trace capture boundary",
+          "Inline SVG",
+          "How the capture tool protects credentials and lineage",
+          "{{page:book/03-architecture-and-four-contracts|Ch. 3}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 09 hat-trace-sim 드라이버",
+          "인라인 SVG",
+          "수집한 부하를 가상 시계 위에서 어디로 다시 보내는가",
+          "{{page:book/03-architecture-and-four-contracts|3장}}"
+         ],
+         "en": [
+          "Diagram 09, hat-trace-sim driver",
+          "Inline SVG",
+          "Where captured load is sent again on the virtual clock",
+          "{{page:book/03-architecture-and-four-contracts|Ch. 3}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 10 스케줄러 호출 체인",
+          "인라인 SVG",
+          "스케줄러가 왜 hatir를 직접 부르지 않는가",
+          "{{page:book/03-architecture-and-four-contracts|3장}}, {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}"
+         ],
+         "en": [
+          "Diagram 10, scheduler call chain",
+          "Inline SVG",
+          "Why the scheduler never calls hatir directly",
+          "{{page:book/03-architecture-and-four-contracts|Ch. 3}}, {{page:book/04-zero-mod-vllm-and-privateuse1|Ch. 4}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 11 hat-schema 단일 원천",
+          "인라인 SVG",
+          "C1 트윈의 확인된 필드와 설계 계약 확장의 경계",
+          "{{page:book/03-architecture-and-four-contracts|3장}}, {{page:reference/r1-hat-schema|R1}}"
+         ],
+         "en": [
+          "Diagram 11, hat-schema single source",
+          "Inline SVG",
+          "The line between the confirmed fields of the C1 twin and the design-contract extension",
+          "{{page:book/03-architecture-and-four-contracts|Ch. 3}}, {{page:reference/r1-hat-schema|R1}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 12 hattorch OOT",
+          "인라인 SVG",
+          "OOT 플랫폼의 확인된 동작과 Optical 도메인 확장 지점",
+          "{{page:book/04-zero-mod-vllm-and-privateuse1|4장}}, {{page:reference/r2-hattorch-and-privateuse1|R2}}"
+         ],
+         "en": [
+          "Diagram 12, hattorch OOT",
+          "Inline SVG",
+          "The confirmed behavior of the OOT platform and the optical-domain extension point",
+          "{{page:book/04-zero-mod-vllm-and-privateuse1|Ch. 4}}, {{page:reference/r2-hattorch-and-privateuse1|R2}}"
+         ]
+        },
+        {
+         "ko": [
+          "도면 13 무수정 vLLM 허브",
+          "인라인 SVG",
+          "호출자 넷과 OOT 코어 세 모듈이 vLLM을 어떻게 공유하는가",
+          "{{page:book/04-zero-mod-vllm-and-privateuse1|4장}}, {{page:reference/r3-hat-rp|R3}}, {{page:reference/r5-hat-sequence|R5}}"
+         ],
+         "en": [
+          "Diagram 13, unmodified vLLM hub",
+          "Inline SVG",
+          "How four callers and the three OOT core modules share vLLM",
+          "{{page:book/04-zero-mod-vllm-and-privateuse1|Ch. 4}}, {{page:reference/r3-hat-rp|R3}}, {{page:reference/r5-hat-sequence|R5}}"
+         ]
         }
        ]
       }
@@ -4474,8 +4572,8 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "인라인 도면은 빌드할 때 SVG를 본문에 직접 넣는다. 한 페이지에 도면이 여러 장 들어가므로 모든 `id`에 도면마다 다른 접두사를 붙이고, 도면 안에는 스크립트와 바깥 링크를 둘 수 없다. 색은 클래스와 CSS 변수로 정해져 있어서 포털의 라이트·다크 전환을 그대로 따른다. 이 페이지에는 여섯 도면이 모두 인라인으로 들어 있고, 각 도면 아래에는 원본 SVG를 따로 여는 링크가 붙는다.",
-         "en": "An inline diagram has its SVG written straight into the body at build time. Since several diagrams sit on one page, every `id` gets a prefix that differs per diagram, and a diagram cannot contain scripts or outside links. Colors are set through classes and CSS variables, so they follow the portal's light and dark switch unchanged. All six diagrams are inline on this page, and a link that opens the original SVG separately sits below each one."
+         "ko": "인라인 도면은 빌드할 때 SVG를 본문에 직접 넣는다. 한 페이지에 도면이 여러 장 들어가므로 모든 `id`에 도면마다 다른 접두사를 붙이고, 도면 안에는 스크립트와 바깥 링크를 둘 수 없다. 색은 클래스와 CSS 변수로 정해져 있어서 포털의 라이트·다크 전환을 그대로 따른다. 이 페이지에는 열세 도면이 모두 인라인으로 들어 있고, 각 도면 아래에는 원본 SVG를 따로 여는 링크가 붙는다.",
+         "en": "An inline diagram has its SVG written straight into the body at build time. Since several diagrams sit on one page, every `id` gets a prefix that differs per diagram, and a diagram cannot contain scripts or outside links. Colors are set through classes and CSS variables, so they follow the portal's light and dark switch unchanged. All thirteen diagrams are inline on this page, and a link that opens the original SVG separately sits below each one."
         },
         {
          "type": "p",
@@ -4514,6 +4612,10 @@
           {
            "ko": "도면 06으로 넘어가 설계 공간 탐색의 흐름을 보고, 실제 값은 R8 탐색기에서 확인한다.",
            "en": "Move on to diagram 06 to see the flow of the design-space exploration, and check the actual values in the R8 explorer."
+          },
+          {
+           "ko": "도면 07로 생태계와 네 진입 경로를 잡고, 08부터 13까지의 허브 도면으로 제품마다 누가 부르고 누구를 부르는지 따라간 뒤, 3장의 계약 표에서 각 경계의 상태를 확인한다.",
+           "en": "Take in the ecosystem and the four entry paths with diagram 07, follow through the hub diagrams 08 to 13 who calls each product and whom it calls, and then check the status of each boundary in the contract tables of Chapter 3."
           }
          ]
         }
@@ -4939,14 +5041,14 @@
     {
      "id": "inline-diagrams",
      "title": {
-      "ko": "정밀 인라인 도면 여섯 장",
-      "en": "The six precision inline diagrams"
+      "ko": "정밀 인라인 도면 01~06: 코어 구조와 실행 흐름",
+      "en": "Precision inline diagrams 01 to 06: core structure and execution flows"
      },
      "blocks": [
       {
        "type": "p",
-       "ko": "여섯 도면은 같은 양식을 공유한다. 요소의 종류는 모양과 색으로 구분되고 도면마다 아래쪽에 범례가 붙어 있으며, 한국어와 영어 라벨이 같은 자리에 겹쳐 들어 있어서 페이지의 언어에 맞는 쪽만 보인다. 모든 도면에는 제목과 설명이 접근성 속성으로 달려 있어 화면 낭독기도 개요를 읽을 수 있다. 아래에서 도면마다 무엇이 그려져 있는지, 핵심 읽기 포인트와 상한이 무엇인지, 어느 챕터가 짝인지를 적는다.",
-       "en": "The six diagrams share one style. The kinds of elements are told apart by shape and color and a legend sits at the bottom of every diagram, and Korean and English labels are laid over the same positions so that only the one matching the language of the page is visible. Every diagram carries a title and a description as accessibility attributes, so a screen reader can read the outline as well. Below, for each diagram, we record what is drawn, the key reading points and ceilings, and which chapter pairs with it."
+       "ko": "열세 도면은 모두 같은 양식을 공유한다. 이 절은 코어 구조와 실행 흐름을 그린 도면 01부터 06까지를 다루고, 도면 07부터 13까지는 다음 절에서 다룬다. 요소의 종류는 모양과 색으로 구분되고 도면마다 아래쪽에 범례가 붙어 있으며, 한국어와 영어 라벨이 같은 자리에 겹쳐 들어 있어서 페이지의 언어에 맞는 쪽만 보인다. 모든 도면에는 제목과 설명이 접근성 속성으로 달려 있어 화면 낭독기도 개요를 읽을 수 있다. 아래에서 도면마다 무엇이 그려져 있는지, 핵심 읽기 포인트와 상한이 무엇인지, 어느 챕터가 짝인지를 적는다.",
+       "en": "All thirteen diagrams share one style. This section covers diagrams 01 to 06, which draw the core structure and the execution flows, and the next section covers diagrams 07 to 13. The kinds of elements are told apart by shape and color and a legend sits at the bottom of every diagram, and Korean and English labels are laid over the same positions so that only the one matching the language of the page is visible. Every diagram carries a title and a description as accessibility attributes, so a screen reader can read the outline as well. Below, for each diagram, we record what is drawn, the key reading points and ceilings, and which chapter pairs with it."
       }
      ],
      "subsections": [
@@ -5157,6 +5259,330 @@
      ]
     },
     {
+     "id": "ecosystem-diagrams",
+     "title": {
+      "ko": "생태계와 인터페이스 도면 일곱 장",
+      "en": "The seven ecosystem and interface diagrams"
+     },
+     "blocks": [
+      {
+       "type": "callout",
+       "kind": "warning",
+       "title": {
+        "ko": "점선 상자는 설계 계약이다",
+        "en": "Dashed boxes are design contracts"
+       },
+       "body": {
+        "ko": "도면 07부터 13까지는 HAT 생태계에 더해질 세 제품과 기존 모듈의 확장을 그린다. 점선 테두리에 '설계 계약' 태그가 붙은 상자는 이 가이드의 고정 커밋에 구현이 없는 부분이며, 그 상자를 지나는 연결도 아직 동작하지 않는다. 이 도면들은 구조와 계약만 말하고 수치를 말하지 않으며, 도면에서 나온 어떤 내용도 측정이나 모델 결과로 인용할 수 없다.",
+        "en": "Diagrams 07 to 13 draw the three products to be added to the HAT ecosystem and the extensions of the existing modules. A box with a dashed border and a 'design contract' tag is a part with no implementation at the pinned commits of this guide, and the connections through such a box do not run yet. These diagrams state structure and contracts only, never numbers, and nothing taken from them may be quoted as a measurement or a model result."
+       }
+      },
+      {
+       "type": "p",
+       "ko": "일곱 도면은 앞의 여섯 장과 같은 양식과 범례 규칙을 쓰되 배치가 하나 더 있다. 도면 07은 생태계 전체를 한 장에 놓은 조감도이고, 08부터 13까지는 제품 하나를 가운데 두고 그 제품을 부르는 쪽을 위에, 그 제품이 부르는 쪽을 아래에 놓은 허브 도면이다. 허브 도면에서 요청과 응답은 가까이 붙은 두 수직선이며, 요청 라벨은 선의 왼쪽에, 응답 라벨은 오른쪽에 붙는다. 그래서 어느 도면에서든 위에서 아래로 내려가는 선은 호출이고, 위로 올라오는 점선은 응답이다. 계약 번호 C1부터 C10까지의 정의와 상태는 {{page:book/03-architecture-and-four-contracts#ecosystem-contracts|3장의 생태계 계약 절}}에 있다.",
+       "en": "The seven diagrams use the same style and legend rules as the six before them, with one more layout. Diagram 07 is an overview that puts the whole ecosystem on one sheet, and diagrams 08 to 13 are hub diagrams that put one product in the middle, the side that calls it above and the side it calls below. In a hub diagram a request and its reply are two vertical lines set close together, with the request label on the left of its line and the reply label on the right. In every diagram, then, a line going down is a call and a dashed line coming up is a reply. The definitions and status of the contract numbers C1 to C10 are in {{page:book/03-architecture-and-four-contracts#ecosystem-contracts|the ecosystem-contract section of Chapter 3}}."
+      }
+     ],
+     "subsections": [
+      {
+       "id": "diagram-ecosystem-overview",
+       "title": {
+        "ko": "도면 07: 생태계 조감도와 네 진입 경로",
+        "en": "Diagram 07: the ecosystem overview and the four entry paths"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/07-ecosystem-overview-and-entry-paths.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "여섯 줄로 쌓인 생태계 조감도: 맨 위의 HAT Plane·CLI와 hat-trace, 둘째 줄의 hat-scheduler-sim과 hat-trace-sim, 셋째 줄의 무수정 vLLM, 그 아래 OOT 코어 세 모듈과 hatir, HAT Replay, hat-schema",
+          "en": "An ecosystem overview stacked in six rows: HAT Plane or the CLI and hat-trace at the top, hat-scheduler-sim and hat-trace-sim in the second row, the unmodified vLLM in the third, and below them the three OOT core modules, hatir, HAT Replay and hat-schema"
+         },
+         "caption": {
+          "ko": "도면 07 생태계 조감도: (1)부터 (4)까지의 실행 진입 경로가 모두 무수정 vLLM에서 만난다.",
+          "en": "Diagram 07, the ecosystem overview: execution entry paths (1) to (4) all meet at the unmodified vLLM."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "도면은 여섯 줄로 쌓여 있다. 맨 위는 실행을 시작하는 HAT Plane·CLI와, 실제 GPU 컨테이너 노드의 vLLM에서 부하를 수집하는 hat-trace다. 둘째 줄은 수집한 부하를 다시 보내는 hat-trace-sim과 여러 인스턴스를 거느리는 hat-scheduler-sim, 셋째 줄은 모든 경로가 모이는 무수정 vLLM, 넷째 줄은 OOT 코어 세 모듈, 다섯째 줄은 비용 엔진 hatir와 로드맵의 HAT Replay, 맨 아래는 모든 모듈이 읽는 hat-schema의 `.hw` 트윈이다. 선 위의 (1)부터 (4)까지가 네 실행 진입 경로이고, 도면 아래쪽 목록이 그 번호를 풀어 쓴다.",
+         "en": "The diagram is stacked in six rows. At the top are HAT Plane and the CLI, which start runs, and hat-trace, which captures load from the vLLM on a real GPU container node. The second row holds hat-trace-sim, which sends captured load again, and hat-scheduler-sim, which commands several instances; the third holds the unmodified vLLM where every path meets; the fourth the three OOT core modules; the fifth the cost engine hatir and HAT Replay on the roadmap; and the bottom the `.hw` twin of hat-schema that every module reads. The marks (1) to (4) on the lines are the four execution entry paths, and the list at the bottom of the diagram spells out those numbers."
+        },
+        {
+         "type": "p",
+         "ko": "읽을 때 붙들 상한은 하나다. 지금 실제로 도는 부분은 셋째 줄 아래, 곧 vLLM이 OOT 플러그인으로 hattorch, HAT RP, hat-sequence를 부르고 hatir가 비용을 내는 끝단뿐이다. 맨 위 두 줄의 점선 상자 셋과 그 상자에서 나오는 선은 설계 계약이며, HAT Replay는 L3 로드맵이다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts|3장}}이다.",
+         "en": "There is one ceiling to hold on to while reading. What actually runs today is only what lies below the third row, the tail on which vLLM calls hattorch, HAT RP and hat-sequence through OOT plugins and hatir produces cost. The three dashed boxes of the top two rows and the lines leaving them are design contracts, and HAT Replay is on the L3 roadmap. The paired chapter is {{page:book/03-architecture-and-four-contracts|Chapter 3}}."
+        }
+       ]
+      },
+      {
+       "id": "diagram-trace-capture",
+       "title": {
+        "ko": "도면 08: hat-trace 수집 경계",
+        "en": "Diagram 08: the hat-trace capture boundary"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/08-hat-trace-capture-boundary.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "격리된 에이전트와 공개 트레이스 파일이 위에서 hat-trace로 들어오고, hat-trace가 아래의 GPU 노드 vLLM, hat-trace-sim, HAT Plane으로 이어지는 허브 도면",
+          "en": "A hub diagram in which an isolated agent and public trace files enter hat-trace from above and hat-trace leads to the vLLM on a GPU node, hat-trace-sim and HAT Plane below"
+         },
+         "caption": {
+          "ko": "hat-trace 수집 경계: 자격 증명 게이트웨이, 전 토큰 MoE 수집, C5 번들 출력.",
+          "en": "The hat-trace capture boundary: credential gateway, full-token MoE capture, C5 bundle output."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "수집기와 번들 형식은 설계 계약이다",
+          "en": "The capture tool and the bundle format are design contracts"
+         },
+         "body": {
+          "ko": "hat-trace와 hat-trace-sim은 고정 커밋에 코드가 없다. 이 도면의 보안 경계와 C5 번들은 구현이 지켜야 할 계약이며, 어떤 수집 결과도 아직 이 경로로 만들어진 적이 없다.",
+          "en": "hat-trace and hat-trace-sim have no code at the pinned commits. The security boundary and the C5 bundle of this diagram are a contract an implementation must keep, and no capture result has yet been made along this path."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "가운데의 hat-trace는 보안 경계다. 위 왼쪽의 격리된 에이전트 컨테이너는 로컬 게이트웨이에만 HTTP 요청을 보내고, 게이트웨이는 에이전트에게 원본 키 대신 실행용 자격을 stdin으로 한 번 넘긴다. 빨간 점선이 이 자격 전달이다. 위 오른쪽의 공개 트레이스 파일은 가져오기 경로로 들어오며 가져온 기록에는 별도 계보가 붙는다. 아래로는 세 갈래가 나간다. GPU 노드의 vLLM에는 HTTP 요청과 MoE 라우터 훅이 가고 응답과 MoE 기록이 돌아오며, hat-trace-sim에는 C5 번들 파일이, HAT Plane에는 검증된 트레이스의 메타데이터와 해시와 계보가 간다.",
+         "en": "hat-trace in the middle is a security boundary. The isolated agent container at the upper left sends HTTP requests only to the local gateway, and the gateway hands the agent a run credential once over stdin instead of the original key. The red dashed line is this credential hand-off. The public trace files at the upper right come in on an import path, and imported records carry their own lineage. Three branches leave downward. The vLLM on a GPU node receives HTTP requests and a MoE router hook and returns replies and MoE records, hat-trace-sim receives C5 bundle files, and HAT Plane receives the metadata, hash and lineage of verified traces."
+        },
+        {
+         "type": "p",
+         "ko": "수집 대상인 vLLM은 무수정 엔진 그대로이지만, 그 위에 훅을 거는 수집기와 번들 형식은 고정 커밋에 없다. 정리 절차의 통과는 정리가 검증되었다는 뜻일 뿐 벤치마크 정답이나 성능 동등성을 뜻하지 않는다는 것도 이 계약의 일부다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}이다.",
+         "en": "The vLLM being captured is the unmodified engine as it is, but the capture tool that hooks onto it and the bundle format do not exist at the pinned commits. It is also part of this contract that a passed cleanup procedure means only that the cleanup was verified, never a benchmark answer or performance equivalence. The paired chapter is {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}}."
+        }
+       ]
+      },
+      {
+       "id": "diagram-trace-sim",
+       "title": {
+        "ko": "도면 09: hat-trace-sim 워크로드 드라이버",
+        "en": "Diagram 09: the hat-trace-sim workload driver"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/09-hat-trace-sim-workload-driver.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "hat-trace와 HAT Plane·CLI가 위에서 hat-trace-sim으로 들어오고, hat-trace-sim이 아래의 hat-scheduler-sim과 무수정 vLLM 가운데 하나를 부르는 허브 도면",
+          "en": "A hub diagram in which hat-trace and HAT Plane or the CLI enter hat-trace-sim from above and hat-trace-sim calls either hat-scheduler-sim or the unmodified vLLM below"
+         },
+         "caption": {
+          "ko": "hat-trace-sim: C5 부하를 가상 시계 위에서 스케줄러나 vLLM에 보낸다.",
+          "en": "hat-trace-sim: sends C5 load on the virtual clock to the scheduler or to vLLM."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "드라이버 전체가 설계 계약이다",
+          "en": "The whole driver is a design contract"
+         },
+         "body": {
+          "ko": "hat-trace-sim은 고정 커밋에 코드가 없다. 도착 제어, 합성 부하 규약, 가상 시계는 모두 구현이 지켜야 할 약속이다.",
+          "en": "hat-trace-sim has no code at the pinned commits. Arrival control, the synthetic-load rule and the virtual clock are all promises an implementation must keep."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "hat-trace-sim은 부하를 만드는 쪽이다. 위에서 hat-trace의 C5 번들과 HAT Plane·CLI의 설정(부하율, 시드, 대상)을 받아, 멀티턴 대화와 서브에이전트의 생성·합류 의존 그래프를 가상 시계 위에 펼친다. 도착은 개루프로 미리 정할 수도 있고, 폐루프로 앞 요청의 완료를 기다려 다음 턴을 보낼 수도 있다. 아래로는 대상 둘 가운데 하나를 고른다. hat-scheduler-sim으로는 C6 작업 이벤트를 보내고 완료 콜백을 받으며, 무수정 vLLM으로는 OpenAI 호환 `POST /v1/*` 요청을 보내고 SSE 응답과 사용량을 받는다.",
+         "en": "hat-trace-sim is the side that makes load. From above it takes the C5 bundle of hat-trace and the settings of HAT Plane or the CLI (load rate, seed, target), and it spreads the dependency graph of multi-turn sessions and of subagent spawning and joining over a virtual clock. Arrivals can be fixed in advance as an open loop, or, as a closed loop, wait for the completion of the previous request before sending the next turn. Downward it picks one of two targets. It sends C6 workload events to hat-scheduler-sim and receives completion callbacks, or it sends OpenAI-compatible `POST /v1/*` requests to the unmodified vLLM and receives SSE replies and usage."
+        },
+        {
+         "type": "p",
+         "ko": "합성 부하는 명시적으로 요청했을 때만 추론 없이 통계로 만들고, 그 결과에는 측정이나 가져온 기록과 섞이지 않도록 별도 계보와 새 ID를 붙인다. 가상 시계는 C10 SimClock이며, 시간은 hatir가 계산한 스텝 시간으로만 전진한다. 그래서 같은 C5 번들을 같은 시드로 다시 보내면 도착 순서와 가상 시각이 그대로 재현되어야 한다는 것도 이 드라이버가 지킬 계약이다.",
+         "en": "Synthetic load is made statistically, without inference, only when explicitly requested, and its results carry their own lineage and new IDs so they never mix with measured or imported records. The virtual clock is the C10 SimClock, and time advances only by the step times hatir computes. It is therefore also a contract of this driver that sending the same C5 bundle again with the same seed must reproduce the order of arrivals and the virtual times exactly."
+        }
+       ]
+      },
+      {
+       "id": "diagram-scheduler-chain",
+       "title": {
+        "ko": "도면 10: hat-scheduler-sim 호출 체인",
+        "en": "Diagram 10: the hat-scheduler-sim call chain"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/10-hat-scheduler-sim-vllm-call-chain.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "hat-trace-sim, HAT Plane·CLI, hat-schema가 위에서 hat-scheduler-sim으로 들어오고, 스케줄러가 아래의 무수정 vLLM P/D 인스턴스와 두 조회 확장을 부르는 허브 도면",
+          "en": "A hub diagram in which hat-trace-sim, HAT Plane or the CLI and hat-schema enter hat-scheduler-sim from above and the scheduler calls the unmodified vLLM P/D instances and two lookup extensions below"
+         },
+         "caption": {
+          "ko": "hat-scheduler-sim → 무수정 vLLM → OOT 코어: 스케줄러는 hatir를 직접 부르지 않는다.",
+          "en": "hat-scheduler-sim → unmodified vLLM → OOT core: the scheduler never calls hatir directly."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "스케줄러와 두 조회 확장은 설계 계약이다",
+          "en": "The scheduler and its two lookup extensions are design contracts"
+         },
+         "body": {
+          "ko": "hat-scheduler-sim은 고정 커밋에 코드가 없고, HAT RP의 클러스터 상태 조회와 hat-sequence의 전역 프리픽스 조회도 없다. 무수정 vLLM과 그 아래 OOT 코어만 지금 동작한다.",
+          "en": "hat-scheduler-sim has no code at the pinned commits, and neither do the cluster-state lookup of HAT RP and the global prefix lookup of hat-sequence. Only the unmodified vLLM and the OOT core below it work today."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "이 도면의 요점은 아래 왼쪽의 경로다. 스케줄러는 무수정 vLLM의 P/D 인스턴스를 C7 OpenAI 호환 HTTP/SSE로 부르고, 요청에는 P→D KV 전송 메타데이터가 실린다. vLLM은 늘 하던 대로 OOT 플러그인을 거쳐 hattorch, HAT RP, hat-sequence를 부르며, 비용은 SSE와 스텝 시간으로 스케줄러에 돌아온다. 스케줄러가 비용을 원하면 vLLM을 거쳐야 하고, hatir로 곧장 가는 선은 도면에 없다. 위에서는 hat-trace-sim의 C6 이벤트와 HAT Plane·CLI의 직접 부하가 들어오고, 결과는 C8 → C9 경로로 HAT Plane에 쌓인다. hat-schema의 C1 트윈은 P/D 클러스터 명세를 준다.",
+         "en": "The point of this diagram is the path at the lower left. The scheduler calls the P/D instances of the unmodified vLLM over C7 OpenAI-compatible HTTP/SSE, and each request carries the P→D KV transfer metadata. vLLM calls hattorch, HAT RP and hat-sequence through the OOT plugins as it always does, and cost returns to the scheduler as SSE and step time. If the scheduler wants cost it must go through vLLM, and there is no line straight to hatir in the diagram. From above come the C6 events of hat-trace-sim and the direct load of HAT Plane or the CLI, and results pile up in HAT Plane along the C8 → C9 path. The C1 twin of hat-schema supplies the P/D cluster spec."
+        },
+        {
+         "type": "p",
+         "ko": "아래 오른쪽 두 상자는 기존 모듈의 확장이다. HAT RP는 고정 커밋에 있지만 인스턴스와 DP 순위별 클러스터 상태 조회는 없고, hat-sequence의 `PrefixHashTrie`는 고정 커밋에 있지만 스케줄러가 그것으로 KV 친화 인스턴스를 고르는 전역 조회는 없다. 그래서 두 상자는 점선과 태그로 그렸다. 위의 hat-schema가 주는 P/D 클러스터 명세 검증은 고정 커밋에 있다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}과 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The two boxes at the lower right are extensions of existing modules. HAT RP exists at the pinned commits but the cluster-state lookup per instance and DP rank does not, and the `PrefixHashTrie` of hat-sequence exists at the pinned commits but the global lookup with which the scheduler would pick a KV-affine instance does not. The two boxes are therefore drawn dashed and tagged. The P/D cluster-spec validation that hat-schema supplies from above exists at the pinned commits. The paired chapters are {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+        }
+       ]
+      },
+      {
+       "id": "diagram-schema-sot",
+       "title": {
+        "ko": "도면 11: hat-schema C1 단일 원천과 확장",
+        "en": "Diagram 11: the hat-schema C1 single source and its extension"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/11-hat-schema-optical-hetero-sot.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "HAT Plane, .hw 트윈 파일, 확장 명세가 위에서 hat-schema로 들어오고, hat-schema의 C1 트윈을 hatir, hattorch 투영, hat-scheduler-sim, HAT RP가 읽는 허브 도면",
+          "en": "A hub diagram in which HAT Plane, the .hw twin files and the extension spec enter hat-schema from above, and hatir, the hattorch projection, hat-scheduler-sim and HAT RP read the C1 twin of hat-schema"
+         },
+         "caption": {
+          "ko": "C1 .hw 트윈 하나를 모든 모듈이 읽는다: Optical 멀티랙과 3축 이종은 확장 명세다.",
+          "en": "Every module reads the one C1 .hw twin: the optical multi-rack and three-axis heterogeneity are an extension spec."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "확장 명세와 그것을 읽는 두 경로는 설계 계약이다",
+          "en": "The extension spec and the two paths that read it are design contracts"
+         },
+         "body": {
+          "ko": "hat-schema와 그 트윈은 고정 커밋에 있다. Optical 멀티랙과 3축 이종 필드, 그리고 그 필드를 읽는 hattorch 투영과 hat-scheduler-sim 읽기는 없다.",
+          "en": "hat-schema and its twin exist at the pinned commits. The optical multi-rack and three-axis heterogeneous fields, and the hattorch projection and hat-scheduler-sim read that would use them, do not."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "가운데의 hat-schema는 고정 커밋에 있는 모듈이라 실선의 강조 상자로 그렸다. 레벨 그래프, 실행 대상, 메모리 계층, 패브릭 계층, P/D 클러스터 명세와 랙 TDP 닫힘 검증이 C1 트윈과 함께 있고({{ref:schema.level-graph}}, {{ref:schema.nextgen-power}}), 검증 위원회와 규칙과 PPA 검증이 그 트윈을 확인한다. 아래에서는 hatir가 물리·전력 블록을, HAT RP가 메모리 계층 용량을 읽는다. 둘 다 지금 동작하는 읽기다.",
+         "en": "hat-schema in the middle is a module that exists at the pinned commits, so it is drawn as a solid accent box. The level graph, execution targets, memory tiers, fabric tiers, the P/D cluster spec and the rack TDP closure check sit with the C1 twin ({{ref:schema.level-graph}}, {{ref:schema.nextgen-power}}), and the verification committee, rules and PPA check confirm that twin. Below, hatir reads the physics and power blocks and HAT RP reads the memory-tier capacities. Both are reads that work today."
+        },
+        {
+         "type": "p",
+         "ko": "위 오른쪽의 확장 명세는 설계 계약이다. 랙 바깥 `scale_out` 광 링크 계층으로 여러 랙을 잇는 Optical 멀티랙과, SiP 안의 PIM·한 노드 안의 가속기 혼재·서로 다른 하드웨어의 P/D 풀이라는 이종의 세 축은 고정 커밋의 트윈에 필드로 들어 있지 않다. 그 필드를 읽을 아래의 두 점선, 곧 hattorch의 연결 도메인·장치 프로파일 투영과 hat-scheduler-sim의 P/D 풀·광 링크 읽기도 따라서 설계 계약이다. 짝 페이지는 {{page:reference/r1-hat-schema|R1}}과 {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|3장의 C1~C4 절}}이다.",
+         "en": "The extension spec at the upper right is a design contract. The optical multi-rack that joins several racks through a `scale_out` optical link tier leaving the rack, and the three axes of heterogeneity, namely PIM inside the SiP, mixed accelerators inside one node and P/D pools of different hardware, are not fields of the twin at the pinned commits. The two dashed lines below that would read those fields, the link-domain and device-profile projection of hattorch and the P/D-pool and optical-link read of hat-scheduler-sim, are therefore design contracts as well. The paired pages are {{page:reference/r1-hat-schema|R1}} and {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|the C1 to C4 section of Chapter 3}}."
+        }
+       ]
+      },
+      {
+       "id": "diagram-hattorch-oot",
+       "title": {
+        "ko": "도면 12: hattorch OOT 플러그인과 Optical 도메인",
+        "en": "Diagram 12: hattorch as the OOT plugin and the optical domain"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/12-hattorch-oot-optical-domain.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "무수정 vLLM과 hat-schema가 위에서 hattorch로 들어오고, hattorch가 아래의 hatir, HAT RP, Optical 연결 도메인 확장으로 이어지는 허브 도면",
+          "en": "A hub diagram in which the unmodified vLLM and hat-schema enter hattorch from above and hattorch leads to hatir, HAT RP and the optical-link-domain extension below"
+         },
+         "caption": {
+          "ko": "hattorch: OOT 플랫폼, PrivateUse1 'hat:0', FakeStore, 0바이트 C2 캡처. Optical 연결 도메인은 확장 지점이다.",
+          "en": "hattorch: OOT platform, PrivateUse1 'hat:0', FakeStore, zero-byte C2 capture. Optical link domains are an extension point."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "Optical 연결 도메인은 설계 계약이다",
+          "en": "Optical link domains are a design contract"
+         },
+         "body": {
+          "ko": "hattorch의 OOT 플랫폼과 0바이트 캡처는 고정 커밋에 있다. 연결성을 `.hw` 링크 계층에서 계산하는 판정과 장치별 이종 프로파일은 없다.",
+          "en": "The OOT platform and zero-byte capture of hattorch exist at the pinned commits. The decision that computes connectivity from the `.hw` link tiers, and per-device heterogeneous profiles, do not."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "위의 무수정 vLLM은 OOT 플랫폼에 장치 이름, 메모리, 연결성을 묻고 ATen과 집합 통신 op를 내며, hattorch는 장치 정보와 FakeTensor로 답한다. hattorch는 `[vllm.platform_plugins]` 진입점으로 HatPlatform을 넣고, PrivateUse1 `hat:0`과 무중량 할당기, FakeStore 가상 world 위에서 0바이트로 실행하며 C2 논리 캡처 DAG를 기록한다({{ref:torch.oot-platform}}, {{ref:torch.weightless-backend}}, {{ref:torch.canonical-engine}}). 아래로는 hatir에 캡처 DAG를 넘겨 스텝 비용을 받고, HAT RP에 가중치 바이트를 넘겨 KV 예산을 받는다.",
+         "en": "The unmodified vLLM above asks the OOT platform for device name, memory and connectivity and issues ATen and collective ops, and hattorch answers with device information and FakeTensors. hattorch puts in HatPlatform through the `[vllm.platform_plugins]` entry point, runs at zero bytes on PrivateUse1 `hat:0`, the weightless allocator and the FakeStore virtual world, and records the C2 Logical Capture DAG ({{ref:torch.oot-platform}}, {{ref:torch.weightless-backend}}, {{ref:torch.canonical-engine}}). Downward it hands the capture DAG to hatir and receives step cost, and hands the weight bytes to HAT RP and receives the KV budget."
+        },
+        {
+         "type": "p",
+         "ko": "가운데 상자의 마지막 줄이 이 도면의 상한이다. 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 아래 오른쪽의 Optical 연결 도메인 상자는 그 계산, 곧 장치 사이 링크와 광 링크를 구분해 광 경계에서 연결되지 않음을 돌려주고, 장치별 이종 프로파일을 내며, 같은 TP 그룹 안의 이종 혼재를 거부하는 일을 맡을 확장 지점이다. 짝 페이지는 {{page:reference/r2-hattorch-and-privateuse1|R2}}와 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The last line of the middle box is the ceiling of this diagram. At the pinned commits the connectivity answer is not computed from the `.hw` link tiers. The optical-link-domain box at the lower right is the extension point that would take on that computation, namely telling device-to-device links apart from optical links to answer not connected across an optical boundary, giving per-device heterogeneous profiles and refusing heterogeneous mixes inside one TP group. The paired pages are {{page:reference/r2-hattorch-and-privateuse1|R2}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+        }
+       ]
+      },
+      {
+       "id": "diagram-vllm-hub",
+       "title": {
+        "ko": "도면 13: 무수정 vLLM 실행 허브",
+        "en": "Diagram 13: the unmodified vLLM as the execution hub"
+       },
+       "blocks": [
+        {
+         "type": "diagram",
+         "src": "assets/diagrams/13-unmodified-vllm-execution-hub.svg",
+         "mode": "inline",
+         "alt": {
+          "ko": "hat-trace, hat-trace-sim, hat-scheduler-sim, HAT Plane·CLI가 위에서 무수정 vLLM을 부르고, vLLM이 아래의 hattorch, HAT RP, hat-sequence를 OOT로 부르는 허브 도면",
+          "en": "A hub diagram in which hat-trace, hat-trace-sim, hat-scheduler-sim and HAT Plane or the CLI call the unmodified vLLM from above and vLLM calls hattorch, HAT RP and hat-sequence below through OOT"
+         },
+         "caption": {
+          "ko": "무수정 vLLM 실행 허브: 위는 OpenAI HTTP/SSE 호출자, 아래는 OOT 코어 세 모듈.",
+          "en": "The unmodified vLLM as the execution hub: OpenAI HTTP/SSE callers above, the three OOT core modules below."
+         }
+        },
+        {
+         "type": "callout",
+         "kind": "warning",
+         "title": {
+          "ko": "위 줄의 새 호출자 셋은 설계 계약이다",
+          "en": "The three new callers in the top row are design contracts"
+         },
+         "body": {
+          "ko": "아래 줄의 OOT 코어 세 모듈과 무수정 vLLM은 고정 커밋에서 확인된다. hat-trace, hat-trace-sim, hat-scheduler-sim은 코드가 없다.",
+          "en": "The three OOT core modules of the bottom row and the unmodified vLLM are confirmed at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim have no code."
+         }
+        },
+        {
+         "type": "p",
+         "ko": "도면 13은 생태계를 vLLM의 자리에서 다시 본다. 위의 호출자 넷은 모두 같은 문, 곧 OpenAI 호환 HTTP/SSE 엔드포인트로 들어온다. hat-trace는 요청과 함께 MoE 라우터 훅을 걸고, hat-trace-sim은 `/v1/*` 요청을 보내 SSE로 받으며, hat-scheduler-sim은 C7 요청에 KV 전송 메타데이터를 싣고 SSE와 스텝 시간을 받는다. HAT Plane·CLI는 같은 문으로 직접 시험을 한다. 아래로 vLLM은 OOT 플러그인 셋을 부른다. hattorch는 플랫폼과 ATen op를 받아 프로파일과 FakeTensor를 돌려주고, HAT RP는 HatWorker의 호출에 KV 예산과 Extent로 답하며, hat-sequence는 오프로드 관리자로서 `LookupResult`를 돌려준다({{ref:seq.offload-manager}}).",
+         "en": "Diagram 13 looks at the ecosystem again from vLLM's place. The four callers above all come in through the same door, the OpenAI-compatible HTTP/SSE endpoint. hat-trace attaches a MoE router hook to its requests, hat-trace-sim sends `/v1/*` requests and receives SSE, and hat-scheduler-sim loads KV transfer metadata onto its C7 requests and receives SSE and step time. HAT Plane or the CLI runs direct tests through the same door. Downward, vLLM calls three OOT plugins. hattorch takes the platform and ATen ops and returns profiles and FakeTensors, HAT RP answers the HatWorker's calls with the KV budget and extents, and hat-sequence returns a `LookupResult` as the offloading manager ({{ref:seq.offload-manager}})."
+        },
+        {
+         "type": "p",
+         "ko": "아래 줄과 위 줄의 비대칭이 지금의 상한을 그대로 보여 준다. 실행 허브와 그 아래는 이미 돌고, 허브를 부르는 새 호출자들은 아직 없다. 어느 호출자가 먼저 구현되더라도 vLLM의 소스는 한 줄도 바뀌지 않아야 하며, 그것이 이 허브 도면이 지키는 불변식이다. 짝 챕터는 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The asymmetry between the bottom row and the top row shows the present ceiling exactly. The execution hub and what lies below it already run, and the new callers of the hub do not exist yet. Whichever caller is implemented first, not one line of vLLM's source may change, and that is the invariant this hub diagram keeps. The paired chapter is {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "crosswalk",
      "title": {
       "ko": "도면과 챕터의 교차 연결",
@@ -5208,6 +5634,10 @@
           {
            "ko": "{{page:book/19-memory-centric-codesign-dse|19장}}과 {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|20장}}: 도면 06.",
            "en": "{{page:book/19-memory-centric-codesign-dse|Chapter 19}} and {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|Chapter 20}}: diagram 06."
+          },
+          {
+           "ko": "{{page:book/03-architecture-and-four-contracts#ecosystem-contracts|3장의 생태계 계약 절}}: 도면 07부터 13까지. 그 가운데 도면 12와 13은 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}과도 짝이다.",
+           "en": "{{page:book/03-architecture-and-four-contracts#ecosystem-contracts|The ecosystem-contract section of Chapter 3}}: diagrams 07 to 13, of which diagrams 12 and 13 also pair with {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
           }
          ]
         }
@@ -5241,8 +5671,8 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "처음 읽는 독자는 도면 01, 02, 03, 04, 05, 06 순서로 한 번 훑고 뷰어를 같은 순서로 다시 클릭하며 확인한 뒤 위젯 둘로 마무리한다. 구현자는 `zero_mod_boot`와 `l2_flow`의 단계 재생을 코드 근거와 함께 따라가며 R2와 R3, R4의 심볼 행으로 내려간다. 검토자는 도면의 상한 표지, 곧 로드맵, Oracle, Witness와 금지 주장 패널을 먼저 읽고, 어느 값이 어느 등급인지 R7과 R8에서 확인한다.",
-         "en": "A first-time reader skims diagrams 01 through 06 in order, confirms them by clicking through the viewer in the same order, and finishes with the two widgets. An implementer follows the step playback of `zero_mod_boot` and `l2_flow` together with the code anchors and descends into the symbol rows of R2, R3 and R4. A reviewer first reads the ceiling marks of the diagrams, namely roadmap, Oracle and Witness, and the forbidden-claims panels, and checks in R7 and R8 which value has which grade."
+         "ko": "처음 읽는 독자는 도면 01, 02, 03, 04, 05, 06 순서로 한 번 훑고 뷰어를 같은 순서로 다시 클릭하며 확인한 뒤 위젯 둘로 마무리한다. 구현자는 `zero_mod_boot`와 `l2_flow`의 단계 재생을 코드 근거와 함께 따라가며 R2와 R3, R4의 심볼 행으로 내려간다. 검토자는 도면의 상한 표지, 곧 로드맵, Oracle, Witness와 금지 주장 패널을 먼저 읽고, 어느 값이 어느 등급인지 R7과 R8에서 확인한다. 새 세 제품과 확장을 보려는 독자는 도면 07에서 시작해 08부터 13까지를 보고, 3장의 계약 표에서 상태 열을 확인한다.",
+         "en": "A first-time reader skims diagrams 01 through 06 in order, confirms them by clicking through the viewer in the same order, and finishes with the two widgets. An implementer follows the step playback of `zero_mod_boot` and `l2_flow` together with the code anchors and descends into the symbol rows of R2, R3 and R4. A reviewer first reads the ceiling marks of the diagrams, namely roadmap, Oracle and Witness, and the forbidden-claims panels, and checks in R7 and R8 which value has which grade. A reader who wants the three new products and the extensions starts from diagram 07, goes through diagrams 08 to 13, and checks the status column in the contract tables of Chapter 3."
         },
         {
          "type": "p",
