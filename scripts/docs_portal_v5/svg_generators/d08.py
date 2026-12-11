@@ -1,0 +1,47 @@
+"""08 - hat-trace capture boundary: secure gateway, full-token MoE capture and the C5 trace bundle."""
+from svggen import bil
+from hub import build_hub, DESIGN, LEGEND_DESIGN
+
+
+def build():
+    return build_hub(
+        'hgd08', '08',
+        ('hat-trace 수집 경계와 C5 트레이스 번들', 'The hat-trace capture boundary and the C5 trace bundle'),
+        ('격리된 에이전트는 로컬 게이트웨이만 부르고, hat-trace가 GPU 노드의 무수정 vLLM에서 전 토큰 MoE 라우팅을 수집해 C5 번들로 내보낸다. hat-trace는 설계 계약이다.',
+         'Isolated agents call only the local gateway, and hat-trace records full-token MoE routing from the unmodified vLLM on a GPU node and emits it as a C5 bundle. hat-trace is a design contract.'),
+        bil('hat-trace 수집 경계 — 보안 게이트웨이 · MoE 수집 · C5 번들',
+            'hat-trace capture boundary — secure gateway · MoE capture · C5 bundle'),
+        dict(id='trace', name=bil('hat-trace', 'hat-trace'), kind='optional', tag=DESIGN,
+             lines=[bil('자격 증명 게이트웨이 — 에이전트는 원본 키를 보지 못한다', 'Credential gateway — agents never see the original key'),
+                    bil('전 토큰 MoE 라우팅 수집 · 공개 트레이스 가져오기', 'Full-token MoE routing capture · public trace import'),
+                    bil('검증된 정리 · 실패와 부분 결과는 따로 보존', 'Verified cleanup · failed and partial runs kept apart'),
+                    bil('출력: C5 트레이스 번들(내용 주소 · 계보 표시)', 'Output: the C5 trace bundle (content-addressed, lineage-tagged)')]),
+        [dict(id='agent', name=bil('격리된 에이전트 컨테이너', 'Isolated agent container'), kind='external',
+              lines=[bil('로컬 게이트웨이로만 추론을 부른다', 'Calls inference through the local gateway only'),
+                     bil('실행용 자격은 stdin으로 한 번만 받는다', 'Gets a run credential once, over stdin')],
+              dir='bidir', ecls='link', ecls2='danger',
+              label=bil('HTTP /v1/*', 'HTTP /v1/*'), label2=bil('stdin 실행 자격', 'stdin run credential')),
+         dict(id='public', name=bil('공개 트레이스 파일', 'Public trace files'), kind='artifact',
+              lines=[bil('외부 공개 트레이스를 가져온다', 'Imports published outside traces'),
+                     bil('가져온 기록은 별도 계보로 표시', 'Imported records carry their own lineage')],
+              ecls='muted', label=bil('JSONL 가져오기', 'JSONL import'))],
+        [dict(id='gpu', name=bil('GPU 노드의 vLLM', 'vLLM on a GPU node'), kind='external',
+              lines=[bil('실제 GPU 컨테이너 노드', 'Real GPU container node'),
+                     bil('OpenAI 서버 · MoE 라우터 훅', 'OpenAI server · MoE router hook')],
+              dir='bidir', ecls='link', ecls2='ok',
+              label=bil('HTTP + 훅', 'HTTP + hook'), label2=bil('응답 · MoE 기록', 'reply · MoE record')),
+         dict(id='tsim', name=bil('hat-trace-sim', 'hat-trace-sim'), kind='optional', tag=DESIGN,
+              lines=[bil('C5 번들을 읽어 재생한다', 'Reads and replays the C5 bundle'),
+                     bil('가상 시계로 도착을 만든다', 'Builds arrivals on the virtual clock')],
+              ecls='muted', label=bil('C5 번들 파일', 'C5 bundle files')),
+         dict(id='plane', name=bil('HAT Plane', 'HAT Plane'), kind='artifact',
+              lines=[bil('검증된 트레이스를 등록한다', 'Registers verified traces'),
+                     bil('메타데이터 · 해시 · 계보', 'Metadata · hash · lineage')],
+              ecls='link', dashed=True, label=bil('메타 · 해시 · 계보', 'meta · hash · lineage'), label_right=False)],
+        [LEGEND_DESIGN,
+         ('external', bil('무수정 vLLM · 외부 실행체', 'Unmodified vLLM · outside runtime')),
+         ('artifact', bil('파일 · 제어 평면', 'Files · control plane')),
+         ('e-link', bil('HTTP 요청 · 등록', 'HTTP request · registration')),
+         ('e-ok-d', bil('응답 · 기록', 'Reply · record')),
+         ('e-danger-d', bil('자격 증명 전달', 'Credential hand-off')),
+         ('e-muted', bil('파일 전달', 'File hand-off'))])
