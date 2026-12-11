@@ -11,6 +11,14 @@ labels as the post-observation dynamic-RP re-evaluation), earlier columns and
 column deltas are dropped, and provenance is recorded as
 ``{repo, commit, blob_oid, sha256}`` without source paths. The six next-generation
 systems carry the fixed original hardware labels.
+
+The Power-Pareto section reads the sealed sweep at its pinned SHA-256 and
+recomputes the full-rack EP census, the evaluator boundary (TP-only capture with
+analytical EP, DP and PP), the per-system optima and the headline ratios from the
+records themselves; every recomputed value must equal the paper ledger that
+projects the same sweep (also pinned by SHA-256), or the extraction fails. Round
+labels and change-history clauses are dropped from the ledger's limit sentences, so
+the bundle states only the current evaluator.
 """
 import sys
 
@@ -22,7 +30,9 @@ import json
 import math
 import re
 
-from portal_manifest import GUIDE_BASE_COMMIT, HW_LABELS, PINS
+from collections import Counter
+
+from portal_manifest import DATA_PINS, GUIDE_BASE_COMMIT, HW_LABELS, PINS
 from past_version_gate import scan_text
 from portal_common import REPO_ROOT, dump_json, git_blob, provenance, repos_root, write_text
 
@@ -41,7 +51,8 @@ SOURCES = {
     "stage_b": ("hat-plane-rp2", PINS["hat-plane-rp2"],
                 _B + "v5-stage-b-zero-shot-generalization/stage-bc-" + _V + "53-dynamic-rp-closure.json"),
     "sweep": ("hat-plane-rp2", PINS["hat-plane-rp2"],
-              _B + _V + "54-dsv4-nextgen-power-pareto/dsv4-pro-6hw-power-pareto-sweep-v1.json"),
+              _B + _V + "54-dsv4-nextgen-power-pareto/dsv4-pro-6hw-power-pareto-sweep-" + _V + "3.json"),
+    "paper_ledger": ("hat-paper", DATA_PINS["hat-paper"], "data/" + _V + "5-paper-ledger.json"),
     "dse_matrix": ("hat-plane-rp2", PINS["hat-plane-rp2"],
                    _B + "v5-canonical-3lineage-and-192-dse/v5-192-dse-matrix.json"),
     "dse_tiers": ("hat-plane-rp2", PINS["hat-plane-rp2"],
@@ -402,6 +413,31 @@ def dse_section(root, ledger):
 VIEWS = ("combined", "prefill_only", "decode_only")
 POWER_PARTS = ("compute_dynamic_w", "memory_tier0_dynamic_w", "memory_tier1_dynamic_w", "intra_rack_fabric_w",
                "inter_rack_or_pd_fabric_w", "rack_idle_w", "total_avg_w")
+# Sealed inputs of the Power-Pareto section: the sweep and the paper ledger that projects it.
+SWEEP_SHA256 = "a69184b86265419f1301a33e94238519fe631e7192009ac0d09e9587b17f22c6"
+PAPER_LEDGER_SHA256 = "9570acf26797a9734a8369f767b8e86088bdc5de4463767d7d55b47fbf4dbdc1"
+PAPER_PARETO = "power_pareto_" + _V + "54"
+PD_ROLES = ("comparison_1to1", "balanced_equals_1to1", "balanced")
+OPENAI, AWS, LPX = "openai-zhbm-lpddr-rack72", "aws-zhbm-4x3-rack72", "lpx-sram-10rack-2560lpu"
+# Record caveats that disclose the evaluator boundary (prefix of the caveat sentence).
+CAVEAT_PREFIXES = {
+    "prefill_attention_bf16_priced_at_fp8": "prefill attention runs in BF16",
+    "attention_padded_heads": "attention query heads are priced at FlashMLA's padded head count",
+    "tp_collectives_by_kind": "captured TP collectives are priced per kind",
+}
+# Limit sentences keep their physics; round labels and change-history clauses are dropped.
+LIMIT_REWRITES = (
+    ("PP-R2 D-PP: ", "D-PP: "),
+    ("PP-R2 D-EP: ", "D-EP: "),
+    ("PP-R2 D-AG / D-ATT: ", "D-AG / D-ATT: "),
+    ("PP-R4 " + _V + "3 grid: ", "Grid: "),
+    (" Only the grid rule changed from " + _V + "2: same operating point and same ep -> identical values ("
+     + _V + "2_to_" + _V + "3_delta regression gate).", ""),
+    ("PP-S3R physics (hat-schema c00be32, hattorch 939a9e2): ", "Latency physics: "),
+    # The operator symbol spells the model family with an underscore suffix; the bundle names it in prose.
+    ("deepseek_" + _V + "4_attention is priced", "the DeepSeek-V4 attention operator is priced"),
+)
+LIMIT_HISTORY = re.compile(r"PP-[RS][0-9]|(?<![A-Za-z0-9_])" + _V + r"[1-3](?![A-Za-z0-9_])|_to_" + _V)
 
 
 def operating(op):
@@ -410,15 +446,202 @@ def operating(op):
             "decode_units": op["decode_units"], "pd_ratio": op["pd_ratio_label"], "tier": op["tier_placement"]}
 
 
+def vllm_pp_partition(layers, pp):
+    """vLLM get_pp_indices default split: the remainder goes to the stages before the last one."""
+    base, remainder = divmod(layers, pp)
+    parts = [base] * pp
+    for i in range(2, remainder + 2):
+        parts[-i] += 1
+    return parts
+
+
+def expert_split(experts, ep):
+    """vLLM determine_expert_map (linear): the first E % ep ranks hold one extra routed expert."""
+    return {"base": experts // ep, "busiest": -(-experts // ep), "d_ep_active": experts % ep != 0,
+            "mean": experts / ep, "ranks": ep, "remainder": experts % ep}
+
+
+def normalise_limit(text):
+    for old, new in LIMIT_REWRITES:
+        if old in text:
+            require(text.count(old) == 1, f"ambiguous limit rewrite: {old!r}")
+            text = text.replace(old, new)
+    require(not LIMIT_HISTORY.search(text), f"limit keeps a round label or history clause: {text[:80]!r}")
+    return text
+
+
+def evaluator_boundary(sweep):
+    """TP-only capture with analytical EP, DP and PP, recomputed from every record (fail closed)."""
+    config = sweep["shared_evidence"]["model_config"]
+    require(config["sha256"] == sweep["provenance"]["model_config"]["sha256"], "model config differs from the sweep")
+    layers = config["raw_config"]["num_hidden_layers"]
+    experts = config["raw_config"]["n_routed_experts"]
+    commits, captured_tp, caveats, uneven = set(), set(), Counter(), 0
+    for record in sweep["records"]:
+        op, detail = record["operating_point"], record["detail"]
+        captured, modeled = detail["vllm_options"]["captured"], detail["vllm_options"]["modeled"]
+        require(captured["tensor_parallel_size"] == captured["ep_size_in_capture"] == op["tp"]
+                and captured["pipeline_parallel_size"] == 1 and detail["capture"]["layers"] == layers
+                and [modeled[k + "_parallel_size"] for k in ("tensor", "expert", "data", "pipeline")]
+                == [op["tp"], op["ep"], op["dp"], op["pp"]], "vLLM capture boundary differs")
+        require(all(detail["pipeline"][pool]["stage_layer_counts"] == vllm_pp_partition(layers, op["pp"])
+                    for pool in ("prefill", "decode")), "pipeline stages differ from the vLLM layer split")
+        caveats.update(key for key, prefix in CAVEAT_PREFIXES.items()
+                       if any(text.startswith(prefix) for text in detail["caveats"]))
+        dep = [text for text in detail["caveats"] if "does not divide the" in text]
+        require(len(dep) == (experts % op["ep"] != 0), "busiest-rank caveat differs from the EP degree")
+        uneven += len(dep)
+        commits.add(captured["vllm_commit"])
+        captured_tp.add(op["tp"])
+    require(len(commits) == 1, "records use different vLLM captures")
+    pps = sorted({q["pp"] for cell in sweep["grid"]["per_hw"].values() for q in cell["parallel"]})
+    return {"records": len(sweep["records"]), "vllm_commit": commits.pop(),
+            "captured_tensor_parallel_sizes": sorted(captured_tp), "captured_pipeline_parallel_size": 1,
+            "captured_expert_parallel_equals_tp": True,
+            "modeled_axes": ["expert_parallel", "data_parallel", "pipeline_parallel"],
+            "model_layers": layers, "routed_experts": experts,
+            "pipeline_stage_layers_by_pp": {str(pp): vllm_pp_partition(layers, pp) for pp in pps},
+            "caveat_records": {**{key: caveats[key] for key in CAVEAT_PREFIXES},
+                               "ep_not_dividing_routed_experts": uneven}}
+
+
+def full_rack_ep(sweep, order, experts):
+    """EP = TP x DP and TP x DP x PP = every SiP / LPU of the unit, on every grid tuple and record."""
+    stored = sweep["counts"]["full_rack_ep"]
+    require(stored["records_checked"] == stored["ep_equals_tp_dp"] == stored["full_unit"]
+            == len(sweep["records"]), "full-rack EP record census differs")
+    by_hw = {}
+    for slug in order:
+        cell = sweep["grid"]["per_hw"][slug]
+        sips = cell["sip_count"]
+        members = [r["operating_point"] for r in sweep["records"] if r["hw_arch_id"] == slug]
+        require(all(q["ep"] == q["tp"] * q["dp"] and q["tp"] * q["dp"] * q["pp"] == sips
+                    for q in [*cell["parallel"], *members]), f"not a full-rack EP layout: {slug}")
+        by_pp = {}
+        for q in cell["parallel"]:
+            require(by_pp.setdefault(q["pp"], q["ep"]) == q["ep"], f"one PP maps to two EP degrees: {slug}")
+        eps = Counter(q["ep"] for q in members)
+        splits = {str(ep): expert_split(experts, ep) for ep in sorted(eps, reverse=True)}
+        row = stored["by_hw"][slug]
+        require(row["sip_count"] == sips and row["records"] == len(members)
+                and row["ep_values"] == {str(ep): n for ep, n in eps.items()} and row["expert_split"] == splits,
+                f"full-rack EP census differs: {slug}")
+        by_hw[slug] = {"sip_count": sips, "records": len(members),
+                       "grid_ep_by_pp": {str(pp): by_pp[pp] for pp in sorted(by_pp)},
+                       "ep_records": {str(ep): eps[ep] for ep in sorted(eps, reverse=True)},
+                       "expert_split": splits}
+    rack = {}
+    for row in by_hw.values():
+        if row["sip_count"] == 72:
+            for pp, ep in row["grid_ep_by_pp"].items():
+                require(rack.setdefault(pp, ep) == ep, "the 72-SiP racks disagree on the EP of one PP")
+    rack = {pp: rack[pp] for pp in sorted(rack, key=int)}
+    busiest = expert_split(experts, rack["1"])
+    return {"rule": "ep = tp * dp; tp * dp * pp = every SiP / LPU of the P/D unit",
+            "records": len(sweep["records"]),
+            "rack72": {"sip_count": 72, "grid_ep_by_pp": rack, "expert_split_pp1": busiest},
+            "by_hw": by_hw}
+
+
+def view_point(records, index, view):
+    v = records[index]["views"][view]
+    return {"record_index": index, "tokens_per_s_per_user": v["tokens_per_s_per_user"],
+            "tokens_per_s_per_w": v["tokens_per_s_per_w"], "total_power_w": v["total_power_w"],
+            "total_tokens_per_s": v["total_tokens_per_s"]}
+
+
+def best_by_system(sweep, order):
+    records = sweep["records"]
+    best = {}
+    for slug in order:
+        entry = {"label": HW_LABELS[slug]}
+        for view in VIEWS:
+            opt = sweep["optimal_by_arch"][slug][view]
+            b, f = opt["best_tok_per_w"]["record_index"], opt["max_tok_per_s_per_user"]["record_index"]
+            members = [i for i, r in enumerate(records) if r["hw_arch_id"] == slug]
+            if view == "combined":
+                require(b == max(members, key=lambda i: (records[i]["views"][view]["tokens_per_s_per_w"],
+                                                         records[i]["views"][view]["tokens_per_s_per_user"], -i)),
+                        f"combined optimum is not the best record: {slug}")
+            entry[view] = {"best_tokens_per_s_per_w": view_point(records, b, view),
+                           "max_tokens_per_s_per_user": view_point(records, f, view),
+                           "frontier_size": opt["frontier_size"]}
+        op = records[entry["combined"]["best_tokens_per_s_per_w"]["record_index"]]["operating_point"]
+        entry["combined_best_operating_point"] = operating(op)
+        best[slug] = entry
+    ranking = sorted(order, key=lambda s: -best[s]["combined"]["best_tokens_per_s_per_w"]["tokens_per_s_per_w"])
+    for rank, slug in enumerate(ranking, 1):
+        best[slug]["rank_combined"] = rank
+    return best, ranking
+
+
+def openai_tier_split(sweep):
+    records = [(i, r) for i, r in enumerate(sweep["records"]) if r["hw_arch_id"] == OPENAI]
+    tiers = {}
+    for tier in ("tier0_only", "tier0_weights_tier1_kv"):
+        rows = [(i, r) for i, r in records if r["operating_point"]["tier_placement"] == tier]
+        require(rows, f"no valid OpenAI record for {tier}")
+        b = max(rows, key=lambda t: (t[1]["views"]["combined"]["tokens_per_s_per_w"], -t[0]))[0]
+        tiers[tier] = {"records": len(rows),
+                       "max_decode_batch": max(r["operating_point"]["decode_batch"] for _, r in rows),
+                       "best_combined": view_point(sweep["records"], b, "combined")}
+    layouts = sorted({(r["operating_point"]["tp"], r["operating_point"]["ep"], r["operating_point"]["dp"],
+                       r["operating_point"]["pp"]) for _, r in records})
+    return {"fitting_layouts": [dict(zip(("tp", "ep", "dp", "pp"), t)) for t in layouts], "by_tier": tiers,
+            "split_gain_combined": tiers["tier0_weights_tier1_kv"]["best_combined"]["tokens_per_s_per_w"]
+            / tiers["tier0_only"]["best_combined"]["tokens_per_s_per_w"]}
+
+
+def cross_check_paper(paper, section, sweep):
+    """Every recomputed value must equal the paper ledger's projection of the same sweep."""
+    pp = paper[PAPER_PARETO]
+    require(pp["provenance"]["sweep"]["sha256"] == SWEEP_SHA256, "paper ledger projects another sweep")
+    c, pc = section["counts"], pp["counts"]
+    require([c["evaluated"], c["valid"], c["capacity_fail_closed"], c["grid_points"], c["configs_valid"],
+             c["sensitivity_evaluations"], c["global_frontier_combined"], c["global_frontier_combined_coordinates"]]
+            == [pc["evaluated"], pc["valid"], pc["capacity_fail_closed"], pc["grid_points"], pc["configs_valid"],
+                pc["sensitivity_evaluations"], pc["global_frontier_points"], pc["global_frontier_coordinates"]],
+            "counts differ from the paper ledger")
+    require(section["global_frontier"] == pp["frontier"]["global"], "global frontier differs from the paper ledger")
+    require({k: v for k, v in section["evaluator_boundary"].items() if k != "ep_alltoall_hops_at_rack"}
+            == pp["evaluator_boundary"], "evaluator boundary differs from the paper ledger")
+    for slug, row in section["full_rack_ep"]["by_hw"].items():
+        require(row == pp["full_rack_ep"]["by_hw"][slug], f"full-rack EP differs from the paper ledger: {slug}")
+    for slug, row in section["best_by_system"].items():
+        for view in VIEWS:
+            mine = row[view]["best_tokens_per_s_per_w"]
+            theirs = pp["optimal"][slug][view]["best_tok_per_w"]
+            require(mine["record_index"] == theirs["record_index"]
+                    and math.isclose(mine["tokens_per_s_per_w"], theirs["y"], rel_tol=1e-12),
+                    f"per-system optimum differs from the paper ledger: {slug}/{view}")
+    lpx = pp["insights"]["lpx_sram"]["aws_zhbm_4x3_over_lpx_tok_per_w_ratio"]
+    require(all(math.isclose(section["ratios"]["aws_over_lpx"][v], lpx[v], rel_tol=1e-12) for v in VIEWS),
+            "AWS over LPX ratios differ from the paper ledger")
+    split = pp["insights"]["zhbm_lpddr_split"]["by_tier_placement"]
+    for tier, row in section["openai_tier_split"]["by_tier"].items():
+        require(row["records"] == split[tier]["records"] and row["max_decode_batch"] == split[tier]["max_decode_batch"]
+                and row["best_combined"]["record_index"] == split[tier]["best_tok_per_w"]["combined"]["record_index"],
+                f"OpenAI tier split differs from the paper ledger: {tier}")
+    require([normalise_limit(t) for t in pp["limits"]] == section["limits"], "limits differ from the paper ledger")
+
+
 def power_section(root):
     sweep, prov = load_json(root, "sweep")
+    require(prov["sha256"] == SWEEP_SHA256, "Power-Pareto sweep differs from its pinned SHA-256")
+    paper, paper_prov = load_json(root, "paper_ledger")
+    require(paper_prov["sha256"] == PAPER_LEDGER_SHA256, "paper ledger differs from its pinned SHA-256")
     counts = sweep["counts"]
-    require(counts["evaluated"] == 604 and counts["valid"] == 422 and counts["excluded"] == 182
-            and counts["excluded_by_reason"] == {"capacity_fail_closed": 182}, "Power-Pareto counts drifted")
+    require(counts["evaluated"] == 661 and counts["valid"] == 372 and counts["excluded"] == 289
+            and counts["excluded_by_reason"] == {"capacity_fail_closed": 289}, "Power-Pareto counts drifted")
     order = sweep["grid"]["hw_order"]
-    require(set(order) == set(HW_LABELS), "hardware slug set differs from the fixed label mapping")
+    require(order == list(HW_LABELS), "hardware slug order differs from the fixed label mapping")
     tags = {r["index"]: set(r["tags"]) for r in sweep["record_index"]}
     pd_role = {r["index"]: r["pd_role"] for r in sweep["record_index"]}
+    roles = Counter(pd_role.values())
+    require(set(roles) == set(PD_ROLES)
+            and roles["comparison_1to1"] + roles["balanced_equals_1to1"] == counts["configs_valid"]
+            and counts["configs_valid"] + roles["balanced"] == counts["valid"]
+            and counts["configs_valid"] + counts["excluded"] == counts["grid_points"], "P/D role census differs")
     valid = []
     for i, rec in enumerate(sweep["records"]):
         t = tags[i]
@@ -441,6 +664,14 @@ def power_section(root):
         excluded.append({"hw": e["hw_arch_id"], **operating(e["operating_point"]), "sharding": e["sharding_mode"],
                          "stage": e["stage"], "reason_code": e["reason_code"], "reason": e["reason"]})
     frontier = {v: [r["record_index"] for r in sweep["search"]["global"]["frontier"][v]] for v in VIEWS}
+    coordinates = {v: len({(sweep["records"][i]["views"][v]["tokens_per_s_per_user"],
+                            sweep["records"][i]["views"][v]["tokens_per_s_per_w"]) for i in frontier[v]})
+                   for v in VIEWS}
+    boundary = evaluator_boundary(sweep)
+    full_rack = full_rack_ep(sweep, order, boundary["routed_experts"])
+    # continuous all-to-all hop count the evaluator charges for the EP group of a 72-SiP rack at pp = 1
+    boundary["ep_alltoall_hops_at_rack"] = round(math.log2(full_rack["rack72"]["grid_ep_by_pp"]["1"]), 2)
+    best, ranking = best_by_system(sweep, order)
     hardware = []
     for slug in order:
         by = counts["by_hw"][slug]
@@ -448,25 +679,41 @@ def power_section(root):
         hardware.append({
             "slug": slug, "label": HW_LABELS[slug], "grid_points": by["grid_points"],
             "valid": by["valid_records"], "excluded": by["excluded"],
+            "sip_count": full_rack["by_hw"][slug]["sip_count"],
+            "grid_ep_by_pp": full_rack["by_hw"][slug]["grid_ep_by_pp"],
             "arch_frontier": {v: [r["record_index"] for r in sweep["search"][slug]["frontier"][v]] for v in VIEWS},
             "best_tokens_per_w": {v: optimal[v]["best_tok_per_w"]["record_index"] for v in VIEWS},
             "max_tokens_per_s_per_user": {v: optimal[v]["max_tok_per_s_per_user"]["record_index"] for v in VIEWS},
         })
     require(len(valid) + len(excluded) == counts["evaluated"], "Power-Pareto point total differs")
-    return {
-        "provenance": prov, "model_id": sweep["model_id"], "workload": sweep["workload"],
+    aws_lpx = {v: best[AWS][v]["best_tokens_per_s_per_w"]["tokens_per_s_per_w"]
+               / best[LPX][v]["best_tokens_per_s_per_w"]["tokens_per_s_per_w"] for v in VIEWS}
+    limits = [normalise_limit(text) for text in sweep["limits"]]
+    section = {
+        "provenance": prov, "provenance_paper_ledger": paper_prov,
+        "model_id": sweep["model_id"], "workload": sweep["workload"],
         "evidence_grade": "analytical_dse_hypothesis",
         "counts": {"evaluated": counts["evaluated"], "valid": counts["valid"],
                    "capacity_fail_closed": counts["excluded_by_reason"]["capacity_fail_closed"],
                    "hardware": len(order), "grid_points": counts["grid_points"],
                    "configs_valid": counts["configs_valid"], "sensitivity_evaluations": counts["sensitivity_evaluations"],
+                   **{f"pd_role_{role}": roles[role] for role in PD_ROLES},
                    "global_frontier_combined": len(frontier["combined"]),
+                   "global_frontier_combined_coordinates": coordinates["combined"],
                    "global_frontier_prefill_only": len(frontier["prefill_only"]),
-                   "global_frontier_decode_only": len(frontier["decode_only"])},
+                   "global_frontier_prefill_only_coordinates": coordinates["prefill_only"],
+                   "global_frontier_decode_only": len(frontier["decode_only"]),
+                   "limits": len(limits)},
         "views": list(VIEWS), "power_parts": list(POWER_PARTS), "hardware": hardware,
-        "global_frontier": frontier, "limits": sweep["limits"],
+        "full_rack_ep": full_rack, "evaluator_boundary": boundary,
+        "best_by_system": best, "ranking_combined": ranking,
+        "ratios": {"aws_over_lpx": aws_lpx},
+        "openai_tier_split": openai_tier_split(sweep),
+        "global_frontier": frontier, "limits": limits,
         "valid_points": valid, "excluded_points": excluded,
     }
+    cross_check_paper(paper, section, sweep)
+    return section
 
 
 def experiments_section(root):

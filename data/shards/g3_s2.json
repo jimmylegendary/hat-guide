@@ -6213,8 +6213,8 @@
     "en": "R6 · hat-validation & HAT Plane reference"
    },
    "lead": {
-    "ko": "hat-validation@9ec90db6, HAT Plane(hat-plane-rp2@1330c938), HAT System(hat-system@615f18e9)의 14개 모듈을 봉인 카탈로그와 단계 판정에서 전력·Pareto 계약, Stage B, 물리 실측 연결, 사전등록 탐침까지 해부한 레퍼런스다. 실행 가능한 손계산은 고정 커밋 모듈을 직접 실행해 검산했다.",
-    "en": "A reference that dissects 14 modules of hat-validation@9ec90db6, HAT Plane (hat-plane-rp2@1330c938) and HAT System (hat-system@615f18e9), from the sealed catalog and phase verdicts through the power-Pareto contract, Stage B and the link to physical measurement to the preregistered probes. Every runnable hand calculation was checked by executing the pinned-commit modules directly."
+    "ko": "hat-validation@977fef33, HAT Plane(hat-plane-rp2@6811ec2b), HAT System(hat-system@3d1f3d2c)의 14개 모듈을 봉인 카탈로그와 단계 판정에서 전력·Pareto 계약, Stage B, 물리 실측 연결, 사전등록 탐침까지 해부한 레퍼런스다. 실행 가능한 손계산은 고정 커밋 모듈을 직접 실행해 검산했다.",
+    "en": "A reference that dissects 14 modules of hat-validation@977fef33, HAT Plane (hat-plane-rp2@6811ec2b) and HAT System (hat-system@3d1f3d2c), from the sealed catalog and phase verdicts through the power-Pareto contract, Stage B and the link to physical measurement to the preregistered probes. Every runnable hand calculation was checked by executing the pinned-commit modules directly."
    },
    "sections": [
     {
@@ -6226,8 +6226,8 @@
      "blocks": [
       {
        "type": "p",
-       "ko": "R5까지가 숫자를 **만드는** 모듈이었다면, 이 페이지의 세 저장소는 그 숫자가 **믿을 만한지**를 가리는 쪽이다. `hat-validation@9ec90db6`은 독립 봉인 검증 저장소로, 실험 레시피의 해시를 봉인하고 단계 판정과 프로그램 승인, 레벨 경계 게이트를 돌린다. HAT Plane(`hat-plane-rp2@1330c938`)은 결과를 적재하고 비교하는 제어 평면으로, 전력·Pareto 결과의 검증과 적재, 교차 아키텍처 Stage B의 어셈블리와 재생, PCIe 마이크로벤치, A100 PMU 수집, 6계층 물리 비교, 컴포넌트 귀속을 맡는다. HAT System(`hat-system@615f18e9`)은 사전등록 탐침을 가진다. 닫힌 식을 **결과를 보기 전에** 봉인해 두고 스택의 관측과 대조하는 PRE-EXP 묶음, 그리고 DeepSeek-V4 6-HW 연구가 코어 저장소에 얼마나 갖춰졌는지 정적으로 재는 준비도 탐침이다.",
-       "en": "If R5 and the earlier pages were about modules that **produce** numbers, the three repositories of this page are about deciding whether those numbers are **trustworthy**. `hat-validation@9ec90db6` is the independent sealed-verification repository: it seals the hashes of experiment recipes and runs phase verdicts, program admission and the fidelity-boundary gates. HAT Plane (`hat-plane-rp2@1330c938`) is the control plane that ingests and compares results; it handles validation and ingest of power-Pareto results, the assemblies and replay of the cross-architecture Stage B, the PCIe microbenchmark, A100 PMU collection, the six-layer physical comparison and component attribution. HAT System (`hat-system@615f18e9`) holds the preregistered probes: the PRE-EXP bundle that seals closed forms **before the result is seen** and compares them with observations of the stack, and a readiness probe that statically measures how far the DeepSeek-V4 six-system study is prepared in the core repositories."
+       "ko": "R5까지가 숫자를 **만드는** 모듈이었다면, 이 페이지의 세 저장소는 그 숫자가 **믿을 만한지**를 가리는 쪽이다. `hat-validation@977fef33`은 독립 봉인 검증 저장소로, 실험 레시피의 해시를 봉인하고 단계 판정과 프로그램 승인, 레벨 경계 게이트를 돌린다. HAT Plane(`hat-plane-rp2@6811ec2b`)은 결과를 적재하고 비교하는 제어 평면으로, 전력·Pareto 결과의 검증과 적재, 교차 아키텍처 Stage B의 어셈블리와 재생, PCIe 마이크로벤치, A100 PMU 수집, 6계층 물리 비교, 컴포넌트 귀속을 맡는다. HAT System(`hat-system@3d1f3d2c`)은 사전등록 탐침을 가진다. 닫힌 식을 **결과를 보기 전에** 봉인해 두고 스택의 관측과 대조하는 PRE-EXP 묶음, 그리고 DeepSeek-V4 6-HW 연구가 코어 저장소에 얼마나 갖춰졌는지 정적으로 재는 준비도 탐침이다.",
+       "en": "If R5 and the earlier pages were about modules that **produce** numbers, the three repositories of this page are about deciding whether those numbers are **trustworthy**. `hat-validation@977fef33` is the independent sealed-verification repository: it seals the hashes of experiment recipes and runs phase verdicts, program admission and the fidelity-boundary gates. HAT Plane (`hat-plane-rp2@6811ec2b`) is the control plane that ingests and compares results; it handles validation and ingest of power-Pareto results, the assemblies and replay of the cross-architecture Stage B, the PCIe microbenchmark, A100 PMU collection, the six-layer physical comparison and component attribution. HAT System (`hat-system@3d1f3d2c`) holds the preregistered probes: the PRE-EXP bundle that seals closed forms **before the result is seen** and compares them with observations of the stack, and a readiness probe that statically measures how far the DeepSeek-V4 six-system study is prepared in the core repositories."
       },
       {
        "type": "table",
@@ -6641,14 +6641,14 @@
             "DeepSeek-V4-Pro 6종 차세대 HW Power-Pareto 사전검증과 D17 계약",
             "`active`",
             "`structural`, `modeled`, `hypothesis`",
-            "5"
+            "8"
            ],
            "en": [
             "`EXP-08`",
             "DeepSeek-V4-Pro six-system Power-Pareto pre-validation and D17 contract",
             "`active`",
             "`structural`, `modeled`, `hypothesis`",
-            "5"
+            "8"
            ]
           }
          ]
@@ -7473,6 +7473,10 @@
          "ordered": false,
          "items": [
           {
+           "ko": "기록 객체를 JSON(공백 없는 구분자, UTF-8)으로 직렬화한 크기가 `MAX_POWER_PARETO_BYTES`(2 MiB)를 넘으면 다른 검사 없이 거절한다. 상세 증거 `detail`의 큰 절을 줄이라는 문장이 함께 나온다.",
+           "en": "A record object whose JSON serialization (compact separators, UTF-8) exceeds `MAX_POWER_PARETO_BYTES` (2 MiB) is refused before any other check, with a message asking to trim the large sections of the `detail` evidence."
+          },
+          {
            "ko": "필수 칸이 모두 있고 뷰는 셋 다 있다. 모르는 최상위 칸은 \"모르는 칸입니다\"로 거절한다.",
            "en": "All required fields exist and all three views exist. An unknown top-level field is refused with \"unknown field\"."
           },
@@ -7508,7 +7512,7 @@
           {
            "label": "results/power_pareto.py",
            "lang": "python",
-           "code": "RELATIVE_TOLERANCE = 1e-3\nMW_PER_W = 1e6\n# …\nVIEW_KEYS = (\"combined\", \"prefill_only\", \"decode_only\")\nVIEW_LABELS = {\"combined\": \"P+D 합산\", \"prefill_only\": \"Prefill 단독\", \"decode_only\": \"Decode 단독\"}\nVIEW_METRIC_KEYS = (\n# …\nBREAKDOWN_PART_KEYS = (\n    \"rack_idle_w\",\n    \"compute_dynamic_w\",\n    \"memory_tier0_dynamic_w\",\n    \"memory_tier1_dynamic_w\",\n    \"intra_rack_fabric_w\",\n    \"inter_rack_or_pd_fabric_w\",\n)\nBREAKDOWN_TOTAL_KEY = \"total_avg_w\"\n# …\ndef _close(a: float, b: float) -> bool:\n    scale = max(abs(a), abs(b))\n    return scale == 0.0 or abs(a - b) <= RELATIVE_TOLERANCE * scale\n# …\ndef validate_power_pareto(value: object, path: str, issues: _Issues) -> dict[str, Any] | None:\n    \"\"\"D17 객체를 검사해 다듬은 사본을 돌려준다(덧붙은 칸은 그대로). 문제가 있으면 issues에 적고 None.\"\"\"\n    obj = _dict(value, path, issues)\n    if obj is None or not _required(obj, POWER_PARETO_KEYS, path, issues):\n        return None\n    arch_id = _text(obj[\"hw_arch_id\"], f\"{path}.hw_arch_id\", issues, limit=MAX_ARCH_ID, compact=True)\n    arch_label = _text(obj[\"hw_arch_label\"], f\"{path}.hw_arch_label\", issues, limit=MAX_LABEL)\n    model_id = _text(obj[\"model_id\"], f\"{path}.model_id\", issues, limit=MAX_MODEL_ID)\n    workload = _workload(obj[\"workload\"], f\"{path}.workload\", issues)\n    operating = _operating_point(obj[\"operating_point\"], f\"{path}.operating_point\", issues)\n    views = _views(obj[\"views\"], f\"{path}.views\", issues)\n    breakdown = _breakdown(obj[\"power_breakdown_w\"], f\"{path}.power_breakdown_w\", issues)\n    extras = _extras(obj, POWER_PARETO_KEYS, path, issues)\n    parts = (arch_id, arch_label, model_id, workload, operating, views, breakdown)\n    if any(part is None for part in parts):\n        return None\n    return {\n        **extras,\n        \"hw_arch_id\": arch_id,\n        \"hw_arch_label\": arch_label,\n        \"model_id\": model_id,\n        \"workload\": workload,\n        \"operating_point\": operating,\n        \"views\": views,\n        \"power_breakdown_w\": breakdown,\n    }"
+           "code": "RELATIVE_TOLERANCE = 1e-3\nMW_PER_W = 1e6\n# …\nVIEW_KEYS = (\"combined\", \"prefill_only\", \"decode_only\")\nVIEW_LABELS = {\"combined\": \"P+D 합산\", \"prefill_only\": \"Prefill 단독\", \"decode_only\": \"Decode 단독\"}\nVIEW_METRIC_KEYS = (\n# …\nBREAKDOWN_PART_KEYS = (\n    \"rack_idle_w\",\n    \"compute_dynamic_w\",\n    \"memory_tier0_dynamic_w\",\n    \"memory_tier1_dynamic_w\",\n    \"intra_rack_fabric_w\",\n    \"inter_rack_or_pd_fabric_w\",\n)\nBREAKDOWN_TOTAL_KEY = \"total_avg_w\"\n# …\ndef _close(a: float, b: float) -> bool:\n    scale = max(abs(a), abs(b))\n    return scale == 0.0 or abs(a - b) <= RELATIVE_TOLERANCE * scale\n# …\ndef validate_power_pareto(value: object, path: str, issues: _Issues) -> dict[str, Any] | None:\n    \"\"\"D17 객체를 검사해 다듬은 사본을 돌려준다(덧붙은 칸은 그대로). 문제가 있으면 issues에 적고 None.\n    크기 상한(MAX_POWER_PARETO_BYTES)을 넘으면 다른 검사를 하지 않고 바로 거절한다.\"\"\"\n    obj = _dict(value, path, issues)\n    if obj is None or not _within_size_cap(obj, path, issues) or not _required(obj, POWER_PARETO_KEYS, path, issues):\n        return None\n    arch_id = _text(obj[\"hw_arch_id\"], f\"{path}.hw_arch_id\", issues, limit=MAX_ARCH_ID, compact=True)\n    arch_label = _text(obj[\"hw_arch_label\"], f\"{path}.hw_arch_label\", issues, limit=MAX_LABEL)\n    model_id = _text(obj[\"model_id\"], f\"{path}.model_id\", issues, limit=MAX_MODEL_ID)\n    workload = _workload(obj[\"workload\"], f\"{path}.workload\", issues)\n    operating = _operating_point(obj[\"operating_point\"], f\"{path}.operating_point\", issues)\n    views = _views(obj[\"views\"], f\"{path}.views\", issues)\n    breakdown = _breakdown(obj[\"power_breakdown_w\"], f\"{path}.power_breakdown_w\", issues)\n    extras = _extras(obj, POWER_PARETO_KEYS, path, issues)\n    parts = (arch_id, arch_label, model_id, workload, operating, views, breakdown)\n    if any(part is None for part in parts):\n        return None\n    return {\n        **extras,\n        \"hw_arch_id\": arch_id,\n        \"hw_arch_label\": arch_label,\n        \"model_id\": model_id,\n        \"workload\": workload,\n        \"operating_point\": operating,\n        \"views\": views,\n        \"power_breakdown_w\": breakdown,\n    }"
           }
          ],
          "ref": "plane.power-pareto",
@@ -8202,8 +8206,8 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "묶음의 약속은 세 가지다. 모든 실험은 HAT 스택의 관측(`hatir`, `hattorch`, `hat_schema` 코드)을 **첫 실행 전에 사전등록 JSON에 봉인된 표준 라이브러리 닫힌 식**과 대조한다. 보고서는 사전등록의 SHA-256을 기록하고 **결과를 본 뒤 참조 값을 다시 쓰지 않는다.** 사전등록의 입력 파일은 하나라도 해시가 변했으면 해당 실험을 실패로 만든다(`inputs_sha256`, 0 B 드리프트). `load_preregistration`은 스키마(`hat-pp-s34/pre-exp-preregistration/v1`)와 봉인 시각을 확인하고 다섯 실험 각각에 `closed_form`, `tolerances`, `pass_rules`, `inputs`가 비지 않았는지 본다. 모두 어긋나면 `PreregistrationError`다.",
-         "en": "The promise of the bundle has three parts. Every experiment compares observations of the HAT stack (`hatir`, `hattorch` and `hat_schema` code) with **standard-library closed forms sealed in the preregistration JSON before the first run**. The report records the SHA-256 of the preregistration and **never rewrites a reference value after seeing the result.** If the hash of even one preregistered input file has changed, the corresponding experiment fails (`inputs_sha256`, zero bytes of drift). `load_preregistration` checks the schema (`hat-pp-s34/pre-exp-preregistration/v1`) and the sealing time, and checks that each of the five experiments has non-empty `closed_form`, `tolerances`, `pass_rules` and `inputs`. Any mismatch is a `PreregistrationError`."
+         "ko": "묶음의 약속은 세 가지다. 모든 실험은 HAT 스택의 관측(`hatir`, `hattorch`, `hat_schema` 코드)을 **첫 실행 전에 사전등록 JSON에 봉인된 표준 라이브러리 닫힌 식**과 대조한다. 보고서는 사전등록의 SHA-256을 기록하고 **결과를 본 뒤 참조 값을 다시 쓰지 않는다.** 사전등록의 입력 파일은 하나라도 해시가 변했으면 해당 실험을 실패로 만든다(`inputs_sha256`, 0 B 드리프트). `load_preregistration`은 등록된 두 스키마(`hat-pp-s34/pre-exp-preregistration/v1`, `hat-pp-r2/pre-exp-preregistration/v2`) 가운데 하나인지와 봉인 시각을 확인하고 다섯 실험 각각에 `closed_form`, `tolerances`, `pass_rules`, `inputs`가 비지 않았는지 본다. 모두 어긋나면 `PreregistrationError`다. 앞선 봉인 파일을 고치는 사전등록은 `amends` 블록에 고친 대상의 스키마·SHA-256·파일과 바꾼 경로 목록을 적어야 하고, 바뀐 규칙의 옛 이름이 남아 있으면 거절된다. 고친 파일은 선언한 경로 밖에서 원래 파일과 한 글자도 달라서는 안 된다.",
+         "en": "The promise of the bundle has three parts. Every experiment compares observations of the HAT stack (`hatir`, `hattorch` and `hat_schema` code) with **standard-library closed forms sealed in the preregistration JSON before the first run**. The report records the SHA-256 of the preregistration and **never rewrites a reference value after seeing the result.** If the hash of even one preregistered input file has changed, the corresponding experiment fails (`inputs_sha256`, zero bytes of drift). `load_preregistration` checks that the schema is one of the two registered ones (`hat-pp-s34/pre-exp-preregistration/v1`, `hat-pp-r2/pre-exp-preregistration/v2`) and checks the sealing time, and checks that each of the five experiments has non-empty `closed_form`, `tolerances`, `pass_rules` and `inputs`. Any mismatch is a `PreregistrationError`. A preregistration that amends an earlier sealed file must state the schema, SHA-256 and file of what it amends and the list of changed paths in an `amends` block, and it is refused if the old name of a replaced rule remains. Outside the declared paths the amending file may not differ from the original by a single character."
         },
         {
          "type": "table",
@@ -8285,18 +8289,23 @@
           {
            "ko": [
             "PRE-EXP-5",
-            "P/D 운영점의 토큰/s/사용자 앵커",
-            "`가중치 = 파라미터 × (1 + 1/16384)`, `t = max(2·파라미터 / FP8 FLOP/s, 가중치 / Tier-0 대역)`",
-            "`evaluate_pd_operating_point`, `validate_power_pareto_record`"
+            "P/D 운영점의 토큰/s/사용자 앵커와 10랙 LPX 수용 판정(P5.4a·P5.4b)",
+            "`가중치 = 파라미터 × (1 + 1/16384)`, `t = max(2·파라미터 / FP8 FLOP/s, 가중치 / Tier-0 대역)`, `라우팅 바이트(가장 바쁜 LPU) = L_max × E_max × 전문가 바이트`",
+            "`evaluate_pd_operating_point`의 단계별 용량 검사, `validate_power_pareto_record`"
            ],
            "en": [
             "PRE-EXP-5",
-            "The tokens-per-second-per-user anchor of the P/D operating point",
-            "`weights = params × (1 + 1/16384)`, `t = max(2·params / FP8 FLOP/s, weights / Tier-0 bandwidth)`",
-            "`evaluate_pd_operating_point`, `validate_power_pareto_record`"
+            "The tokens-per-second-per-user anchor of the P/D operating point and the ten-rack LPX admission verdicts (P5.4a, P5.4b)",
+            "`weights = params × (1 + 1/16384)`, `t = max(2·params / FP8 FLOP/s, weights / Tier-0 bandwidth)`, `routed bytes (busiest LPU) = L_max × E_max × expert bytes`",
+            "The stage-by-stage capacity check of `evaluate_pd_operating_point`, `validate_power_pareto_record`"
            ]
           }
          ]
+        },
+        {
+         "type": "p",
+         "ko": "PRE-EXP-5의 10랙 LPX 판정 둘은 정수 층 분할과 가장 바쁜 전문가 랭크를 닫힌 식으로 미리 적어 둔다. 층 수 61을 vLLM `get_pp_indices`의 기본 분할로 나누면 pp = 10은 `[6, 6, 6, 6, 6, 6, 6, 6, 7, 6]`(8번 단계가 7층), pp = 20은 `[3 × 18, 4, 3]`(18번 단계가 4층)이다. 라우팅 전문가 384개를 EP 256에 나누면 가장 바쁜 랭크가 2개, EP 128이면 모든 랭크가 3개를 든다. 전문가 하나는 35,094,528 B이므로 **P5.4a**는 `tp16·ep256·dp16·pp10`의 가장 바쁜 LPU가 라우팅 가중치만 `7 × 2 × 35,094,528 = 491,323,392 B`(500 MB SRAM의 98.26%)를 들어 fail-closed여야 한다고 적는다. 평가기는 `PowerParetoError`를 던지고 사유에 `does not fit`과 `[pipeline stage 8 of 10: 7 decoder layers]`를 담아야 하며, 보고된 Tier-0 수요가 용량을 넘어야 한다. **P5.4b**는 `tp8·ep128·dp16·pp20`이 `4 × 3 × 35,094,528 = 421,134,336 B`(84.23%)로 유효한 운영점이고, 두 풀의 단계별 층 수가 위 분할과 같으며 용량을 묶는 단계가 18번이어야 한다고 적는다. 두 판정이 모두 맞아야 PRE-EXP-5가 통과한다.",
+         "en": "The two ten-rack LPX verdicts of PRE-EXP-5 write the integer layer split and the busiest expert rank down as closed forms in advance. Dividing the 61 layers with the default partition of vLLM `get_pp_indices` gives `[6, 6, 6, 6, 6, 6, 6, 6, 7, 6]` for pp = 10 (stage 8 holds seven layers) and `[3 × 18, 4, 3]` for pp = 20 (stage 18 holds four). Splitting the 384 routed experts over EP 256 leaves two on the busiest rank, and over EP 128 every rank holds three. One expert is 35,094,528 B, so **P5.4a** states that the busiest LPU of `tp16·ep256·dp16·pp10` carries `7 × 2 × 35,094,528 = 491,323,392 B` of routed weights alone (98.26% of its 500 MB SRAM) and must fail closed: the evaluator must raise `PowerParetoError` whose reason holds `does not fit` and `[pipeline stage 8 of 10: 7 decoder layers]`, with a reported Tier-0 demand above capacity. **P5.4b** states that `tp8·ep128·dp16·pp20`, at `4 × 3 × 35,094,528 = 421,134,336 B` (84.23%), is a valid operating point whose per-stage layer counts in both pools equal the split above and whose capacity-binding stage is 18. PRE-EXP-5 passes only when both verdicts hold."
         },
         {
          "type": "p",

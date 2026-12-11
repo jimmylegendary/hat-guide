@@ -167,7 +167,7 @@
             "a100",
             "A100 정준 회귀 스위트",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "80fa1dcd",
             "908a40f8ce29"
            ],
@@ -175,7 +175,7 @@
             "a100",
             "A100 canonical regression suite",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "80fa1dcd",
             "908a40f8ce29"
            ]
@@ -185,7 +185,7 @@
             "ncu",
             "NCU 앵커",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "4da4db9e",
             "43bb0a605e21"
            ],
@@ -193,7 +193,7 @@
             "ncu",
             "NCU anchors",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "4da4db9e",
             "43bb0a605e21"
            ]
@@ -257,7 +257,7 @@
             "stage-b",
             "Stage B 28건",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0ff39bdc",
             "908a523672c8"
            ],
@@ -265,7 +265,7 @@
             "stage-b",
             "Stage B cases",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0ff39bdc",
             "908a523672c8"
            ]
@@ -275,7 +275,7 @@
             "pcie",
             "PCIe 24방향",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0ff39bdc",
             "908a523672c8"
            ],
@@ -283,7 +283,7 @@
             "pcie",
             "PCIe directions",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0ff39bdc",
             "908a523672c8"
            ]
@@ -2465,13 +2465,13 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "카드의 숫자는 서로 맞물린다. 평가된 [[VDPowerParetoEvaluated]]점은 유효 [[VDPowerParetoValid]]점과 `capacity_fail_closed`로 배제된 [[VDPowerParetoCapacityFailClosed]]점의 합이다. 평가의 출발은 [[VDPowerParetoGridPoints]]개의 격자 구성에 대한 1:1 P/D 평가이고, 유효한 구성 216개는 여기에 균형 비율 평가를 하나씩 더 받는다. 균형 비율이 1:1과 같아서 별도 기록이 생기지 않은 구성이 10개이므로 추가 평가는 206개이며, 이를 격자점에 더한 값이 평가 총수가 된다.",
-         "en": "The card numbers interlock. The [[VDPowerParetoEvaluated]] evaluated points are the sum of the [[VDPowerParetoValid]] valid points and the [[VDPowerParetoCapacityFailClosed]] points excluded as `capacity_fail_closed`. Evaluation starts with the 1:1 P/D evaluation of [[VDPowerParetoGridPoints]] grid configurations, and each of the 216 valid configurations then receives one more evaluation at a balanced ratio. 10 configurations have a balanced ratio equal to 1:1 and so create no separate record, which leaves 206 additional evaluations, and adding these to the grid points gives the evaluation total."
+         "ko": "카드의 숫자는 서로 맞물린다. 평가된 [[VDPowerParetoEvaluated]]점은 유효 [[VDPowerParetoValid]]점과 `capacity_fail_closed`로 배제된 [[VDPowerParetoCapacityFailClosed]]점의 합이다. 평가의 출발은 [[VDPowerParetoGridPoints]]개의 격자 구성에 대한 1:1 P/D 평가이고, 유효한 구성 [[VDPowerParetoConfigsValid]]개는 여기에 균형 비율 평가를 하나씩 더 받는다. 균형 비율이 1:1과 같아서 별도 기록이 생기지 않은 구성이 [[VDPowerParetoBalancedEqualRecords]]개이므로 추가 평가는 [[VDPowerParetoBalancedRecords]]개이며, 이를 격자점에 더한 값이 평가 총수가 된다.",
+         "en": "The card numbers interlock. The [[VDPowerParetoEvaluated]] evaluated points are the sum of the [[VDPowerParetoValid]] valid points and the [[VDPowerParetoCapacityFailClosed]] points excluded as `capacity_fail_closed`. Evaluation starts with the 1:1 P/D evaluation of [[VDPowerParetoGridPoints]] grid configurations, and each of the [[VDPowerParetoConfigsValid]] valid configurations then receives one more evaluation at a balanced ratio. [[VDPowerParetoBalancedEqualRecords]] configurations have a balanced ratio equal to 1:1 and so create no separate record, which leaves [[VDPowerParetoBalancedRecords]] additional evaluations, and adding these to the grid points gives the evaluation total."
         },
         {
          "type": "p",
-         "ko": "프런티어 카드의 [[VDPowerParetoGlobalFrontier]]개는 combined 뷰의 전역 비지배 점 수다. prefill_only와 decode_only 뷰의 전역 프런티어는 각각 16개와 6개이며, 두 뷰는 같은 하드웨어·병렬화·티어·모드에서 배치만 다른 기록을 묶어 대표 하나만 후보로 삼는다. DSE 카드의 [[VDDsePoints]]점은 설계 셋과 워크로드 넷, KV 둘, 모드 둘, 동시성 넷의 곱이다. 레시피 카드의 [[VDExperimentCount]]건 가운데 7건이 진행 중이고 EXP-07만 Stage C를 기다린다.",
-         "en": "The [[VDPowerParetoGlobalFrontier]] on the frontier card is the number of globally non-dominated points of the combined view. The global frontiers of the prefill_only and decode_only views are 16 and 6 points respectively, and those two views group the records that differ only in batch under the same hardware, parallelism, tier and mode and take one representative as the candidate. The [[VDDsePoints]] on the DSE card is the product of three designs, four workloads, two KV settings, two modes and four concurrency levels. Of the [[VDExperimentCount]] recipes on the last card, 7 are active and only EXP-07 waits for Stage C."
+         "ko": "프런티어 카드의 [[VDPowerParetoGlobalFrontier]]개는 combined 뷰의 전역 비지배 점 수이며, 두 점이 같은 좌표에 놓여 좌표로는 [[VDPowerParetoFrontierCoordinates]]개다. prefill_only와 decode_only 뷰의 전역 프런티어는 각각 12개와 6개이며, 두 뷰는 같은 하드웨어·병렬화·티어·모드에서 배치만 다른 기록을 묶어 대표 하나만 후보로 삼는다. DSE 카드의 [[VDDsePoints]]점은 설계 셋과 워크로드 넷, KV 둘, 모드 둘, 동시성 넷의 곱이다. 레시피 카드의 [[VDExperimentCount]]건 가운데 7건이 진행 중이고 EXP-07만 Stage C를 기다린다.",
+         "en": "The [[VDPowerParetoGlobalFrontier]] on the frontier card is the number of globally non-dominated points of the combined view; two of them share one coordinate, so there are [[VDPowerParetoFrontierCoordinates]] coordinates. The global frontiers of the prefill_only and decode_only views are 12 and 6 points respectively, and those two views group the records that differ only in batch under the same hardware, parallelism, tier and mode and take one representative as the candidate. The [[VDDsePoints]] on the DSE card is the product of three designs, four workloads, two KV settings, two modes and four concurrency levels. Of the [[VDExperimentCount]] recipes on the last card, 7 are active and only EXP-07 waits for Stage C."
         }
        ]
       },
@@ -2503,8 +2503,8 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "세 탐색기가 읽는 번들 구간의 출처는 아래와 같다. Power-Pareto와 DSE는 Plane 저장소의 원장에서, 레시피 카탈로그는 검증 저장소에서 왔다. 카탈로그는 {{ref:val.recipes|verify_catalog}}가 런북과 원장 해시에 대조해 검증한다.",
-         "en": "The origin of the bundle sections that the three explorers read is shown below. Power-Pareto and DSE come from ledgers of the Plane repository, and the recipe catalogue comes from the validation repository. The catalogue is verified by {{ref:val.recipes|verify_catalog}}, which checks it against the runbooks and the ledger hashes."
+         "ko": "세 탐색기가 읽는 번들 구간의 출처는 아래와 같다. Power-Pareto와 DSE는 Plane 저장소의 원장에서, 레시피 카탈로그는 검증 저장소에서 왔다. Power-Pareto 구간은 같은 스윕을 투영한 논문 원장과 대조해, 집계·프런티어·시스템별 최고점·비율·한계가 모두 같을 때만 번들에 들어간다. 카탈로그는 {{ref:val.recipes|verify_catalog}}가 런북과 원장 해시에 대조해 검증한다.",
+         "en": "The origin of the bundle sections that the three explorers read is shown below. Power-Pareto and DSE come from ledgers of the Plane repository, and the recipe catalogue comes from the validation repository. The Power-Pareto section is checked against the paper ledger that projects the same sweep and enters the bundle only when the counts, frontiers, per-system optima, ratios and limits all agree. The catalogue is verified by {{ref:val.recipes|verify_catalog}}, which checks it against the runbooks and the ledger hashes."
         },
         {
          "type": "table",
@@ -2533,30 +2533,46 @@
            "ko": [
             "Power-Pareto 6-HW 스윕",
             "hat-plane-rp2",
-            "1330c938",
-            "a54b6716",
-            "906c70f0b853"
+            "6811ec2b",
+            "8a983d22",
+            "a69184b86265"
            ],
            "en": [
             "Power-Pareto six-system sweep",
             "hat-plane-rp2",
-            "1330c938",
-            "a54b6716",
-            "906c70f0b853"
+            "6811ec2b",
+            "8a983d22",
+            "a69184b86265"
+           ]
+          },
+          {
+           "ko": [
+            "Power-Pareto 대조 원장(논문)",
+            "hat-paper",
+            "b1744293",
+            "90543737",
+            "9570acf26797"
+           ],
+           "en": [
+            "Power-Pareto cross-check ledger (paper)",
+            "hat-paper",
+            "b1744293",
+            "90543737",
+            "9570acf26797"
            ]
           },
           {
            "ko": [
             "DSE 192점 매트릭스",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0e6b20ee",
             "582d6f55fa1d"
            ],
            "en": [
             "DSE 192-point matrix",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "0e6b20ee",
             "582d6f55fa1d"
            ]
@@ -2565,14 +2581,14 @@
            "ko": [
             "DSE 근거 등급 표",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "3d8850bc",
             "7a4e0ea0e102"
            ],
            "en": [
             "DSE evidence-grade table",
             "hat-plane-rp2",
-            "1330c938",
+            "6811ec2b",
             "3d8850bc",
             "7a4e0ea0e102"
            ]
@@ -2581,16 +2597,16 @@
            "ko": [
             "실험 레시피 카탈로그",
             "hat-validation",
-            "9ec90db6",
-            "01a199e7",
-            "64d703d61ee9"
+            "977fef33",
+            "38aefcb2",
+            "c99eefae193b"
            ],
            "en": [
             "Experiment recipe catalog",
             "hat-validation",
-            "9ec90db6",
-            "01a199e7",
-            "64d703d61ee9"
+            "977fef33",
+            "38aefcb2",
+            "c99eefae193b"
            ]
           }
          ]
@@ -2696,14 +2712,14 @@
            "ko": [
             "VR200 HBM4 NVL72",
             "166",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ],
            "en": [
             "VR200 HBM4 NVL72",
             "166",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ]
@@ -2712,14 +2728,14 @@
            "ko": [
             "VR200 HBM5 NVL72",
             "295",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ],
            "en": [
             "VR200 HBM5 NVL72",
             "295",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ]
@@ -2728,14 +2744,14 @@
            "ko": [
             "OpenAI zHBM+LPDDR Rack72",
             "158",
-            "tp 8·16 / ep 16·32·64 / dp 2·4·9 / pp 1·2·4",
+            "tp 1·2·4·8 / ep 18·36·72 / dp 9·18·36 / pp 1·2·4",
             "vllm_dp_replicated",
             "tier0_only, tier0_weights_tier1_kv"
            ],
            "en": [
             "OpenAI zHBM+LPDDR Rack72",
             "158",
-            "tp 8·16 / ep 16·32·64 / dp 2·4·9 / pp 1·2·4",
+            "tp 1·2·4·8 / ep 18·36·72 / dp 9·18·36 / pp 1·2·4",
             "vllm_dp_replicated",
             "tier0_only, tier0_weights_tier1_kv"
            ]
@@ -2744,14 +2760,14 @@
            "ko": [
             "AWS zHBM 4x3 Rack72",
             "151",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ],
            "en": [
             "AWS zHBM 4x3 Rack72",
             "151",
-            "tp 1·4·16 / ep 64 / dp 4·18·72 / pp 1",
+            "tp 1·2·4·8 / ep 72 / dp 9·18·36·72 / pp 1",
             "vllm_dp_replicated",
             "tier0_only"
            ]
@@ -2820,129 +2836,129 @@
           {
            "ko": [
             "VR200 HBM4 NVL72",
-            "30",
-            "58",
+            "40",
+            "78",
             "0",
-            "15",
-            "2.2743",
-            "710.7"
+            "16",
+            "[[VDPowerParetoBestHbmFour]]",
+            "696.0"
            ],
            "en": [
             "VR200 HBM4 NVL72",
-            "30",
-            "58",
+            "40",
+            "78",
             "0",
-            "15",
-            "2.2743",
-            "710.7"
+            "16",
+            "[[VDPowerParetoBestHbmFour]]",
+            "696.0"
            ]
           },
           {
            "ko": [
             "VR200 HBM5 NVL72",
-            "30",
-            "58",
+            "40",
+            "78",
             "0",
-            "9",
-            "1.9199",
-            "934.7"
+            "11",
+            "[[VDPowerParetoBestHbmFive]]",
+            "919.3"
            ],
            "en": [
             "VR200 HBM5 NVL72",
-            "30",
-            "58",
+            "40",
+            "78",
             "0",
+            "11",
+            "[[VDPowerParetoBestHbmFive]]",
+            "919.3"
+           ]
+          },
+          {
+           "ko": [
+            "OpenAI zHBM+LPDDR Rack72",
+            "120",
+            "18",
+            "111",
+            "7",
+            "[[VDPowerParetoBestOpenAi]]",
+            "1084.4"
+           ],
+           "en": [
+            "OpenAI zHBM+LPDDR Rack72",
+            "120",
+            "18",
+            "111",
+            "7",
+            "[[VDPowerParetoBestOpenAi]]",
+            "1084.4"
+           ]
+          },
+          {
+           "ko": [
+            "AWS zHBM 4x3 Rack72",
+            "40",
+            "64",
+            "8",
             "9",
-            "1.9199",
-            "934.7"
-           ]
-          },
-          {
-           "ko": [
-            "OpenAI zHBM+LPDDR Rack72",
-            "80",
-            "60",
-            "50",
-            "12",
-            "0.5007",
-            "1106.2"
-           ],
-           "en": [
-            "OpenAI zHBM+LPDDR Rack72",
-            "80",
-            "60",
-            "50",
-            "12",
-            "0.5007",
-            "1106.2"
-           ]
-          },
-          {
-           "ko": [
-            "AWS zHBM 4x3 Rack72",
-            "30",
-            "46",
-            "6",
-            "6",
-            "2.6227",
-            "1173.3"
+            "[[VDPowerParetoBestAws]]",
+            "1202.3"
            ],
            "en": [
             "AWS zHBM 4x3 Rack72",
-            "30",
-            "46",
-            "6",
-            "6",
-            "2.6227",
-            "1173.3"
+            "40",
+            "64",
+            "8",
+            "9",
+            "[[VDPowerParetoBestAws]]",
+            "1202.3"
            ]
           },
           {
            "ko": [
             "NVIDIA zHBM 2x2 1H Rack256",
-            "60",
-            "56",
-            "30",
-            "8",
-            "0.6194",
-            "227.0"
+            "70",
+            "70",
+            "34",
+            "11",
+            "[[VDPowerParetoBestNvidia]]",
+            "223.6"
            ],
            "en": [
             "NVIDIA zHBM 2x2 1H Rack256",
-            "60",
-            "56",
-            "30",
-            "8",
-            "0.6194",
-            "227.0"
+            "70",
+            "70",
+            "34",
+            "11",
+            "[[VDPowerParetoBestNvidia]]",
+            "223.6"
            ]
           },
           {
            "ko": [
             "LPX SRAM 10-Rack 2,560-LPU",
             "168",
-            "144",
-            "96",
-            "4",
-            "0.2385",
-            "2854.7"
+            "64",
+            "136",
+            "2",
+            "[[VDPowerParetoBestLpx]]",
+            "2776.5"
            ],
            "en": [
             "LPX SRAM 10-Rack 2,560-LPU",
             "168",
-            "144",
-            "96",
-            "4",
-            "0.2385",
-            "2854.7"
+            "64",
+            "136",
+            "2",
+            "[[VDPowerParetoBestLpx]]",
+            "2776.5"
            ]
           }
          ]
         },
         {
          "type": "p",
-         "ko": "두 번째 표에서 유효 기록 수가 격자점 수와 다른 까닭은 앞서 본 산술 때문이다. 배제된 격자점은 기록이 없고, 유효한 구성은 1:1 기록과 균형 비율 기록을 함께 남긴다. 그래서 배제가 없는 두 VR200 시스템에서는 유효 기록이 격자점의 약 두 배가 되고, 배제가 많은 LPX에서는 격자점 168개 가운데 절반 가까이가 사라진다. 최고 효율과 최고 속도를 낸 시스템이 서로 다르다는 점은 프런티어 절에서 다시 다룬다.",
-         "en": "The valid-record count in the second table differs from the grid-point count because of the arithmetic above. An excluded grid point leaves no record, and a valid configuration leaves both a 1:1 record and a balanced-ratio record. For that reason the two VR200 systems with no exclusions have about twice as many valid records as grid points, while on LPX, with many exclusions, nearly half of the grid points disappear. The fact that the systems reaching the best efficiency and the best speed differ is taken up again in the frontier section."
+         "ko": "두 번째 표에서 유효 기록 수가 격자점 수와 다른 까닭은 앞서 본 산술 때문이다. 배제된 격자점은 기록이 없고, 유효한 구성은 1:1 기록과 균형 비율 기록을 함께 남긴다(균형 비율이 1:1이면 하나만 남긴다). 그래서 배제가 없는 두 VR200 시스템에서는 유효 기록이 격자점의 두 배에 가깝고, 배제가 많은 시스템에서는 격자점 대부분이 사라진다(OpenAI zHBM+LPDDR Rack72는 120개 가운데 111개, LPX SRAM 10-Rack 2,560-LPU는 168개 가운데 136개가 배제). 최고 효율과 최고 속도를 낸 시스템이 서로 다르다는 점은 프런티어 절에서 다시 다룬다.",
+         "en": "The valid-record count in the second table differs from the grid-point count because of the arithmetic above. An excluded grid point leaves no record, and a valid configuration leaves both a 1:1 record and a balanced-ratio record (only one when the balanced ratio is 1:1). For that reason the two VR200 systems with no exclusions have close to twice as many valid records as grid points, while on the systems with many exclusions most grid points disappear (OpenAI zHBM+LPDDR Rack72 loses 111 of 120, LPX SRAM 10-Rack 2,560-LPU 136 of 168). The fact that the systems reaching the best efficiency and the best speed differ is taken up again in the frontier section."
         }
        ]
       },
@@ -2974,8 +2990,8 @@
        "blocks": [
         {
          "type": "p",
-         "ko": "격자는 규칙으로 만들어진다. 데이터 병렬 크기 dp는 한 P/D 유닛이 가진 칩 수를 tp와 pp의 곱으로 나눈 몫이어서 유닛을 가득 채운다. 전문가 병렬 크기 ep는 tp와 dp의 곱 이하의 가장 큰 2의 거듭제곱이고, tp 후보는 어텐션 헤드 수, 출력 그룹 수, 라우팅 전문가 수의 공약수 가운데서 고른다. 배치 크기와 티어 배치, 샤딩 방식이 나머지 축이다. 한 P/D 유닛은 트윈 전체여서 LPX를 뺀 다섯 시스템에서는 랙 하나, LPX에서는 10랙 시스템 전체다.",
-         "en": "The grid is built from rules. The data-parallel size dp is the number of chips in one P/D unit divided by the product of tp and pp, so it fills the unit. The expert-parallel size ep is the largest power of two not exceeding the product of tp and dp, and the tp candidates are chosen among the common divisors of the number of attention heads, the number of output groups and the number of routed experts. Batch size, tier placement and sharding method are the remaining axes. One P/D unit is the whole twin, which means one rack on the five systems other than LPX and the entire ten-rack system on LPX."
+         "ko": "격자는 규칙으로 만들어지고, 한 P/D 유닛의 칩은 남김없이 쓰인다. 데이터 병렬 크기 dp는 유닛의 칩 수를 tp와 pp의 곱으로 나눈 몫이고, 전문가 병렬 크기 ep는 tp와 dp의 곱이다(`EP = TP × DP`, `TP × DP × PP` = 유닛의 칩 전부). 그래서 72칩 랙의 ep는 pp = 1·2·4에서 [[VDPowerParetoRackEpPpOne]]·[[VDPowerParetoRackEpPpTwo]]·[[VDPowerParetoRackEpPpFour]]이고 EP 그룹 밖에 남는 칩이 없다. 칩 수가 라우팅 전문가 [[VDPowerParetoRoutedExperts]]개를 나누지 못하면 가장 바쁜 랭크가 전문가를 하나 더 든다. tp 후보는 어텐션 헤드 수, 출력 그룹 수, 라우팅 전문가 수의 공약수 가운데서 고른다. 배치 크기와 티어 배치, 샤딩 방식이 나머지 축이다. 한 P/D 유닛은 트윈 전체여서 LPX를 뺀 다섯 시스템에서는 랙 하나, LPX에서는 10랙 시스템 전체다.",
+         "en": "The grid is built from rules, and every chip of a P/D unit is used. The data-parallel size dp is the number of chips in the unit divided by the product of tp and pp, and the expert-parallel size ep is the product of tp and dp (`EP = TP × DP`, with `TP × DP × PP` equal to every chip of the unit). On a 72-chip rack the ep is therefore [[VDPowerParetoRackEpPpOne]], [[VDPowerParetoRackEpPpTwo]] and [[VDPowerParetoRackEpPpFour]] for pp = 1, 2 and 4, and no chip is left outside the EP group. When the chip count does not divide the [[VDPowerParetoRoutedExperts]] routed experts, the busiest rank holds one more expert. The tp candidates are chosen among the common divisors of the number of attention heads, the number of output groups and the number of routed experts. Batch size, tier placement and sharding method are the remaining axes. One P/D unit is the whole twin, which means one rack on the five systems other than LPX and the entire ten-rack system on LPX."
         },
         {
          "type": "p",
@@ -2995,8 +3011,8 @@
      "blocks": [
       {
        "type": "p",
-       "ko": "가설 등급은 값의 크기가 아니라 주장의 권한을 정한다. 아래 계약 표는 번들이 직접 밝힌 여덟 가지 한도를 풀어 쓴 것이다. 한도마다 무엇이 가정이고 독자가 무엇을 할 수 있는지를 함께 적었다.",
-       "en": "A hypothesis grade fixes the authority of a claim, not the size of a value. The contract table below spells out the eight limits that the bundle itself states. For each limit it lists what is assumed and what the reader may do."
+       "ko": "가설 등급은 값의 크기가 아니라 주장의 권한을 정한다. 아래 계약 표는 번들이 직접 밝힌 [[VDPowerParetoLimits]]가지 한도를 풀어 쓴 것이다. 한도마다 무엇이 가정이고 독자가 무엇을 할 수 있는지를 함께 적었다.",
+       "en": "A hypothesis grade fixes the authority of a claim, not the size of a value. The contract table below spells out the [[VDPowerParetoLimits]] limits that the bundle itself states. For each limit it lists what is assumed and what the reader may do."
       },
       {
        "type": "callout",
@@ -3022,8 +3038,8 @@
         {
          "type": "table",
          "caption": {
-          "ko": "analytical_dse_hypothesis 계약 여덟 항목",
-          "en": "The eight items of the analytical_dse_hypothesis contract"
+          "ko": "analytical_dse_hypothesis 계약 항목",
+          "en": "The items of the analytical_dse_hypothesis contract"
          },
          "headers": {
           "ko": [
@@ -3052,14 +3068,62 @@
           },
           {
            "ko": [
-            "전문가 분할(ep)",
-            "ep가 라우팅 전문가 수를 나누지 못하는 구성에서는 가중치를 rank당 평균 전문가 수로 세고 MoE 커널은 내림한 로컬 전문가 수로 가격을 매긴다. 이는 평가기 관례다.",
-            "ep가 큰 점일수록 이 관례의 영향이 커진다. 해당 점의 절대 시간은 보수적이지도 낙관적이지도 않은 관례값으로 본다."
+            "파이프라인 단계(D-PP)",
+            "층을 vLLM `get_pp_indices`의 정수 분할로 단계에 나누고, 단계마다 자기 층의 가중치와 KV로 용량을 검사한다. 가장 느린 단계가 간격을, 단계의 합이 TTFT·TPOT·에너지를 정한다.",
+            "pp가 큰 점일수록 층이 몰린 단계가 용량과 간격을 묶는다. 배제 사유 끝의 `[pipeline stage …]` 표시로 그 단계를 확인한다."
            ],
            "en": [
-            "Expert split (ep)",
-            "Where ep does not divide the number of routed experts, weights are counted at the average experts per rank and the MoE kernel is priced at the rounded-down number of local experts. This is an evaluator convention.",
-            "The larger the ep of a point, the more this convention matters. Treat the absolute time of such a point as a convention value, neither conservative nor optimistic."
+            "Pipeline stages (D-PP)",
+            "Layers are split over the stages by the integer partition of vLLM `get_pp_indices`, and each stage checks capacity with the weights and KV of its own layers. The slowest stage sets the interval, and the sum of the stages sets TTFT, TPOT and energy.",
+            "The larger the pp of a point, the more the stage that collects extra layers binds capacity and interval. Find that stage in the `[pipeline stage …]` mark at the end of an exclusion reason."
+           ]
+          },
+          {
+           "ko": [
+            "전문가 분할(D-EP)",
+            "ep가 라우팅 전문가 수를 나누지 못하면 전문가를 하나 더 든 가장 바쁜 랭크가 시간과 용량을 정하고, 에너지는 평균 랭크로 세어 라우팅 작업을 보존한다.",
+            "72칩 랙의 점은 모두 이 규칙을 거친다. 그런 점의 시간과 용량은 평균보다 빠듯하게 센 값이다."
+           ],
+           "en": [
+            "Expert split (D-EP)",
+            "When ep does not divide the number of routed experts, the busiest rank, holding one extra expert, sets time and capacity, while energy is counted at the mean rank so that the routed work is conserved.",
+            "Every point on a 72-chip rack goes through this rule. The time and capacity of such a point are counted more tightly than an average would."
+           ]
+          },
+          {
+           "ko": [
+            "풀랙 EP 격자",
+            "모든 튜플에서 `ep = tp × dp`이고 `tp × dp × pp`가 유닛의 칩 전부다. DP 복제형 배치에서 EP 그룹의 라우팅 토큰은 `토큰 × dp`이고, all-to-all 홉 수는 연속값 `log2(ep)`다.",
+            "EP 72의 홉 수 [[VDPowerParetoRackHops]]는 재귀 배가의 실제 7라운드보다 작다. 큰 EP 그룹의 통신 지연은 조금 낙관적으로 읽는다."
+           ],
+           "en": [
+            "Full-rack EP grid",
+            "On every tuple `ep = tp × dp` and `tp × dp × pp` is every chip of the unit. On the DP-replicated layout the routed tokens of an EP group are `tokens × dp`, and the all-to-all hop count is the continuous `log2(ep)`.",
+            "The [[VDPowerParetoRackHops]] hops at EP 72 are fewer than the 7 rounds recursive doubling really runs. Read the communication latency of large EP groups as slightly optimistic."
+           ]
+          },
+          {
+           "ko": [
+            "어텐션·all-gather(D-ATT·D-AG)",
+            "어텐션은 TP 4 이상에서 패딩된 64개 헤드로, logits all-gather는 `(tp−1)`개 샤드를 `log2 P` 홉으로 가격을 매긴다. prefill 어텐션은 BF16으로 돌지만 FP8 피크로 가격을 매기고 작업공간 트래픽은 넣지 않는다.",
+            "prefill의 시간과 에너지는 낙관적이다. 이 고지는 유효 레코드 [[VDPowerParetoCaveatPrefillBf]]건 모두에 붙는다."
+           ],
+           "en": [
+            "Attention and all-gather (D-ATT, D-AG)",
+            "Attention is priced over 64 padded heads at TP 4 and above, and the logits all-gather moves `(tp−1)` shards in `log2 P` hops. Prefill attention runs in BF16 but is priced at the FP8 peak, with the workspace traffic left out.",
+            "Prefill time and energy are optimistic. This disclosure is attached to all [[VDPowerParetoCaveatPrefillBf]] valid records."
+           ]
+          },
+          {
+           "ko": [
+            "평가기의 알려진 한계",
+            "prefill `lm_head`는 모든 prefill 토큰에 가격을 매기고(보수적), LPX의 활성화 재배치 트래픽과 P→D 포트 수는 모델링하지 않으며, 용량은 가중치와 KV를 100%로 센다.",
+            "`lm_head` 항은 prefill 효율을 조금 낮추는 쪽이다. 활성화 버퍼가 큰 점은 주의 문구부터 본다."
+           ],
+           "en": [
+            "Known evaluator limits",
+            "Prefill `lm_head` is priced for every prefill token (conservative), the LPX activation re-layout traffic and the P→D port count are not modeled, and capacity counts weights and KV at 100%.",
+            "The `lm_head` term lowers prefill efficiency slightly. On a point with large activation buffers, read the caveat first."
            ]
           },
           {
@@ -3101,12 +3165,12 @@
           {
            "ko": [
             "민감도 재평가",
-            "민감도는 같은 운영점을 파생 트윈에서 다시 평가한 것이며, 트윈이 선언한 변형 값만 적용한다. 새 격자점이 아니다.",
+            "민감도는 같은 운영점을 파생 트윈에서 증거 수준 off로 다시 평가한 것이며, 트윈이 선언한 변형 값만 적용한다. 새 격자점이 아니다.",
             "민감도 평가 [[VDPowerParetoSensitivityEvaluations]]건은 점 개수에 더하지 않는다."
            ],
            "en": [
             "Sensitivity re-evaluation",
-            "Sensitivities re-evaluate the same operating points on derived twins that apply only the variant values the twin declares. They are not new grid points.",
+            "Sensitivities re-evaluate the same operating points on derived twins at evidence level off, applying only the variant values the twin declares. They are not new grid points.",
             "The [[VDPowerParetoSensitivityEvaluations]] sensitivity evaluations are not added to the point count."
            ]
           },
@@ -3125,21 +3189,33 @@
           {
            "ko": [
             "LPX 샤딩",
-            "LPX의 `compiler_zero_dp_sharded`는 weight_stationary 트윈에서 공간 배치다. 한 유닛이 tp×dp×pp 칩의 복제본 하나가 되어 배치 전체를 처리하고 KV는 칩에 나뉜다. `vllm_dp_replicated` 대조는 LPU당 SRAM에서 fail-closed로 남는다.",
+            "LPX의 `compiler_zero_dp_sharded`는 weight_stationary 트윈에서 공간 배치다. 한 유닛이 tp×dp×pp 칩의 복제본 하나가 되어 배치 전체를 처리하고 KV는 칩에 나뉜다. `vllm_dp_replicated` 대조는 LPU당 500 MB SRAM에서 fail-closed로 남는다.",
             "LPX의 유효 점은 모두 컴파일러 샤딩 점이다. 복제형 대조가 전부 배제된 것은 결함이 아니라 계약이다."
            ],
            "en": [
             "LPX sharding",
-            "On the weight-stationary twin, LPX `compiler_zero_dp_sharded` is a spatial layout: one unit is a single replica of tp×dp×pp chips that serves the whole batch with the KV split across chips. The `vllm_dp_replicated` contrast stays fail-closed on the SRAM per LPU.",
+            "On the weight-stationary twin, LPX `compiler_zero_dp_sharded` is a spatial layout: one unit is a single replica of tp×dp×pp chips that serves the whole batch with the KV split across chips. The `vllm_dp_replicated` contrast stays fail-closed on the 500 MB of SRAM per LPU.",
             "Every valid LPX point is a compiler-sharded point. That the replicated contrast is excluded in full is a contract, not a defect."
+           ]
+          },
+          {
+           "ko": [
+            "증거 블록",
+            "레코드의 증거 블록은 같은 평가기 호출의 재현 기록이며, 증거 수준 off와 full의 값이 같다. 원본 트윈 텍스트와 모델 설정은 한 번만 저장하고 Plane 항목으로 풀 때만 펼친다.",
+            "증거 블록은 값을 바꾸지 않는다. 같은 점을 재현하고 대조하는 데 쓴다."
+           ],
+           "en": [
+            "Evidence blocks",
+            "A record's evidence blocks are reproduction records of the same evaluator call, and evidence levels off and full carry identical values. The raw twin texts and the model configuration are stored once and expanded only per Plane item.",
+            "Evidence blocks never change a value. Use them to reproduce and compare the same point."
            ]
           }
          ]
         },
         {
          "type": "p",
-         "ko": "표의 다섯 번째와 여섯 번째 항목은 숫자로 확인되는 한도가 아니라 부재의 선언이다. 열 저항이 없다는 것과 청크 프리필이 없다는 것은 어떤 점의 값에도 포함되어 있지 않으므로, 값이 좋아 보이는 점일수록 이 두 가지가 빠진 상한일 가능성을 먼저 생각한다.",
-         "en": "The fifth and sixth items of the table are declarations of absence, not limits that can be confirmed with numbers. That thermal resistance and chunked prefill are absent means neither is contained in the value of any point, so the better a point looks, the more you should first consider that it may be an upper bound with these two left out."
+         "ko": "표의 여덟째와 아홉째 항목은 숫자로 확인되는 한도가 아니라 부재의 선언이다. 청크 프리필이 없다는 것과 열 저항이 없다는 것은 어떤 점의 값에도 포함되어 있지 않으므로, 값이 좋아 보이는 점일수록 이 두 가지가 빠진 상한일 가능성을 먼저 생각한다. 둘째와 셋째 항목은 반대 방향이다. 층과 전문가를 평균이 아니라 가장 바쁜 단계와 랭크로 세므로, 그 규칙 때문에 배제된 점은 근사의 산물이 아니다.",
+         "en": "The eighth and ninth items of the table are declarations of absence, not limits that can be confirmed with numbers. That chunked prefill and thermal resistance are absent means neither is contained in the value of any point, so the better a point looks, the more you should first consider that it may be an upper bound with these two left out. The second and third items point the other way: they count layers and experts at the busiest stage and rank instead of an average, so a point excluded by those rules is not an artifact of approximation."
         }
        ]
       },
@@ -3293,8 +3369,8 @@
         {
          "type": "table",
          "caption": {
-          "ko": "전역 프런티어의 하드웨어별 구성",
-          "en": "Hardware composition of the global frontier"
+          "ko": "전역 프런티어의 하드웨어별 구성(괄호는 좌표 수)",
+          "en": "Hardware composition of the global frontier (coordinates in parentheses)"
          },
          "headers": {
           "ko": [
@@ -3312,45 +3388,45 @@
           {
            "ko": [
             "combined",
-            "10",
-            "AWS zHBM 4x3 Rack72 6, LPX SRAM 10-Rack 2,560-LPU 4"
+            "11 (10)",
+            "AWS zHBM 4x3 Rack72 9, LPX SRAM 10-Rack 2,560-LPU 2"
            ],
            "en": [
             "combined",
-            "10",
-            "AWS zHBM 4x3 Rack72 6, LPX SRAM 10-Rack 2,560-LPU 4"
+            "11 (10)",
+            "AWS zHBM 4x3 Rack72 9, LPX SRAM 10-Rack 2,560-LPU 2"
            ]
           },
           {
            "ko": [
             "prefill_only",
-            "16",
-            "OpenAI zHBM+LPDDR Rack72 6, LPX SRAM 10-Rack 2,560-LPU 4, AWS zHBM 4x3 Rack72 3, VR200 HBM4 NVL72 2, VR200 HBM5 NVL72 1"
+            "12 (10)",
+            "VR200 HBM5 NVL72 3, OpenAI zHBM+LPDDR Rack72 3, AWS zHBM 4x3 Rack72 3, LPX SRAM 10-Rack 2,560-LPU 2, VR200 HBM4 NVL72 1"
            ],
            "en": [
             "prefill_only",
-            "16",
-            "OpenAI zHBM+LPDDR Rack72 6, LPX SRAM 10-Rack 2,560-LPU 4, AWS zHBM 4x3 Rack72 3, VR200 HBM4 NVL72 2, VR200 HBM5 NVL72 1"
+            "12 (10)",
+            "VR200 HBM5 NVL72 3, OpenAI zHBM+LPDDR Rack72 3, AWS zHBM 4x3 Rack72 3, LPX SRAM 10-Rack 2,560-LPU 2, VR200 HBM4 NVL72 1"
            ]
           },
           {
            "ko": [
             "decode_only",
-            "6",
-            "AWS zHBM 4x3 Rack72 4, LPX SRAM 10-Rack 2,560-LPU 2"
+            "6 (6)",
+            "AWS zHBM 4x3 Rack72 5, LPX SRAM 10-Rack 2,560-LPU 1"
            ],
            "en": [
             "decode_only",
-            "6",
-            "AWS zHBM 4x3 Rack72 4, LPX SRAM 10-Rack 2,560-LPU 2"
+            "6 (6)",
+            "AWS zHBM 4x3 Rack72 5, LPX SRAM 10-Rack 2,560-LPU 1"
            ]
           }
          ]
         },
         {
          "type": "p",
-         "ko": "combined 뷰의 전역 프런티어 [[VDPowerParetoGlobalFrontier]]점은 두 시스템에서만 나온다. 효율 쪽 끝은 AWS zHBM 4x3 Rack72가, 사용자당 속도 쪽 끝은 LPX SRAM 10-Rack 2,560-LPU가 차지한다. 이 결과는 VR200 HBM4 NVL72가 자체 프런티어에는 가장 많은 점을 가지면서도 전역 프런티어에는 한 점도 남기지 못한다는 뜻이기도 하다. 다만 이는 가설 등급의 모델 결과이므로 시스템의 우열이 아니라 이 가정 아래의 지배 관계로만 읽는다.",
-         "en": "The [[VDPowerParetoGlobalFrontier]] points of the global frontier of the combined view come from only two systems. The efficiency end is held by AWS zHBM 4x3 Rack72 and the per-user-speed end by LPX SRAM 10-Rack 2,560-LPU. It also means that VR200 HBM4 NVL72, which has the most points on its own frontier, leaves not a single point on the global frontier. Since this is a hypothesis-grade model result, read it as a dominance relation under these assumptions, not as the superiority of a system."
+         "ko": "combined 뷰의 전역 프런티어 [[VDPowerParetoGlobalFrontier]]점(좌표 [[VDPowerParetoFrontierCoordinates]]개)은 두 시스템에서만 나온다. 효율 쪽 끝은 AWS zHBM 4x3 Rack72가, 사용자당 속도 쪽 끝은 LPX SRAM 10-Rack 2,560-LPU가 차지한다. 이 결과는 VR200 HBM4 NVL72가 자체 프런티어에는 가장 많은 점을 가지면서도 전역 프런티어에는 한 점도 남기지 못한다는 뜻이기도 하다. 다만 이는 가설 등급의 모델 결과이므로 시스템의 우열이 아니라 이 가정 아래의 지배 관계로만 읽는다.",
+         "en": "The [[VDPowerParetoGlobalFrontier]] points ([[VDPowerParetoFrontierCoordinates]] coordinates) of the global frontier of the combined view come from only two systems. The efficiency end is held by AWS zHBM 4x3 Rack72 and the per-user-speed end by LPX SRAM 10-Rack 2,560-LPU. It also means that VR200 HBM4 NVL72, which has the most points on its own frontier, leaves not a single point on the global frontier. Since this is a hypothesis-grade model result, read it as a dominance relation under these assumptions, not as the superiority of a system."
         }
        ]
       },
@@ -3390,8 +3466,8 @@
         },
         {
          "type": "p",
-         "ko": "와트당 처리량은 총 처리량을 총 평균 전력으로 나눈 값이다. 첫 유효 점(VR200 HBM4 NVL72, tp1 ep64 dp72 pp1, 1:1)의 combined 값은 초당 30616.1 토큰, 평균 전력 152139 W, 사용자당 393.725 토큰/s이며 둘을 나누면 와트당 0.201238 토큰/s가 된다. 이 점의 랙 TDP는 166 kW다.",
-         "en": "Throughput per watt is the total throughput divided by the total average power. The combined values of the first valid point (VR200 HBM4 NVL72, tp1 ep64 dp72 pp1, 1:1) are 30616.1 tokens per second at an average power of 152139 W and 393.725 tokens/s per user, and dividing the two gives 0.201238 tokens/s per watt. The rack TDP of this point is 166 kW."
+         "ko": "와트당 처리량은 총 처리량을 총 평균 전력으로 나눈 값이다. 첫 유효 점(VR200 HBM4 NVL72, tp1 ep72 dp72 pp1, 1:1)의 combined 값은 초당 30129.8 토큰, 평균 전력 151218 W, 사용자당 387.574 토큰/s이며 둘을 나누면 와트당 0.199247 토큰/s가 된다. 이 점의 랙 TDP는 166 kW다.",
+         "en": "Throughput per watt is the total throughput divided by the total average power. The combined values of the first valid point (VR200 HBM4 NVL72, tp1 ep72 dp72 pp1, 1:1) are 30129.8 tokens per second at an average power of 151218 W and 387.574 tokens/s per user, and dividing the two gives 0.199247 tokens/s per watt. The rack TDP of this point is 166 kW."
         },
         {
          "type": "table",
@@ -3415,25 +3491,25 @@
           {
            "ko": [
             "`compute_dynamic_w`",
-            "6.40",
+            "6.30",
             "4.2"
            ],
            "en": [
             "`compute_dynamic_w`",
-            "6.40",
+            "6.30",
             "4.2"
            ]
           },
           {
            "ko": [
             "`memory_tier0_dynamic_w`",
-            "29.69",
-            "19.5"
+            "28.87",
+            "19.1"
            ],
            "en": [
             "`memory_tier0_dynamic_w`",
-            "29.69",
-            "19.5"
+            "28.87",
+            "19.1"
            ]
           },
           {
@@ -3476,23 +3552,23 @@
            "ko": [
             "`rack_idle_w`",
             "116.00",
-            "76.2"
+            "76.7"
            ],
            "en": [
             "`rack_idle_w`",
             "116.00",
-            "76.2"
+            "76.7"
            ]
           },
           {
            "ko": [
             "`total_avg_w`",
-            "152.14",
+            "151.22",
             "100.0"
            ],
            "en": [
             "`total_avg_w`",
-            "152.14",
+            "151.22",
             "100.0"
            ]
           }
@@ -3500,8 +3576,8 @@
         },
         {
          "type": "p",
-         "ko": "표에서 눈에 띄는 것은 랙 유휴 전력이 총 전력의 76.2%를 차지한다는 점이다. 처리량이 낮은 운영점에서는 와트당 처리량이 거의 유휴 전력으로 정해지고, 그래서 배치를 키워 처리량을 올리는 방향이 효율을 끌어올린다. 여섯 구성 항목의 합이 총 평균 전력이라는 항등식은 번들의 모든 유효 기록에서 6유효숫자 반올림 오차 안에서 성립한다. 기록을 적재할 때 검증하는 코드는 {{ref:plane.power-pareto|validate_power_pareto}}에 있다.",
-         "en": "What stands out in the table is that rack idle power takes 76.2% of the total power. At an operating point of low throughput the throughput per watt is decided almost entirely by idle power, which is why raising throughput by growing the batch lifts efficiency. The identity that the six component items sum to the total average power holds on every valid record of the bundle within the rounding of six significant digits. The code that validates records when they are ingested is in {{ref:plane.power-pareto|validate_power_pareto}}."
+         "ko": "표에서 눈에 띄는 것은 랙 유휴 전력이 총 전력의 76.7%를 차지한다는 점이다. 처리량이 낮은 운영점에서는 와트당 처리량이 거의 유휴 전력으로 정해지고, 그래서 배치를 키워 처리량을 올리는 방향이 효율을 끌어올린다. 여섯 구성 항목의 합이 총 평균 전력이라는 항등식은 번들의 모든 유효 기록에서 6유효숫자 반올림 오차 안에서 성립한다. 기록을 적재할 때 검증하는 코드는 {{ref:plane.power-pareto|validate_power_pareto}}에 있다.",
+         "en": "What stands out in the table is that rack idle power takes 76.7% of the total power. At an operating point of low throughput the throughput per watt is decided almost entirely by idle power, which is why raising throughput by growing the batch lifts efficiency. The identity that the six component items sum to the total average power holds on every valid record of the bundle within the rounding of six significant digits. The code that validates records when they are ingested is in {{ref:plane.power-pareto|validate_power_pareto}}."
         }
        ]
       },
@@ -3547,17 +3623,17 @@
             "OpenAI zHBM+LPDDR Rack72",
             "decode",
             "Tier-0",
-            "14",
+            "4",
             "16",
-            "1.02 – 6.85"
+            "1.03 – 4.11"
            ],
            "en": [
             "OpenAI zHBM+LPDDR Rack72",
             "decode",
             "Tier-0",
-            "14",
+            "4",
             "16",
-            "1.02 – 6.85"
+            "1.03 – 4.11"
            ]
           },
           {
@@ -3565,17 +3641,17 @@
             "OpenAI zHBM+LPDDR Rack72",
             "decode",
             "Tier-1",
-            "6",
+            "2",
             "32.61",
-            "1.44 – 2.88"
+            "1.53 – 1.53"
            ],
            "en": [
             "OpenAI zHBM+LPDDR Rack72",
             "decode",
             "Tier-1",
-            "6",
+            "2",
             "32.61",
-            "1.44 – 2.88"
+            "1.53 – 1.53"
            ]
           },
           {
@@ -3583,17 +3659,17 @@
             "OpenAI zHBM+LPDDR Rack72",
             "prefill",
             "Tier-0",
-            "30",
+            "105",
             "16",
-            "1.02 – 1.33"
+            "1.02 – 1.71"
            ],
            "en": [
             "OpenAI zHBM+LPDDR Rack72",
             "prefill",
             "Tier-0",
-            "30",
+            "105",
             "16",
-            "1.02 – 1.33"
+            "1.02 – 1.71"
            ]
           },
           {
@@ -3601,17 +3677,17 @@
             "AWS zHBM 4x3 Rack72",
             "decode",
             "Tier-0",
-            "6",
+            "8",
             "138.889",
-            "1.47 – 1.64"
+            "1.49 – 1.64"
            ],
            "en": [
             "AWS zHBM 4x3 Rack72",
             "decode",
             "Tier-0",
-            "6",
+            "8",
             "138.889",
-            "1.47 – 1.64"
+            "1.49 – 1.64"
            ]
           },
           {
@@ -3619,17 +3695,17 @@
             "NVIDIA zHBM 2x2 1H Rack256",
             "decode",
             "Tier-0",
-            "20",
+            "24",
             "23.4375",
-            "1.27 – 8.79"
+            "1.26 – 8.84"
            ],
            "en": [
             "NVIDIA zHBM 2x2 1H Rack256",
             "decode",
             "Tier-0",
-            "20",
+            "24",
             "23.4375",
-            "1.27 – 8.79"
+            "1.26 – 8.84"
            ]
           },
           {
@@ -3639,7 +3715,7 @@
             "Tier-0",
             "10",
             "23.4375",
-            "1.34 – 1.43"
+            "1.39 – 1.48"
            ],
            "en": [
             "NVIDIA zHBM 2x2 1H Rack256",
@@ -3647,7 +3723,7 @@
             "Tier-0",
             "10",
             "23.4375",
-            "1.34 – 1.43"
+            "1.39 – 1.48"
            ]
           },
           {
@@ -3655,17 +3731,17 @@
             "LPX SRAM 10-Rack 2,560-LPU",
             "decode",
             "Tier-0",
-            "12",
+            "24",
             "0.5",
-            "1.01 – 1.33"
+            "1.00 – 1.68"
            ],
            "en": [
             "LPX SRAM 10-Rack 2,560-LPU",
             "decode",
             "Tier-0",
-            "12",
+            "24",
             "0.5",
-            "1.01 – 1.33"
+            "1.00 – 1.68"
            ]
           },
           {
@@ -3673,25 +3749,25 @@
             "LPX SRAM 10-Rack 2,560-LPU",
             "prefill",
             "Tier-0",
-            "84",
+            "112",
             "0.5",
-            "1.09 – 2.40"
+            "1.03 – 2.58"
            ],
            "en": [
             "LPX SRAM 10-Rack 2,560-LPU",
             "prefill",
             "Tier-0",
-            "84",
+            "112",
             "0.5",
-            "1.09 – 2.40"
+            "1.03 – 2.58"
            ]
           }
          ]
         },
         {
          "type": "p",
-         "ko": "표에서 읽을 것은 두 가지다. 첫째, 배제의 절반 이상이 LPX에 있고 그 대부분은 SRAM 용량이 작아 복제형 샤딩이 들어가지 않는 경우이며, 나머지는 OpenAI zHBM+LPDDR Rack72와 NVIDIA zHBM 2x2 1H Rack256처럼 티어 용량이 작은 시스템에 몰려 있다. LPX 디코드 풀에는 수요가 용량의 1.011배에 그치는 경계 사례가 있어, 아주 작은 사양 변화로도 판정이 뒤집힐 수 있다. 둘째, OpenAI zHBM+LPDDR Rack72의 디코드 풀에는 Tier-0뿐 아니라 Tier-1에서 넘친 사례도 있어서, KV를 Tier-1로 내리는 배치가 항상 용량 문제를 풀어 주지는 않는다.",
-         "en": "Two things can be read from the table. First, more than half of the exclusions are on LPX, mostly cases where the replicated sharding does not fit its small SRAM capacity, and the rest pile up in systems with small tier capacity such as OpenAI zHBM+LPDDR Rack72 and NVIDIA zHBM 2x2 1H Rack256. The LPX decode pool has a borderline case where the demand is only 1.011 times the capacity, so even a very small change in specification could flip the verdict. Second, the decode pool of OpenAI zHBM+LPDDR Rack72 has cases that overflowed not only in Tier-0 but also in Tier-1, so moving the KV to Tier-1 does not always solve the capacity problem."
+         "ko": "표에서 읽을 것은 두 가지다. 첫째, 배제의 절반 가까이(136건)가 LPX에 있고, 그 가운데 84건은 SRAM 용량이 작아 복제형 샤딩이 들어가지 않는 경우이며 나머지는 공간 배치의 큰 decode 배치와 EP 256을 쓰는 pp = 10 배치다. 그다음은 OpenAI zHBM+LPDDR Rack72(111건)이고, NVIDIA zHBM 2x2 1H Rack256처럼 SiP당 용량이 작은 시스템이 뒤를 잇는다. LPX 디코드 풀에는 수요가 용량의 1.000배에 그치는 경계 사례가 있어, 아주 작은 사양 변화로도 판정이 뒤집힐 수 있다. 둘째, OpenAI zHBM+LPDDR Rack72의 디코드 풀에는 Tier-0뿐 아니라 Tier-1에서 넘친 사례도 있어서, KV를 Tier-1로 내리는 배치가 항상 용량 문제를 풀어 주지는 않는다. 사유 문자열 끝의 `[pipeline stage …]` 표시를 보면 같은 시스템에서도 정수 층 분할로 층이 몰리거나 `lm_head`를 든 단계가 용량을 묶는다.",
+         "en": "Two things can be read from the table. First, close to half of the exclusions (136) are on LPX; 84 of them are cases where the replicated sharding does not fit the small SRAM capacity, and the rest are large decode batches of the spatial layouts and the pp = 10 layouts with EP 256. OpenAI zHBM+LPDDR Rack72 follows (111), then systems with little capacity per SiP such as NVIDIA zHBM 2x2 1H Rack256. The LPX decode pool has a borderline case where the demand is only 1.000 times the capacity, so even a very small change in specification could flip the verdict. Second, the decode pool of OpenAI zHBM+LPDDR Rack72 has cases that overflowed not only in Tier-0 but also in Tier-1, so moving the KV to Tier-1 does not always solve the capacity problem. The `[pipeline stage …]` mark at the end of a reason string shows that, even within one system, the stage that collects extra layers in the integer split or the stage that holds `lm_head` binds the capacity."
         }
        ]
       },
@@ -4063,14 +4139,14 @@
             "DeepSeek-V4-Pro 6종 차세대 HW Power-Pareto 사전검증과 D17 계약",
             "active",
             "structural, modeled, hypothesis",
-            "5"
+            "8"
            ],
            "en": [
             "EXP-08",
             "DeepSeek-V4-Pro six-system Power-Pareto pre-validation and D17 contract",
             "active",
             "structural, modeled, hypothesis",
-            "5"
+            "8"
            ]
           }
          ]
@@ -5068,13 +5144,13 @@
         },
         {
          "type": "p",
-         "ko": "왼쪽의 퍼널은 세 단계다. L1 광역 스윕은 피크 기반 roofline으로 후보를 대량 탐색하고, L2 레시피 탐색은 메모리 계층과 샤딩, P/D 분리를 훑으며 불가능한 점을 `capacity_fail_closed`로 즉시 제거하고, L3 동역학 검증은 상위 후보만 재생하지만 로드맵이어서 아직 실행되지 않는다. 오른쪽은 하나의 워크로드, 곧 DeepSeek-V4-Pro에 입력 [[VDPowerParetoIslTokens]]토큰, 출력 [[VDPowerParetoOslTokens]]토큰, 프리픽스 히트율 [[VDPowerParetoPrefixHit]]를 두고 여섯 원문 하드웨어 트윈에 올리는 흐름이다. 탐색 축은 티어 배치(`tier0_only`와 `tier0_weights_tier1_kv`), 샤딩(`vllm_dp_replicated`와 `compiler_zero_dp_sharded`), P/D 분리의 세 가지 뷰다.",
-         "en": "The funnel on the left has three stages. The L1 wide sweep searches many candidates with a peak-based roofline, the L2 recipe search sweeps memory tiers, sharding and P/D disaggregation and drops impossible points at once as `capacity_fail_closed`, and the L3 dynamics check would replay only the top candidates but is a roadmap item and does not run yet. The right side is the flow that puts one workload, DeepSeek-V4-Pro with an input of [[VDPowerParetoIslTokens]] tokens, an output of [[VDPowerParetoOslTokens]] tokens and a prefix hit ratio of [[VDPowerParetoPrefixHit]], on the six original hardware twins. The sweep axes are tier placement (`tier0_only` and `tier0_weights_tier1_kv`), sharding (`vllm_dp_replicated` and `compiler_zero_dp_sharded`) and the three views of P/D disaggregation."
+         "ko": "왼쪽의 퍼널은 세 단계다. L1 광역 스윕은 피크 기반 roofline으로 후보를 대량 탐색하고, L2 레시피 탐색은 메모리 계층과 샤딩, P/D 분리를 훑으며 불가능한 점을 `capacity_fail_closed`로 즉시 제거하고, L3 동역학 검증은 상위 후보만 재생하지만 로드맵이어서 아직 실행되지 않는다. 오른쪽은 하나의 워크로드, 곧 DeepSeek-V4-Pro에 입력 [[VDPowerParetoIslTokens]]토큰, 출력 [[VDPowerParetoOslTokens]]토큰, 프리픽스 히트율 [[VDPowerParetoPrefixHit]]를 두고 여섯 원문 하드웨어 트윈에 올리는 흐름이다. 탐색 축은 티어 배치(`tier0_only`와 `tier0_weights_tier1_kv`), 샤딩(`vllm_dp_replicated`와 `compiler_zero_dp_sharded`), P/D 분리의 세 가지 뷰다. 탐색 축 상자의 마지막 줄은 병렬화 규칙이다. 모든 운영점에서 `EP = TP × DP`이고 `TP × DP × PP`가 유닛의 칩 전부여서, 72-SiP 랙의 EP는 pp가 1·2·4일 때 [[VDPowerParetoRackEpPpOne]]·[[VDPowerParetoRackEpPpTwo]]·[[VDPowerParetoRackEpPpFour]]다.",
+         "en": "The funnel on the left has three stages. The L1 wide sweep searches many candidates with a peak-based roofline, the L2 recipe search sweeps memory tiers, sharding and P/D disaggregation and drops impossible points at once as `capacity_fail_closed`, and the L3 dynamics check would replay only the top candidates but is a roadmap item and does not run yet. The right side is the flow that puts one workload, DeepSeek-V4-Pro with an input of [[VDPowerParetoIslTokens]] tokens, an output of [[VDPowerParetoOslTokens]] tokens and a prefix hit ratio of [[VDPowerParetoPrefixHit]], on the six original hardware twins. The sweep axes are tier placement (`tier0_only` and `tier0_weights_tier1_kv`), sharding (`vllm_dp_replicated` and `compiler_zero_dp_sharded`) and the three views of P/D disaggregation. The last line of the sweep-axes box is the parallelism rule: on every operating point `EP = TP × DP` and `TP × DP × PP` covers every chip of the unit, so the EP of a 72-SiP rack is [[VDPowerParetoRackEpPpOne]], [[VDPowerParetoRackEpPpTwo]] and [[VDPowerParetoRackEpPpFour]] for pp 1, 2 and 4."
         },
         {
          "type": "p",
-         "ko": "도면의 두 상자가 숫자를 담는다. 한 상자는 L2에서 [[VDPowerParetoEvaluated]]개 격자점이 평가되었고 유효가 [[VDPowerParetoValid]]개, `capacity_fail_closed`로 제외된 점이 [[VDPowerParetoCapacityFailClosed]]개라는 점을 적고, 다른 상자는 결과가 랙 전력 파레토 프런티어이며 처리량/와트와 TTFT·TPOT SLA, 랙 TDP 폐합을 본다고 적는다. 마지막 띠가 이 도면의 상한이다. 근거 등급은 `analytical_dse_hypothesis`이고, 실측이 아닌 모델링 가설이므로 L3 검증 전에는 결론으로 쓰지 않는다. 이 값들을 직접 열어 보는 곳은 {{page:reference/r8-power-pareto-and-dse-explorer|R8 탐색기}}이고, 서술은 {{page:book/19-memory-centric-codesign-dse|19장}}과 {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|20장}}에 있다.",
-         "en": "Two boxes of the diagram carry numbers. One states that [[VDPowerParetoEvaluated]] grid points were evaluated in L2, of which [[VDPowerParetoValid]] are valid and [[VDPowerParetoCapacityFailClosed]] points were dropped as `capacity_fail_closed`, and the other states that the result is a rack-power Pareto frontier that looks at throughput per watt, the TTFT and TPOT SLAs and the rack-TDP closure. The last band is the ceiling of this diagram. The evidence grade is `analytical_dse_hypothesis`, and since it is a modeled hypothesis and not a measurement, it is not used as a conclusion before L3 verification. The place to open these values directly is the {{page:reference/r8-power-pareto-and-dse-explorer|R8 explorer}}, and the narrative is in {{page:book/19-memory-centric-codesign-dse|Chapter 19}} and {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|Chapter 20}}."
+         "ko": "도면의 두 상자가 숫자를 담는다. 한 상자는 L2에서 운영점 [[VDPowerParetoEvaluated]]개가 평가되었고 유효가 [[VDPowerParetoValid]]개, `capacity_fail_closed`로 제외된 점이 [[VDPowerParetoCapacityFailClosed]]개라는 점을 적고, 다른 상자는 결과가 랙 전력 파레토 프런티어이며 처리량/와트와 TTFT·TPOT SLA, 랙 TDP 폐합을 본다고 적는다. 마지막 띠가 이 도면의 상한이다. 근거 등급은 `analytical_dse_hypothesis`이고, 실측이 아닌 모델링 가설이므로 L3 검증 전에는 결론으로 쓰지 않는다. 이 값들을 직접 열어 보는 곳은 {{page:reference/r8-power-pareto-and-dse-explorer|R8 탐색기}}이고, 서술은 {{page:book/19-memory-centric-codesign-dse|19장}}과 {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|20장}}에 있다.",
+         "en": "Two boxes of the diagram carry numbers. One states that [[VDPowerParetoEvaluated]] operating points were evaluated in L2, of which [[VDPowerParetoValid]] are valid and [[VDPowerParetoCapacityFailClosed]] points were dropped as `capacity_fail_closed`, and the other states that the result is a rack-power Pareto frontier that looks at throughput per watt, the TTFT and TPOT SLAs and the rack-TDP closure. The last band is the ceiling of this diagram. The evidence grade is `analytical_dse_hypothesis`, and since it is a modeled hypothesis and not a measurement, it is not used as a conclusion before L3 verification. The place to open these values directly is the {{page:reference/r8-power-pareto-and-dse-explorer|R8 explorer}}, and the narrative is in {{page:book/19-memory-centric-codesign-dse|Chapter 19}} and {{page:book/20-deepseek-v4-pro-6hw-power-pareto-dse|Chapter 20}}."
         }
        ]
       }

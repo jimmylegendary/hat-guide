@@ -17,14 +17,20 @@ import re
 GUIDE_BASE_COMMIT = "c23cf6111a992b92ecf5437e4d94e0a61ecfe249"
 
 PINS = {
-    "hat-system": "615f18e9f9b95843ba6cea195b313d32ae6b093f",
+    "hat-system": "3d1f3d2c8243d9f93486e6691da5d7ca0c0a6186",
     "hat-schema": "c00be322a18349e3ff4da9ef46ccd68a870764ba",
     "hat-rp": "96e422b3825809a284809487da9d1e7fda5f6ee3",
     "hat-sequence": "40f4c350455fd05ef6b2c5eda083a617d39abd4f",
     "hatir": "41d9f29a32885e0156f8158813987d1171586329",
-    "hattorch": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
-    "hat-validation": "9ec90db6b25060edb420e0d116f91975bb1746eb",
-    "hat-plane-rp2": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+    "hattorch": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
+    "hat-validation": "977fef330e4adbb345efd35f6c626037bc012dab",
+    "hat-plane-rp2": "6811ec2b049317c5597def6375b0db009879179e",
+}
+
+# Data-only pin (no code references): the paper ledger that projects the same Power-Pareto
+# sweep. The extractor reads it at this commit and fails unless every recomputed value agrees.
+DATA_PINS = {
+    "hat-paper": "b1744293472e20b71f54ebcf93a24f7ccaf1651f",
 }
 
 # --------------------------------------------------------------------------------------
@@ -502,6 +508,9 @@ def _m(macro, pointer, digits, suffix, ko, en):
 
 _A = "/a100_pass1/summary/"
 _S = "/stage_b/summary/"
+_P = "/power_pareto/"
+_PB = _P + "best_by_system/"
+_PY = "/combined/best_tokens_per_s_per_w/tokens_per_s_per_w"
 METRICS = [
     _m("VDCasesAll", _A + "cases_all", 0, "", "Pass-1 실측 대조 건수", "Pass-1 physical comparisons"),
     _m("VDCasesFullFortyEight", _A + "cases_full", 0, "", "Full 실행 건수", "Full runs"),
@@ -577,7 +586,7 @@ METRICS = [
     _m("VDDseAnalyticalHypothesis", "/dse192/tier_counts/analytical_dse_hypothesis", 0, "",
        "분석적 DSE 가설 점", "Analytical DSE hypothesis points"),
     _m("VDDseMeasuredSilicon", "/dse192/tier_counts/measured_silicon", 0, "", "실리콘 직접 실측 점", "Directly measured points"),
-    _m("VDPowerParetoEvaluated", "/power_pareto/counts/evaluated", 0, "", "평가 격자점", "Evaluated grid points"),
+    _m("VDPowerParetoEvaluated", "/power_pareto/counts/evaluated", 0, "", "평가 운영점", "Evaluated operating points"),
     _m("VDPowerParetoValid", "/power_pareto/counts/valid", 0, "", "유효 점", "Valid points"),
     _m("VDPowerParetoCapacityFailClosed", "/power_pareto/counts/capacity_fail_closed", 0, "",
        "capacity_fail_closed 배제", "capacity_fail_closed exclusions"),
@@ -590,6 +599,55 @@ METRICS = [
     _m("VDPowerParetoIslTokens", "/power_pareto/workload/isl_tokens", 0, "", "입력 길이", "Input length"),
     _m("VDPowerParetoOslTokens", "/power_pareto/workload/osl_tokens", 0, "", "출력 길이", "Output length"),
     _m("VDPowerParetoPrefixHit", "/power_pareto/workload/prefix_hit_ratio", 1, "", "프리픽스 히트율", "Prefix hit ratio"),
+    _m("VDPowerParetoConfigsValid", _P + "counts/configs_valid", 0, "", "1:1 유효 구성", "Valid 1:1 configurations"),
+    _m("VDPowerParetoComparisonRecords", _P + "counts/pd_role_comparison_1to1", 0, "",
+       "1:1 비교 레코드", "1:1 comparison records"),
+    _m("VDPowerParetoBalancedEqualRecords", _P + "counts/pd_role_balanced_equals_1to1", 0, "",
+       "균형 비율이 1:1인 구성", "Configs balanced at 1:1"),
+    _m("VDPowerParetoBalancedRecords", _P + "counts/pd_role_balanced", 0, "", "균형 P/D 재평가", "Balanced P/D re-evaluations"),
+    _m("VDPowerParetoFrontierCoordinates", _P + "counts/global_frontier_combined_coordinates", 0, "",
+       "전역 프런티어 좌표", "Global frontier coordinates"),
+    _m("VDPowerParetoLimits", _P + "counts/limits", 0, "", "선언된 한계", "Declared limits"),
+    _m("VDPowerParetoRackSips", _P + "full_rack_ep/rack72/sip_count", 0, "", "랙당 SiP", "SiPs per rack"),
+    _m("VDPowerParetoRackEpPpOne", _P + "full_rack_ep/rack72/grid_ep_by_pp/1", 0, "", "pp=1의 EP", "EP at pp=1"),
+    _m("VDPowerParetoRackEpPpTwo", _P + "full_rack_ep/rack72/grid_ep_by_pp/2", 0, "", "pp=2의 EP", "EP at pp=2"),
+    _m("VDPowerParetoRackEpPpFour", _P + "full_rack_ep/rack72/grid_ep_by_pp/4", 0, "", "pp=4의 EP", "EP at pp=4"),
+    _m("VDPowerParetoRackBusiestExperts", _P + "full_rack_ep/rack72/expert_split_pp1/busiest", 0, "",
+       "가장 바쁜 랭크의 전문가", "Experts on the busiest rank"),
+    _m("VDPowerParetoRackBaseExperts", _P + "full_rack_ep/rack72/expert_split_pp1/base", 0, "",
+       "나머지 랭크의 전문가", "Experts on the other ranks"),
+    _m("VDPowerParetoRackRemainderRanks", _P + "full_rack_ep/rack72/expert_split_pp1/remainder", 0, "",
+       "전문가 하나를 더 든 랭크", "Ranks holding one extra expert"),
+    _m("VDPowerParetoRoutedExperts", _P + "evaluator_boundary/routed_experts", 0, "", "라우팅 전문가", "Routed experts"),
+    _m("VDPowerParetoModelLayers", _P + "evaluator_boundary/model_layers", 0, "", "디코더 층", "Decoder layers"),
+    _m("VDPowerParetoCaveatPrefillBf", _P + "evaluator_boundary/caveat_records/prefill_attention_bf16_priced_at_fp8", 0, "",
+       "BF16 prefill 어텐션 고지 레코드", "Records disclosing BF16 prefill attention"),
+    _m("VDPowerParetoCaveatPaddedHeads", _P + "evaluator_boundary/caveat_records/attention_padded_heads", 0, "",
+       "패딩 헤드 고지 레코드", "Records disclosing padded heads"),
+    _m("VDPowerParetoCaveatTpCollectives", _P + "evaluator_boundary/caveat_records/tp_collectives_by_kind", 0, "",
+       "TP 집합 통신 종류별 가격 레코드", "Records pricing TP collectives by kind"),
+    _m("VDPowerParetoCaveatUnevenExperts", _P + "evaluator_boundary/caveat_records/ep_not_dividing_routed_experts", 0, "",
+       "전문가가 고르게 나뉘지 않는 레코드", "Records with an uneven expert split"),
+    _m("VDPowerParetoRackHops", _P + "evaluator_boundary/ep_alltoall_hops_at_rack", 2, "",
+       "EP=72 all-to-all 홉 수", "All-to-all hops at EP=72"),
+    _m("VDPowerParetoBestHbmFour", _PB + "vr200-hbm4-nvl72" + _PY, 3, "", "VR200 HBM4 최고 tok/s/W", "VR200 HBM4 best tok/s/W"),
+    _m("VDPowerParetoBestHbmFive", _PB + "vr200-hbm5-nvl72" + _PY, 3, "", "VR200 HBM5 최고 tok/s/W", "VR200 HBM5 best tok/s/W"),
+    _m("VDPowerParetoBestOpenAi", _PB + "openai-zhbm-lpddr-rack72" + _PY, 3, "", "OpenAI 최고 tok/s/W", "OpenAI best tok/s/W"),
+    _m("VDPowerParetoBestAws", _PB + "aws-zhbm-4x3-rack72" + _PY, 3, "", "AWS 최고 tok/s/W", "AWS best tok/s/W"),
+    _m("VDPowerParetoBestNvidia", _PB + "nvidia-zhbm-2x2-1h-rack256" + _PY, 3, "", "NVIDIA 최고 tok/s/W",
+       "NVIDIA best tok/s/W"),
+    _m("VDPowerParetoBestLpx", _PB + "lpx-sram-10rack-2560lpu" + _PY, 4, "", "LPX 최고 tok/s/W", "LPX best tok/s/W"),
+    _m("VDPowerParetoLpxUserRate", _PB + "lpx-sram-10rack-2560lpu/combined/best_tokens_per_s_per_w/tokens_per_s_per_user",
+       0, "", "LPX 최고점의 사용자당 tok/s", "Per-user tok/s of the LPX best point"),
+    _m("VDPowerParetoAwsOverLpx", _P + "ratios/aws_over_lpx/combined", 1, "", "AWS/LPX 결합 효율 비", "AWS/LPX combined ratio"),
+    _m("VDPowerParetoAwsOverLpxDecode", _P + "ratios/aws_over_lpx/decode_only", 1, "",
+       "AWS/LPX decode 효율 비", "AWS/LPX decode ratio"),
+    _m("VDPowerParetoAwsOverLpxPrefill", _P + "ratios/aws_over_lpx/prefill_only", 2, "",
+       "AWS/LPX prefill 효율 비", "AWS/LPX prefill ratio"),
+    _m("VDPowerParetoOpenAiTierZeroBest", _P + "openai_tier_split/by_tier/tier0_only/best_combined/tokens_per_s_per_w", 3, "",
+       "OpenAI tier0_only 최고 tok/s/W", "OpenAI tier0_only best tok/s/W"),
+    _m("VDPowerParetoOpenAiSplitGain", _P + "openai_tier_split/split_gain_combined", 1, "",
+       "OpenAI 2-티어 분할 이득", "OpenAI two-tier split gain"),
     _m("VDExperimentCount", "/experiments/count", 0, "", "실험 레시피 수", "Experiment recipes"),
 ]
 METRIC = {m["macro"]: m for m in METRICS}

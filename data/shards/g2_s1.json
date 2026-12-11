@@ -71,8 +71,8 @@
         {
          "macro": "VDPowerParetoEvaluated",
          "label": {
-          "ko": "Power-Pareto 평가 격자점",
-          "en": "Power-Pareto evaluated grid points"
+          "ko": "Power-Pareto 평가 운영점",
+          "en": "Power-Pareto evaluated operating points"
          }
         }
        ]
@@ -84,8 +84,8 @@
       },
       {
        "type": "p",
-       "ko": "네 번째와 다섯 번째 카드는 일반화 시험이다. Stage B [[VDStageBCases]]건은 세 세대의 GPU와 세 모델 계보를 교차한 사례이고, PCIe [[VDPcieDirections]]방향은 KV 블록을 호스트 DRAM으로 내보냈다가 다시 들여오는 [[VDPcieCases]]개 사례의 스필·복원 양방향이다. 두 묶음 모두 사전등록한 절차로 수집한 뒤 보정 없는 물리 엔진으로 평가한 값이며, 예측을 먼저 봉인해 둔 Blind-Lock 결과가 아니다. 아래 표는 그 등급을 원장 필드 그대로 옮긴 것이다. 마지막 카드는 DeepSeek-V4-Pro를 차세대 시스템 [[VDPowerParetoHardware]]종 위에 올린 Power-Pareto 탐색의 평가 격자점 [[VDPowerParetoEvaluated]]개로, 실리콘이 없는 트윈 위의 분석적 가설 등급(`analytical_dse_hypothesis`)이다.",
-       "en": "The fourth and fifth cards are generalization tests. The [[VDStageBCases]] Stage B cases cross three GPU generations with three model lineages, and the [[VDPcieDirections]] PCIe directions are the spill and restore legs of [[VDPcieCases]] cases that push KV blocks out to host DRAM and pull them back. Both sets were captured under a preregistered procedure and then evaluated by the physics engine with no calibration; neither is a Blind-Lock result whose prediction was sealed first. The table below copies that grade field by field from the ledger. The last card counts the [[VDPowerParetoEvaluated]] grid points of a Power-Pareto search that places DeepSeek-V4-Pro on [[VDPowerParetoHardware]] next-generation systems; it belongs to the analytical hypothesis grade (`analytical_dse_hypothesis`), because those twins have no silicon behind them."
+       "ko": "네 번째와 다섯 번째 카드는 일반화 시험이다. Stage B [[VDStageBCases]]건은 세 세대의 GPU와 세 모델 계보를 교차한 사례이고, PCIe [[VDPcieDirections]]방향은 KV 블록을 호스트 DRAM으로 내보냈다가 다시 들여오는 [[VDPcieCases]]개 사례의 스필·복원 양방향이다. 두 묶음 모두 사전등록한 절차로 수집한 뒤 보정 없는 물리 엔진으로 평가한 값이며, 예측을 먼저 봉인해 둔 Blind-Lock 결과가 아니다. 아래 표는 그 등급을 원장 필드 그대로 옮긴 것이다. 마지막 카드는 DeepSeek-V4-Pro를 차세대 시스템 [[VDPowerParetoHardware]]종 위에 올린 Power-Pareto 탐색의 평가 운영점 [[VDPowerParetoEvaluated]]개로, 실리콘이 없는 트윈 위의 분석적 가설 등급(`analytical_dse_hypothesis`)이다.",
+       "en": "The fourth and fifth cards are generalization tests. The [[VDStageBCases]] Stage B cases cross three GPU generations with three model lineages, and the [[VDPcieDirections]] PCIe directions are the spill and restore legs of [[VDPcieCases]] cases that push KV blocks out to host DRAM and pull them back. Both sets were captured under a preregistered procedure and then evaluated by the physics engine with no calibration; neither is a Blind-Lock result whose prediction was sealed first. The table below copies that grade field by field from the ledger. The last card counts the [[VDPowerParetoEvaluated]] evaluated operating points of a Power-Pareto search that places DeepSeek-V4-Pro on [[VDPowerParetoHardware]] next-generation systems; it belongs to the analytical hypothesis grade (`analytical_dse_hypothesis`), because those twins have no silicon behind them."
       },
       {
        "type": "table",
@@ -845,8 +845,8 @@
         },
         {
          "type": "p",
-         "ko": "실제 규모를 보면 문제가 더 분명해진다. DeepSeek-V4-Pro를 차세대 시스템 [[VDPowerParetoHardware]]종 위에서 탐색한 Power-Pareto 실험 하나만 해도 구성 격자는 [[VDPowerParetoGridPoints]]개, 실제로 평가한 격자점은 [[VDPowerParetoEvaluated]]개였고, 같은 운영점을 파생 트윈에서 다시 돌리는 민감도 재평가가 [[VDPowerParetoSensitivityEvaluations]]회 따라붙었다. 이 점 하나하나가 사람이 손으로 수식을 맞춘 결과였다면, 탐색은 모델이 공개된 뒤 몇 달이 지나서야 시작될 수 있었을 것이다. 이 숫자들은 실리콘이 없는 트윈 위의 분석적 가설 등급이라는 점도 함께 기억해 두자.",
-         "en": "The scale makes the problem plainer. A single Power-Pareto study of DeepSeek-V4-Pro on [[VDPowerParetoHardware]] next-generation systems had a configuration grid of [[VDPowerParetoGridPoints]] entries and [[VDPowerParetoEvaluated]] grid points actually evaluated, followed by [[VDPowerParetoSensitivityEvaluations]] sensitivity re-evaluations that rerun the same operating points on derived twins. Had each point required someone to hand-fit formulas, the search could have started only months after the model was published. Keep in mind as well that these numbers belong to the analytical hypothesis grade, since the twins involved have no silicon behind them."
+         "ko": "실제 규모를 보면 문제가 더 분명해진다. DeepSeek-V4-Pro를 차세대 시스템 [[VDPowerParetoHardware]]종 위에서 탐색한 Power-Pareto 실험 하나만 해도 구성 격자는 [[VDPowerParetoGridPoints]]개, 실제로 평가한 운영점은 [[VDPowerParetoEvaluated]]개였고, 같은 운영점을 파생 트윈에서 다시 돌리는 민감도 재평가가 [[VDPowerParetoSensitivityEvaluations]]회 따라붙었다. 이 점 하나하나가 사람이 손으로 수식을 맞춘 결과였다면, 탐색은 모델이 공개된 뒤 몇 달이 지나서야 시작될 수 있었을 것이다. 이 숫자들은 실리콘이 없는 트윈 위의 분석적 가설 등급이라는 점도 함께 기억해 두자.",
+         "en": "The scale makes the problem plainer. A single Power-Pareto study of DeepSeek-V4-Pro on [[VDPowerParetoHardware]] next-generation systems had a configuration grid of [[VDPowerParetoGridPoints]] entries and [[VDPowerParetoEvaluated]] operating points actually evaluated, followed by [[VDPowerParetoSensitivityEvaluations]] sensitivity re-evaluations that rerun the same operating points on derived twins. Had each point required someone to hand-fit formulas, the search could have started only months after the model was published. Keep in mind as well that these numbers belong to the analytical hypothesis grade, since the twins involved have no silicon behind them."
         }
        ]
       },

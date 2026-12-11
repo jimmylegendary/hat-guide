@@ -27,9 +27,9 @@ A bilingual documentation portal for the Hardware Abstraction Toolkit (HAT): an 
 
 ## 근거 규칙
 
-- 본문의 정량 수치는 모두 `data/canonical-v5-bundle.json`의 JSON Pointer에 묶인 `VD` 매크로 75개로만 나온다. 손으로 적은 숫자는 없다.
+- 본문의 정량 수치는 `data/canonical-v5-bundle.json`의 JSON Pointer에 묶인 `VD` 매크로 107개와, 작성 스크립트가 같은 번들과 고정 커밋에서 읽어 넣은 표 값으로만 나온다. 손으로 적은 숫자는 없다.
 - 코드 근거 75건(심볼 306개)은 HAT 저장소 8곳의 고정 40-hex 커밋에서 실존을 확인한 심볼 계약이다. Track B의 `고정 커밋 심볼 계약` 표가 그 목록이다.
-- Stage B와 PCIe 수치는 관측 뒤 무보정 물리 평가 등급(`scale_factor: 1.0`, 외삽 없음, 사후 보정 계수 0개)으로만 서술한다. Power-Pareto 값은 정준 평가기의 해석적 예측이며 실리콘 측정값이 아니다.
+- Stage B와 PCIe 수치는 관측 뒤 무보정 물리 평가 등급(`scale_factor: 1.0`, 외삽 없음, 사후 보정 계수 0개)으로만 서술한다. Power-Pareto 값은 정준 평가기의 해석적 예측이며 실리콘 측정값이 아니다. 그 구간은 같은 스윕을 투영한 논문 원장(`hat-paper` 고정 커밋, SHA-256 고정)과 다시 계산한 값이 모두 같을 때만 추출된다.
 
 ## 저장소 배치
 
@@ -45,7 +45,7 @@ A bilingual documentation portal for the Hardware Abstraction Toolkit (HAT): an 
 
 ## 빌드와 검증
 
-고정된 HAT 저장소 8곳과 Veridraft가 이 저장소의 형제 폴더로 있어야 한다. 모든 Python 실행은 바이트코드를 남기지 않게 `env PYTHONDONTWRITEBYTECODE=1 python3 -B`로 한다. `BUILD_DIR`는 저장소 밖의 쓰기 가능한 폴더다.
+고정된 HAT 저장소 8곳, Power-Pareto 대조용 논문 원장 저장소 `hat-paper`, Veridraft가 이 저장소의 형제 폴더로 있어야 한다. 모든 Python 실행은 바이트코드를 남기지 않게 `env PYTHONDONTWRITEBYTECODE=1 python3 -B`로 한다. `BUILD_DIR`는 저장소 밖의 쓰기 가능한 폴더다.
 
 ```sh
 # 1. 정준 번들 결정성 확인과 샤드 검증

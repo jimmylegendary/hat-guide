@@ -6,10 +6,10 @@
 
 | 파일 | 역할 |
 |---|---|
-| `portal_manifest.py` | 30슬러그·트랙/Part·7샤드·Z0~Z3·고정 커밋·심볼 계약(75 ref, 306 심볼)·`VD` 매크로 75개·분량 한도·공개 금지 패턴 |
+| `portal_manifest.py` | 30슬러그·트랙/Part·7샤드·Z0~Z3·고정 커밋(코드 8곳, 데이터 대조 1곳)·심볼 계약(75 ref, 306 심볼)·`VD` 매크로 107개·분량 한도·공개 금지 패턴 |
 | `portal_blocks.py` | 샤드 블록 렌더러(빌더와 검증기가 같은 코드를 쓴다) |
 | `build_portal.py` | 60문서·검색 색인·자산·`examples/kernel_costs.py`·`.nojekyll`·`guide-spec.json` 생성(`favicon.ico`는 커밋된 정적 파일이고 모든 문서가 상대 경로로 링크한다) |
-| `extract_canonical_data.py` | 고정 커밋 원장에서 정준 번들과 `docs/assets/v5/explorer-data.js` 추출 |
+| `extract_canonical_data.py` | 고정 커밋 원장에서 정준 번들과 `docs/assets/v5/explorer-data.js` 추출(Power-Pareto 구간은 SHA-256 고정 스윕을 다시 계산해 논문 원장과 대조) |
 | `past_version_gate.py` | 과거 버전·구 명칭·수리 변천사 차단 게이트(`--self-test` 36건) |
 | `validate_shard.py` | 샤드 검증기(veridraft 본문 파서 기준 분량·구조·반복률, 심볼 실존, 한영 동치; `--self-test` 30건) |
 | `fixtures_synthetic.py` | 결정론적 합성 7샤드·픽스처 자산(리허설·자체 시험용) |

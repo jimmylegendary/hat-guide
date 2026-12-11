@@ -5836,15 +5836,15 @@
                     {
                       "ko": [
                         "PRE-EXP-5",
-                        "차세대 트윈별 참조 값과 P/D 운영점의 시간·전력",
-                        "트윈 요약, 운영점 평가, 전력-파레토 기록 검증",
-                        "운영점 평가와 기록 계약이 참조와 일치한다"
+                        "차세대 트윈별 참조 값, P/D 운영점의 시간·전력, 10랙 LPX의 수용 판정(정수 층 분할 × 가장 바쁜 전문가 랭크)",
+                        "트윈 요약, 단계별 용량 검사를 하는 운영점 평가, 전력-파레토 기록 검증",
+                        "운영점 평가와 기록 계약이 참조와 일치하고, 용량 판정이 가장 바쁜 단계와 랭크를 따른다"
                       ],
                       "en": [
                         "PRE-EXP-5",
-                        "Per-twin reference values and the time and power of a P/D operating point",
-                        "The twin summary, operating-point evaluation and power-Pareto record validation",
-                        "Operating-point evaluation and the record contract agree with the reference"
+                        "Per-twin reference values, the time and power of a P/D operating point, and the ten-rack LPX admission verdicts (integer layer split × busiest expert rank)",
+                        "The twin summary, operating-point evaluation with its stage-by-stage capacity check, and power-Pareto record validation",
+                        "Operating-point evaluation and the record contract agree with the reference, and the capacity verdict follows the busiest stage and rank"
                       ]
                     }
                   ]
@@ -6000,8 +6000,8 @@
               "blocks": [
                 {
                   "type": "p",
-                  "ko": "전력-파레토 결과가 Plane에 들어오는 길은 하나의 적재 계약이다. 항목 하나는 이름, 태그, 식별(모델 식별자와 선택적인 설계 식별자), 앞 장에서 본 기록 객체(`power_pareto`), 그리고 원천(종류, 위치, SHA-256)으로 이루어진다. 서버가 보는 것은 열거된 규칙뿐이고, 맞지 않으면 **고치거나 채우지 않고** 자리별 문제 목록과 함께 422로 거절한다. 필수 칸이 모두 있고 뷰가 셋(`combined`, `prefill_only`, `decode_only`) 다 있어야 한다. 수는 유한해야 하고 전력·처리량·전성비는 0 이상이다. 뷰 지표는 **null일 수 있다**. 그 뷰를 계산하지 않았다는 뜻이고, 화면은 \"그릴 수 없음\"으로 센다. 서버는 null을 0이나 다른 값으로 채우지 않는다.",
-                  "en": "The road by which power-Pareto results enter Plane is one ingest contract. An item consists of a name, tags, an identity (a model identifier and an optional design identifier), the record object seen in the previous chapter (`power_pareto`), and a source (kind, location, SHA-256). What the server looks at is only the enumerated rules, and if they do not hold it **neither fixes nor fills** but rejects with 422 and a per-slot list of problems. All required slots must be present and all three views (`combined`, `prefill_only`, `decode_only`) must exist. Numbers must be finite, and power, throughput and efficiency are at least 0. A view metric **may be null**: it means that view was not computed, and the screen counts it as not drawable. The server does not fill a null with 0 or any other value."
+                  "ko": "전력-파레토 결과가 Plane에 들어오는 길은 하나의 적재 계약이다. 항목 하나는 이름, 태그, 식별(모델 식별자와 선택적인 설계 식별자), 앞 장에서 본 기록 객체(`power_pareto`), 그리고 원천(종류, 위치, SHA-256)으로 이루어진다. 서버가 보는 것은 열거된 규칙뿐이고, 맞지 않으면 **고치거나 채우지 않고** 자리별 문제 목록과 함께 422로 거절한다. 기록 객체를 JSON으로 직렬화한 크기가 2 MiB를 넘으면 다른 검사 없이 거절한다. 필수 칸이 모두 있고 뷰가 셋(`combined`, `prefill_only`, `decode_only`) 다 있어야 한다. 수는 유한해야 하고 전력·처리량·전성비는 0 이상이다. 뷰 지표는 **null일 수 있다**. 그 뷰를 계산하지 않았다는 뜻이고, 화면은 \"그릴 수 없음\"으로 센다. 서버는 null을 0이나 다른 값으로 채우지 않는다.",
+                  "en": "The road by which power-Pareto results enter Plane is one ingest contract. An item consists of a name, tags, an identity (a model identifier and an optional design identifier), the record object seen in the previous chapter (`power_pareto`), and a source (kind, location, SHA-256). What the server looks at is only the enumerated rules, and if they do not hold it **neither fixes nor fills** but rejects with 422 and a per-slot list of problems. A record object whose JSON serialization exceeds 2 MiB is refused before any other check. All required slots must be present and all three views (`combined`, `prefill_only`, `decode_only`) must exist. Numbers must be finite, and power, throughput and efficiency are at least 0. A view metric **may be null**: it means that view was not computed, and the screen counts it as not drawable. The server does not fill a null with 0 or any other value."
                 },
                 {
                   "type": "p",

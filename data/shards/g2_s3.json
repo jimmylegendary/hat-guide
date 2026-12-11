@@ -740,8 +740,8 @@
           }
          ],
          "caption": {
-          "ko": "6계층 비교 보고의 WMAPE와 부호 편향 함수 — 고정 커밋 `hat-plane-rp2@1330c938` 발췌",
-          "en": "WMAPE and signed-bias functions of the six-layer comparison report — excerpt at pinned commit `hat-plane-rp2@1330c938`"
+          "ko": "6계층 비교 보고의 WMAPE와 부호 편향 함수 — 고정 커밋 `hat-plane-rp2@6811ec2b` 발췌",
+          "en": "WMAPE and signed-bias functions of the six-layer comparison report — excerpt at pinned commit `hat-plane-rp2@6811ec2b`"
          },
          "ref": "plane.physical-report"
         },
@@ -1135,8 +1135,8 @@
         {
          "type": "table",
          "caption": {
-          "ko": "Pass-1·Pass-2 비교 계약 — 회귀 스위트 블롭 `hat-plane-rp2@1330c938` `80fa1dcd035a`의 `/comparison_contract` 직독(SHA-256 대조), 플래그는 번들 `/a100_pass1/regression_suite` 직독",
-          "en": "Pass-1 and Pass-2 comparison contract, read from `/comparison_contract` of the regression-suite blob `hat-plane-rp2@1330c938` `80fa1dcd035a` (SHA-256 checked); flags from bundle `/a100_pass1/regression_suite`"
+          "ko": "Pass-1·Pass-2 비교 계약 — 회귀 스위트 블롭 `hat-plane-rp2@6811ec2b` `80fa1dcd035a`의 `/comparison_contract` 직독(SHA-256 대조), 플래그는 번들 `/a100_pass1/regression_suite` 직독",
+          "en": "Pass-1 and Pass-2 comparison contract, read from `/comparison_contract` of the regression-suite blob `hat-plane-rp2@6811ec2b` `80fa1dcd035a` (SHA-256 checked); flags from bundle `/a100_pass1/regression_suite`"
          },
          "headers": {
           "ko": [
@@ -2385,8 +2385,8 @@
           }
          ],
          "caption": {
-          "ko": "SM80 PMU 프로파일러의 서브유닛·카테고리·호스트 단계 정의 — 고정 커밋 `hat-plane-rp2@1330c938` 발췌",
-          "en": "Subunit, category and host-stage definitions in the SM80 PMU profiler — excerpt at pinned commit `hat-plane-rp2@1330c938`"
+          "ko": "SM80 PMU 프로파일러의 서브유닛·카테고리·호스트 단계 정의 — 고정 커밋 `hat-plane-rp2@6811ec2b` 발췌",
+          "en": "Subunit, category and host-stage definitions in the SM80 PMU profiler — excerpt at pinned commit `hat-plane-rp2@6811ec2b`"
          },
          "ref": "plane.ncu-profiler"
         },
@@ -3314,8 +3314,8 @@
           }
          ],
          "caption": {
-          "ko": "6계층 비교 보고의 호스트 6단계 정의 — 고정 커밋 `hat-plane-rp2@1330c938` 발췌",
-          "en": "Host six-stage definitions of the six-layer comparison report — excerpt at pinned commit `hat-plane-rp2@1330c938`"
+          "ko": "6계층 비교 보고의 호스트 6단계 정의 — 고정 커밋 `hat-plane-rp2@6811ec2b` 발췌",
+          "en": "Host six-stage definitions of the six-layer comparison report — excerpt at pinned commit `hat-plane-rp2@6811ec2b`"
          },
          "ref": "plane.physical-report"
         },
@@ -6341,8 +6341,8 @@
           }
          ],
          "caption": {
-          "ko": "PCIe 측정 점의 아핀 적합(관측 요약용) — 고정 커밋 `hat-plane-rp2@1330c938` 발췌",
-          "en": "Affine fit of PCIe measurement points (observation summary) — excerpt at pinned commit `hat-plane-rp2@1330c938`"
+          "ko": "PCIe 측정 점의 아핀 적합(관측 요약용) — 고정 커밋 `hat-plane-rp2@6811ec2b` 발췌",
+          "en": "Affine fit of PCIe measurement points (observation summary) — excerpt at pinned commit `hat-plane-rp2@6811ec2b`"
          },
          "ref": "plane.pcie-microbench"
         },
@@ -8341,8 +8341,8 @@
           }
          ],
          "caption": {
-          "ko": "비용 레벨과 L3 fail-closed 경로 — 고정 커밋 `hattorch@939a9e23` 발췌",
-          "en": "Cost levels and the L3 fail-closed path — excerpt at pinned commit `hattorch@939a9e23`"
+          "ko": "비용 레벨과 L3 fail-closed 경로 — 고정 커밋 `hattorch@9af4c721` 발췌",
+          "en": "Cost levels and the L3 fail-closed path — excerpt at pinned commit `hattorch@9af4c721`"
          },
          "ref": "torch.cost-levels"
         },

@@ -603,6 +603,262 @@
       "unit": ""
     },
     {
+      "macro": "VDPowerParetoConfigsValid",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/configs_valid",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoComparisonRecords",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/pd_role_comparison_1to1",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBalancedEqualRecords",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/pd_role_balanced_equals_1to1",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBalancedRecords",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/pd_role_balanced",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoFrontierCoordinates",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/global_frontier_combined_coordinates",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoLimits",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/counts/limits",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackSips",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/sip_count",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackEpPpOne",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/grid_ep_by_pp/1",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackEpPpTwo",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/grid_ep_by_pp/2",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackEpPpFour",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/grid_ep_by_pp/4",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackBusiestExperts",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/expert_split_pp1/busiest",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackBaseExperts",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/expert_split_pp1/base",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackRemainderRanks",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/full_rack_ep/rack72/expert_split_pp1/remainder",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRoutedExperts",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/routed_experts",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoModelLayers",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/model_layers",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoCaveatPrefillBf",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/caveat_records/prefill_attention_bf16_priced_at_fp8",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoCaveatPaddedHeads",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/caveat_records/attention_padded_heads",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoCaveatTpCollectives",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/caveat_records/tp_collectives_by_kind",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoCaveatUnevenExperts",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/caveat_records/ep_not_dividing_routed_experts",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoRackHops",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/evaluator_boundary/ep_alltoall_hops_at_rack",
+      "digits": 2,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestHbmFour",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/vr200-hbm4-nvl72/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestHbmFive",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/vr200-hbm5-nvl72/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestOpenAi",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/openai-zhbm-lpddr-rack72/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestAws",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/aws-zhbm-4x3-rack72/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestNvidia",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/nvidia-zhbm-2x2-1h-rack256/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoBestLpx",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/lpx-sram-10rack-2560lpu/combined/best_tokens_per_s_per_w/tokens_per_s_per_w",
+      "digits": 4,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoLpxUserRate",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/best_by_system/lpx-sram-10rack-2560lpu/combined/best_tokens_per_s_per_w/tokens_per_s_per_user",
+      "digits": 0,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoAwsOverLpx",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/ratios/aws_over_lpx/combined",
+      "digits": 1,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoAwsOverLpxDecode",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/ratios/aws_over_lpx/decode_only",
+      "digits": 1,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoAwsOverLpxPrefill",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/ratios/aws_over_lpx/prefill_only",
+      "digits": 2,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoOpenAiTierZeroBest",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/openai_tier_split/by_tier/tier0_only/best_combined/tokens_per_s_per_w",
+      "digits": 3,
+      "scale": 1,
+      "unit": ""
+    },
+    {
+      "macro": "VDPowerParetoOpenAiSplitGain",
+      "artifact": "canonical_bundle",
+      "pointer": "/power_pareto/openai_tier_split/split_gain_combined",
+      "digits": 1,
+      "scale": 1,
+      "unit": ""
+    },
+    {
       "macro": "VDExperimentCount",
       "artifact": "canonical_bundle",
       "pointer": "/experiments/count",
@@ -728,7 +984,7 @@
       "id": "torch.weightless-backend",
       "repo": "../hattorch",
       "path": "hattorch/vllm26/csrc/weightless_backend.cpp",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "WeightlessAllocator",
         "HatGuardImpl",
@@ -743,7 +999,7 @@
       "id": "torch.oot-platform",
       "repo": "../hattorch",
       "path": "hattorch/vllm26/platform.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "HatPlatform",
         "_ForbiddenNvml",
@@ -761,7 +1017,7 @@
       "id": "torch.frontend-platform",
       "repo": "../hattorch",
       "path": "hattorch/frontend/platform.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "HatPlatform.get_device_total_memory",
         "HatPlatform.check_and_update_config",
@@ -772,7 +1028,7 @@
       "id": "torch.capture-dispatch",
       "repo": "../hattorch",
       "path": "hattorch/capture/dispatch.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "HatCapture"
       ]
@@ -781,7 +1037,7 @@
       "id": "torch.hatir-bridge",
       "repo": "../hattorch",
       "path": "hattorch/hatir_dispatch_bridge.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "dispatch_hatir_op",
         "bind_registered_hatir_ops",
@@ -798,7 +1054,7 @@
       "id": "torch.custom-op-shims",
       "repo": "../hattorch",
       "path": "hattorch/vllm26/custom_op_shims.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "CUSTOM_OP_SHIMS",
         "HAT_DSV4_NAMESPACE"
@@ -808,7 +1064,7 @@
       "id": "torch.fx-oracle",
       "repo": "../hattorch",
       "path": "hattorch/vllm26/fx_oracle.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "FxOracleError",
         "assert_import_independence",
@@ -820,7 +1076,7 @@
       "id": "torch.l1-roofline",
       "repo": "../hattorch",
       "path": "hattorch/cost/l1_roofline.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "l1_cost",
         "op_flops",
@@ -836,7 +1092,7 @@
       "id": "torch.cost-levels",
       "repo": "../hattorch",
       "path": "hattorch/cost/levels.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "CostLevel",
         "CostEngine",
@@ -848,7 +1104,7 @@
       "id": "torch.l2-hatir",
       "repo": "../hattorch",
       "path": "hattorch/cost/l2_hatir.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "l2_cost",
         "L2Params",
@@ -861,7 +1117,7 @@
       "id": "torch.power-pareto",
       "repo": "../hattorch",
       "path": "hattorch/system_runtime/power_pareto.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "evaluate_pd_operating_point",
         "pareto_frontier",
@@ -875,7 +1131,7 @@
       "id": "torch.worker",
       "repo": "../hattorch",
       "path": "hattorch/frontend/worker.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "HatWorker",
         "HatWorker.determine_available_memory",
@@ -886,7 +1142,7 @@
       "id": "torch.plugin-loader",
       "repo": "../hattorch",
       "path": "hattorch/plugins/loader.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "load_plugins",
         "PluginRegistry",
@@ -899,7 +1155,7 @@
       "id": "torch.canonical-engine",
       "repo": "../hattorch",
       "path": "hattorch/canonical_engine.py",
-      "commit": "939a9e23222cb613598cce9bc1659eeb62ed53ef",
+      "commit": "9af4c721dd94459966716c12e3f6eb281aeda2fd",
       "symbols": [
         "warm_canonical_vllm_runtime",
         "model_source_key",
@@ -1360,7 +1616,7 @@
       "id": "val.recipes",
       "repo": "../hat-validation",
       "path": "recipes/verify_experiment_recipes.py",
-      "commit": "9ec90db6b25060edb420e0d116f91975bb1746eb",
+      "commit": "977fef330e4adbb345efd35f6c626037bc012dab",
       "symbols": [
         "verify_catalog"
       ]
@@ -1369,7 +1625,7 @@
       "id": "val.phase-verdict",
       "repo": "../hat-validation",
       "path": "common/phase_verdict.py",
-      "commit": "9ec90db6b25060edb420e0d116f91975bb1746eb",
+      "commit": "977fef330e4adbb345efd35f6c626037bc012dab",
       "symbols": [
         "evaluate_phase",
         "write_phase_verdict",
@@ -1381,7 +1637,7 @@
       "id": "val.program-admission",
       "repo": "../hat-validation",
       "path": "common/program_admission.py",
-      "commit": "9ec90db6b25060edb420e0d116f91975bb1746eb",
+      "commit": "977fef330e4adbb345efd35f6c626037bc012dab",
       "symbols": [
         "run_program_admission",
         "ProgramAdmissionError"
@@ -1391,7 +1647,7 @@
       "id": "val.fidelity-gates",
       "repo": "../hat-validation",
       "path": "common/client_x0.py",
-      "commit": "9ec90db6b25060edb420e0d116f91975bb1746eb",
+      "commit": "977fef330e4adbb345efd35f6c626037bc012dab",
       "symbols": [
         "gate_fidelity_boundary",
         "gate_l2_fidelity_boundary",
@@ -1403,7 +1659,7 @@
       "id": "plane.power-pareto",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/results/power_pareto.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "validate_power_pareto",
         "build_ingest_result",
@@ -1414,7 +1670,7 @@
       "id": "plane.pcie-microbench",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/physical_stage_b/pcie_tier_microbench.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "fit_affine_transfer_model",
         "run_pcie_tier_microbench"
@@ -1424,7 +1680,7 @@
       "id": "plane.stage-b-manifest",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/physical_stage_b/manifest.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "resolve_stage_b_assembly",
         "validate_case_eligibility",
@@ -1435,7 +1691,7 @@
       "id": "plane.hbm-replayer",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/physical_stage_b/dynamic_hbm_replayer.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "compute_stage_b_active_live_hbm",
         "StageBReplayConfig"
@@ -1445,7 +1701,7 @@
       "id": "plane.ncu-profiler",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/physical_a100/sm80_ncu_pmu_profiler.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "compute_9subunit_weights_from_metrics",
         "parse_ncu_sm80_csv",
@@ -1456,7 +1712,7 @@
       "id": "plane.physical-report",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/reports/physical_6layer.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "build_physical_6layer_comparison",
         "build_multi_a100_physical_validation"
@@ -1466,7 +1722,7 @@
       "id": "plane.component-attribution",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/services/plane-server/plane_server/results/component_attribution.py",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "compute_component_runtime_breakdown",
         "attribute_kernel_item",
@@ -1477,7 +1733,7 @@
       "id": "plane.power-tags",
       "repo": "../hat-plane-rp2",
       "path": "caw01-workbench/packages/core/src/schemas/plane-tags.ts",
-      "commit": "1330c9388907bea959c812e1ad69796e15ddf2d4",
+      "commit": "6811ec2b049317c5597def6375b0db009879179e",
       "symbols": [
         "PLANE_POWER_VIEW_KEYS",
         "PlanePowerParetoSchema",
@@ -1489,7 +1745,7 @@
       "id": "sys.pre-exp-suite",
       "repo": "../hat-system",
       "path": "tools/hat_system_probes/pre_exp_suite.py",
-      "commit": "615f18e9f9b95843ba6cea195b313d32ae6b093f",
+      "commit": "3d1f3d2c8243d9f93486e6691da5d7ca0c0a6186",
       "symbols": [
         "run_suite",
         "run_pre_exp_1",
@@ -1509,7 +1765,7 @@
       "id": "sys.dsv4-readiness",
       "repo": "../hat-system",
       "path": "tools/hat_system_probes/dsv4_6hw_readiness.py",
-      "commit": "615f18e9f9b95843ba6cea195b313d32ae6b093f",
+      "commit": "3d1f3d2c8243d9f93486e6691da5d7ca0c0a6186",
       "symbols": [
         "Probe",
         "ProbeContractError",
