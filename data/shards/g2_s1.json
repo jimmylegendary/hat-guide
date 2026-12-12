@@ -3224,12 +3224,12 @@
        "type": "callout",
        "kind": "warning",
        "title": {
-        "ko": "이 절의 대부분은 설계 계약이다",
-        "en": "Most of this section is a design contract"
+        "ko": "고정 커밋에 없는 부분이 많다 — 상태 열을 나눠 읽는다",
+        "en": "Much of this is not at the pinned commits — read the status column"
        },
        "body": {
-        "ko": "이 절은 HAT 생태계에 더해질 세 제품(hat-trace, hat-trace-sim, hat-scheduler-sim)과 기존 모듈의 확장을 열 가지 인터페이스 계약으로 정리한다. 이 페이지가 근거로 삼는 고정 커밋에는 세 제품의 코드가 없고 확장 부분도 구현되어 있지 않다. 그래서 표마다 상태 열을 두어 고정 커밋에서 확인된 부분과 설계 계약을 나눈다. 설계 계약 행은 앞으로 구현이 지켜야 할 약속이지 동작하는 기능의 설명이 아니며, 이 절의 어떤 문장도 측정값이나 모델 결과로 인용할 수 없다.",
-        "en": "This section arranges the three products to be added to the HAT ecosystem (hat-trace, hat-trace-sim and hat-scheduler-sim) and the extensions of the existing modules into ten interface contracts. The pinned commits this page relies on hold no code for the three products, and the extensions are not implemented either. Each table therefore carries a status column that separates what is confirmed at the pinned commits from what is a design contract. A design-contract row is a promise that an implementation must keep, not a description of a working feature, and no sentence of this section may be quoted as a measurement or a model result."
+        "ko": "이 절은 HAT 생태계에 더해지는 세 제품(hat-trace, hat-trace-sim, hat-scheduler-sim)과 기존 모듈의 확장을 열 가지 인터페이스 계약으로 정리한다. 이 가이드가 고정한 커밋에는 세 제품의 코드도 확장도 없다. 생태계 확장 계획의 Phase 2를 마친 2026년 12월 시점에는 그 뒤의 커밋에 상당 부분이 구현되어 시험을 통과했다. 그래서 표의 상태 열은 '고정 커밋에서 확인됨', '고정 커밋 이후 구현', '고정 커밋 이후 일부 구현', '설계 계약'을 나눈다. 고정 커밋 이후의 구현은 이 가이드의 심볼 검증과 수치 원장이 덮지 않으며, 이 절의 어떤 문장도 성능 측정값이나 모델 결과로 인용할 수 없다.",
+        "en": "This section arranges the three products added to the HAT ecosystem (hat-trace, hat-trace-sim and hat-scheduler-sim) and the extensions of the existing modules into ten interface contracts. The commits this guide pins hold neither the three products nor the extensions. As of December 2026, when Phase 2 of the ecosystem plan closed, much of this had been implemented in later commits and had passed its tests. The status column therefore separates 'confirmed at the pinned commits', 'implemented after the pinned commits', 'partly implemented after the pinned commits' and 'design contract'. What was implemented after the pinned commits is covered neither by the symbol checks nor by the number ledger of this guide, and no sentence of this section may be quoted as a performance measurement or a model result."
        }
       },
       {
@@ -3255,8 +3255,8 @@
           "en": "An ecosystem overview in which HAT Plane or the CLI and hat-trace-sim call hat-scheduler-sim or the unmodified vLLM, vLLM calls hattorch, HAT RP and hat-sequence through OOT plugins, and hatir, HAT Replay and hat-schema sit below"
          },
          "caption": {
-          "ko": "생태계 조감도: 네 실행 진입 경로가 모두 무수정 vLLM에서 끝나고, 비용은 OOT 코어와 hatir를 거쳐 돌아온다. 점선 상자는 설계 계약이다.",
-          "en": "The ecosystem overview: all four execution entry paths end in the unmodified vLLM, and cost comes back through the OOT core and hatir. Dashed boxes are design contracts."
+          "ko": "생태계 조감도: 네 실행 진입 경로가 모두 무수정 vLLM에서 끝나고, 비용은 OOT 코어와 hatir를 거쳐 돌아온다. 점선 상자는 이 가이드의 고정 커밋에 코드가 없는 부분이다.",
+          "en": "The ecosystem overview: all four execution entry paths end in the unmodified vLLM, and cost comes back through the OOT core and hatir. Dashed boxes are parts with no code at the pinned commits of this guide."
          }
         },
         {
@@ -3281,8 +3281,8 @@
            "en": "**hat-trace-sim → vLLM, direct replay.** Sends a C5 trace again, as it is, over OpenAI-compatible HTTP/SSE to a vLLM on a real GPU node or to an OOT vLLM. It is the path for seeing how one instance takes the real shape of a load."
           },
           {
-           "ko": "**hat-trace-sim → hat-scheduler-sim → vLLM.** 멀티턴과 서브에이전트가 섞인 전체 부하를 클러스터 스케줄러와 이종 P/D 풀까지 끝에서 끝으로 시뮬레이션한다. 네 경로 가운데 가장 넓은 범위를 덮는다.",
-           "en": "**hat-trace-sim → hat-scheduler-sim → vLLM.** Simulates, end to end, a whole load that mixes multi-turn sessions and subagents through the cluster scheduler and heterogeneous P/D pools. Of the four paths it covers the widest scope."
+           "ko": "**hat-trace-sim → hat-scheduler-sim → vLLM.** 멀티턴과 서브에이전트가 섞인 전체 부하를 클러스터 스케줄러와 이종 P/D 풀까지 끝에서 끝으로 시뮬레이션한다. 네 경로 가운데 가장 넓은 범위를 덮는다. 이 가운데 이종 P/D 풀 구간은 루프백 에뮬레이터에서만 시험했다.",
+           "en": "**hat-trace-sim → hat-scheduler-sim → vLLM.** Simulates, end to end, a whole load that mixes multi-turn sessions and subagents through the cluster scheduler and heterogeneous P/D pools. Of the four paths it covers the widest scope. Its heterogeneous P/D part has been tested only against a loopback emulator."
           }
          ]
         },
@@ -3293,8 +3293,8 @@
         },
         {
          "type": "p",
-         "ko": "도면에서 실선 상자로 그린 부분, 곧 무수정 vLLM과 hattorch, HAT RP, hat-sequence, hatir, hat-schema, HAT Plane은 고정 커밋에 코드가 있는 모듈이다. 점선 상자로 그린 hat-trace, hat-trace-sim, hat-scheduler-sim은 아직 코드가 없는 설계 계약이고, HAT Replay는 이 책이 처음부터 로드맵으로 다뤄 온 L3 재생기다. 그러므로 지금 실제로 도는 것은 네 경로의 끝단, 곧 vLLM이 OOT 플러그인으로 코어 세 모듈을 부르고 hatir가 비용을 계산하는 부분뿐이며, 경로 (1)부터 (4)까지의 앞부분은 구현을 기다린다.",
-         "en": "The parts drawn as solid boxes, namely the unmodified vLLM, hattorch, HAT RP, hat-sequence, hatir, hat-schema and HAT Plane, are modules with code at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim, drawn as dashed boxes, are design contracts with no code yet, and HAT Replay is the L3 replayer that this book has treated as a roadmap item from the start. What actually runs today is therefore only the tail of the four paths, where vLLM calls the three core modules through OOT plugins and hatir computes cost, and the front parts of paths (1) to (4) await implementation."
+         "ko": "도면에서 실선 상자로 그린 부분, 곧 무수정 vLLM과 hattorch, HAT RP, hat-sequence, hatir, hat-schema, HAT Plane은 고정 커밋에 코드가 있는 모듈이다. 점선 상자로 그린 hat-trace, hat-trace-sim, hat-scheduler-sim은 고정 커밋에 없고, 그 뒤 Phase 2까지 각각 비공개 저장소로 만들어졌다. HAT Replay는 이 책이 처음부터 로드맵으로 다뤄 온 L3 재생기이며 아직 설계 계약이다. 도면은 설계 계약 단계의 모습 그대로 두었으므로 점선은 고정 커밋을 기준으로 읽는다. Phase 2 마감 시점에는 경로 (2)와 (4)(EP-2·EP-4)가 무수정 `vllm serve` 두 서버(P 하나, D 하나)를 상대로, 경로 (3)(EP-3)이 서버 하나를 상대로 끝까지 돌았다. 세 시험 모두 4층 진단 모델을 쓴 `modeled_loopback` 등급이며 실 GPU 측정이 아니다.",
+         "en": "The parts drawn as solid boxes, namely the unmodified vLLM, hattorch, HAT RP, hat-sequence, hatir, hat-schema and HAT Plane, are modules with code at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim, drawn as dashed boxes, are not at the pinned commits and were built afterwards, by the close of Phase 2, each in its own private repository. HAT Replay is the L3 replayer that this book has treated as a roadmap item from the start, and it is still a design contract. The diagram is kept as drawn at the design-contract stage, so read its dashes against the pinned commits. At the close of Phase 2, paths (2) and (4) (EP-2 and EP-4) had run end to end against two unmodified `vllm serve` servers (one P, one D), and path (3) (EP-3) against a single server. All three tests used a four-layer diagnostic model, carry the grade `modeled_loopback` and are not measurements on a real GPU."
         }
        ]
       },
@@ -3312,8 +3312,8 @@
         },
         {
          "type": "p",
-         "ko": "각 경계는 이미 있는 부분과 새로 더해질 부분으로 나뉜다. 이미 있는 부분은 이 장의 앞 절들이 고정 커밋의 심볼로 설명한 그대로다. 새로 더해질 부분은 생태계가 넓어지면서 생기는 요구다. 예를 들어 C2에서 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 정준 엔진 경로의 플랫폼은 장치들이 모두 연결되어 있다고 답하고 트윈 경로의 플랫폼은 연결되어 있지 않다고 답하지만, 어느 쪽도 장치 사이 링크와 랙 바깥 광 링크를 구분해 판정하지 않는다. 그래서 Optical 경계에서 연결되지 않음을 돌려주는 판정과 장치별 이종 프로파일은 아래 표에서 설계 계약 행으로 따로 적는다.",
-         "en": "Each boundary splits into a part that already exists and a part to be added. The existing part is exactly what the earlier sections of this chapter described through the symbols of the pinned commits. The part to be added is a requirement that arises as the ecosystem grows. In C2, for example, the connectivity answer at the pinned commits is not computed from the `.hw` link tiers. The platform on the canonical engine path answers that all devices are connected and the platform on the twin path answers that they are not, but neither decides by telling device-to-device links apart from optical links that leave the rack. The decision that returns not connected across an optical boundary, and per-device heterogeneous profiles, are therefore written as separate design-contract rows in the table below."
+         "ko": "각 경계는 이미 있는 부분과 새로 더해질 부분으로 나뉜다. 이미 있는 부분은 이 장의 앞 절들이 고정 커밋의 심볼로 설명한 그대로다. 새로 더해질 부분은 생태계가 넓어지면서 생기는 요구다. 예를 들어 C2에서 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 정준 엔진 경로의 플랫폼은 장치들이 모두 연결되어 있다고 답하고 트윈 경로의 플랫폼은 연결되어 있지 않다고 답하지만, 어느 쪽도 장치 사이 링크와 랙 바깥 광 링크를 구분해 판정하지 않는다. 그래서 Optical 경계에서 연결되지 않음을 돌려주는 판정과 장치별 이종 프로파일은 아래 표의 확장 행에 따로 적는다. 앞의 판정은 고정 커밋 이후에 구현되었고, 장치별 프로파일은 아직 없다.",
+         "en": "Each boundary splits into a part that already exists and a part to be added. The existing part is exactly what the earlier sections of this chapter described through the symbols of the pinned commits. The part to be added is a requirement that arises as the ecosystem grows. In C2, for example, the connectivity answer at the pinned commits is not computed from the `.hw` link tiers. The platform on the canonical engine path answers that all devices are connected and the platform on the twin path answers that they are not, but neither decides by telling device-to-device links apart from optical links that leave the rack. The decision that returns not connected across an optical boundary, and per-device heterogeneous profiles, are therefore written in separate extension rows of the table below. The decision was implemented after the pinned commits, and the per-device profiles do not exist yet."
         },
         {
          "type": "table",
@@ -3362,18 +3362,18 @@
            "ko": [
             "C1 확장",
             "hat-schema → hattorch · hat-scheduler-sim",
-            "같은 `.hw` 트윈의 새 필드",
+            "`.hw` 트윈의 토폴로지 투영과 `.hw` 밖 선언 문서",
             "Optical 멀티랙 `scale_out` 링크 계층, 3축 이종(SiP 안 PIM, 가속기 혼재, 이종 P/D 풀), 연결 도메인 투영",
-            "설계 계약",
-            "없음 — 고정 커밋의 트윈에 해당 필드가 없다"
+            "고정 커밋 이후 일부 구현",
+            "`oot_topology`(장치 도메인과 `scale_out` 경계), `inter_pool_link`(P→D 링크 선언), `hetero_pd_pools`(이종 P/D 풀 선언과 검증). hatir·hattorch 서빙 경로가 이종 풀 선언을 쓰는 일은 아직"
            ],
            "en": [
             "C1 extension",
             "hat-schema → hattorch · hat-scheduler-sim",
-            "New fields of the same `.hw` twin",
+            "Topology projection of the `.hw` twin and declaration documents outside `.hw`",
             "Optical multi-rack `scale_out` link tier, three-axis heterogeneity (PIM inside the SiP, mixed accelerators, heterogeneous P/D pools), link-domain projection",
-            "Design contract",
-            "None — the twin at the pinned commits has no such fields"
+            "Partly implemented after the pinned commits",
+            "`oot_topology` (device domains and `scale_out` boundaries), `inter_pool_link` (P→D link declaration), `hetero_pd_pools` (declaration and validation of heterogeneous P/D pools). Use of the pool declaration by the hatir and hattorch serving path is still to come"
            ]
           },
           {
@@ -3400,16 +3400,16 @@
             "hattorch → 무수정 vLLM",
             "같은 OOT 플랫폼의 응답",
             "`.hw` 링크 계층에서 계산한 연결성(Optical 경계는 연결되지 않음), 장치별 이종 프로파일, 같은 TP 그룹 안 이종 혼재 거부",
-            "설계 계약",
-            "없음 — 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산하지 않는다"
+            "고정 커밋 이후 일부 구현",
+            "`.hw` 도메인에서 연결성 계산, TP 그룹 이종 혼재 거부(단위 시험). 지금의 HAT 실행 경로는 이 판정을 읽는 vLLM 경로(custom all-reduce)를 만들지 않아 vLLM의 실행 결정은 달라지지 않는다(실 서버 시험도 TP=1). 장치별 이종 프로파일은 아직 없다"
            ],
            "en": [
             "C2 extension",
             "hattorch → unmodified vLLM",
             "Answers of the same OOT platform",
             "Connectivity computed from the `.hw` link tiers (not connected across an optical boundary), per-device heterogeneous profiles, refusal of heterogeneous mixes inside one TP group",
-            "Design contract",
-            "None — at the pinned commits the connectivity answer is not computed from the `.hw` link tiers"
+            "Partly implemented after the pinned commits",
+            "Connectivity computed from the `.hw` domains and refusal of heterogeneous TP groups (unit tests). The current HAT lanes do not create the vLLM path that reads this decision (custom all-reduce), so no vLLM execution decision changes with it (the real-server tests also ran with TP=1). Per-device heterogeneous profiles do not exist yet"
            ]
           },
           {
@@ -3436,16 +3436,16 @@
             "HAT RP → hat-scheduler-sim",
             "클러스터 상태 조회",
             "인스턴스와 DP 순위별 메모리 압력, 수용 제어, KV 여유, KV 블록 이벤트를 원장에 적는 관찰 훅",
-            "설계 계약",
-            "없음 — 클러스터 상태 형식이 고정 커밋에 없다"
+            "고정 커밋 이후 일부 구현",
+            "hat-scheduler-sim이 `ClusterRPState`·`ClusterPrefixAffinityIndex`를 프로세스 안에서 조회. KV 용량은 설정 선언값. 여러 인스턴스 라우팅은 루프백 에뮬레이터 시험까지, RPC 노출은 아직"
            ],
            "en": [
             "C3 extension",
             "HAT RP → hat-scheduler-sim",
             "Cluster-state lookup",
             "Memory pressure per instance and DP rank, admission control, KV headroom, an observation hook that writes KV block events into the ledger",
-            "Design contract",
-            "None — the cluster-state format does not exist at the pinned commits"
+            "Partly implemented after the pinned commits",
+            "hat-scheduler-sim queries `ClusterRPState` and `ClusterPrefixAffinityIndex` in process. KV capacity is a declared configuration value. Routing over several instances is tested only against a loopback emulator, and RPC exposure is still to come"
            ]
           },
           {
@@ -3488,8 +3488,8 @@
         },
         {
          "type": "p",
-         "ko": "표를 읽는 규칙은 단순하다. 상태가 '고정 커밋에서 확인됨'인 행은 오른쪽 열의 심볼이 이 가이드가 고정한 커밋에 실제로 있고, 앞 절의 설명이 그 심볼의 동작이다. '설계 계약'인 행은 앞으로 구현이 지켜야 할 약속이며 근거 칸이 비어 있거나, 계약을 어겼을 때 실행을 거부하는 기존 장치만 가리킨다. 확장 행이 구현되어도 기존 행의 계약은 바뀌지 않는다. 확장은 같은 산출물에 필드를 더하거나 같은 경계에 호출자를 더할 뿐, 이미 있는 필드의 뜻을 바꾸지 않는다.",
-         "en": "The rule for reading the table is simple. In a row whose status is 'confirmed at the pinned commits', the symbols in the right-hand column really exist at the commits this guide pins, and the explanation of the earlier sections is the behavior of those symbols. A row marked 'design contract' is a promise an implementation must keep, and its evidence cell is either empty or points only at an existing mechanism that refuses to run when the contract is broken. Implementing an extension row does not change the contract of the existing row. An extension adds fields to the same artifact or callers to the same boundary, and it never changes the meaning of a field that already exists."
+         "ko": "표를 읽는 규칙은 이렇다. '고정 커밋에서 확인됨'인 행은 오른쪽 열의 심볼이 이 가이드가 고정한 커밋에 실제로 있고, 앞 절의 설명이 그 심볼의 동작이다. '고정 커밋 이후'로 시작하는 상태는 그 뒤의 커밋에 코드와 시험이 있다는 뜻이며 심볼 검증과 수치 원장에는 들어 있지 않다. 일부 구현 행의 근거 칸은 아직 아닌 것까지 적는다. '설계 계약'인 행은 앞으로 구현이 지켜야 할 약속이며 근거 칸이 비어 있거나, 계약을 어겼을 때 실행을 거부하는 기존 장치만 가리킨다. 확장 행이 구현되어도 기존 행의 계약은 바뀌지 않는다. 확장은 같은 산출물에 필드나 선언 문서를 더하거나 같은 경계에 호출자를 더할 뿐, 이미 있는 필드의 뜻을 바꾸지 않는다.",
+         "en": "The rule for reading the table is this. In a row marked 'confirmed at the pinned commits', the symbols in the right-hand column really exist at the commits this guide pins, and the explanation of the earlier sections is the behavior of those symbols. A status that ends in 'after the pinned commits' means that code and tests exist in later commits, outside the symbol checks and the number ledger. The evidence cell of a partly implemented row also says what is still missing. A row marked 'design contract' is a promise an implementation must keep, and its evidence cell is either empty or points only at an existing mechanism that refuses to run when the contract is broken. Implementing an extension row does not change the contract of the existing row. An extension adds fields or declaration documents to the same artifact, or callers to the same boundary, and it never changes the meaning of a field that already exists."
         }
        ]
       },
@@ -3504,18 +3504,18 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "C9의 적재 검증을 빼면 모두 설계 계약이다",
-          "en": "Apart from the C9 ingestion checks, all of this is a design contract"
+          "ko": "C5~C10은 고정 커밋 이후의 구현이며 행마다 상한이 있다",
+          "en": "C5 to C10 exist only after the pinned commits, each with a ceiling"
          },
          "body": {
-          "ko": "이 표의 계약은 새 세 제품과 가상 시계에 관한 것이며 고정 커밋에는 해당 코드가 없다. HAT Plane의 결과 적재 검증만 이미 있는 부분으로 따로 표시했다.",
-          "en": "The contracts of this table concern the three new products and the virtual clock, and the pinned commits hold no code for them. Only the result ingestion checks of HAT Plane are marked separately as an existing part."
+          "ko": "이 표의 계약은 새 세 제품과 가상 시계에 관한 것이고 고정 커밋에는 해당 코드가 없다. HAT Plane의 결과 적재 검증만 고정 커밋에 있던 부분이다. 아래 상태는 Phase 2 마감 기준이며 실행 결과의 등급 상한은 `modeled_loopback`이다.",
+          "en": "The contracts of this table concern the three new products and the virtual clock, and the pinned commits hold no code for them. Only the result ingestion checks of HAT Plane already existed at those commits. The statuses below are those at the close of Phase 2, and the highest grade any run result can carry is `modeled_loopback`."
          }
         },
         {
          "type": "p",
-         "ko": "C5부터 C10까지는 새 세 제품이 들어오면서 생기는 경계다. 이 경계들은 고정 커밋에 코드가 하나도 없으므로 상태 열이 모두 설계 계약이다. 다만 C9의 결과 적재는 HAT Plane에 이미 있는 적재 검증 위에 얹히므로 기존 부분을 따로 한 행으로 적는다. 아래 표는 각 계약의 경계, 전송 방식, 핵심 페이로드를 적는다.",
-         "en": "C5 to C10 are the boundaries that arise as the three new products join. These boundaries have no code at all at the pinned commits, so every status cell reads design contract. Result ingestion in C9, however, rests on the ingestion checks HAT Plane already has, so its existing part is listed on a row of its own. The table below records the boundary, the transport and the key payload of each contract."
+         "ko": "C5부터 C10까지는 새 세 제품이 들어오면서 생기는 경계다. 고정 커밋에는 이 경계의 코드가 없으므로 상태 열은 그 뒤의 구현을 적는다. 다만 C9의 결과 적재는 HAT Plane에 이미 있던 적재 검증 위에 얹히므로 기존 부분을 따로 한 행으로 적는다. 아래 표는 각 계약의 경계, 전송 방식, 핵심 페이로드를 적는다.",
+         "en": "C5 to C10 are the boundaries that arise as the three new products join. The pinned commits have no code for them, so the status column records what was implemented afterwards. Result ingestion in C9, however, rests on the ingestion checks HAT Plane already had, so its existing part is listed on a row of its own. The table below records the boundary, the transport and the key payload of each contract."
         },
         {
          "type": "table",
@@ -3546,30 +3546,30 @@
             "hat-trace → hat-trace-sim · HAT Plane",
             "내용 주소 번들: `manifest.json`, `sessions.jsonl`, MoE 라우팅 파일",
             "개인정보를 걷어 낸 세션, 블록 해시, 서브에이전트 SPAWN/JOIN 그래프, 전 토큰 MoE 라우팅, 계보(측정·가져옴·합성), 정리 증거",
-            "설계 계약"
+            "고정 커밋 이후 일부 구현 — 명시 `synthetic` 번들만, 실 GPU `measured` 0건, MoE 라우팅 값은 시드 자리표시"
            ],
            "en": [
             "C5",
             "hat-trace → hat-trace-sim · HAT Plane",
             "Content-addressed bundle: `manifest.json`, `sessions.jsonl`, MoE routing files",
             "Sessions with private data removed, block hashes, the subagent SPAWN/JOIN graph, full-token MoE routing, lineage (measured, imported, synthetic), cleanup evidence",
-            "Design contract"
+            "Partly implemented after the pinned commits — explicit `synthetic` bundles only, zero `measured` bundles from a real GPU, MoE routing values are seeded placeholders"
            ]
           },
           {
            "ko": [
             "C6",
             "hat-trace-sim ↔ hat-scheduler-sim 또는 무수정 vLLM",
-            "(가) 프로세스 안 또는 HTTP로 가상시간 `WorkloadEvent`와 `RequestCompletion` 콜백, (나) OpenAI 호환 HTTP/SSE(`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
+            "(가) HTTP 세션(개루프 일괄 또는 폐루프 단계별)으로 가상시간 사건과 완료 콜백, (나) OpenAI 호환 HTTP/SSE(`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
             "요청: 가상 시각, 도착·턴 준비·SPAWN·취소, 입력·출력 길이, 블록 해시, MoE 라우팅 참조 / 완료: TTFT, TPOT, 끝까지 걸린 시간, 사용량, SSE 조각",
-            "설계 계약"
+            "고정 커밋 이후 구현 — 개루프와 `hat-c6/v2-closed-loop`(SPAWN/JOIN). 직접 vLLM 재생의 폐루프는 미정의"
            ],
            "en": [
             "C6",
             "hat-trace-sim ↔ hat-scheduler-sim or the unmodified vLLM",
-            "(a) an in-process or HTTP virtual-time `WorkloadEvent` with a `RequestCompletion` callback, (b) OpenAI-compatible HTTP/SSE (`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
+            "(a) virtual-time events and completion callbacks over an HTTP session (one open-loop batch or closed-loop steps), (b) OpenAI-compatible HTTP/SSE (`POST /v1/completions`, `/v1/chat/completions`, `stream=true`)",
             "Request: virtual time, arrival, turn ready, SPAWN, cancel, input and output lengths, block hashes, MoE routing reference / completion: TTFT, TPOT, end-to-end time, usage, SSE chunks",
-            "Design contract"
+            "Implemented after the pinned commits — open loop and `hat-c6/v2-closed-loop` (SPAWN/JOIN). A closed loop for direct vLLM replay is not defined"
            ]
           },
           {
@@ -3577,15 +3577,15 @@
             "C7",
             "hat-scheduler-sim ↔ 무수정 vLLM P/D 인스턴스",
             "OpenAI 호환 HTTP/SSE `/v1/*` + vLLM 자체의 KV 전송 설정(`--kv-transfer-config`)과 `kv_transfer_params`",
-            "P 인스턴스가 원격 디코드를 표시하고 블록 ID와 KV 바이트를 넘기면, hatir가 `.hw` 풀 사이 광 링크의 지연과 에너지를 매기고 D 인스턴스가 원격 프리필로 받는다",
-            "설계 계약"
+            "P 인스턴스가 원격 디코드를 표시해 블록 ID를 돌려주면 스케줄러가 블록 수로 KV 크기를 계산하고, hatir가 선언 문서의 P→D 링크(추정 등급)로 지연과 에너지를 매기며, D 인스턴스가 원격 프리필로 받는다",
+            "고정 커밋 이후 일부 구현 — 1P+1D 동종, 블록 ID 신호만(`modeled_loopback`). KV 텐서 바이트 미전송, 이종 실서버 P/D는 아직"
            ],
            "en": [
             "C7",
             "hat-scheduler-sim ↔ the unmodified vLLM P/D instances",
             "OpenAI-compatible HTTP/SSE `/v1/*` + vLLM's own KV transfer setting (`--kv-transfer-config`) and `kv_transfer_params`",
-            "The P instance marks remote decode and hands over block IDs and KV bytes, hatir prices the latency and energy of the optical link between `.hw` pools, and the D instance takes it as remote prefill",
-            "Design contract"
+            "The P instance marks remote decode and returns block IDs, the scheduler computes the KV size from the block count, hatir prices latency and energy with the declared P→D link (an estimate-grade value), and the D instance takes it as remote prefill",
+            "Partly implemented after the pinned commits — homogeneous 1P+1D, block-ID signals only (`modeled_loopback`). No KV tensor bytes are moved, and heterogeneous P/D on real servers is still to come"
            ]
           },
           {
@@ -3594,14 +3594,14 @@
             "hat-scheduler-sim → HAT Plane",
             "클러스터 DES 트레이스 JSON",
             "여러 인스턴스의 라우팅, 배치, P→D 전송, 전력, SLA 시간선 — C9 적재 경로로 합류한다",
-            "설계 계약"
+            "고정 커밋 이후 구현 — 트레이스 출력. 운영 Plane 적재는 0건"
            ],
            "en": [
             "C8",
             "hat-scheduler-sim → HAT Plane",
             "Cluster DES trace JSON",
             "The timeline of routing, batching, P→D transfer, power and SLA over several instances — it joins the C9 ingestion path",
-            "Design contract"
+            "Implemented after the pinned commits — trace output. Nothing has been ingested into the operating Plane"
            ]
           },
           {
@@ -3626,30 +3626,30 @@
             "모든 실행 종류 → HAT Plane",
             "같은 적재 경로와 결과 매니페스트",
             "결과 하나를 열면 `.hw` 원문, 모델 설정, vLLM 실행 옵션, 커널·전력 분해, SHA-256 출처가 모두 열린다. 집계 점만 올리는 적재는 거부한다",
-            "설계 계약"
+            "고정 커밋 이후 일부 구현 — 기존 `import-overlay` 경로에 더한 C9 가져오기(SHA-256·합계 재계산)와 `C9EvidenceSheet`(커널·전력 원값, 등급과 상한)를 격리 시험 서버에서 확인. 운영 결과에는 C9 항목이 없고 파레토 점은 만들지 않는다"
            ],
            "en": [
             "C9 extension",
             "Every kind of run → HAT Plane",
             "The same ingestion path and a result manifest",
             "Opening one result opens the `.hw` source, the model configuration, the vLLM run options, the kernel and power breakdown and the SHA-256 provenance. An ingestion that uploads only aggregate points is refused",
-            "Design contract"
+            "Partly implemented after the pinned commits — C9 import added to the existing `import-overlay` route (SHA-256 and sum recomputation) and the `C9EvidenceSheet` (raw kernel and power values, grade and ceiling), checked on an isolated test server. The operating results hold no C9 item, and no Pareto point is produced"
            ]
           },
           {
            "ko": [
             "C10",
             "hatir → hattorch·HatWorker → hat-scheduler-sim·hat-trace-sim",
-            "스텝 시간 텔레메트리(응답 헤더 또는 곁 파일)를 SimClock이 받는다",
+            "hattorch의 HTTP 사이드카를 조회해 SimClock이 스텝 시간을 받는다(응답 헤더는 쓰지 않는다)",
             "가상시간 시뮬레이션의 TTFT, ITL, 완료 시각, 처리량은 hatir 스텝 시간으로만 전진한다. 호스트 벽시계는 실제 GPU 노드 실측에만 쓴다",
-            "설계 계약"
+            "고정 커밋 이후 일부 구현 — prefill·kv_load·decode 단계(modeled). 인스턴스당 동시 요청 하나까지, 가상 배칭은 아직"
            ],
            "en": [
             "C10",
             "hatir → hattorch and HatWorker → hat-scheduler-sim and hat-trace-sim",
-            "Step-time telemetry (a reply header or a side file) received by the SimClock",
+            "The SimClock receives step times by querying an HTTP sidecar in hattorch (reply headers are not used)",
             "TTFT, ITL, completion time and throughput of a virtual-time simulation advance only by hatir step time. The host wall clock is used only for measurements on a real GPU node",
-            "Design contract"
+            "Partly implemented after the pinned commits — prefill, kv_load and decode steps (modeled). One request at a time per instance; virtual batching is still to come"
            ]
           }
          ]
@@ -3672,12 +3672,12 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "규약은 아직 코드로 강제되지 않는다",
-          "en": "The rules are not yet enforced in code"
+          "ko": "규약은 정적 검사까지만 확인된다",
+          "en": "The rules are checked only statically"
          },
          "body": {
-          "ko": "아래 규약은 새 제품과 확장이 구현될 때 지켜야 할 약속이다. 고정 커밋에는 이 규약을 검사하는 게이트가 없으므로, 지금 이 목록을 근거로 어떤 실행이 규약을 지켰다고 말할 수는 없다.",
-          "en": "The rules below are promises that the new products and extensions must keep when they are implemented. The pinned commits have no gate that checks these rules, so no run can be said today to have kept them on the strength of this list."
+          "ko": "아래 규약은 새 제품과 확장이 지켜야 할 약속이다. 고정 커밋에는 이 규약을 검사하는 게이트가 없다. Phase 2 마감에서는 그 뒤에 만든 정적 검사기가 코드와 증거 파일을 읽어 여덟 규약을 모두 통과로 판정했지만, 정적 검사는 실행 중의 동작을 보장하지 않는다. 그러므로 이 목록만으로 특정 실행이 규약을 지켰다고 말할 수는 없다.",
+          "en": "The rules below are promises that the new products and extensions must keep. The pinned commits have no gate that checks them. At the close of Phase 2, a static checker written later read the code and the evidence files and passed all eight rules, but a static check does not guarantee behavior at run time. No particular run can therefore be said to have kept them on the strength of this list alone."
          }
         },
         {
@@ -3744,13 +3744,39 @@
         },
         {
          "type": "p",
-         "ko": "말할 수 없는 것은 세 가지다. 첫째, 새 세 제품은 코드가 없으므로 어떤 처리량, 지연, 정확도도 이 제품들의 이름으로 말할 수 없다. 둘째, 기존 모듈의 확장, 곧 Optical 연결성 판정, 장치별 이종 프로파일, 인스턴스별 스텝 평가, 클러스터 자원 상태, 스케줄러가 쓰는 전역 프리픽스 조회, SimClock 훅도 아직 구현되지 않았다. 셋째, 그래서 이 절의 계약에는 번들에 묶인 수치가 하나도 없다. hat-sequence의 `PrefixHashTrie`처럼 자료 구조가 고정 커밋에 있어도({{ref:seq.policy-engine}}), 그것을 클러스터 스케줄러가 전역 친화성 조회로 쓰는 경로는 설계 계약이다.",
-         "en": "What cannot be said comes in three parts. First, the three new products have no code, so no throughput, latency or accuracy can be stated in their name. Second, the extensions of the existing modules, namely the optical connectivity decision, per-device heterogeneous profiles, per-instance step evaluation, cluster resource state, the global prefix lookup the scheduler uses, and the SimClock hooks, are not implemented yet either. Third, the contracts of this section therefore carry not a single number bound to the bundle. Even where a data structure exists at the pinned commits, like the `PrefixHashTrie` of hat-sequence ({{ref:seq.policy-engine}}), the path on which the cluster scheduler uses it as a global affinity lookup is a design contract."
+         "ko": "고정 커밋 이후 Phase 2 마감에서 확인된 것은 다음과 같다. hat-trace, hat-trace-sim, hat-scheduler-sim이 비공개 저장소에 만들어졌고, 루프백을 상대로 한 세 제품 합동 pytest 469건이 통과했다. 구현된 것은 hat-schema의 `oot_topology`·`inter_pool_link`·`hetero_pd_pools`, hatir의 인스턴스별 스텝 평가 `evaluate_instance_step`, KV 적재 구간 비용 `evaluate_kv_load_leg`, 비대칭 MoE straggler(`max_r`), hattorch의 `HatKVConnector`(`SupportsHMA`)와 C10 HTTP 사이드카, `hat-c6/v2-closed-loop`의 SPAWN/JOIN, `ClusterRPState`와 `ClusterPrefixAffinityIndex`, 그리고 HAT Plane의 기존 `import-overlay` 경로에 더한 C9 가져오기와 `C9EvidenceSheet`다. 무수정 `vllm serve` 두 서버의 P/D는 손으로 띄운 실행에서 EP-2와 EP-4로 끝까지 돌았고, EP-4에서 D 서버의 `external_prefix_cache_hits_total` 카운터는 0에서 493으로 올랐다.",
+         "en": "What was confirmed after the pinned commits, at the close of Phase 2, is the following. hat-trace, hat-trace-sim and hat-scheduler-sim were built in private repositories, and their 469 combined pytest cases, which run against loopback peers, passed. Implemented were `oot_topology`, `inter_pool_link` and `hetero_pd_pools` of hat-schema; the per-instance step evaluation `evaluate_instance_step`, the KV-load leg cost `evaluate_kv_load_leg` and the asymmetric MoE straggler (`max_r`) of hatir; the `HatKVConnector` (`SupportsHMA`) and the C10 HTTP sidecar of hattorch; SPAWN/JOIN over `hat-c6/v2-closed-loop`; `ClusterRPState` and `ClusterPrefixAffinityIndex`; and, in HAT Plane, C9 import added to the existing `import-overlay` route, and the `C9EvidenceSheet`. P/D over two unmodified `vllm serve` servers ran end to end as EP-2 and EP-4 in manually launched runs, and in EP-4 the `external_prefix_cache_hits_total` counter of the D server rose from 0 to 493."
+        },
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "ko": "**실 2서버 P/D는 4층 진단 프록시다.** 실 모델의 전체 층이 아니라 4층 진단 설정과 가중치 없는 자리표시 출력을 썼다. 구성은 P 하나와 D 하나의 동종(1P+1D)이라 라우터가 고를 후보가 하나뿐이었다.",
+           "en": "**The two-server P/D run is a four-layer diagnostic proxy.** It used a four-layer diagnostic configuration with weightless placeholder output, not all the layers of the real model. With one P and one D of the same kind (1P+1D), the router had only one candidate to choose."
+          },
+          {
+           "ko": "**KV 텐서 바이트는 옮기지 않았다.** D의 커넥터는 블록 ID를 신호로 받기만 하므로, 접두 캐시 카운터가 오른 것은 전송이 아니라 신호다. 링크 비용은 선언한 추정값으로 매긴 모델 값이며 결과 등급은 `modeled_loopback`이다.",
+           "en": "**No KV tensor bytes were moved.** The D connector only receives block IDs as a signal, so the rise of the prefix-cache counter is a signal, not a transfer. The link cost is a modeled value priced with a declared estimate, and the result grade is `modeled_loopback`."
+          },
+          {
+           "ko": "**이종 2P+2D와 SLA 플래너는 루프백 에뮬레이터 검증이다.** 실 서버를 상대로 한 이종 P/D, 여러 인스턴스의 라우팅, SLA 계획은 아직 없다.",
+           "en": "**Heterogeneous 2P+2D and the SLA planner are verified against a loopback emulator.** There is no heterogeneous P/D, multi-instance routing or SLA planning against real servers yet."
+          },
+          {
+           "ko": "**hat-trace의 번들은 명시 `synthetic` C5다.** 실 GPU `measured` 번들은 0건이고 MoE 라우팅 값은 시드 자리표시다. 폐루프의 생각 시간은 수집값이 아니라 설정값이며, 비대칭 MoE straggler는 실 서빙 경로에 아직 연결되지 않았다.",
+           "en": "**The hat-trace bundles are explicit `synthetic` C5.** There are zero `measured` bundles from a real GPU, and the MoE routing values are seeded placeholders. Closed-loop think time is a setting rather than a captured value, and the asymmetric MoE straggler is not yet connected to the real serving path."
+          },
+          {
+           "ko": "**아직 없는 것.** 장치별 이종 프로파일, `.hw` 연결성 판정이 vLLM의 실행 결정에 닿는 경로, 서빙 경로의 이종 풀 선언 사용, 같은 인스턴스의 가상 배칭, 운영 HAT Plane의 C9 결과, HAT Replay(L3).",
+           "en": "**Still missing.** Per-device heterogeneous profiles, a path by which the `.hw` connectivity decision reaches a vLLM execution decision, use of the pool declaration by the serving path, virtual batching within one instance, any C9 result in the operating HAT Plane, and HAT Replay (L3)."
+          }
+         ]
         },
         {
          "type": "p",
-         "ko": "이 상한은 표의 상태 열로 기계적으로 따라간다. 어떤 확장이 구현되어 고정 커밋이 앞으로 옮겨지면, 그 행의 상태가 '고정 커밋에서 확인됨'으로 바뀌고 근거 칸에 실존을 검증한 심볼이 들어온다. 그전까지 이 가이드의 다른 장은 설계 계약 행을 근거로 수치를 말하지 않으며, 생태계 도면의 점선 상자는 점선으로 남는다. 도면 07부터 13까지의 해설은 {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|R9 아틀라스의 생태계 도면 절}}에 있다.",
-         "en": "This ceiling is tracked mechanically through the status column of the tables. When an extension is implemented and the pinned commits move forward, the status of its row changes to 'confirmed at the pinned commits' and a symbol whose existence has been checked enters its evidence cell. Until then no other chapter of this guide states numbers on the strength of a design-contract row, and the dashed boxes of the ecosystem diagrams stay dashed. The commentary on diagrams 07 to 13 is in {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|the ecosystem-diagram section of the R9 atlas}}."
+         "ko": "이 가이드의 수치 원장과 심볼 검증은 고정 커밋만 덮는다. 위의 469건과 0에서 493은 Phase 2 수용 시험의 기록을 옮긴 것일 뿐 성능 수치가 아니므로 처리량, 지연, 정확도의 근거로 인용하지 않는다. 고정 커밋이 앞으로 옮겨져 심볼이 검증되면 그 행의 상태가 '고정 커밋에서 확인됨'으로 바뀐다. 그전까지 다른 장은 고정 커밋 이후의 행을 근거로 수치를 말하지 않으며, 생태계 도면의 점선 상자는 고정 커밋 기준으로 남는다. 도면 07부터 13까지의 해설은 {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|R9 아틀라스의 생태계 도면 절}}에 있다.",
+         "en": "The number ledger and the symbol checks of this guide cover only the pinned commits. The 469 cases and the rise from 0 to 493 above are copied from the Phase 2 acceptance records; they are not performance figures and are not quoted as grounds for throughput, latency or accuracy. When the pinned commits move forward and the symbols are checked, the status of a row changes to 'confirmed at the pinned commits'. Until then no other chapter states numbers on the strength of a row implemented after the pinned commits, and the dashed boxes of the ecosystem diagrams remain as of the pinned commits. The commentary on diagrams 07 to 13 is in {{page:reference/r9-architecture-and-flow-atlas#ecosystem-diagrams|the ecosystem-diagram section of the R9 atlas}}."
         }
        ]
       }

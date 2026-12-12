@@ -5269,12 +5269,12 @@
        "type": "callout",
        "kind": "warning",
        "title": {
-        "ko": "점선 상자는 설계 계약이다",
-        "en": "Dashed boxes are design contracts"
+        "ko": "점선 상자는 고정 커밋 기준의 설계 계약이다",
+        "en": "Dashed boxes are design contracts as of the pinned commits"
        },
        "body": {
-        "ko": "도면 07부터 13까지는 HAT 생태계에 더해질 세 제품과 기존 모듈의 확장을 그린다. 점선 테두리에 '설계 계약' 태그가 붙은 상자는 이 가이드의 고정 커밋에 구현이 없는 부분이며, 그 상자를 지나는 연결도 아직 동작하지 않는다. 이 도면들은 구조와 계약만 말하고 수치를 말하지 않으며, 도면에서 나온 어떤 내용도 측정이나 모델 결과로 인용할 수 없다.",
-        "en": "Diagrams 07 to 13 draw the three products to be added to the HAT ecosystem and the extensions of the existing modules. A box with a dashed border and a 'design contract' tag is a part with no implementation at the pinned commits of this guide, and the connections through such a box do not run yet. These diagrams state structure and contracts only, never numbers, and nothing taken from them may be quoted as a measurement or a model result."
+        "ko": "도면 07부터 13까지는 HAT 생태계의 세 제품과 기존 모듈의 확장을 그린다. 도면은 설계 계약 단계의 모습 그대로 두었으므로, 점선 테두리와 '설계 계약' 태그는 이 가이드의 고정 커밋에 구현이 없다는 뜻이다. 그 뒤 Phase 2까지 무엇이 어디까지 구현됐는지는 각 도면의 설명과 {{page:book/03-architecture-and-four-contracts#ecosystem-contracts|3장의 상태 표}}에 적는다. 이 도면들은 구조와 계약만 말하고 수치를 말하지 않으며, 도면에서 나온 어떤 내용도 측정이나 모델 결과로 인용할 수 없다.",
+        "en": "Diagrams 07 to 13 draw the three products of the HAT ecosystem and the extensions of the existing modules. The diagrams are kept as drawn at the design-contract stage, so a dashed border and a 'design contract' tag mean that there is no implementation at the pinned commits of this guide. What was implemented afterwards, by the close of Phase 2, and how far, is said under each diagram and in {{page:book/03-architecture-and-four-contracts#ecosystem-contracts|the status tables of Chapter 3}}. These diagrams state structure and contracts only, never numbers, and nothing taken from them may be quoted as a measurement or a model result."
        }
       },
       {
@@ -5311,8 +5311,8 @@
         },
         {
          "type": "p",
-         "ko": "읽을 때 붙들 상한은 하나다. 지금 실제로 도는 부분은 셋째 줄 아래, 곧 vLLM이 OOT 플러그인으로 hattorch, HAT RP, hat-sequence를 부르고 hatir가 비용을 내는 끝단뿐이다. 맨 위 두 줄의 점선 상자 셋과 그 상자에서 나오는 선은 설계 계약이며, HAT Replay는 L3 로드맵이다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts|3장}}이다.",
-         "en": "There is one ceiling to hold on to while reading. What actually runs today is only what lies below the third row, the tail on which vLLM calls hattorch, HAT RP and hat-sequence through OOT plugins and hatir produces cost. The three dashed boxes of the top two rows and the lines leaving them are design contracts, and HAT Replay is on the L3 roadmap. The paired chapter is {{page:book/03-architecture-and-four-contracts|Chapter 3}}."
+         "ko": "읽을 때 붙들 상한은 두 겹이다. 고정 커밋에서 동작이 확인되는 부분은 셋째 줄 아래, 곧 vLLM이 OOT 플러그인으로 hattorch, HAT RP, hat-sequence를 부르고 hatir가 비용을 내는 끝단이다. 맨 위 두 줄의 점선 상자 셋(hat-trace, hat-trace-sim, hat-scheduler-sim)은 그 뒤에 구현되었지만, 수집은 명시 합성 부하까지이고 스케줄러를 거친 실 서버 시험은 4층 진단 1P+1D의 블록 ID 신호 전용 `modeled_loopback`까지다. HAT Replay는 L3 로드맵이다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts|3장}}이다.",
+         "en": "There are two ceilings to hold on to while reading. What the pinned commits confirm as working lies below the third row, the tail on which vLLM calls hattorch, HAT RP and hat-sequence through OOT plugins and hatir produces cost. The three dashed boxes of the top two rows (hat-trace, hat-trace-sim and hat-scheduler-sim) were implemented afterwards, but capture goes no further than explicit synthetic load, and the real-server tests through the scheduler go no further than a four-layer diagnostic 1P+1D with block-ID signals only, graded `modeled_loopback`. HAT Replay is on the L3 roadmap. The paired chapter is {{page:book/03-architecture-and-four-contracts|Chapter 3}}."
         }
        ]
       },
@@ -5340,12 +5340,12 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "수집기와 번들 형식은 설계 계약이다",
-          "en": "The capture tool and the bundle format are design contracts"
+          "ko": "수집기는 합성 번들까지 구현되었다",
+          "en": "The capture tool is implemented up to synthetic bundles"
          },
          "body": {
-          "ko": "hat-trace와 hat-trace-sim은 고정 커밋에 코드가 없다. 이 도면의 보안 경계와 C5 번들은 구현이 지켜야 할 계약이며, 어떤 수집 결과도 아직 이 경로로 만들어진 적이 없다.",
-          "en": "hat-trace and hat-trace-sim have no code at the pinned commits. The security boundary and the C5 bundle of this diagram are a contract an implementation must keep, and no capture result has yet been made along this path."
+          "ko": "hat-trace와 hat-trace-sim은 고정 커밋에 없고 그 뒤에 구현되었다. 자격 증명 게이트웨이, 검증하는 정리, 격리 보존, 명시 `synthetic` C5 번들까지는 시험을 통과했다. 실 GPU에서 수집한 `measured` 번들은 0건이고 전 토큰 MoE 라우팅 수집은 아직 없다. 번들의 라우팅 값은 시드 자리표시이며 공개 트레이스 가져오기는 가정한 형식의 어댑터까지다.",
+          "en": "hat-trace and hat-trace-sim are not at the pinned commits and were implemented afterwards. The credential gateway, the verified cleanup, the quarantine store and explicit `synthetic` C5 bundles have passed their tests. There are zero `measured` bundles captured on a real GPU, and full-token MoE routing capture does not exist yet. The routing values in the bundles are seeded placeholders, and the import of public traces goes no further than an adapter for an assumed format."
          }
         },
         {
@@ -5355,8 +5355,8 @@
         },
         {
          "type": "p",
-         "ko": "수집 대상인 vLLM은 무수정 엔진 그대로이지만, 그 위에 훅을 거는 수집기와 번들 형식은 고정 커밋에 없다. 정리 절차의 통과는 정리가 검증되었다는 뜻일 뿐 벤치마크 정답이나 성능 동등성을 뜻하지 않는다는 것도 이 계약의 일부다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}이다.",
-         "en": "The vLLM being captured is the unmodified engine as it is, but the capture tool that hooks onto it and the bundle format do not exist at the pinned commits. It is also part of this contract that a passed cleanup procedure means only that the cleanup was verified, never a benchmark answer or performance equivalence. The paired chapter is {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}}."
+         "ko": "수집 대상인 vLLM은 무수정 엔진 그대로이며, 그 위에 훅을 거는 전 토큰 수집은 아직 계약이다. 정리 절차의 통과는 정리가 검증되었다는 뜻일 뿐 벤치마크 정답이나 성능 동등성을 뜻하지 않는다는 것도 이 계약의 일부다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}이다.",
+         "en": "The vLLM being captured is the unmodified engine as it is, and the full-token capture that hooks onto it is still a contract. It is also part of this contract that a passed cleanup procedure means only that the cleanup was verified, never a benchmark answer or performance equivalence. The paired chapter is {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}}."
         }
        ]
       },
@@ -5384,12 +5384,12 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "드라이버 전체가 설계 계약이다",
-          "en": "The whole driver is a design contract"
+          "ko": "드라이버는 구현되었고 실행 범위에 상한이 있다",
+          "en": "The driver is implemented, with a ceiling on what it has run"
          },
          "body": {
-          "ko": "hat-trace-sim은 고정 커밋에 코드가 없다. 도착 제어, 합성 부하 규약, 가상 시계는 모두 구현이 지켜야 할 약속이다.",
-          "en": "hat-trace-sim has no code at the pinned commits. Arrival control, the synthetic-load rule and the virtual clock are all promises an implementation must keep."
+          "ko": "hat-trace-sim은 고정 커밋에 없고 그 뒤에 구현되었다. C5 번들 읽기, 멀티턴과 SPAWN/JOIN 폐루프(`hat-c6/v2-closed-loop`), C10 SimClock 구동이 시험을 통과했다. 실 vLLM 직접 재생은 서버 하나를 상대로 한 개루프까지이고 직접 재생의 폐루프는 정의되지 않았다. 스케줄러를 거친 실 서버 시험의 등급은 4층 진단 `modeled_loopback`이다.",
+          "en": "hat-trace-sim is not at the pinned commits and was implemented afterwards. Reading C5 bundles, multi-turn and SPAWN/JOIN closed loops (`hat-c6/v2-closed-loop`) and driving the C10 SimClock have passed their tests. Direct replay to a real vLLM goes no further than an open loop against one server, and a closed loop for direct replay is not defined. The real-server test through the scheduler is graded `modeled_loopback` on a four-layer diagnostic model."
          }
         },
         {
@@ -5428,23 +5428,23 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "스케줄러와 두 조회 확장은 설계 계약이다",
-          "en": "The scheduler and its two lookup extensions are design contracts"
+          "ko": "스케줄러와 두 조회 확장은 구현되었고 실 서버 범위는 좁다",
+          "en": "The scheduler and its two lookups are implemented; the real-server scope is narrow"
          },
          "body": {
-          "ko": "hat-scheduler-sim은 고정 커밋에 코드가 없고, HAT RP의 클러스터 상태 조회와 hat-sequence의 전역 프리픽스 조회도 없다. 무수정 vLLM과 그 아래 OOT 코어만 지금 동작한다.",
-          "en": "hat-scheduler-sim has no code at the pinned commits, and neither do the cluster-state lookup of HAT RP and the global prefix lookup of hat-sequence. Only the unmodified vLLM and the OOT core below it work today."
+          "ko": "hat-scheduler-sim은 고정 커밋에 없고 그 뒤에 구현되었다. HAT RP의 `ClusterRPState`와 hat-sequence의 `ClusterPrefixAffinityIndex`를 프로세스 안에서 조회한다. 실 vLLM 서버를 상대로는 P 하나와 D 하나의 블록 ID 신호 전용 경로만 돌았고, 이종 2P+2D, 여러 인스턴스의 라우팅, SLA 플래너는 루프백 에뮬레이터 시험까지다.",
+          "en": "hat-scheduler-sim is not at the pinned commits and was implemented afterwards. It queries the `ClusterRPState` of HAT RP and the `ClusterPrefixAffinityIndex` of hat-sequence in process. Against real vLLM servers only the path with one P and one D and block-ID signals has run, while heterogeneous 2P+2D, routing over several instances and the SLA planner have been tested only against a loopback emulator."
          }
         },
         {
          "type": "p",
-         "ko": "이 도면의 요점은 아래 왼쪽의 경로다. 스케줄러는 무수정 vLLM의 P/D 인스턴스를 C7 OpenAI 호환 HTTP/SSE로 부르고, 요청에는 P→D KV 전송 메타데이터가 실린다. vLLM은 늘 하던 대로 OOT 플러그인을 거쳐 hattorch, HAT RP, hat-sequence를 부르며, 비용은 SSE와 스텝 시간으로 스케줄러에 돌아온다. 스케줄러가 비용을 원하면 vLLM을 거쳐야 하고, hatir로 곧장 가는 선은 도면에 없다. 위에서는 hat-trace-sim의 C6 이벤트와 HAT Plane·CLI의 직접 부하가 들어오고, 결과는 C8 → C9 경로로 HAT Plane에 쌓인다. hat-schema의 C1 트윈은 P/D 클러스터 명세를 준다.",
-         "en": "The point of this diagram is the path at the lower left. The scheduler calls the P/D instances of the unmodified vLLM over C7 OpenAI-compatible HTTP/SSE, and each request carries the P→D KV transfer metadata. vLLM calls hattorch, HAT RP and hat-sequence through the OOT plugins as it always does, and cost returns to the scheduler as SSE and step time. If the scheduler wants cost it must go through vLLM, and there is no line straight to hatir in the diagram. From above come the C6 events of hat-trace-sim and the direct load of HAT Plane or the CLI, and results pile up in HAT Plane along the C8 → C9 path. The C1 twin of hat-schema supplies the P/D cluster spec."
+         "ko": "이 도면의 요점은 아래 왼쪽의 경로다. 스케줄러는 무수정 vLLM의 P/D 인스턴스를 C7 OpenAI 호환 HTTP/SSE로 부르고, 요청에는 P→D KV 전송 메타데이터가 실린다. vLLM은 늘 하던 대로 OOT 플러그인을 거쳐 hattorch, HAT RP, hat-sequence를 부르며, 비용은 SSE와 스텝 시간으로 스케줄러에 돌아온다. 스케줄러가 비용을 원하면 vLLM을 거쳐야 하고, hatir로 곧장 가는 선은 도면에 없다. 위에서는 hat-trace-sim의 C6 이벤트와 HAT Plane·CLI의 직접 부하가 들어오고, 결과는 C8 → C9 경로로 HAT Plane에 넘기도록 정해져 있으며 운영 Plane에는 아직 적재된 결과가 없다. hat-schema의 C1 트윈은 P/D 클러스터 명세를 준다.",
+         "en": "The point of this diagram is the path at the lower left. The scheduler calls the P/D instances of the unmodified vLLM over C7 OpenAI-compatible HTTP/SSE, and each request carries the P→D KV transfer metadata. vLLM calls hattorch, HAT RP and hat-sequence through the OOT plugins as it always does, and cost returns to the scheduler as SSE and step time. If the scheduler wants cost it must go through vLLM, and there is no line straight to hatir in the diagram. From above come the C6 events of hat-trace-sim and the direct load of HAT Plane or the CLI, and results are meant to reach HAT Plane along the C8 → C9 path; the operating Plane holds none yet. The C1 twin of hat-schema supplies the P/D cluster spec."
         },
         {
          "type": "p",
-         "ko": "아래 오른쪽 두 상자는 기존 모듈의 확장이다. HAT RP는 고정 커밋에 있지만 인스턴스와 DP 순위별 클러스터 상태 조회는 없고, hat-sequence의 `PrefixHashTrie`는 고정 커밋에 있지만 스케줄러가 그것으로 KV 친화 인스턴스를 고르는 전역 조회는 없다. 그래서 두 상자는 점선과 태그로 그렸다. 위의 hat-schema가 주는 P/D 클러스터 명세 검증은 고정 커밋에 있다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}과 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
-         "en": "The two boxes at the lower right are extensions of existing modules. HAT RP exists at the pinned commits but the cluster-state lookup per instance and DP rank does not, and the `PrefixHashTrie` of hat-sequence exists at the pinned commits but the global lookup with which the scheduler would pick a KV-affine instance does not. The two boxes are therefore drawn dashed and tagged. The P/D cluster-spec validation that hat-schema supplies from above exists at the pinned commits. The paired chapters are {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+         "ko": "아래 오른쪽 두 상자는 기존 모듈의 확장이다. HAT RP와 hat-sequence의 `PrefixHashTrie`는 고정 커밋에 있지만, 인스턴스와 DP 순위별 클러스터 상태 조회와 KV 친화 인스턴스를 고르는 전역 조회는 그 뒤의 구현이라 두 상자는 점선과 태그로 남아 있다. KV 용량은 설정에 선언한 값이며 실 vLLM의 KV 풀을 조회하지 않는다. 위의 hat-schema가 주는 P/D 클러스터 명세 검증은 고정 커밋에 있다. 짝 챕터는 {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|3장의 C5~C10 절}}과 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The two boxes at the lower right are extensions of existing modules. HAT RP and the `PrefixHashTrie` of hat-sequence exist at the pinned commits, but the cluster-state lookup per instance and DP rank and the global lookup that picks a KV-affine instance were implemented afterwards, so the two boxes remain dashed and tagged. KV capacity is a value declared in the configuration; the KV pool of a real vLLM is not queried. The P/D cluster-spec validation that hat-schema supplies from above exists at the pinned commits. The paired chapters are {{page:book/03-architecture-and-four-contracts#contracts-c5-c10|the C5 to C10 section of Chapter 3}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
         }
        ]
       },
@@ -5472,12 +5472,12 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "확장 명세와 그것을 읽는 두 경로는 설계 계약이다",
-          "en": "The extension spec and the two paths that read it are design contracts"
+          "ko": "확장은 선언과 투영까지 구현되었다",
+          "en": "The extension is implemented up to declarations and projection"
          },
          "body": {
-          "ko": "hat-schema와 그 트윈은 고정 커밋에 있다. Optical 멀티랙과 3축 이종 필드, 그리고 그 필드를 읽는 hattorch 투영과 hat-scheduler-sim 읽기는 없다.",
-          "en": "hat-schema and its twin exist at the pinned commits. The optical multi-rack and three-axis heterogeneous fields, and the hattorch projection and hat-scheduler-sim read that would use them, do not."
+          "ko": "hat-schema와 그 트윈은 고정 커밋에 있다. 그 뒤에 장치 도메인 투영 `oot_topology`, P→D 링크 선언 `inter_pool_link`, 이종 P/D 풀 선언 `hetero_pd_pools`가 구현되었다. hattorch는 이 투영으로 연결성을 계산하고 hat-scheduler-sim은 이종 풀 선언을 읽지만(에뮬레이터 시험까지), hatir와 hattorch의 서빙 경로는 아직 이종 풀 선언을 쓰지 않는다.",
+          "en": "hat-schema and its twin exist at the pinned commits. Implemented afterwards were the device-domain projection `oot_topology`, the P→D link declaration `inter_pool_link` and the heterogeneous P/D pool declaration `hetero_pd_pools`. hattorch computes connectivity from that projection and hat-scheduler-sim reads the pool declaration (tested up to an emulator), but the serving path of hatir and hattorch does not use the pool declaration yet."
          }
         },
         {
@@ -5487,8 +5487,8 @@
         },
         {
          "type": "p",
-         "ko": "위 오른쪽의 확장 명세는 설계 계약이다. 랙 바깥 `scale_out` 광 링크 계층으로 여러 랙을 잇는 Optical 멀티랙과, SiP 안의 PIM·한 노드 안의 가속기 혼재·서로 다른 하드웨어의 P/D 풀이라는 이종의 세 축은 고정 커밋의 트윈에 필드로 들어 있지 않다. 그 필드를 읽을 아래의 두 점선, 곧 hattorch의 연결 도메인·장치 프로파일 투영과 hat-scheduler-sim의 P/D 풀·광 링크 읽기도 따라서 설계 계약이다. 짝 페이지는 {{page:reference/r1-hat-schema|R1}}과 {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|3장의 C1~C4 절}}이다.",
-         "en": "The extension spec at the upper right is a design contract. The optical multi-rack that joins several racks through a `scale_out` optical link tier leaving the rack, and the three axes of heterogeneity, namely PIM inside the SiP, mixed accelerators inside one node and P/D pools of different hardware, are not fields of the twin at the pinned commits. The two dashed lines below that would read those fields, the link-domain and device-profile projection of hattorch and the P/D-pool and optical-link read of hat-scheduler-sim, are therefore design contracts as well. The paired pages are {{page:reference/r1-hat-schema|R1}} and {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|the C1 to C4 section of Chapter 3}}."
+         "ko": "위 오른쪽의 확장 명세는 고정 커밋의 트윈에 없는 부분이다. 랙 바깥 `scale_out` 광 링크 계층으로 여러 랙을 잇는 Optical 멀티랙과, SiP 안의 PIM·한 노드 안의 가속기 혼재·서로 다른 하드웨어의 P/D 풀이라는 이종의 세 축은 고정 커밋의 트윈에 필드로 들어 있지 않다. 그 뒤의 구현은 P/D 풀과 풀 사이 링크를 트윈의 새 필드가 아니라 별도 선언 문서로 풀었다. 아래의 두 점선 가운데 hattorch의 장치별 프로파일 투영은 아직 없다. 짝 페이지는 {{page:reference/r1-hat-schema|R1}}과 {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|3장의 C1~C4 절}}이다.",
+         "en": "The extension spec at the upper right is a part the twin at the pinned commits does not have. The optical multi-rack that joins several racks through a `scale_out` optical link tier leaving the rack, and the three axes of heterogeneity, namely PIM inside the SiP, mixed accelerators inside one node and P/D pools of different hardware, are not fields of that twin. The later implementation solved P/D pools and the links between them with separate declaration documents rather than new fields of the twin. Of the two dashed lines below, the per-device profile projection of hattorch still does not exist. The paired pages are {{page:reference/r1-hat-schema|R1}} and {{page:book/03-architecture-and-four-contracts#contracts-c1-c4|the C1 to C4 section of Chapter 3}}."
         }
        ]
       },
@@ -5516,12 +5516,12 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "Optical 연결 도메인은 설계 계약이다",
-          "en": "Optical link domains are a design contract"
+          "ko": "Optical 도메인 판정은 구현, 장치별 프로파일은 아직",
+          "en": "The optical-domain decision is implemented; per-device profiles are not"
          },
          "body": {
-          "ko": "hattorch의 OOT 플랫폼과 0바이트 캡처는 고정 커밋에 있다. 연결성을 `.hw` 링크 계층에서 계산하는 판정과 장치별 이종 프로파일은 없다.",
-          "en": "The OOT platform and zero-byte capture of hattorch exist at the pinned commits. The decision that computes connectivity from the `.hw` link tiers, and per-device heterogeneous profiles, do not."
+          "ko": "hattorch의 OOT 플랫폼과 0바이트 캡처는 고정 커밋에 있다. 연결성을 `.hw` 링크 계층에서 계산하는 판정과 TP 그룹의 이종 혼재 거부는 그 뒤에 구현되어 단위 시험을 통과했다. 다만 무수정 vLLM이 이 판정을 읽는 곳은 custom all-reduce 경로인데 지금의 HAT 실행 경로는 그 경로를 만들지 않으므로, vLLM의 실행 결정은 아직 이 판정으로 달라지지 않는다(실 서버 시험도 TP=1이었다). 실 P/D용 `HatKVConnector`(`SupportsHMA`, 블록 ID 신호 전용)와 C10 HTTP 사이드카도 그 뒤의 구현이다. 장치별 이종 프로파일은 아직 없다.",
+          "en": "The OOT platform and zero-byte capture of hattorch exist at the pinned commits. The decision that computes connectivity from the `.hw` link tiers, and the refusal of heterogeneous TP groups, were implemented afterwards and passed unit tests. Unmodified vLLM reads that decision only in its custom all-reduce path, however, and the current HAT lanes do not create that path, so no vLLM execution decision depends on it yet (the real-server tests also ran with TP=1). The `HatKVConnector` for real P/D (`SupportsHMA`, block-ID signals only) and the C10 HTTP sidecar are later implementations too. Per-device heterogeneous profiles do not exist yet."
          }
         },
         {
@@ -5531,8 +5531,8 @@
         },
         {
          "type": "p",
-         "ko": "가운데 상자의 마지막 줄이 이 도면의 상한이다. 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 아래 오른쪽의 Optical 연결 도메인 상자는 그 계산, 곧 장치 사이 링크와 광 링크를 구분해 광 경계에서 연결되지 않음을 돌려주고, 장치별 이종 프로파일을 내며, 같은 TP 그룹 안의 이종 혼재를 거부하는 일을 맡을 확장 지점이다. 짝 페이지는 {{page:reference/r2-hattorch-and-privateuse1|R2}}와 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
-         "en": "The last line of the middle box is the ceiling of this diagram. At the pinned commits the connectivity answer is not computed from the `.hw` link tiers. The optical-link-domain box at the lower right is the extension point that would take on that computation, namely telling device-to-device links apart from optical links to answer not connected across an optical boundary, giving per-device heterogeneous profiles and refusing heterogeneous mixes inside one TP group. The paired pages are {{page:reference/r2-hattorch-and-privateuse1|R2}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+         "ko": "가운데 상자의 마지막 줄이 고정 커밋 기준의 상한이다. 고정 커밋의 연결성 응답은 `.hw` 링크 계층에서 계산되지 않는다. 아래 오른쪽의 Optical 연결 도메인 상자는 그 계산, 곧 장치 사이 링크와 광 링크를 구분해 광 경계에서 연결되지 않음을 돌려주고, 장치별 이종 프로파일을 내며, 같은 TP 그룹 안의 이종 혼재를 거부하는 일을 맡는 확장 지점이다. 이 가운데 장치별 프로파일만 아직 남아 있다. 짝 페이지는 {{page:reference/r2-hattorch-and-privateuse1|R2}}와 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The last line of the middle box is the ceiling as of the pinned commits. At the pinned commits the connectivity answer is not computed from the `.hw` link tiers. The optical-link-domain box at the lower right is the extension point that takes on that computation, namely telling device-to-device links apart from optical links to answer not connected across an optical boundary, giving per-device heterogeneous profiles and refusing heterogeneous mixes inside one TP group. Of these, only the per-device profiles are still missing. The paired pages are {{page:reference/r2-hattorch-and-privateuse1|R2}} and {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
         }
        ]
       },
@@ -5560,23 +5560,23 @@
          "type": "callout",
          "kind": "warning",
          "title": {
-          "ko": "위 줄의 새 호출자 셋은 설계 계약이다",
-          "en": "The three new callers in the top row are design contracts"
+          "ko": "위 줄의 새 호출자 셋은 구현되었고 실 서버 범위는 좁다",
+          "en": "The three new callers are implemented; their real-server scope is narrow"
          },
          "body": {
-          "ko": "아래 줄의 OOT 코어 세 모듈과 무수정 vLLM은 고정 커밋에서 확인된다. hat-trace, hat-trace-sim, hat-scheduler-sim은 코드가 없다.",
-          "en": "The three OOT core modules of the bottom row and the unmodified vLLM are confirmed at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim have no code."
+          "ko": "아래 줄의 OOT 코어 세 모듈과 무수정 vLLM은 고정 커밋에서 확인된다. hat-trace, hat-trace-sim, hat-scheduler-sim은 그 뒤에 구현되었다. 스케줄러를 거친 무수정 `vllm serve` 두 서버 P/D(EP-2, EP-4)는 4층 진단 1P+1D의 블록 ID 신호 전용 `modeled_loopback`이며 실 GPU 측정이 아니다.",
+          "en": "The three OOT core modules of the bottom row and the unmodified vLLM are confirmed at the pinned commits. hat-trace, hat-trace-sim and hat-scheduler-sim were implemented afterwards. The P/D runs over two unmodified `vllm serve` servers through the scheduler (EP-2 and EP-4) are a four-layer diagnostic 1P+1D with block-ID signals only, graded `modeled_loopback`, and are not measurements on a real GPU."
          }
         },
         {
          "type": "p",
-         "ko": "도면 13은 생태계를 vLLM의 자리에서 다시 본다. 위의 호출자 넷은 모두 같은 문, 곧 OpenAI 호환 HTTP/SSE 엔드포인트로 들어온다. hat-trace는 요청과 함께 MoE 라우터 훅을 걸고, hat-trace-sim은 `/v1/*` 요청을 보내 SSE로 받으며, hat-scheduler-sim은 C7 요청에 KV 전송 메타데이터를 싣고 SSE와 스텝 시간을 받는다. HAT Plane·CLI는 같은 문으로 직접 시험을 한다. 아래로 vLLM은 OOT 플러그인 셋을 부른다. hattorch는 플랫폼과 ATen op를 받아 프로파일과 FakeTensor를 돌려주고, HAT RP는 HatWorker의 호출에 KV 예산과 Extent로 답하며, hat-sequence는 오프로드 관리자로서 `LookupResult`를 돌려준다({{ref:seq.offload-manager}}).",
-         "en": "Diagram 13 looks at the ecosystem again from vLLM's place. The four callers above all come in through the same door, the OpenAI-compatible HTTP/SSE endpoint. hat-trace attaches a MoE router hook to its requests, hat-trace-sim sends `/v1/*` requests and receives SSE, and hat-scheduler-sim loads KV transfer metadata onto its C7 requests and receives SSE and step time. HAT Plane or the CLI runs direct tests through the same door. Downward, vLLM calls three OOT plugins. hattorch takes the platform and ATen ops and returns profiles and FakeTensors, HAT RP answers the HatWorker's calls with the KV budget and extents, and hat-sequence returns a `LookupResult` as the offloading manager ({{ref:seq.offload-manager}})."
+         "ko": "도면 13은 생태계를 vLLM의 자리에서 다시 본다. 위의 호출자 넷은 모두 같은 문, 곧 OpenAI 호환 HTTP/SSE 엔드포인트로 들어온다. hat-trace는 요청을 보내며 MoE 라우터 훅을 거는 계약이고(전 토큰 수집은 아직), hat-trace-sim은 `/v1/*` 요청을 보내 SSE로 받으며, hat-scheduler-sim은 C7 요청에 KV 전송 메타데이터를 싣고 SSE와 스텝 시간을 받는다. HAT Plane·CLI는 같은 문으로 직접 시험을 한다. 아래로 vLLM은 OOT 플러그인 셋을 부른다. hattorch는 플랫폼과 ATen op를 받아 프로파일과 FakeTensor를 돌려주고, HAT RP는 HatWorker의 호출에 KV 예산과 Extent로 답하며, hat-sequence는 오프로드 관리자로서 `LookupResult`를 돌려준다({{ref:seq.offload-manager}}).",
+         "en": "Diagram 13 looks at the ecosystem again from vLLM's place. The four callers above all come in through the same door, the OpenAI-compatible HTTP/SSE endpoint. hat-trace is contracted to attach a MoE router hook to its requests (full-token capture does not exist yet), hat-trace-sim sends `/v1/*` requests and receives SSE, and hat-scheduler-sim loads KV transfer metadata onto its C7 requests and receives SSE and step time. HAT Plane or the CLI runs direct tests through the same door. Downward, vLLM calls three OOT plugins. hattorch takes the platform and ATen ops and returns profiles and FakeTensors, HAT RP answers the HatWorker's calls with the KV budget and extents, and hat-sequence returns a `LookupResult` as the offloading manager ({{ref:seq.offload-manager}})."
         },
         {
          "type": "p",
-         "ko": "아래 줄과 위 줄의 비대칭이 지금의 상한을 그대로 보여 준다. 실행 허브와 그 아래는 이미 돌고, 허브를 부르는 새 호출자들은 아직 없다. 어느 호출자가 먼저 구현되더라도 vLLM의 소스는 한 줄도 바뀌지 않아야 하며, 그것이 이 허브 도면이 지키는 불변식이다. 짝 챕터는 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
-         "en": "The asymmetry between the bottom row and the top row shows the present ceiling exactly. The execution hub and what lies below it already run, and the new callers of the hub do not exist yet. Whichever caller is implemented first, not one line of vLLM's source may change, and that is the invariant this hub diagram keeps. The paired chapter is {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
+         "ko": "아래 줄과 위 줄은 확인의 깊이가 다르다. 실행 허브와 그 아래는 고정 커밋의 심볼과 원장 수치로 설명되고, 새 호출자는 고정 커밋 이후에 4층 진단 범위까지만 확인되었다. 어느 호출자의 범위를 넓히더라도 vLLM의 소스는 한 줄도 바뀌지 않아야 하며, 그것이 이 허브 도면이 지키는 불변식이다. 짝 챕터는 {{page:book/04-zero-mod-vllm-and-privateuse1|4장}}이다.",
+         "en": "The bottom row and the top row have been confirmed to different depths. The execution hub and what lies below it are explained by the symbols and ledger figures of the pinned commits, while the new callers have been confirmed only afterwards and only within a four-layer diagnostic scope. However far the scope of any caller is widened, not one line of vLLM's source may change, and that is the invariant this hub diagram keeps. The paired chapter is {{page:book/04-zero-mod-vllm-and-privateuse1|Chapter 4}}."
         }
        ]
       }

@@ -25,9 +25,17 @@ A bilingual documentation portal for the Hardware Abstraction Toolkit (HAT): an 
 
 도면은 LikeC4 모델에서 만든 인터랙티브 뷰어(드릴다운·동적 뷰 단계 재생), SVG 흐름도 13종(코어 구조·흐름 6종과 생태계·인터페이스 7종), 위젯 2종(5대 요소 반사실 체험기, 충실도 스위처)이다. R7·R8의 탐색기는 정준 데이터 번들을 그대로 읽어 표·필터·로그-로그 Power-Pareto 차트로 보여 준다.
 
+## 생태계 구현 상태 (Phase 2 마감, 2026년 12월)
+
+고정 커밋 이후의 구현이라 이 가이드의 심볼 검증·수치 원장·봉인 컴파일이 덮지 않는다. 경계별 상태 표는 3장 `생태계 확장과 열 가지 인터페이스 계약`에 있다.
+
+- 구현: 신규 3제품 `hat-trace`·`hat-trace-sim`·`hat-scheduler-sim`(비공개 저장소, 루프백 상대 합동 pytest 469건 통과), `hat-schema`의 `oot_topology`·`inter_pool_link`·`hetero_pd_pools`, `hatir`의 `evaluate_instance_step`·`evaluate_kv_load_leg`·비대칭 MoE straggler(`max_r`), `hattorch`의 `HatKVConnector`(`SupportsHMA`)·C10 HTTP 사이드카, `hat-c6/v2-closed-loop`(SPAWN/JOIN)와 `ClusterRPState`·`ClusterPrefixAffinityIndex`, HAT Plane의 기존 `import-overlay` 경로에 더한 C9 가져오기와 `C9EvidenceSheet`.
+- 실 서버 시험(자동 게이트가 아닌 수동 실행): 무수정 `vllm serve` 두 서버 P/D(EP-2·EP-4). EP-4에서 D의 `external_prefix_cache_hits_total`이 0에서 493으로 올랐다.
+- 상한: 실 P/D는 4층 진단 프록시, 1P+1D 동종, 블록 ID 신호 전용이다(`modeled_loopback`, KV 텐서 바이트 미전송). 이종 2P+2D와 SLA 플래너는 루프백 에뮬레이터 시험까지다. `hat-trace` 번들은 명시 `synthetic` C5뿐이고 실 GPU `measured`는 0건이다. 장치별 이종 프로파일, `.hw` 연결성 판정이 vLLM의 실행 결정에 닿는 경로, 서빙 경로의 이종 풀 사용, 가상 배칭, 운영 Plane의 C9 결과는 아직 없다.
+
 ## 근거 규칙
 
-- 본문의 정량 수치는 `data/canonical-v5-bundle.json`의 JSON Pointer에 묶인 `VD` 매크로 107개와, 작성 스크립트가 같은 번들과 고정 커밋에서 읽어 넣은 표 값으로만 나온다. 손으로 적은 숫자는 없다.
+- 본문의 정량 수치는 `data/canonical-v5-bundle.json`의 JSON Pointer에 묶인 `VD` 매크로 107개와, 작성 스크립트가 같은 번들과 고정 커밋에서 읽어 넣은 표 값으로만 나온다. 손으로 적은 숫자는 없다. 예외는 Phase 2 수용 기록에서 옮겨 적은 두 가지(합동 시험 통과 수, 접두 캐시 카운터 변화)로, 3장의 생태계 절과 위 생태계 구현 상태에만 있으며 성능 수치가 아니다.
 - 코드 근거 75건(심볼 306개)은 HAT 저장소 8곳의 고정 40-hex 커밋에서 실존을 확인한 심볼 계약이다. Track B의 `고정 커밋 심볼 계약` 표가 그 목록이다.
 - Stage B와 PCIe 수치는 관측 뒤 무보정 물리 평가 등급(`scale_factor: 1.0`, 외삽 없음, 사후 보정 계수 0개)으로만 서술한다. Power-Pareto 값은 정준 평가기의 해석적 예측이며 실리콘 측정값이 아니다. 그 구간은 같은 스윕을 투영한 논문 원장(`hat-paper` 고정 커밋, SHA-256 고정)과 다시 계산한 값이 모두 같을 때만 추출된다.
 
